@@ -1,5 +1,5 @@
 {
-  "currentUserId": null,
+  "currentUserId": "SV107",
   "users": [
     {
       "id": "SV101",
@@ -842,9 +842,749 @@
       "className": "K29HTTT01",
       "major": "Hệ thống thông tin (Chuyển đổi số)",
       "cohort": "Khóa 29 (2023 – 2027)",
-      "profileTag": "Chưa nộp bảng điểm PDF",
-      "targetRoleId": null,
-      "transcriptHistory": [],
+      "profileTag": "Đã phân tích · IT Business Analyst",
+      "targetRoleId": "sys_product",
+      "transcriptHistory": [
+        {
+          "id": "TR_1796628860463",
+          "fileName": "BangDiem_NTP.pdf",
+          "uploadedAt": "14:34:20 7/12/2026",
+          "confirmed": true,
+          "method": "Google Gemini Vision (gemini-3.8-flash) (4 trang PDF ảnh)",
+          "rows": [
+            {
+              "code": "71ENG010012",
+              "name": "Anh văn dự bị (AV0)",
+              "credits": 2,
+              "grade": null,
+              "rowStatus": "exempt"
+            },
+            {
+              "code": "71ENG010000",
+              "name": "Kiểm tra tiếng Anh đầu khóa",
+              "credits": 0,
+              "grade": 5,
+              "rowStatus": "zero_credit"
+            },
+            {
+              "code": "71ENG110013",
+              "name": "Anh văn 1 (AV1)",
+              "credits": 3,
+              "grade": 6.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITBS10103",
+              "name": "Nhập môn công nghệ thông tin",
+              "credits": 3,
+              "grade": 6.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITBS10203",
+              "name": "Cơ sở lập trình",
+              "credits": 3,
+              "grade": 5.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD110013",
+              "name": "GDQP1: Đường lối QP và AN của ĐCSVN",
+              "credits": 3,
+              "grade": 6.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD210022",
+              "name": "GDQP2: Công tác quốc phòng và an ninh",
+              "credits": 2,
+              "grade": 7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71SSK110023",
+              "name": "Kỹ năng công dân toàn cầu",
+              "credits": 3,
+              "grade": 7.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITMA10104",
+              "name": "Toán cao cấp và ứng dụng",
+              "credits": 4,
+              "grade": 6.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITNW30103",
+              "name": "Nhập môn mạng máy tính và điện toán đám mây",
+              "credits": 3,
+              "grade": 6.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE30103",
+              "name": "Kỹ thuật lập trình",
+              "credits": 3,
+              "grade": 5.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71PEFU10082",
+              "name": "Futsal",
+              "credits": 2,
+              "grade": 6.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLP10013",
+              "name": "Triết học Mác-Lênin",
+              "credits": 3,
+              "grade": 5.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 5.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE30303",
+              "name": "Cấu trúc dữ liệu và giải thuật",
+              "credits": 3,
+              "grade": 6.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MATL10053",
+              "name": "Đại số tuyến tính và ứng dụng (Học cải thiện từ 4.3)",
+              "credits": 3,
+              "grade": 6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD310032",
+              "name": "GDQP3: Quân sự chung",
+              "credits": 2,
+              "grade": 7.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD410044",
+              "name": "GDQP4: Kỹ thuật chiến đấu bộ binh và chiến thuật",
+              "credits": 4,
+              "grade": 7.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLE10022",
+              "name": "Kinh tế chính trị Mác-Lênin",
+              "credits": 2,
+              "grade": 7.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn Hệ thống thông tin",
+              "credits": 3,
+              "grade": 7.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITMA10403",
+              "name": "Toán rời rạc",
+              "credits": 4,
+              "grade": 8.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE30203",
+              "name": "Lập trình hướng đối tượng",
+              "credits": 3,
+              "grade": 7.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71PESW10042",
+              "name": "Bơi lội",
+              "credits": 2,
+              "grade": 7.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLS10032",
+              "name": "Chủ nghĩa xã hội khoa học",
+              "credits": 2,
+              "grade": 7.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG210023",
+              "name": "Anh văn 2 (AV2)",
+              "credits": 3,
+              "grade": 7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 8.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITIS30203",
+              "name": "Hệ quản trị cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 5.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE30503",
+              "name": "Lập trình ứng dụng Web",
+              "credits": 3,
+              "grade": 9.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE41103",
+              "name": "Kỹ thuật lấy yêu cầu",
+              "credits": 3,
+              "grade": 7.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLH10042",
+              "name": "Tư tưởng Hồ Chí Minh",
+              "credits": 2,
+              "grade": 7.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG310033",
+              "name": "Anh văn 3 (AV3)",
+              "credits": 3,
+              "grade": 6.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISBC30203",
+              "name": "Phân tích và thiết kế hệ thống",
+              "credits": 3,
+              "grade": 8.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40103",
+              "name": "Nhập môn chuyển đổi số",
+              "credits": 3,
+              "grade": 8.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLC10052",
+              "name": "Lịch sử Đảng Cộng sản Việt Nam",
+              "credits": 2,
+              "grade": 7.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG410043",
+              "name": "Anh văn 4 (AV4)",
+              "credits": 3,
+              "grade": 6.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40203",
+              "name": "Quản lý quy trình nghiệp vụ",
+              "credits": 3,
+              "grade": 8.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40403",
+              "name": "Hoạch định nguồn lực doanh nghiệp",
+              "credits": 3,
+              "grade": 7.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40703",
+              "name": "Phân tích dữ liệu",
+              "credits": 3,
+              "grade": 7.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71LAWG10012",
+              "name": "Pháp luật đại cương",
+              "credits": 2,
+              "grade": 9.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG510053",
+              "name": "Anh văn 5 (AV5)",
+              "credits": 3,
+              "grade": 7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40303",
+              "name": "Hệ quản trị CSDL nâng cao",
+              "credits": 3,
+              "grade": 7.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40503",
+              "name": "Lý thuyết hệ thống thông tin và thực tiễn",
+              "credits": 3,
+              "grade": 9.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40603",
+              "name": "Quản lý dự án hệ thống thông tin",
+              "credits": 3,
+              "grade": 6.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISGR40303",
+              "name": "Chuyên đề Hệ thống thông tin Y tế",
+              "credits": 3,
+              "grade": 8.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITIS30503",
+              "name": "Chuyên đề Thương mại điện tử",
+              "credits": 3,
+              "grade": 8.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG610063",
+              "name": "Anh văn 6 (AV6)",
+              "credits": 3,
+              "grade": 5.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENVH10012",
+              "name": "Môi trường và con người",
+              "credits": 2,
+              "grade": 7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISIN40104",
+              "name": "Đồ án thực tập",
+              "credits": 4,
+              "grade": 9.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISGR40106",
+              "name": "Đồ án tốt nghiệp",
+              "credits": 6,
+              "grade": null,
+              "rowStatus": "in_progress"
+            }
+          ]
+        },
+        {
+          "id": "TR_1796628516070",
+          "fileName": "BangDiem_KDQT.pdf",
+          "uploadedAt": "14:28:36 7/12/2026",
+          "confirmed": true,
+          "method": "Google Gemini Vision (gemini-3.5-flash-lite) (4 trang PDF ảnh)",
+          "rows": [
+            {
+              "code": "71CICT10012",
+              "name": "Kỹ năng máy tính và tin học ứng dụng văn phòng",
+              "credits": 2,
+              "grade": 5.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ECON20013",
+              "name": "Kinh tế vĩ mô",
+              "credits": 3,
+              "grade": 7.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG010000",
+              "name": "Kiểm tra tiếng Anh đầu khóa",
+              "credits": 0,
+              "grade": null,
+              "rowStatus": "absent"
+            },
+            {
+              "code": "71ENG010012",
+              "name": "Anh văn dự bị (AV0)",
+              "credits": 2,
+              "grade": 9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MANA20013",
+              "name": "Quản trị học",
+              "credits": 3,
+              "grade": 5.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MRKT20013",
+              "name": "Marketing căn bản",
+              "credits": 3,
+              "grade": 5.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD310032",
+              "name": "GDQP3: Quân sự chung",
+              "credits": 2,
+              "grade": 7.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD410044",
+              "name": "GDQP4: Kỹ thuật chiến đấu bộ binh và chiến thuật",
+              "credits": 4,
+              "grade": 7.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71SSK110023",
+              "name": "Kỹ năng công dân toàn cầu",
+              "credits": 3,
+              "grade": 7.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ACCT20023",
+              "name": "Nguyên lý kế toán (Học cải thiện từ 4.3)",
+              "credits": 3,
+              "grade": 5.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ECON20033",
+              "name": "Kinh tế vĩ mô",
+              "credits": 3,
+              "grade": 8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71LAWG10012",
+              "name": "Pháp luật đại cương",
+              "credits": 2,
+              "grade": 7.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD110013",
+              "name": "GDQP1: Đường lối QP và AN của ĐCSVN",
+              "credits": 3,
+              "grade": 5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD210022",
+              "name": "GDQP2: Công tác quốc phòng và an ninh",
+              "credits": 2,
+              "grade": 6.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71PEVB10022",
+              "name": "Bóng chuyền",
+              "credits": 2,
+              "grade": 7.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLP10013",
+              "name": "Triết học Mác-Lênin",
+              "credits": 3,
+              "grade": 5.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ACCT30103",
+              "name": "Kế toán tài chính doanh nghiệp 1 & 2",
+              "credits": 3,
+              "grade": 6.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MANA40193",
+              "name": "Kỹ năng giao tiếp và đàm phán",
+              "credits": 3,
+              "grade": 8.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLE10022",
+              "name": "Kinh tế chính trị Mác-Lênin",
+              "credits": 2,
+              "grade": 8.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71BUSI30403",
+              "name": "Quản trị bán hàng, Đàm phán và CRM",
+              "credits": 3,
+              "grade": 6.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG110013",
+              "name": "Anh văn 1 (AV1)",
+              "credits": 3,
+              "grade": 6.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71LAWS20413",
+              "name": "Luật thương mại",
+              "credits": 3,
+              "grade": 6.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MATE20173",
+              "name": "Thống kê ứng dụng trong kinh tế và kinh doanh",
+              "credits": 3,
+              "grade": 6.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MISS30023",
+              "name": "Thương mại điện tử",
+              "credits": 3,
+              "grade": 8.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MISS40023",
+              "name": "Quản trị hệ thống thông tin",
+              "credits": 3,
+              "grade": 6.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG210023",
+              "name": "Anh văn 2 (AV2)",
+              "credits": 3,
+              "grade": 6.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENVH10012",
+              "name": "Môi trường và con người",
+              "credits": 2,
+              "grade": 8.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU30023",
+              "name": "Hành vi tổ chức trong kinh doanh quốc tế",
+              "credits": 3,
+              "grade": 7.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MRKT40083",
+              "name": "Marketing quốc tế",
+              "credits": 3,
+              "grade": 8.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLS10032",
+              "name": "Chủ nghĩa xã hội khoa học",
+              "credits": 2,
+              "grade": 7.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71SCMN40373",
+              "name": "Quản trị Logistics và chuỗi cung ứng",
+              "credits": 3,
+              "grade": 5.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71SCMN40453",
+              "name": "Bảo hiểm và vận tải quốc tế",
+              "credits": 3,
+              "grade": 5.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71BUSI40153",
+              "name": "Phương pháp nghiên cứu khoa học",
+              "credits": 3,
+              "grade": 8.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG310033",
+              "name": "Anh văn 3 (AV3)",
+              "credits": 3,
+              "grade": 6.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLC10052",
+              "name": "Lịch sử Đảng Cộng sản Việt Nam",
+              "credits": 2,
+              "grade": 6.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71SCMN40163",
+              "name": "Nghiệp vụ ngoại thương",
+              "credits": 3,
+              "grade": 5.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71BUSI40063",
+              "name": "Quản trị đa văn hoá",
+              "credits": 3,
+              "grade": 8.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG410043",
+              "name": "Anh văn 4 (AV4)",
+              "credits": 3,
+              "grade": 6.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU30033",
+              "name": "Đàm phán trong kinh doanh quốc tế",
+              "credits": 3,
+              "grade": 8.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU30053",
+              "name": "Quản trị dự án đầu tư quốc tế",
+              "credits": 3,
+              "grade": 9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU30063",
+              "name": "Quản trị rủi ro trong kinh doanh quốc tế",
+              "credits": 3,
+              "grade": 8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71LAWS40403",
+              "name": "Luật thương mại quốc tế",
+              "credits": 3,
+              "grade": 6.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71PESW10042",
+              "name": "Bơi lội",
+              "credits": 2,
+              "grade": 9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71BUSI10063",
+              "name": "Đạo đức kinh doanh",
+              "credits": 3,
+              "grade": 9.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71CREN30053",
+              "name": "Khởi nghiệp sáng tạo",
+              "credits": 3,
+              "grade": 8.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU30013",
+              "name": "Vận hành kinh doanh quốc tế",
+              "credits": 3,
+              "grade": 7.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU30042",
+              "name": "Mô phỏng kinh doanh quốc tế",
+              "credits": 2,
+              "grade": 8.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU30303",
+              "name": "Tài chính quốc tế",
+              "credits": 3,
+              "grade": 7.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLH10042",
+              "name": "Tư tưởng Hồ Chí Minh",
+              "credits": 2,
+              "grade": 7.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG510053",
+              "name": "Anh văn 5 (AV5)",
+              "credits": 3,
+              "grade": 6.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU40043",
+              "name": "Báo cáo thực tập",
+              "credits": 3,
+              "grade": 8.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG610063",
+              "name": "Anh văn 6 (AV6)",
+              "credits": 3,
+              "grade": 7.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71INBU30073",
+              "name": "Quản trị đổi mới trong các công ty đa quốc gia",
+              "credits": 3,
+              "grade": null,
+              "rowStatus": "in_progress"
+            },
+            {
+              "code": "71INBU40173",
+              "name": "Quản trị chiến lược toàn cầu",
+              "credits": 3,
+              "grade": null,
+              "rowStatus": "in_progress"
+            }
+          ]
+        }
+      ],
       "majorId": "cntt_httt"
     },
     {
@@ -3938,7 +4678,32 @@
     }
   },
   "chatHistory": {
-    "SV101": [],
+    "SV101": [
+      {
+        "role": "user",
+        "text": "Tôi phù hợp với nghề gì nhất và vì sao?",
+        "time": "14:23"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Rất vui được đồng hành cùng bạn trong buổi tư vấn hướng nghiệp hôm nay tại Trường Đại học Văn Lang. \n\nDựa trên phân tích kỹ lưỡng bảng điểm học tập tích lũy của bạn (với GPA hệ 10 là **7.53**, GPA hệ 4 là **3.01** qua 31 tín chỉ) đối chiếu với hàng trăm tin tuyển dụng thực tế trên thị trường, vị trí nghề nghiệp **phù hợp nhất** với bạn hiện tại là:\n\n### 🏆 1. Lập trình viên Web (Backend / Frontend / Fullstack)\n* **Độ phù hợp (Fit Score):** **98.5%** *(Xếp hạng #1)*\n* **Mức lương tham khảo:** 10 – 22 triệu VNĐ\n* **Đánh giá:** Phù hợp cao (*Essential met: 6/6*).\n\n---\n\n### 💡 Vì sao bạn lại cực kỳ phù hợp với vị trí này?\n\nSự phù hợp này không phải ngẫu nhiên mà được minh chứng rõ ràng qua các học phần bạn đã tích xuất sắc trong chương trình học tại trường:\n1. **Phát triển ứng dụng Web Full-stack & Front-end:** Bạn đã hoàn thành rất xuất sắc học phần **71ITSE30503 — Lập trình ứng dụng Web** với điểm số **9.5/10** (đạt mức Bloom \"Vận dụng\" và chuẩn CLO 3/3), đóng góp điểm năng lực rất cao (`CLO:71ITSE30503.CLO3`, `CLO:71ITSE30503.CLO2`) [KSA:ESCO_92f1a104, KSA:ESCO_71c8b210].\n2. **Quản lý mã nguồn & Quy trình CI/CD:** Cũng từ học phần **Lập trình ứng dụng Web** (đạt 9.5/10, mức Bloom \"Sáng tạo\", CLO 2/3) kết hợp cùng học phần **Các nền tảng phát triển phần mềm** (đạt **9/10**), bạn sở hữu nền tảng vững chắc về quản trị mã nguồn (`CLO:71ITSE30503.CLO5`) [KSA:ESCO_git001] – kỹ năng cực kỳ quan trọng mà các nhà tuyển dụng Web Developer luôn săn đón [JD:TOPDEV_012].\n\n---\n\n### ⚠️ Một số điểm cần lưu ý để hoàn thiện hơn:\nDù đứng đầu bảng xếp hạng, bạn vẫn còn một khoảng trống nhỏ ở kỹ năng **Công nghệ Điện toán đám mây (AWS / Azure / GCP)** [`KSA:ESCO_cld01`]. Lý do là học phần liên quan nhất trong bảng điểm của bạn là **71ISBC30103 — Nhập môn hệ thống thông tin** đạt 7.5/10 (mức Bloom \"Hiểu\", CLO 2/3), quy đổi đạt 1.17/3.0 trong khi thị trường thường yêu cầu tối thiểu 1.8/3.0. \n\n**Gợi ý hành động từ thầy/cô:** \nBạn có thể đăng ký học phần tự chọn **71ISDT41603 · Điện toán đám mây ứng dụng** hoặc tham gia khóa học ngắn hạn về *AWS Cloud Practitioner & Docker* trong khoảng 5 tuần để san lấp khoảng trống này, giúp CV của bạn \"ghi điểm tuyệt đối\" trong mắt nhà tuyển dụng nhé!\n\nNgoài Lập trình viên Web, các vị trí như **Kỹ sư Phần mềm** (94.1%) hay **Kỹ sư Kiểm thử Phần mềm - QA/QC** (92.7%) cũng là những hướng đi rất sáng giá dựa trên nền tảng điểm số các môn chuyên ngành cốt lõi của bạn.\n\nBạn có muốn chúng ta cùng mổ xẻ chi tiết hơn về lộ trình làm đồ án hoặc cách chuẩn bị CV Fresher cho nhóm ngành Lập trình Web không? Cứ trao đổi thoải mái với mình nhé!",
+        "provider": "Google Gemini (gemini-3.5-flash-lite)",
+        "retrievedCount": 8,
+        "time": "14:24"
+      },
+      {
+        "role": "user",
+        "text": "tôi muốn làm phân tích dữ liệu thì cần học thêm gì",
+        "time": "14:24"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Chuyên viên Phân tích Dữ liệu (Data Analyst / BI) là một định hướng **rất tiềm năng và hoàn toàn khả thi** đối với bạn. \n\nDựa trên hệ thống phân tích, vị trí **Chuyên viên Phân tích Dữ liệu (Data Analyst / BI)** đang xếp thứ **#4** trong danh sách nghề nghiệp của bạn với độ phù hợp cao **90.4%** và mức lương hấp dẫn từ **11 – 23 triệu VNĐ** [JD:VIETJOBS_089]. \n\n### 🔍 Nền tảng hiện tại của bạn đã có gì?\nBạn đã có sẵn những \"bệ phóng\" rất tốt từ bảng điểm:\n* **Truy vấn SQL:** Học phần **71ITIS30203 — Hệ quản trị cơ sở dữ liệu** đạt **8/10** (mức Bloom \"Phân tích\", CLO 3/3) giúp bạn nắm vững việc phân tích kế hoạch thực thi và tối ưu hiệu năng truy vấn SQL [`CLO:71ITIS30203.CLO3`] [KSA:ESCO_sql202].\n* **Thống kê & Xử lý dữ liệu cơ bản:** Học phần **71ISDT40703 — Phân tích dữ liệu** đạt **7/10** cung cấp cho bạn nền tảng về thu thập, làm sạch và xử lý dữ liệu thực tế bằng Python (`CLO:71ISDT40703.CLO1`) cũng như trực quan hóa dữ liệu (`CLO:71ISDT40703.CLO3`) [KSA:ESCO_da303].\n\n---\n\n### 🚀 Bạn cần học thêm gì để lấp đầy khoảng trống?\nTuy nhiên, để tự tin ứng tuyển vào các tập đoàn lớn hoặc các vị trí Data Analyst chuyên sâu, dữ liệu chỉ ra rằng bạn đang còn một số khoảng trống cần khắc phục (do điểm các học phần hiện tại chưa chạm tới ngưỡng tối thiểu mà thị trường đòi hỏi khắt khe):\n\n1. **Kỹ năng Trực quan hóa dữ liệu nâng cao (Power BI / Tableau):** \n   * *Khoảng trống:* Học phần Phân tích dữ liệu của bạn đạt 7/10 (quy đổi đạt 1.89/3.0), trong khi các mô tả tuyển dụng (JD) đòi hỏi mức năng lực tối thiểu là 2.4/3.0 [JD:VIETJOBS_089] (`KSA:ESCO_da303`).\n   * *Cần học:* Thành thạo việc xây dựng Dashboard quản trị trực quan và kỹ thuật kể chuyện bằng dữ liệu (Data Storytelling).\n2. **Kinh doanh thông minh (Business Intelligence) & Data Warehouse:**\n   * *Khoảng trống:* Học phần 71ISDT40703 đạt 7/10 ở mức CLO 2/3 (quy đổi 1.46/3.0 so với yêu cầu tối thiểu 2.0/3.0 của thị trường) (`KSA:ESCO_bi404`).\n   * *Cần học:* Hiểu về mô hình Kho dữ liệu (Data Warehouse), cách xây dựng hệ thống báo cáo BI phục vụ chiến lược kinh doanh.\n3. **Lập trình Python ứng dụng cho Data:**\n   * *Khoảng trống:* Năng lực xử lý Python chuyên sâu đạt 1.89/3.0 so với yêu cầu thị trường là 2.2/3.0 (`KSA:ESCO_58e0c442`).\n\n---\n\n### 📚 Lộ trình đề xuất dành riêng cho bạn:\nĐể bù đắp các khoảng trống trên, bạn có thể tận dụng ngay các nguồn lực đào tạo sau:\n* **Học phần tại trường:** Đăng ký học phần tự chọn **71ISDT41403 · Kho dữ liệu và Khai phá dữ liệu**.\n* **Chứng chỉ / Khóa học ngắn hạn:** \n  * Khóa học **Microsoft Power BI Data Analyst (PL-300) & Data Storytelling** (Thời lượng khoảng 5 tuần) để giải quyết dứt điểm kỹ năng trực quan hóa [`KSA:ESCO_da303`].\n  * Luyện tập thêm các bài toán thực tế trên Pandas/NumPy để nâng cao tay nghề lập trình Python ứng dụng [`KSA:ESCO_58e0c442`].\n\nVới nền tảng tư duy logic sẵn có (GPA tổng thể 3.01/4.0), nếu bạn đầu tư thêm khoảng 1-2 tháng luyện tập các công cụ BI và thực hiện 1-2 Dashboard cá nhân làm portfolio, bạn hoàn toàn có thể tự tin đi phỏng vấn vị trí Junior Data Analyst. \n\nBạn có muốn mình gợi ý một chủ đề đồ án phân tích dữ liệu cụ thể để bạn bổ sung vào CV ngay không?",
+        "provider": "Google Gemini (gemini-3.5-flash-lite)",
+        "retrievedCount": 8,
+        "time": "14:24"
+      }
+    ],
     "SV201": [
       {
         "role": "user",
@@ -4028,6 +4793,20 @@
         "retrievedCount": 8,
         "time": "10:26"
       }
+    ],
+    "SV107": [
+      {
+        "role": "user",
+        "text": "giờ muốn làm thiết kế web thì cần cải thiện gì và học gì",
+        "time": "14:29"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Với định hướng sang mảng **Lập trình viên Web (Backend / Frontend / Fullstack)**, hệ thống ghi nhận hồ sơ hiện tại của bạn đang đạt mức độ phù hợp **15.4%** (`rank: 9`) [JD:TOPDEV_012]. \n\nDù nền tảng học tập của bạn rất vững chắc ở các môn quản trị và kinh doanh quốc tế (như *Đạo đức kinh doanh* đạt 9.4/10, *Quản trị dự án đầu tư quốc tế* đạt 9/10), nhưng đối với vị trí kỹ thuật như Web Developer, các kỹ năng lập trình chuyên sâu của bạn vẫn còn là khoảng trống lớn do chưa có học phần tích lũy tương ứng trong bảng điểm PDF. \n\nTuy nhiên, đừng lo lắng! Cố vấn AI Văn Lang đã vạch sẵn cho bạn lộ trình cụ thể cần cải thiện và học tập như sau:\n\n### 1. Khoảng trống cần cải thiện (Dựa trên yêu cầu tuyển dụng Web Dev)\nCác nhà tuyển dụng vị trí Web Developer (`rank: 9`) hiện nay đòi hỏi khắt khe các kỹ năng kỹ thuật cốt lõi mà hồ sơ của bạn chưa tích lũy học phần trên hệ thống:\n* **Lập trình Front-end cơ bản & nâng cao** [KSA:ESCO_71c8b210]: Chưa có học phần rèn luyện trong PDF (thiếu hụt -13.7% điểm phù hợp, thị trường đòi hỏi 84%).\n* **Quản lý mã nguồn & Quy trình CI/CD** [KSA:ESCO_git001]: Chưa tích lũy (thiếu hụt -13.2%, thị trường đòi hỏi 81%).\n* **Quản trị CSDL SQL Server / PostgreSQL & Truy vấn SQL** [KSA:ESCO_sql202]: Chưa tích lũy (thiếu hụt -12.7%, thị trường đòi hỏi 78%).\n\n*(Mặc dù bạn đã có một điểm sáng nhẹ là học phần **71MISS30023 — Thương mại điện tử** đạt 8.3/10 đóng góp vào kỹ năng Phát triển ứng dụng Web Full-stack [CLO:71MISS30023.AUTO], bạn vẫn cần bồi đắp thêm rất nhiều về mặt kỹ thuật lập trình).*\n\n---\n\n### 2. Gợi ý lộ trình học tập & Môn tự chọn nên rèn luyện\nĐể thu hẹp khoảng cách và sẵn sàng bước chân vào lĩnh vực Web Development, bạn có thể tham khảo các gợi ý tài nguyên và học phần tự chọn sau:\n\n* **Học phần đề xuất:** \n  * Tham gia khóa học/tự chọn kỹ thuật như **Full Stack Open — React, Node.js, REST API & PostgreSQL** tương ứng với gợi ý học phần *71ITSE41203 · Công nghệ Web nâng cao* trong chương trình [KSA:ESCO_92f1a104].\n  * Bổ sung kỹ năng quản lý mã nguồn qua thực hành nhóm hoặc qua định hướng đồ án chuyên ngành với **Git Workflow chuyên nghiệp, GitHub Actions & CI/CD cơ bản** [KSA:ESCO_git001].\n* **Kỹ năng cần tập trung tự học ngay:**\n  1. **Frontend:** Thành thạo HTML5, CSS3, JavaScript (ES6+) và framework phổ biến hiện nay như **React.js** hoặc **Vue.js**.\n  2. **Backend & Database:** Làm quen với Node.js / Express hoặc Python (FastAPI/Django), kết hợp với cơ sở dữ liệu quan hệ như PostgreSQL hoặc MySQL [KSA:ESCO_sql202].\n  3. **Làm việc nhóm:** Rèn luyện thêm tư duy phối hợp Agile [KSA:ONET_2B2C] để dễ dàng hòa nhập vào môi trường team kỹ thuật.\n\nBạn có muốn thầy/cô hỗ trợ gợi ý thêm ý tưởng làm đồ án cá nhân kết hợp giữa thế mạnh quản trị kinh doanh sẵn có và lập trình Web (ví dụ: xây dựng một Website thương mại điện tử hoàn chỉnh) để đưa vào CV ứng tuyển vị trí Fresher không?",
+        "provider": "Google Gemini (gemini-3.5-flash-lite)",
+        "retrievedCount": 8,
+        "time": "14:29"
+      }
     ]
   },
   "feedbacks": [
@@ -4059,8 +4838,8 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "13:27:11 7/12/2026",
-  "_updatedAtTs": 1796624831455,
+  "lastUpdatedAt": "14:37:08 7/12/2026",
+  "_updatedAtTs": 1796629028209,
   "majors": [
     {
       "id": "cntt_httt",
