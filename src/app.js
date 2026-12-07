@@ -1,0 +1,1760 @@
+// Bộ điều phối chính của Ứng dụng Web NăngLực Nghề — Trường Đại học Văn Lang (SPA Router + Reactive State + Event Wiring)
+
+import { store, downloadCSV } from './engine/store.js';
+import {
+  computeTranscriptSummary,
+  computeCompetencyProfile,
+  computeDomainScores,
+  computeJobRecommendations,
+  computeRoadmap,
+  computeCurriculumAnalytics
+} from './engine/scoring.js';
+import {
+  buildEvidenceRegistry,
+  generateJobExplanation,
+  askCareerChatbot,
+  testAIConnection,
+  hasLiveAIConfigured
+} from './engine/rag.js';
+import {
+  extractTranscriptFromPDF,
+  generateSampleTranscriptPDF
+} from './engine/parser.js';
+
+import {
+  renderAppSidebar,
+  renderTopbar,
+  renderFooter,
+  showToast,
+  openEvidenceDrawer,
+  openModal,
+  closeModal,
+  escapeHtml
+} from './components/layout.js';
+
+import { renderLoginPage } from './pages/login.js';
+import {
+  renderStudentOverview,
+  renderStudentTranscript,
+  renderStudentProfile,
+  renderStudentJobs,
+  renderStudentJobDetail,
+  renderStudentRoadmap,
+  renderStudentChatbot,
+  renderStudentAccount
+} from './pages/student.js';
+import {
+  renderExpertOverview,
+  renderExpertCloReview,
+  renderExpertJdReview,
+  renderExpertResources,
+  renderExpertFeedback
+} from './pages/expert.js';
+import {
+  renderAdminOverview,
+  renderAdminAnalytics,
+  renderAdminData,
+  renderAdminConfig,
+  renderAdminUsers
+} from './pages/admin.js';
+import {
+  extractSkillsFromJdAI,
+  mapJdAgainstStudentProfiles
+} from './engine/jd_mapper.js';
+
+// Trạng thái giao diện tạm thời (lọc, chọn kỹ năng, bảng điểm đang sửa...)
+const uiState = {
+  route: 'login',
+  sidebarOpen: false,
+  theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+  authTab: 'login',
+  authEmailDraft: '',
+  regRole: 'student',
+  regMajorId: 'cntt_httt',
+  transcriptDraft: null,
+  transcriptDraftName: null,
+  transcriptDirty: false,
+  pdfLoading: false,
+  pdfExtractMeta: null,
+  profileFramework: 'ALL',
+  profileSearch: '',
+  showZeroSkills: false,
+  selectedSkillId: null,
+  jobSearch: '',
+  jobLevel: 'ALL',
+  jobVerdict: 'ALL',
+  jobMajorScope: 'MY_MAJOR',
+  studentCustomJdResult: null,
+  jobExplanations: {},
+  loadingJobExp: null,
+  chatLoading: false,
+  expCourseFilter: 'ALL',
+  expStatusFilter: 'pending',
+  expLowConfOnly: false,
+  expCloIndex: 0,
+  adminMajorFilter: 'ALL',
+  adminDataMajorFilter: 'ALL',
+  adminDataTab: 'jobs',
+  adminDbTable: 'users',
+  lastJdMappingReport: null,
+  aiTesting: false,
+  aiTestResult: null
+};
+
+let latestEvidenceRegistry = {};
+
+function defaultRouteForRole(role, user = null) {
+  if (role === 'student') {
+    return (user && !store.hasConfirmedTranscript(user)) ? 'student/transcript' : 'student/overview';
+  }
+  if (role === 'expert') return 'expert/overview';
+  if (role === 'admin') return 'admin/overview';
+  return 'login';
+}
+
+function enforceRoleRoute(user, route) {
+  if (!user) return 'login';
+  if (!route || route === 'login') return defaultRouteForRole(user.role, user);
+  if (user.role === 'student' && !route.startsWith('student/')) {
+    return defaultRouteForRole('student', user);
+  }
+  if (user.role === 'expert' && !route.startsWith('expert/')) {
+    return 'expert/overview';
+  }
+  if (user.role === 'admin' && !route.startsWith('admin/')) {
+    return 'admin/overview';
+  }
+  return route;
+}
+
+function buildContext() {
+  const state = store.state;
+  const user = store.getCurrentUser();
+  const allSkills = state.skills || [];
+  const analytics = computeCurriculumAnalytics(
+    state.courses,
+    state.cloMappings,
+    state.jobRoles,
+    allSkills,
+    uiState.adminMajorFilter || 'ALL'
+  );
+  const hasConfirmedTranscript = user?.role === 'student' ? store.hasConfirmedTranscript(user) : true;
+
+  // Dữ liệu tính toán cho sinh viên theo đúng Khoa / Ngành của sinh viên đó
+  const activeStudent = user?.role === 'student' ? user : state.users.find(u => u.role === 'student');
+  const studentMajorObj = (state.majors || []).find(m => m.id === activeStudent?.majorId) || (state.majors || [])[0];
+  const activeTr = store.getActiveTranscript(activeStudent);
+  const rowsToScore = (user?.role === 'student' && uiState.transcriptDraft) ? uiState.transcriptDraft : (activeTr?.rows || []);
+  const confirmedRows = hasConfirmedTranscript ? (activeTr?.rows || []) : [];
+
+  const transcriptSummary = computeTranscriptSummary(rowsToScore, state.courses);
+  const confirmedSummary = computeTranscriptSummary(confirmedRows, state.courses);
+  const competency = computeCompetencyProfile(
+    confirmedRows,
+    state.courses,
+    state.cloMappings,
+    state.config,
+    allSkills,
+    activeStudent?.majorId
+  );
+  const jobRecs = computeJobRecommendations(
+    competency.profileMap,
+    state.jobRoles,
+    state.config,
+    allSkills,
+    activeStudent?.majorId
+  );
+
+  const sameMajorRecs = jobRecs.filter(r => r.isSameMajor);
+  const defaultTargetId = activeStudent?.targetRoleId || sameMajorRecs[0]?.role.id || jobRecs[0]?.role.id;
+  const targetJobRec = jobRecs.find(r => r.role.id === defaultTargetId) || sameMajorRecs[0] || jobRecs[0];
+  const domainScores = computeDomainScores(competency.profileMap, targetJobRec?.role, allSkills, studentMajorObj);
+  const progressMap = state.roadmapProgress[activeStudent?.id] || {};
+  const roadmap = computeRoadmap(targetJobRec, state.resources, progressMap);
+
+  latestEvidenceRegistry = buildEvidenceRegistry(
+    state.courses,
+    state.cloMappings,
+    state.jobRoles,
+    confirmedRows,
+    competency.profileMap,
+    allSkills,
+    state.jdMappings
+  );
+
+  return {
+    state,
+    user,
+    hasConfirmedTranscript,
+    courses: state.courses,
+    transcriptSummary: uiState.route === 'student/transcript' ? transcriptSummary : confirmedSummary,
+    competency,
+    domainScores,
+    jobRecs,
+    roadmap,
+    analytics,
+    registry: latestEvidenceRegistry,
+    uiState
+  };
+}
+
+function navigate(route) {
+  const user = store.getCurrentUser();
+  uiState.route = user ? enforceRoleRoute(user, route) : (route === 'login' ? 'login' : 'login');
+  uiState.sidebarOpen = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function render() {
+  const appEl = document.getElementById('app');
+  if (!appEl) return;
+
+  const ctx = buildContext();
+  const { user, state } = ctx;
+
+  if (!user) {
+    uiState.route = 'login';
+  } else {
+    uiState.route = enforceRoleRoute(user, uiState.route);
+  }
+
+  const badges = {
+    pendingClo: state.cloMappings.filter(m => m.status === 'pending').length,
+    pendingJd: state.jdMappings.filter(m => m.status === 'pending').length,
+    needsTranscript: user?.role === 'student' && !ctx.hasConfirmedTranscript,
+    aiLive: hasLiveAIConfigured(state.config)
+  };
+
+  let bodyHtml = '';
+  if (!user || uiState.route === 'login') {
+    bodyHtml = renderLoginPage(state, uiState);
+  } else if (uiState.route === 'student/overview') {
+    bodyHtml = renderStudentOverview(ctx);
+  } else if (uiState.route === 'student/transcript') {
+    bodyHtml = renderStudentTranscript(ctx);
+  } else if (uiState.route === 'student/profile') {
+    bodyHtml = renderStudentProfile(ctx);
+  } else if (uiState.route === 'student/jobs') {
+    bodyHtml = renderStudentJobs(ctx);
+  } else if (uiState.route.startsWith('student/job/')) {
+    const roleId = uiState.route.replace('student/job/', '');
+    bodyHtml = renderStudentJobDetail(ctx, roleId);
+  } else if (uiState.route === 'student/roadmap') {
+    bodyHtml = renderStudentRoadmap(ctx);
+  } else if (uiState.route === 'student/chatbot') {
+    bodyHtml = renderStudentChatbot(ctx);
+  } else if (uiState.route === 'student/account') {
+    bodyHtml = renderStudentAccount(ctx);
+  } else if (uiState.route === 'expert/overview') {
+    bodyHtml = renderExpertOverview(ctx);
+  } else if (uiState.route === 'expert/clo') {
+    bodyHtml = renderExpertCloReview(ctx);
+  } else if (uiState.route === 'expert/jd') {
+    bodyHtml = renderExpertJdReview(ctx);
+  } else if (uiState.route === 'expert/resources') {
+    bodyHtml = renderExpertResources(ctx);
+  } else if (uiState.route === 'expert/feedback') {
+    bodyHtml = renderExpertFeedback(ctx);
+  } else if (uiState.route === 'admin/overview') {
+    bodyHtml = renderAdminOverview(ctx);
+  } else if (uiState.route === 'admin/analytics') {
+    bodyHtml = renderAdminAnalytics(ctx);
+  } else if (uiState.route === 'admin/data') {
+    bodyHtml = renderAdminData(ctx);
+  } else if (uiState.route === 'admin/config') {
+    bodyHtml = renderAdminConfig(ctx);
+  } else if (uiState.route === 'admin/users') {
+    bodyHtml = renderAdminUsers(ctx);
+  } else {
+    bodyHtml = renderStudentOverview(ctx);
+  }
+
+  if (!user || uiState.route === 'login') {
+    appEl.innerHTML = `
+      <div class="app-shell">
+        ${renderTopbar(null, 'login', badges, uiState.theme)}
+        ${bodyHtml}
+        ${renderFooter()}
+      </div>
+    `;
+  } else {
+    appEl.innerHTML = `
+      <div class="workspace-shell ${uiState.sidebarOpen ? 'sidebar-open' : ''}">
+        ${renderAppSidebar(user, uiState.route, badges)}
+        <div class="sidebar-backdrop" data-action="close-sidebar"></div>
+        <div class="workspace-main">
+          ${renderTopbar(user, uiState.route, badges, uiState.theme)}
+          <main class="main-container">${bodyHtml}</main>
+          ${renderFooter()}
+        </div>
+      </div>
+    `;
+  }
+
+  bindPageListeners(ctx);
+
+  // Tự động cuộn cuối khung chat
+  const chatBox = document.getElementById('chat-messages-box');
+  if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function resetStudentDraft(user) {
+  const tr = store.getActiveTranscript(user);
+  uiState.transcriptDraft = tr ? JSON.parse(JSON.stringify(tr.rows)) : [];
+  uiState.transcriptDraftName = tr ? tr.fileName : '';
+  uiState.transcriptDirty = false;
+  uiState.pdfLoading = false;
+  uiState.pdfExtractMeta = null;
+  uiState.jobExplanations = {};
+  uiState.jobVerdict = 'ALL';
+  uiState.jobMajorScope = 'MY_MAJOR';
+  uiState.studentCustomJdResult = null;
+  uiState.selectedSkillId = null;
+}
+
+function bindPageListeners(ctx) {
+  const { user, state } = ctx;
+
+  // === LOGIN FORM ===
+  const loginForm = document.getElementById('login-form');
+  if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const pw = document.getElementById('login-password').value;
+      const res = store.loginWithCredentials(email, pw);
+      if (!res.ok) {
+        showToast(res.error, 'error');
+        return;
+      }
+      uiState.authEmailDraft = '';
+      if (res.user.role === 'student') resetStudentDraft(res.user);
+      showToast(`Chào mừng ${res.user.name}!`, 'success');
+      navigate(defaultRouteForRole(res.user.role, res.user));
+    });
+  }
+
+  // === REGISTER FORM ===
+  const regRoleSel = document.getElementById('reg-role');
+  if (regRoleSel) {
+    regRoleSel.addEventListener('change', (e) => {
+      const savedName = document.getElementById('reg-name')?.value || '';
+      const savedEmail = document.getElementById('reg-email')?.value || '';
+      const savedPw = document.getElementById('reg-password')?.value || '';
+      const savedConfirm = document.getElementById('reg-confirm')?.value || '';
+      uiState.regRole = e.target.value;
+      render();
+      if (document.getElementById('reg-name')) document.getElementById('reg-name').value = savedName;
+      if (document.getElementById('reg-email')) document.getElementById('reg-email').value = savedEmail;
+      if (document.getElementById('reg-password')) document.getElementById('reg-password').value = savedPw;
+      if (document.getElementById('reg-confirm')) document.getElementById('reg-confirm').value = savedConfirm;
+    });
+  }
+
+  const regMajorSel = document.getElementById('reg-major-id');
+  if (regMajorSel) {
+    regMajorSel.addEventListener('change', (e) => {
+      const savedName = document.getElementById('reg-name')?.value || '';
+      const savedEmail = document.getElementById('reg-email')?.value || '';
+      const savedPw = document.getElementById('reg-password')?.value || '';
+      const savedConfirm = document.getElementById('reg-confirm')?.value || '';
+      uiState.regMajorId = e.target.value;
+      render();
+      if (document.getElementById('reg-name')) document.getElementById('reg-name').value = savedName;
+      if (document.getElementById('reg-email')) document.getElementById('reg-email').value = savedEmail;
+      if (document.getElementById('reg-password')) document.getElementById('reg-password').value = savedPw;
+      if (document.getElementById('reg-confirm')) document.getElementById('reg-confirm').value = savedConfirm;
+    });
+  }
+
+  const registerForm = document.getElementById('register-form');
+  if (registerForm) {
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(registerForm);
+      const password = String(fd.get('password') || '');
+      const confirmPassword = String(fd.get('confirmPassword') || '');
+      if (password !== confirmPassword) {
+        showToast('Mật khẩu xác nhận không khớp. Vui lòng kiểm tra lại!', 'error');
+        return;
+      }
+
+      const autoLogin = !!registerForm.querySelector('[name="autoLogin"]')?.checked;
+      const chosenMajorObj = (state.majors || []).find(m => m.id === fd.get('majorId'));
+
+      const res = store.registerUser({
+        name: fd.get('name'),
+        role: fd.get('role'),
+        email: fd.get('email'),
+        password,
+        majorId: fd.get('majorId'),
+        faculty: chosenMajorObj?.faculty,
+        mssv: fd.get('mssv'),
+        className: fd.get('className'),
+        major: fd.get('major')
+      });
+
+      if (!res.ok) {
+        showToast(res.error, 'error');
+        return;
+      }
+
+      if (autoLogin) {
+        const loginRes = store.loginById(res.user.id);
+        if (loginRes.ok) {
+          uiState.authTab = 'login';
+          uiState.authEmailDraft = '';
+          if (loginRes.user.role === 'student') resetStudentDraft(loginRes.user);
+          const msg = loginRes.user.role === 'student'
+            ? `Tạo tài khoản ${loginRes.user.id} thành công! Hãy tải lên file Bảng điểm PDF để bắt đầu phân tích.`
+            : `Tạo tài khoản ${loginRes.user.id} thành công! Chào mừng ${loginRes.user.name}.`;
+          showToast(msg, 'success');
+          navigate(defaultRouteForRole(loginRes.user.role, loginRes.user));
+        }
+      } else {
+        uiState.authTab = 'login';
+        uiState.authEmailDraft = res.user.email;
+        showToast(`Đã tạo tài khoản ${res.user.id} (${res.user.email})! Hãy nhập mật khẩu để đăng nhập.`, 'success');
+        render();
+        const pwEl = document.getElementById('login-password');
+        if (pwEl) pwEl.focus();
+      }
+    });
+  }
+
+  // === TRANSCRIPT DROPZONE & FILE INPUT (CHỈ CHẤP NHẬN PDF) ===
+  const fileInput = document.getElementById('transcript-file-input');
+  const dropzone = document.getElementById('transcript-dropzone');
+  const chooseBtn = document.getElementById('btn-choose-transcript');
+  const chooseBtnAlt = document.getElementById('btn-choose-transcript-alt');
+  if (chooseBtn && fileInput) {
+    chooseBtn.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+  }
+  if (chooseBtnAlt && fileInput) {
+    chooseBtnAlt.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+  }
+  if (dropzone && fileInput) {
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files?.[0]) handleTranscriptFile(e.dataTransfer.files[0], ctx);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.[0]) handleTranscriptFile(fileInput.files[0], ctx);
+    });
+  }
+
+  // === INLINE TRANSCRIPT EDITS ===
+  document.querySelectorAll('[data-tr-field]').forEach(input => {
+    input.addEventListener('change', (e) => {
+      const idx = Number(e.target.dataset.trIdx);
+      const field = e.target.dataset.trField;
+      if (!uiState.transcriptDraft) resetStudentDraft(user);
+      const row = uiState.transcriptDraft[idx];
+      if (!row) return;
+
+      if (field === 'code') {
+        row.code = e.target.value.trim().toUpperCase();
+        const found = state.courses.find(c => c.code.toUpperCase() === row.code);
+        if (found) {
+          row.name = found.name;
+          row.credits = found.credits;
+        }
+      } else if (field === 'name') {
+        row.name = e.target.value;
+      } else if (field === 'credits') {
+        const rawCr = Number(e.target.value);
+        row.credits = rawCr === 0 ? 0 : Math.max(1, rawCr || 3);
+      } else if (field === 'grade') {
+        const rawVal = String(e.target.value ?? '').trim();
+        if (rawVal === '') {
+          row.grade = null;
+          row.rowStatus = 'in_progress';
+        } else {
+          row.grade = Math.max(0, Math.min(10, Number(rawVal) || 0));
+          row.rowStatus = row.credits === 0 ? 'zero_credit' : 'graded';
+        }
+        row.needsReview = false;
+      }
+      uiState.transcriptDirty = true;
+      render();
+    });
+  });
+
+  // === PROFILE SEARCH & TOGGLES ===
+  const profSearch = document.getElementById('profile-search-input');
+  if (profSearch) {
+    profSearch.addEventListener('input', (e) => {
+      uiState.profileSearch = e.target.value;
+      render();
+      const el = document.getElementById('profile-search-input');
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    });
+  }
+  const zeroToggle = document.getElementById('toggle-zero-skills');
+  if (zeroToggle) {
+    zeroToggle.addEventListener('change', (e) => { uiState.showZeroSkills = e.target.checked; render(); });
+  }
+
+  // === JOB FILTERS ===
+  const jobSearch = document.getElementById('job-search-input');
+  if (jobSearch) {
+    jobSearch.addEventListener('input', (e) => {
+      uiState.jobSearch = e.target.value;
+      render();
+      const el = document.getElementById('job-search-input');
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    });
+  }
+  const jobLevel = document.getElementById('job-level-filter');
+  if (jobLevel) {
+    jobLevel.addEventListener('change', (e) => { uiState.jobLevel = e.target.value; render(); });
+  }
+  const jobMajorScope = document.getElementById('job-major-scope');
+  if (jobMajorScope) {
+    jobMajorScope.addEventListener('change', (e) => { uiState.jobMajorScope = e.target.value; render(); });
+  }
+
+  // === ROADMAP ROLE SELECT & STEP STATUS ===
+  const rmRole = document.getElementById('roadmap-role-select');
+  if (rmRole) {
+    rmRole.addEventListener('change', (e) => {
+      store.setTargetRole(user.id, e.target.value);
+      showToast('Đã cập nhật nghề mục tiêu và lập lại lộ trình học!', 'success');
+    });
+  }
+  document.querySelectorAll('[data-roadmap-status]').forEach(sel => {
+    sel.addEventListener('change', (e) => {
+      store.setRoadmapStepStatus(user.id, sel.dataset.roleId, sel.dataset.roadmapStatus, e.target.value);
+      showToast('Đã cập nhật tiến độ lộ trình học!', 'success');
+    });
+  });
+
+  // === CHATBOT SUBMIT ===
+  const chatForm = document.getElementById('chat-form');
+  if (chatForm) {
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const q = input?.value?.trim();
+      if (q) sendChatQuestion(q, ctx);
+    });
+  }
+
+  // === STUDENT ACCOUNT FORM ===
+  const profForm = document.getElementById('student-profile-form');
+  if (profForm) {
+    profForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(profForm);
+      const majorId = fd.get('majorId') || user.majorId;
+      const majorObj = (state.majors || []).find(m => m.id === majorId);
+      store.updateStudentProfile(user.id, {
+        name: fd.get('name'),
+        mssv: fd.get('mssv'),
+        className: fd.get('className'),
+        majorId,
+        faculty: majorObj?.faculty || user.faculty,
+        major: fd.get('major')
+      });
+      showToast('Đã cập nhật thông tin Khoa / Ngành và hồ sơ sinh viên!', 'success');
+    });
+  }
+
+  // === ADMIN MAJOR FILTERS ===
+  const admMajor = document.getElementById('admin-major-filter');
+  if (admMajor) {
+    admMajor.addEventListener('change', (e) => { uiState.adminMajorFilter = e.target.value; render(); });
+  }
+  const admDataMajor = document.getElementById('admin-data-major-filter');
+  if (admDataMajor) {
+    admDataMajor.addEventListener('change', (e) => { uiState.adminDataMajorFilter = e.target.value; render(); });
+  }
+
+  // === EXPERT FILTERS ===
+  const expCourse = document.getElementById('exp-course-filter');
+  if (expCourse) expCourse.addEventListener('change', (e) => { uiState.expCourseFilter = e.target.value; uiState.expCloIndex = 0; render(); });
+  const expStatus = document.getElementById('exp-status-filter');
+  if (expStatus) expStatus.addEventListener('change', (e) => { uiState.expStatusFilter = e.target.value; uiState.expCloIndex = 0; render(); });
+  const expLowConf = document.getElementById('exp-lowconf-toggle');
+  if (expLowConf) expLowConf.addEventListener('change', (e) => { uiState.expLowConfOnly = e.target.checked; uiState.expCloIndex = 0; render(); });
+
+  // === ADMIN DATABASE INSPECTOR & IMPORT ===
+  const dbSelect = document.getElementById('admin-db-table-select');
+  if (dbSelect) {
+    dbSelect.addEventListener('change', (e) => {
+      uiState.adminDbTable = e.target.value;
+      render();
+    });
+  }
+  const dbImport = document.getElementById('admin-db-import-input');
+  if (dbImport) {
+    dbImport.addEventListener('change', async () => {
+      const file = dbImport.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const res = store.importFullDatabase(parsed);
+        if (!res.ok) {
+          showToast(res.error, 'error');
+        } else {
+          showToast('Đã khôi phục toàn bộ CSDL từ file JSON thành công!', 'success');
+        }
+      } catch {
+        showToast('File JSON không hợp lệ, không thể khôi phục CSDL.', 'error');
+      }
+    });
+  }
+
+  // === ADMIN CONFIG FORM (Chỉ Admin mới có quyền cập nhật cấu hình Google Gemini AI) ===
+  const cfgForm = document.getElementById('admin-config-form');
+  if (cfgForm) {
+    cfgForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (user?.role !== 'admin') {
+        showToast('Chỉ Quản trị viên (Admin) mới có quyền kết nối và thay đổi cấu hình Google Gemini API!', 'error');
+        return;
+      }
+      const fd = new FormData(cfgForm);
+      const res = store.updateConfig({
+        essentialWeight: Number(fd.get('essentialWeight')),
+        optionalWeight: Number(fd.get('optionalWeight')),
+        reinforcementFactor: Number(fd.get('reinforcementFactor')),
+        e5Threshold: Number(fd.get('e5Threshold')),
+        onlyApprovedMappings: cfgForm.querySelector('[name="onlyApprovedMappings"]').checked,
+        anonymizeBeforeLLM: cfgForm.querySelector('[name="anonymizeBeforeLLM"]').checked,
+        aiProvider: String(fd.get('aiProvider') || 'gemini') === 'local' ? 'local' : 'gemini',
+        geminiApiKey: String(fd.get('geminiApiKey') || '').trim(),
+        geminiModel: String(fd.get('geminiModel') || 'gemini-3.8-flash').replace(/^models\//i, '').trim()
+      });
+      if (res && !res.ok) {
+        showToast(res.error, 'error');
+        return;
+      }
+      uiState.jobExplanations = {};
+      uiState.aiTestResult = null;
+      showToast('Đã lưu cấu hình Google Gemini AI & trọng số toàn hệ thống!', 'success');
+    });
+  }
+}
+
+async function handleTranscriptFile(file, ctx) {
+  uiState.pdfLoading = true;
+  uiState.pdfProgressText = 'Đang bắt đầu đọc file PDF bảng điểm...';
+  render();
+
+  const result = await extractTranscriptFromPDF(file, ctx.courses, ctx.state.config, (progressMsg) => {
+    uiState.pdfProgressText = progressMsg;
+    const progressEl = document.getElementById('pdf-live-progress-text');
+    if (progressEl) {
+      progressEl.textContent = progressMsg;
+    }
+  });
+  uiState.pdfLoading = false;
+  uiState.pdfProgressText = '';
+
+  if (!result.ok) {
+    showToast(result.error, 'error');
+    render();
+    return;
+  }
+
+  uiState.transcriptDraft = result.rows;
+  uiState.transcriptDraftName = file.name;
+  uiState.transcriptDirty = true;
+  uiState.pdfExtractMeta = {
+    method: result.method,
+    pageCount: result.pageCount,
+    piiStrippedCount: result.piiStrippedCount,
+    warnings: result.warnings
+  };
+
+  showToast(`Đọc PDF thành công (${result.rows.length} học phần)! Hãy kiểm tra rồi bấm "Xác nhận & Phân tích năng lực".`, 'success');
+  render();
+}
+
+async function sendChatQuestion(question, ctx) {
+  const { user, state } = ctx;
+  const priorHistory = [...(state.chatHistory[user.id] || [])];
+  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  store.appendChatMessage(user.id, { role: 'user', text: question, time: nowStr });
+  uiState.chatLoading = true;
+  render();
+
+  const reply = await askCareerChatbot(question, {
+    jobRecs: ctx.jobRecs,
+    profileMap: ctx.competency.profileMap,
+    transcriptSummary: ctx.transcriptSummary,
+    resources: ctx.state.resources,
+    registry: ctx.registry,
+    config: ctx.state.config,
+    chatHistory: priorHistory
+  });
+
+  uiState.chatLoading = false;
+  store.appendChatMessage(user.id, {
+    role: 'ai',
+    text: reply.text,
+    provider: reply.provider,
+    retrievedCount: reply.retrievedCount,
+    time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+  });
+}
+
+// === GLOBAL EVENT DELEGATION ===
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button, [data-action], [data-nav], [data-open-job], [data-select-skill], [data-select-history], [data-cite], [data-quick-login]');
+  if (!btn) return;
+
+  const ctx = buildContext();
+  const { user, state } = ctx;
+
+  // Citation Drawer (hoạt động trên mọi trang!)
+  if (btn.dataset.cite) {
+    openEvidenceDrawer(btn.dataset.cite, latestEvidenceRegistry);
+    return;
+  }
+
+  // Auth Tab Switch (Đăng nhập / Tạo tài khoản mới)
+  if (btn.dataset.authTab) {
+    uiState.authTab = btn.dataset.authTab;
+    render();
+    return;
+  }
+
+  // Quick Demo Login
+  if (btn.dataset.quickLogin) {
+    const res = store.loginById(btn.dataset.quickLogin);
+    if (res.ok) {
+      if (res.user.role === 'student') resetStudentDraft(res.user);
+      showToast(`Đã vào nhanh tài khoản ${res.user.name} (${res.user.id})`, 'success');
+      navigate(defaultRouteForRole(res.user.role, res.user));
+    }
+    return;
+  }
+
+  // Download Sample Valid PDF Transcript (Web / Data / BA)
+  if (btn.dataset.downloadSamplePdf) {
+    const { blob, fileName } = generateSampleTranscriptPDF(btn.dataset.downloadSamplePdf, user);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`Đã tải file PDF mẫu "${fileName}"! Hãy kéo thả file PDF này vào ô tải lên để phân tích.`, 'success');
+    return;
+  }
+
+  // Filter Jobs by Suitability Verdict
+  if (btn.dataset.jobVerdict) {
+    uiState.jobVerdict = btn.dataset.jobVerdict;
+    render();
+    return;
+  }
+
+  // Navigation
+  if (btn.dataset.nav) {
+    if (btn.dataset.openDbTab) uiState.adminDataTab = 'database';
+    navigate(btn.dataset.nav);
+    return;
+  }
+
+  // Open Job Detail
+  if (btn.dataset.openJob) {
+    navigate(`student/job/${btn.dataset.openJob}`);
+    return;
+  }
+
+  // Go to Roadmap for specific Role
+  if (btn.dataset.gotoRoadmap) {
+    store.setTargetRole(user.id, btn.dataset.gotoRoadmap);
+    navigate('student/roadmap');
+    return;
+  }
+
+  // Ask Chatbot shortcut from Roadmap
+  if (btn.dataset.askChatbot) {
+    const q = btn.dataset.askChatbot;
+    navigate('student/chatbot');
+    setTimeout(() => sendChatQuestion(q, buildContext()), 120);
+    return;
+  }
+
+  // Suggested prompt chip in Chatbot
+  if (btn.dataset.askPrompt) {
+    sendChatQuestion(btn.dataset.askPrompt, ctx);
+    return;
+  }
+
+  // Profile Framework Tab & Select Skill
+  if (btn.dataset.profileFw) {
+    uiState.profileFramework = btn.dataset.profileFw;
+    uiState.selectedSkillId = null;
+    render();
+    return;
+  }
+  if (btn.dataset.selectSkill) {
+    uiState.selectedSkillId = btn.dataset.selectSkill;
+    render();
+    return;
+  }
+
+  // Transcript History Select & Row Delete
+  if (btn.dataset.selectHistory) {
+    store.selectHistoryTranscript(user.id, btn.dataset.selectHistory);
+    resetStudentDraft(store.getCurrentUser());
+    showToast('Đã chuyển sang bản ghi bảng điểm đã chọn!', 'info');
+    render();
+    return;
+  }
+  if (btn.dataset.deleteTrRow !== undefined) {
+    if (!uiState.transcriptDraft) resetStudentDraft(user);
+    uiState.transcriptDraft.splice(Number(btn.dataset.deleteTrRow), 1);
+    uiState.transcriptDirty = true;
+    render();
+    return;
+  }
+
+  // Expert actions
+  if (btn.dataset.expertCourse) {
+    uiState.expCourseFilter = btn.dataset.expertCourse;
+    uiState.expStatusFilter = 'ALL';
+    uiState.expCloIndex = 0;
+    navigate('expert/clo');
+    return;
+  }
+  if (btn.dataset.expStep !== undefined) {
+    uiState.expCloIndex = Number(btn.dataset.expStep);
+    render();
+    return;
+  }
+  if (btn.hasAttribute('data-reset-exp-filter')) {
+    uiState.expCourseFilter = 'ALL';
+    uiState.expStatusFilter = 'ALL';
+    uiState.expLowConfOnly = false;
+    uiState.expCloIndex = 0;
+    render();
+    return;
+  }
+  if (btn.dataset.cloApprove) {
+    store.updateCloMapping(btn.dataset.cloApprove, { status: 'approved' });
+    showToast('Đã chấp nhận ánh xạ CLO → Kỹ năng! Hồ sơ năng lực sinh viên đã tự động cập nhật.', 'success');
+    return;
+  }
+  if (btn.dataset.cloReject) {
+    store.updateCloMapping(btn.dataset.cloReject, { status: 'rejected' });
+    showToast('Đã từ chối ánh xạ CLO sai ngữ cảnh.', 'warning');
+    return;
+  }
+  if (btn.dataset.cloEdit) {
+    openEditCloMappingModal(btn.dataset.cloEdit, state);
+    return;
+  }
+  if (btn.dataset.jdApprove) {
+    store.updateJdMapping(btn.dataset.jdApprove, { status: 'approved' });
+    showToast('Đã chấp nhận cặp ánh xạ JD → Kỹ năng!', 'success');
+    return;
+  }
+  if (btn.dataset.jdReject) {
+    store.updateJdMapping(btn.dataset.jdReject, { status: 'rejected' });
+    showToast('Đã loại bỏ cặp JD ghép nhiễu khỏi kho dữ liệu chuẩn!', 'warning');
+    return;
+  }
+  if (btn.dataset.deleteResource) {
+    store.deleteResource(btn.dataset.deleteResource);
+    showToast('Đã xóa tài nguyên học tập.', 'info');
+    return;
+  }
+
+  // Admin Data Tab & User Management (Toggle / Change Password / Delete)
+  if (btn.dataset.adminDatatab) {
+    uiState.adminDataTab = btn.dataset.adminDatatab;
+    render();
+    return;
+  }
+  if (btn.dataset.toggleUser) {
+    store.toggleUserStatus(btn.dataset.toggleUser);
+    showToast('Đã cập nhật trạng thái tài khoản!', 'success');
+    return;
+  }
+  if (btn.dataset.changePw) {
+    openChangePasswordModal(btn.dataset.changePw, state);
+    return;
+  }
+  if (btn.dataset.deleteUser) {
+    openDeleteUserModal(btn.dataset.deleteUser, state);
+    return;
+  }
+  if (btn.dataset.inspectRoleMapping) {
+    const roleObj = state.jobRoles.find(r => r.id === btn.dataset.inspectRoleMapping);
+    if (roleObj) {
+      const evaluations = mapJdAgainstStudentProfiles(roleObj, state, computeCompetencyProfile, computeJobRecommendations);
+      uiState.lastJdMappingReport = {
+        role: roleObj,
+        method: 'Đối chiếu trực tiếp Hồ sơ Sinh viên từ CSDL',
+        extractedReqs: [],
+        evaluations
+      };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return;
+  }
+
+  // Named Actions
+  const action = btn.dataset.action;
+  if (!action) return;
+
+  if (action === 'toggle-sidebar') {
+    uiState.sidebarOpen = !uiState.sidebarOpen;
+    render();
+    return;
+  }
+
+  if (action === 'close-sidebar') {
+    if (uiState.sidebarOpen) {
+      uiState.sidebarOpen = false;
+      render();
+    }
+    return;
+  }
+
+  if (action === 'toggle-theme') {
+    uiState.theme = uiState.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', uiState.theme);
+    try { localStorage.setItem('vlu_theme', uiState.theme); } catch {}
+    render();
+    return;
+  }
+
+  if (action === 'logout') {
+    const lastEmail = user?.email || '';
+    store.logout();
+    uiState.authTab = 'login';
+    uiState.authEmailDraft = lastEmail;
+    uiState.transcriptDraft = null;
+    uiState.pdfExtractMeta = null;
+    uiState.jobExplanations = {};
+    navigate('login');
+    showToast('Đã đăng xuất khỏi hệ thống.', 'info');
+  } else if (action === 'add-transcript-row') {
+    if (!uiState.transcriptDraft) resetStudentDraft(user);
+    const taken = new Set(uiState.transcriptDraft.map(r => r.code.toUpperCase()));
+    const nextCourse =
+      state.courses.find(c => (!user.majorId || c.majorId === user.majorId) && !taken.has(c.code.toUpperCase())) ||
+      state.courses.find(c => !taken.has(c.code.toUpperCase())) ||
+      state.courses[0];
+    uiState.transcriptDraft.push({
+      code: nextCourse.code,
+      name: nextCourse.name,
+      credits: nextCourse.credits,
+      grade: 8.0,
+      needsReview: false
+    });
+    uiState.transcriptDirty = true;
+    render();
+  } else if (action === 'confirm-transcript') {
+    if (!uiState.transcriptDraft) resetStudentDraft(user);
+    if (!uiState.transcriptDraft || uiState.transcriptDraft.length === 0) {
+      showToast('Bạn chưa tải file Bảng điểm PDF! Vui lòng tải file .pdf trước khi xác nhận phân tích.', 'warning');
+      return;
+    }
+    const wasPreviouslyConfirmed = store.hasConfirmedTranscript(user);
+    const cleanRows = uiState.transcriptDraft.map(r => {
+      const hasNumericGrade = r.grade !== null && r.grade !== undefined && String(r.grade).trim() !== '';
+      const cleanCredits = r.credits === 0 ? 0 : (Number(r.credits) || 3);
+      return {
+        code: String(r.code || '').trim().toUpperCase(),
+        name: String(r.name || ''),
+        credits: cleanCredits,
+        grade: hasNumericGrade ? Math.max(0, Math.min(10, Number(r.grade) || 0)) : null,
+        rowStatus: hasNumericGrade
+          ? (cleanCredits === 0 ? 'zero_credit' : 'graded')
+          : (r.rowStatus || 'in_progress')
+      };
+    });
+
+    // Tính ngay nghề phù hợp nhất theo đúng chuyên ngành & bộ kỹ năng đa ngành của hệ thống
+    const freshComp = computeCompetencyProfile(cleanRows, state.courses, state.cloMappings, state.config, state.skills, user.majorId);
+    const freshRecs = computeJobRecommendations(freshComp.profileMap, state.jobRoles, state.config, state.skills, user.majorId);
+    const sameMajorRecs = freshRecs.filter(r => r.isSameMajor);
+    const topRec = sameMajorRecs[0] || freshRecs[0];
+
+    const newTr = {
+      id: 'TR_' + Date.now(),
+      fileName: uiState.transcriptDraftName || 'BangDiem_VLU.pdf',
+      uploadedAt: new Date().toLocaleString('vi-VN'),
+      confirmed: true,
+      method: uiState.pdfExtractMeta?.method || 'PDF Verified',
+      rows: cleanRows
+    };
+    const wasDirty = uiState.transcriptDirty;
+    uiState.transcriptDirty = false;
+    uiState.transcriptDraft = cleanRows;
+    uiState.jobExplanations = {};
+
+    if (!user.targetRoleId && topRec) {
+      store.setTargetRole(user.id, topRec.role.id);
+    }
+    store.saveStudentTranscript(user.id, newTr, wasDirty, topRec?.role.shortTitle || null);
+
+    showToast('Đã xác nhận bảng điểm PDF & hoàn tất phân tích năng lực, lý do phù hợp / không phù hợp!', 'success');
+    if (!wasPreviouslyConfirmed) {
+      navigate('student/overview');
+    }
+  } else if (action === 'explain-job') {
+    const roleId = btn.dataset.roleId;
+    const rec = ctx.jobRecs.find(r => r.role.id === roleId);
+    if (!rec) return;
+    uiState.loadingJobExp = roleId;
+    render();
+    const exp = await generateJobExplanation(rec, ctx.competency.profileMap, ctx.registry, state.config);
+    uiState.loadingJobExp = null;
+    uiState.jobExplanations[roleId] = exp;
+    render();
+  } else if (action === 'clear-chat') {
+    store.clearChatHistory(user.id);
+    showToast('Đã xóa lịch sử hội thoại.', 'info');
+  } else if (action === 'print-portfolio') {
+    window.print();
+  } else if (action === 'export-analytics-csv') {
+    const headers = ['MaKyNang', 'KhungChuan', 'TenKyNang', 'TyLeJD_PhanTram', 'SoHocPhanVLU', 'CacHocPhanDaoTao'];
+    const rows = ctx.analytics.skillCoverageRows.map(r => [
+      r.skill.id,
+      r.skill.framework,
+      r.skill.nameVi,
+      `${r.jdPct}%`,
+      r.courseCount,
+      r.courseCodes.join(' | ') || 'Chưa có'
+    ]);
+    downloadCSV('VLU_ThongKe_CTDT_ThiTruong_2026.csv', headers, rows);
+    showToast('Đã xuất báo cáo thống kê CTĐT so với thị trường (CSV)!', 'success');
+  } else if (action === 'export-db-json') {
+    const json = JSON.stringify(state, null, 2);
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `VLU_CareerAI_Database_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Đã xuất bản sao lưu toàn bộ CSDL hệ thống (.json)!', 'success');
+  } else if (action === 'reset-demo-data') {
+    store.resetAll();
+    showToast('Đã khôi phục toàn bộ dữ liệu mẫu ban đầu!', 'success');
+    navigate('login');
+  } else if (action === 'test-ai-connection') {
+    if (user?.role !== 'admin') {
+      showToast('Chỉ Quản trị viên (Admin) mới có quyền kiểm tra và kết nối Google Gemini API!', 'error');
+      return;
+    }
+    const cfgForm = document.getElementById('admin-config-form');
+    let candidateConfig = { ...state.config };
+    if (cfgForm) {
+      const fd = new FormData(cfgForm);
+      candidateConfig = {
+        ...candidateConfig,
+        aiProvider: String(fd.get('aiProvider') || 'gemini') === 'local' ? 'local' : 'gemini',
+        geminiApiKey: String(fd.get('geminiApiKey') || '').trim(),
+        geminiModel: String(fd.get('geminiModel') || 'gemini-3.8-flash').replace(/^models\//i, '').trim()
+      };
+    }
+    store.updateConfig(candidateConfig);
+    uiState.aiTesting = true;
+    uiState.aiTestResult = null;
+    render();
+    const res = await testAIConnection(candidateConfig);
+    uiState.aiTesting = false;
+    uiState.aiTestResult = res;
+    if (res.ok) {
+      if (res.resolvedGeminiModel && res.resolvedGeminiModel !== candidateConfig.geminiModel) {
+        store.updateConfig({ geminiModel: res.resolvedGeminiModel });
+      }
+      showToast(`Kết nối & lưu thành công: ${res.provider} (${res.latencyMs}ms)!`, 'success');
+    } else {
+      showToast(res.error, 'error');
+    }
+    render();
+  } else if (action === 'close-jd-report') {
+    uiState.lastJdMappingReport = null;
+    render();
+  } else if (action === 'close-student-jd-match') {
+    uiState.studentCustomJdResult = null;
+    render();
+  } else if (action === 'open-student-jd-matcher') {
+    openStudentJdMatcherModal(ctx);
+  } else if (action === 'open-add-major-modal') {
+    if (user?.role !== 'admin') { showToast('Chỉ Quản trị viên mới có quyền thêm Khoa / Ngành.', 'error'); return; }
+    openAddMajorModal();
+  } else if (action === 'open-feedback-modal') {
+    openFeedbackModal(user, btn.dataset.target);
+  } else if (action === 'open-add-clo-mapping') {
+    if (user?.role !== 'expert') { showToast('Chỉ Giảng viên chuyên môn mới có quyền thẩm định CLO.', 'error'); return; }
+    openAddCloMappingModal(btn.dataset.cloId, state);
+  } else if (action === 'open-add-resource-modal') {
+    if (user?.role !== 'expert') { showToast('Chỉ Giảng viên chuyên môn mới có quyền quản lý tài nguyên lộ trình.', 'error'); return; }
+    openAddResourceModal(user, state);
+  } else if (action === 'open-add-course-modal') {
+    if (user?.role !== 'admin') { showToast('Chỉ Quản trị viên mới có quyền nạp Đề cương học phần.', 'error'); return; }
+    openAddCourseModal(state);
+  } else if (action === 'open-add-jd-modal') {
+    if (user?.role !== 'admin') { showToast('Chỉ Quản trị viên mới có quyền nạp kho JD hệ thống.', 'error'); return; }
+    openAddJdModal(state);
+  } else if (action === 'open-add-user-modal') {
+    if (user?.role !== 'admin') { showToast('Chỉ Quản trị viên mới có quyền tạo tài khoản mới.', 'error'); return; }
+    openAddUserModal(state);
+  }
+});
+
+// === MODALS ===
+function openEditCloMappingModal(mappingId, state) {
+  const m = state.cloMappings.find(x => x.id === mappingId);
+  if (!m) return;
+  const allSkills = state.skills || [];
+  const root = openModal(
+    'Chỉnh sửa ánh xạ CLO → Kỹ năng',
+    `
+      <form id="modal-edit-clo" class="stack-sm">
+        <div class="field">
+          <label>Kỹ năng chuẩn đích (Đa ngành ESCO / O*NET)</label>
+          <select class="select" name="skillId">
+            ${allSkills.map(s => `<option value="${s.id}" ${s.id === m.skillId ? 'selected' : ''}>[${s.framework}] ${escapeHtml(s.nameVi)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Mức độ rèn luyện của CLO (1 = Nhận biết · 2 = Vận dụng · 3 = Thành thạo)</label>
+          <select class="select" name="level">
+            <option value="1" ${m.level === 1 ? 'selected' : ''}>Mức 1 / 3 (Nhận biết)</option>
+            <option value="2" ${m.level === 2 ? 'selected' : ''}>Mức 2 / 3 (Vận dụng)</option>
+            <option value="3" ${m.level === 3 ? 'selected' : ''}>Mức 3 / 3 (Thành thạo)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ghi chú / Lý do chuyên gia</label>
+          <textarea class="textarea" name="reason" rows="3">${escapeHtml(m.reason)}</textarea>
+        </div>
+        <button type="submit" class="btn btn-emerald">Lưu hiệu chỉnh & Chấp nhận</button>
+      </form>
+    `
+  );
+  root.querySelector('#modal-edit-clo').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    store.updateCloMapping(mappingId, {
+      skillId: fd.get('skillId'),
+      level: Number(fd.get('level')),
+      reason: fd.get('reason'),
+      status: 'approved'
+    });
+    closeModal();
+    showToast('Đã hiệu chỉnh và duyệt ánh xạ CLO!', 'success');
+  });
+}
+
+function openAddCloMappingModal(cloId, state) {
+  const allSkills = state.skills || [];
+  const root = openModal(
+    `Thêm kỹ năng cho ${escapeHtml(cloId)}`,
+    `
+      <form id="modal-add-clo-map" class="stack-sm">
+        <div class="field">
+          <label>Chọn kỹ năng chuẩn đa ngành</label>
+          <select class="select" name="skillId">
+            ${allSkills.map(s => `<option value="${s.id}">[${s.framework}] ${escapeHtml(s.nameVi)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Mức độ rèn luyện (1–3)</label>
+          <select class="select" name="level">
+            <option value="2">Mức 2 / 3 (Vận dụng)</option>
+            <option value="3">Mức 3 / 3 (Thành thạo)</option>
+            <option value="1">Mức 1 / 3 (Nhận biết)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Lý do bổ sung</label>
+          <textarea class="textarea" name="reason" rows="2" placeholder="Ví dụ: Học phần có bài tập thực hành rèn kỹ năng này..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-crimson">Thêm & Duyệt ngay</button>
+      </form>
+    `
+  );
+  root.querySelector('#modal-add-clo-map').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    store.addCloMapping(cloId, fd.get('skillId'), fd.get('level'), fd.get('reason'));
+    closeModal();
+    showToast('Đã bổ sung ánh xạ kỹ năng mới cho CLO!', 'success');
+  });
+}
+
+function openAddResourceModal(user, state) {
+  const allSkills = state.skills || [];
+  const root = openModal(
+    'Thêm tài nguyên học tập cho Lộ trình đa ngành',
+    `
+      <form id="modal-add-res" class="stack-sm">
+        <div class="field">
+          <label>Kỹ năng chuẩn đích</label>
+          <select class="select" name="skillId">
+            ${allSkills.map(s => `<option value="${s.id}">[${s.framework}] ${escapeHtml(s.nameVi)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Tên khóa học / Tài liệu</label><input class="input" name="title" required placeholder="Ví dụ: Thực hành nghiệp vụ chuyên ngành" /></div>
+        <div class="grid-2">
+          <div class="field"><label>Loại tài nguyên</label><input class="input" name="type" value="Khóa học thực hành" /></div>
+          <div class="field"><label>Thời lượng dự kiến</label><input class="input" name="duration" value="4 tuần" /></div>
+        </div>
+        <div class="field"><label>Đơn vị cung cấp</label><input class="input" name="provider" value="Trường Đại học Văn Lang / Coursera" /></div>
+        <div class="field"><label>Học phần tự chọn VLU tương ứng</label><input class="input" name="vluElective" placeholder="Mã HP · Tên học phần tự chọn" /></div>
+        <div class="field"><label>Đường dẫn tài liệu (URL)</label><input class="input" name="url" type="url" value="https://www.coursera.org/" required /></div>
+        <button type="submit" class="btn btn-crimson">Lưu & Duyệt tài nguyên</button>
+      </form>
+    `
+  );
+  root.querySelector('#modal-add-res').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    store.addResource({
+      skillId: fd.get('skillId'),
+      title: fd.get('title'),
+      type: fd.get('type'),
+      duration: fd.get('duration'),
+      provider: fd.get('provider'),
+      vluElective: fd.get('vluElective'),
+      url: fd.get('url'),
+      approvedBy: user.name
+    });
+    closeModal();
+    showToast('Đã thêm tài nguyên mới vào hệ thống Lộ trình!', 'success');
+  });
+}
+
+function openFeedbackModal(user, target) {
+  const root = openModal(
+    'Gửi phản hồi về kết quả gợi ý AI',
+    `
+      <form id="modal-fb" class="stack-sm">
+        <div class="field"><label>Nội dung đánh giá</label><input class="input" name="target" value="${escapeHtml(target)}" readonly /></div>
+        <div class="field">
+          <label>Mức độ hài lòng (1–5 sao)</label>
+          <select class="select" name="rating">
+            <option value="5">★★★★★ (5/5 — Rất chính xác và hữu ích)</option>
+            <option value="4">★★★★☆ (4/5 — Khá sát năng lực)</option>
+            <option value="3">★★★☆☆ (3/5 — Bình thường)</option>
+            <option value="2">★★☆☆☆ (2/5 — Cần cải thiện)</option>
+          </select>
+        </div>
+        <div class="field"><label>Nhận xét chi tiết</label><textarea class="textarea" name="comment" rows="3" required placeholder="Chia sẻ cảm nhận về điểm phù hợp, trích dẫn CLO hoặc lộ trình..."></textarea></div>
+        <button type="submit" class="btn btn-crimson">Gửi phản hồi cho Hội đồng chuyên môn</button>
+      </form>
+    `
+  );
+  root.querySelector('#modal-fb').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    store.addFeedback(user.id, fd.get('target'), fd.get('rating'), fd.get('comment'));
+    closeModal();
+    showToast('Cảm ơn bạn! Phản hồi đã được gửi tới Giảng viên kiểm định.', 'success');
+  });
+}
+
+function openAddMajorModal() {
+  const root = openModal(
+    'Thêm Khoa & Ngành đào tạo mới vào Hệ thống',
+    `
+      <form id="modal-add-major" class="stack-sm">
+        <div class="field">
+          <label>Tên Khoa quản lý *</label>
+          <input class="input" name="faculty" required placeholder="Ví dụ: Khoa Dược / Khoa Luật / Khoa Kiến trúc" />
+        </div>
+        <div class="field">
+          <label>Tên Ngành đào tạo *</label>
+          <input class="input" name="name" required placeholder="Ví dụ: Dược học / Luật Kinh tế / Kiến trúc Nội thất" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Tên hiển thị ngắn</label>
+            <input class="input" name="shortName" placeholder="Ví dụ: Luật Kinh tế" />
+          </div>
+          <div class="field">
+            <label>Tiền tố Mã học phần</label>
+            <input class="input mono" name="codePrefix" value="71LA" placeholder="71LA" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-crimson">+ Tạo Khoa / Ngành mới</button>
+      </form>
+    `
+  );
+  root.querySelector('#modal-add-major').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const res = store.addMajor({
+      faculty: fd.get('faculty'),
+      name: fd.get('name'),
+      shortName: fd.get('shortName'),
+      codePrefix: fd.get('codePrefix')
+    });
+    if (!res.ok) {
+      showToast(res.error, 'error');
+      return;
+    }
+    closeModal();
+    uiState.adminDataTab = 'majors';
+    render();
+    showToast(`Đã tạo thành công ngành "${res.major.name}" (${res.major.faculty})!`, 'success');
+  });
+}
+
+function openAddCourseModal(state) {
+  const majors = state.majors || [];
+  const root = openModal(
+    'Nạp Đề cương Học phần Đa ngành (AI Tự động ánh xạ kỹ năng)',
+    `
+      <form id="modal-add-course" class="stack-sm">
+        <div class="field">
+          <label>Thuộc Khoa / Khối ngành đào tạo *</label>
+          <select class="select" name="majorId">
+            ${majors.map(m => `<option value="${m.id}">${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Mã học phần VLU *</label><input class="input mono" name="code" placeholder="71MKTG40803" required /></div>
+          <div class="field"><label>Số tín chỉ</label><input class="input" name="credits" type="number" value="3" min="1" max="6" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Tên học phần *</label><input class="input" name="name" placeholder="Ví dụ: Quản trị Thương hiệu Số / Luật Thương mại..." required /></div>
+          <div class="field"><label>Học kỳ</label><input class="input" name="semester" value="HK5" /></div>
+        </div>
+        <div class="field">
+          <label>Nội dung Chuẩn đầu ra (CLO1) — AI tự ánh xạ hoặc mở rộng kỹ năng cho ngành *</label>
+          <textarea class="textarea" name="cloText" rows="3" required placeholder="Mô tả năng lực sinh viên đạt được sau khi hoàn thành học phần này..."></textarea>
+        </div>
+        <div class="field">
+          <label>Mức nhận thức Bloom</label>
+          <select class="select" name="bloom">
+            <option value="Vận dụng">Vận dụng</option>
+            <option value="Phân tích">Phân tích</option>
+            <option value="Sáng tạo">Sáng tạo</option>
+            <option value="Đánh giá">Đánh giá</option>
+            <option value="Hiểu">Hiểu</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-crimson">Nạp đề cương & Chạy AI ánh xạ kỹ năng</button>
+      </form>
+    `
+  );
+  root.querySelector('#modal-add-course').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ AI đang phân tích CLO & ánh xạ kỹ năng...';
+
+    const fd = new FormData(e.target);
+    const majorId = fd.get('majorId');
+    const code = String(fd.get('code')).trim().toUpperCase();
+    const cloText = String(fd.get('cloText')).trim();
+    const cloId = `${code}.CLO1`;
+
+    const aiRes = await extractSkillsFromJdAI({
+      jdText: `${fd.get('name')}. ${cloText}`,
+      jobTitle: String(fd.get('name')),
+      majorId,
+      existingSkills: state.skills || [],
+      config: state.config
+    });
+
+    const proposedMappings = (aiRes.extractedReqs || []).slice(0, 3).map((rq, i) => ({
+      id: `M_${String(Date.now()).slice(-5)}_${i}`,
+      cloId,
+      skillId: rq.skillId,
+      level: Math.round(rq.requiredLevel),
+      confidence: rq.confidence,
+      model: aiRes.method,
+      status: 'pending',
+      reason: `AI đối chiếu chuẩn đầu ra học phần "${fd.get('name')}" sang kỹ năng "${rq.skill?.nameVi || rq.skillId}".`
+    }));
+
+    store.addCourseWithClos(
+      {
+        code,
+        majorId,
+        name: fd.get('name'),
+        credits: Number(fd.get('credits')) || 3,
+        semester: fd.get('semester') || 'HK5',
+        group: 'Chuyên ngành',
+        clos: [{ id: cloId, bloom: fd.get('bloom'), text: cloText }]
+      },
+      proposedMappings,
+      aiRes.newlyCreatedSkills || []
+    );
+    closeModal();
+    showToast(`Đã nạp học phần ${code} và sinh ${proposedMappings.length} ánh xạ kỹ năng đa ngành!`, 'success');
+  });
+}
+
+function openAddJdModal(state) {
+  const majors = state.majors || [];
+  const jobRoles = state.jobRoles || [];
+  const root = openModal(
+    'Nạp JD Tuyển dụng Đa ngành & AI Mapping Hồ sơ Sinh viên',
+    `
+      <form id="modal-add-jd" class="stack-sm">
+        <p class="text-xs text-secondary" style="margin:0 0 4px;">
+          Hỗ trợ nạp JD của <strong>mọi ngành nghề</strong>. AI tự động trích xuất kỹ năng yêu cầu từ JD và <strong>đối chiếu tức thì với toàn bộ hồ sơ năng lực sinh viên đã tải bảng điểm PDF</strong>.
+        </p>
+
+        <div class="grid-2">
+          <div class="field" style="margin-bottom:6px;">
+            <label>Thuộc Khoa / Khối ngành *</label>
+            <select class="select select-sm" name="majorId" id="jd-modal-major">
+              ${majors.map(m => `<option value="${m.id}">${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label>Gắn vào Vị trí nghề nghiệp *</label>
+            <select class="select select-sm" name="roleId" id="jd-modal-role">
+              <option value="__NEW__">+ Tạo vị trí nghề nghiệp mới từ JD này</option>
+              ${jobRoles.map(r => `<option value="${r.id}">${escapeHtml(r.title)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:6px;">
+          <label>Tiêu đề tin tuyển dụng / Tên vị trí *</label>
+          <input class="input input-sm" name="title" required placeholder="VD: Chuyên viên Digital Marketing / Kế toán tổng hợp / Dược sĩ lâm sàng..." />
+        </div>
+
+        <div class="grid-3" style="gap:8px;">
+          <div class="field" style="margin-bottom:6px;">
+            <label>Nguồn tuyển dụng</label>
+            <select class="select select-sm" name="source">
+              <option>VietnamWorks</option>
+              <option>TopCV</option>
+              <option>LinkedIn</option>
+              <option>VietJobs</option>
+              <option>TopDev</option>
+              <option>Doanh nghiệp đối tác VLU</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label>Mức lương</label>
+            <input class="input input-sm" name="salary" value="12 – 22 triệu VNĐ" />
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label>Doanh nghiệp</label>
+            <input class="input input-sm" name="company" value="Doanh nghiệp Đối tác VLU" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:6px;">
+          <label>Toàn văn Mô tả công việc &amp; Yêu cầu năng lực (JD) *</label>
+          <textarea class="textarea" name="evidence" rows="5" required placeholder="Dán các yêu cầu chuyên môn, kỹ năng công cụ, ngoại ngữ của vị trí tuyển dụng vào đây..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-crimson">Chạy AI Trích xuất &amp; Đối chiếu Hồ sơ Sinh viên →</button>
+      </form>
+    `
+  );
+
+  root.querySelector('#modal-add-jd').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = '⏳ AI đang trích xuất kỹ năng JD & quét đối chiếu hồ sơ sinh viên...';
+
+    const fd = new FormData(e.target);
+    const majorId = fd.get('majorId');
+    const roleId = fd.get('roleId');
+    const title = String(fd.get('title')).trim();
+    const evidence = String(fd.get('evidence')).trim();
+
+    const aiExtracted = await extractSkillsFromJdAI({
+      jdText: evidence,
+      jobTitle: title,
+      majorId,
+      existingSkills: state.skills || [],
+      config: state.config
+    });
+
+    const jdObj = {
+      id: `JD:VLU_${String(Date.now()).slice(-4)}`,
+      source: fd.get('source'),
+      title,
+      company: fd.get('company'),
+      level: 'Fresher / Junior',
+      salary: fd.get('salary'),
+      evidence
+    };
+
+    const updatedRole = store.ingestJdWithAIMapping({
+      roleId,
+      newRoleTitle: title,
+      majorId,
+      salaryRange: fd.get('salary'),
+      jdObj,
+      extractedReqs: aiExtracted.extractedReqs,
+      newlyCreatedSkills: aiExtracted.newlyCreatedSkills,
+      aiMethod: aiExtracted.method
+    });
+
+    const evaluations = mapJdAgainstStudentProfiles(
+      updatedRole,
+      store.state,
+      computeCompetencyProfile,
+      computeJobRecommendations
+    );
+
+    uiState.lastJdMappingReport = {
+      role: updatedRole,
+      method: aiExtracted.method,
+      extractedReqs: aiExtracted.extractedReqs,
+      evaluations
+    };
+    uiState.adminDataTab = 'jobs';
+
+    closeModal();
+    if (store.getCurrentUser()?.role === 'admin') {
+      navigate('admin/data');
+    } else {
+      render();
+    }
+    showToast(`AI đã trích xuất ${aiExtracted.extractedReqs.length} kỹ năng từ JD & đối chiếu xong với ${evaluations.length} hồ sơ sinh viên!`, 'success');
+  });
+}
+
+function openStudentJdMatcherModal(ctx) {
+  const { user, state } = ctx;
+  if (!store.hasConfirmedTranscript(user)) {
+    showToast('Bạn cần tải lên và xác nhận Bảng điểm PDF trước khi đối chiếu với JD!', 'warning');
+    navigate('student/transcript');
+    return;
+  }
+
+  const root = openModal(
+    'AI Đối chiếu Trực tiếp JD Việc làm với Hồ sơ của bạn',
+    `
+      <form id="modal-student-jd" class="stack-sm">
+        <p class="text-xs text-secondary" style="margin:0 0 6px;">
+          Dán bất kỳ tin tuyển dụng (JD) thực tế nào từ TopCV, VietnamWorks hoặc LinkedIn. AI sẽ bóc tách kỹ năng yêu cầu và đối chiếu 1–1 với <strong>Bảng điểm PDF</strong> của bạn.
+        </p>
+        <div class="field">
+          <label>Tên vị trí ứng tuyển *</label>
+          <input class="input input-sm" name="jobTitle" required placeholder="VD: Marketing Executive / Kế toán viên / Thiết kế đồ họa / Thực tập sinh Nhân sự..." />
+        </div>
+        <div class="field">
+          <label>Nội dung Yêu cầu công việc (JD) *</label>
+          <textarea class="textarea" name="jdText" rows="6" required placeholder="Dán mô tả công việc và yêu cầu kỹ năng ứng viên vào đây..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-crimson">Phân tích JD &amp; Đối chiếu Hồ sơ của tôi →</button>
+      </form>
+    `
+  );
+
+  root.querySelector('#modal-student-jd').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = '⏳ AI đang trích xuất JD & đối chiếu bảng điểm của bạn...';
+
+    const fd = new FormData(e.target);
+    const jobTitle = String(fd.get('jobTitle')).trim();
+    const jdText = String(fd.get('jdText')).trim();
+
+    const aiRes = await extractSkillsFromJdAI({
+      jdText,
+      jobTitle,
+      majorId: user.majorId || 'ALL',
+      existingSkills: state.skills || [],
+      config: state.config
+    });
+
+    const combinedSkills = [...(state.skills || []), ...(aiRes.newlyCreatedSkills || [])];
+    const tempRole = {
+      id: 'custom_jd_eval',
+      majorId: user.majorId || 'ALL',
+      title: jobTitle,
+      shortTitle: jobTitle,
+      jdCount: 1,
+      sources: { escoOnet: 1, topdev: 0, vietjobs: 1 },
+      levelTags: ['Fresher'],
+      salaryRange: 'Theo JD ứng tuyển',
+      description: jdText,
+      requiredSkills: aiRes.extractedReqs.map(r => ({
+        skillId: r.skillId,
+        requiredLevel: r.requiredLevel,
+        prevalence: r.prevalence,
+        essential: r.essential
+      })),
+      sampleJDs: [{ id: 'JD:CUSTOM', source: 'JD Thực tế', title: jobTitle, company: 'Nhà tuyển dụng', level: 'Fresher', salary: 'Thỏa thuận', evidence: jdText }]
+    };
+
+    const tempState = { ...state, skills: combinedSkills };
+    const [evalItem] = mapJdAgainstStudentProfiles(tempRole, tempState, computeCompetencyProfile, computeJobRecommendations, user.id);
+
+    uiState.studentCustomJdResult = {
+      jobTitle,
+      method: aiRes.method,
+      extractedReqs: aiRes.extractedReqs,
+      evalItem
+    };
+
+    closeModal();
+    navigate('student/jobs');
+    showToast(`AI đã đối chiếu xong JD "${jobTitle}" — Độ phù hợp của bạn: ${evalItem.fitScore}%!`, 'success');
+  });
+}
+
+function openAddUserModal(state) {
+  const majors = state?.majors || [];
+  const root = openModal(
+    'Tạo tài khoản người dùng mới (Đa ngành)',
+    `
+      <form id="modal-add-user" class="stack-sm">
+        <div class="grid-2">
+          <div class="field"><label>Mã tài khoản</label><input class="input mono" name="id" placeholder="SV401" required /></div>
+          <div class="field">
+            <label>Vai trò</label>
+            <select class="select" name="role">
+              <option value="student">Sinh viên</option>
+              <option value="expert">Giảng viên (Chuyên gia)</option>
+              <option value="admin">Quản trị viên (Admin)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Họ và tên</label><input class="input" name="name" required placeholder="Nguyễn Văn A" /></div>
+        <div class="field">
+          <label>Thuộc Khoa / Khối ngành</label>
+          <select class="select" name="majorId">
+            ${majors.map(m => `<option value="${m.id}">${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Email đăng nhập</label><input class="input" type="email" name="email" required placeholder="sv401@vanlanguni.vn" /></div>
+          <div class="field"><label>Mật khẩu</label><input class="input" type="password" name="password" value="123" minlength="3" required /></div>
+        </div>
+        <div class="field"><label>Lớp / Đơn vị</label><input class="input" name="className" value="K29VLU01" /></div>
+        <button type="submit" class="btn btn-crimson">Tạo tài khoản</button>
+      </form>
+    `
+  );
+  root.querySelector('#modal-add-user').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const role = fd.get('role');
+    const majorId = fd.get('majorId');
+    const majorObj = majors.find(m => m.id === majorId);
+    const res = store.addUser({
+      id: String(fd.get('id')).trim().toUpperCase(),
+      role,
+      name: fd.get('name'),
+      email: fd.get('email'),
+      password: String(fd.get('password') || '123'),
+      majorId: role === 'student' ? majorId : undefined,
+      className: fd.get('className'),
+      title: role !== 'student' ? fd.get('className') : undefined,
+      profileTag: role === 'student' ? 'Chưa nộp bảng điểm PDF' : undefined,
+      targetRoleId: null,
+      faculty: majorObj?.faculty || 'Trường Đại học Văn Lang',
+      major: majorObj?.name || 'Đa ngành Văn Lang',
+      mssv: '237480104' + String(Date.now()).slice(-4)
+    });
+    if (!res.ok) {
+      showToast(res.error, 'error');
+      return;
+    }
+    closeModal();
+    showToast(`Đã tạo tài khoản ${res.user.id} (${majorObj?.shortName || ''}) thành công!`, 'success');
+  });
+}
+
+function openChangePasswordModal(userId, state) {
+  const targetUser = state.users.find(u => u.id === userId);
+  if (!targetUser) return;
+  const root = openModal(
+    `Đổi mật khẩu tài khoản ${escapeHtml(targetUser.id)}`,
+    `
+      <form id="modal-change-pw" class="stack-sm">
+        <div class="card card-compact card-soft text-sm">
+          <div><strong>${escapeHtml(targetUser.name)}</strong> (<span class="mono">${escapeHtml(targetUser.email)}</span>)</div>
+          <div class="text-xs text-muted mt-1">Mật khẩu hiện tại: <code class="mono">${escapeHtml(targetUser.password)}</code></div>
+        </div>
+        <div class="field">
+          <label>Mật khẩu mới (tối thiểu 3 ký tự)</label>
+          <input class="input" type="text" name="newPassword" minlength="3" required placeholder="Nhập mật khẩu mới..." autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>Nhập lại mật khẩu mới</label>
+          <input class="input" type="text" name="confirmPassword" minlength="3" required placeholder="Xác nhận mật khẩu mới..." autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-crimson">Lưu mật khẩu mới</button>
+      </form>
+    `
+  );
+  root.querySelector('#modal-change-pw').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const pw = String(fd.get('newPassword') || '');
+    const cf = String(fd.get('confirmPassword') || '');
+    if (pw !== cf) {
+      showToast('Mật khẩu nhập lại không khớp!', 'error');
+      return;
+    }
+    const res = store.changeUserPassword(userId, pw);
+    if (!res.ok) {
+      showToast(res.error, 'error');
+      return;
+    }
+    closeModal();
+    showToast(`Đã đổi mật khẩu cho tài khoản ${targetUser.id} (${targetUser.email})!`, 'success');
+  });
+}
+
+function openDeleteUserModal(userId, state) {
+  const targetUser = state.users.find(u => u.id === userId);
+  if (!targetUser) return;
+  const root = openModal(
+    `Xác nhận xóa tài khoản ${escapeHtml(targetUser.id)}`,
+    `
+      <div class="stack-md">
+        <div class="card card-crimson">
+          <strong style="color:var(--vlu-red);">⚠ Hành động này sẽ xóa vĩnh viễn tài khoản khỏi hệ thống!</strong>
+          <div class="text-sm mt-1">
+            • Họ tên: <strong>${escapeHtml(targetUser.name)}</strong><br/>
+            • Email: <span class="mono">${escapeHtml(targetUser.email)}</span><br/>
+            • Dữ liệu liên quan (bảng điểm PDF, lịch sử chat RAG, tiến độ lộ trình) của tài khoản này cũng sẽ bị xóa.
+          </div>
+        </div>
+        <div class="flex-between">
+          <button type="button" class="btn" data-close-modal-btn>Hủy bỏ</button>
+          <button type="button" class="btn btn-crimson" id="btn-confirm-delete-user">Xác nhận xóa vĩnh viễn</button>
+        </div>
+      </div>
+    `
+  );
+  root.querySelector('[data-close-modal-btn]').addEventListener('click', () => closeModal());
+  root.querySelector('#btn-confirm-delete-user').addEventListener('click', () => {
+    const res = store.deleteUser(userId);
+    if (!res.ok) {
+      showToast(res.error, 'error');
+      return;
+    }
+    closeModal();
+    showToast(`Đã xóa vĩnh viễn tài khoản ${targetUser.id} (${targetUser.name}) khỏi CSDL!`, 'warning');
+  });
+}
+
+// Khởi chạy ứng dụng & đăng ký lắng nghe store + đồng bộ file CSDL database/vlu_career_db.json
+store.subscribe(() => render());
+render();
+store.syncFromServer();

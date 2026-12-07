@@ -1,0 +1,679 @@
+// Quản lý trạng thái bền vững (LocalStorage Persistence) + Xác thực phân quyền 3 vai trò + Nhật ký kiểm duyệt & Xuất báo cáo CSV
+
+import { COURSES, INITIAL_CLO_MAPPINGS } from '../data/curriculum.js';
+import { JOB_ROLES, INITIAL_JD_MAPPINGS } from '../data/jobs.js';
+import { INITIAL_RESOURCES } from '../data/resources.js';
+import { INITIAL_USERS } from '../data/users.js';
+import { SKILLS } from '../data/skills.js';
+import { INITIAL_MAJORS } from '../data/majors.js';
+import {
+  EXTRA_MAJOR_SKILLS,
+  EXTRA_MAJOR_COURSES,
+  EXTRA_CLO_MAPPINGS,
+  EXTRA_JOB_ROLES,
+  EXTRA_RESOURCES,
+  EXTRA_DEMO_USERS,
+  INITIAL_FEEDBACKS
+} from '../data/multi_major_seed.js';
+import { DEFAULT_CONFIG } from './scoring.js';
+import { loadDatasetsFromCSV, serializeToCSV } from '../data/csv_loader.js';
+
+const STORAGE_KEY = 'vlu_career_ai_state_v1';
+
+function clone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function buildDefaultSkills() {
+  const base = clone(SKILLS).map(s => ({
+    ...s,
+    majorId: s.id.startsWith('ONET_') ? 'ALL' : 'cntt_httt'
+  }));
+  return [...base, ...clone(EXTRA_MAJOR_SKILLS)];
+}
+
+function mergeByKey(targetArr, additions, keyField) {
+  const seen = new Set((targetArr || []).map(x => String(x[keyField]).toUpperCase()));
+  const out = [...(targetArr || [])];
+  for (const item of additions) {
+    const k = String(item[keyField]).toUpperCase();
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(clone(item));
+    }
+  }
+  return out;
+}
+
+function ensureMultiMajorState(stateObj) {
+  stateObj.majors = mergeByKey(stateObj.majors || [], INITIAL_MAJORS, 'id');
+
+  // Gắn majorId mặc định cho dữ liệu CNTT cũ rồi gộp dữ liệu đa ngành mới
+  stateObj.courses = (stateObj.courses || []).map(c => ({ majorId: c.majorId || 'cntt_httt', ...c }));
+  stateObj.courses = mergeByKey(stateObj.courses, EXTRA_MAJOR_COURSES, 'code');
+
+  const seedSkills = buildDefaultSkills();
+  stateObj.skills = mergeByKey(stateObj.skills || [], seedSkills, 'id');
+
+  stateObj.cloMappings = mergeByKey(stateObj.cloMappings || [], EXTRA_CLO_MAPPINGS, 'id');
+
+  stateObj.jobRoles = (stateObj.jobRoles || []).map(r => ({ majorId: r.majorId || 'cntt_httt', ...r }));
+  stateObj.jobRoles = mergeByKey(stateObj.jobRoles, EXTRA_JOB_ROLES, 'id');
+
+  stateObj.resources = mergeByKey(stateObj.resources || [], EXTRA_RESOURCES, 'id');
+
+  stateObj.users = (stateObj.users || []).map(u => {
+    if (u.role === 'student' && !u.majorId) {
+      return { ...u, majorId: 'cntt_httt' };
+    }
+    return u;
+  });
+  stateObj.users = mergeByKey(stateObj.users, EXTRA_DEMO_USERS, 'id');
+
+  return stateObj;
+}
+
+export function createInitialState() {
+  return ensureMultiMajorState({
+    currentUserId: null, // null -> màn hình đăng nhập
+    majors: clone(INITIAL_MAJORS),
+    skills: buildDefaultSkills(),
+    users: clone(INITIAL_USERS),
+    courses: clone(COURSES),
+    cloMappings: clone(INITIAL_CLO_MAPPINGS),
+    jobRoles: clone(JOB_ROLES),
+    jdMappings: clone(INITIAL_JD_MAPPINGS),
+    resources: clone(INITIAL_RESOURCES),
+    config: clone(DEFAULT_CONFIG),
+    roadmapProgress: {
+      'SV101': { 'web_dev:ESCO_git001': 'in_progress' }
+    },
+    chatHistory: {}, // studentId -> [{ role: 'user'|'ai', text, provider, time }]
+    feedbacks: clone(INITIAL_FEEDBACKS),
+    lastUpdatedAt: new Date().toLocaleString('vi-VN')
+  });
+}
+
+const RETIRED_GEMINI_MODELS = new Set([
+  'gemini-1.5-flash',
+  'gemini-2.0-flash',
+  'gemini-2.0-flash-lite',
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite'
+]);
+
+function normalizeConfig(cfg) {
+  const raw = cfg || {};
+  const cleanModel = String(raw.geminiModel || '').replace(/^models\//i, '').trim();
+  const resolvedModel = (!cleanModel || RETIRED_GEMINI_MODELS.has(cleanModel))
+    ? DEFAULT_CONFIG.geminiModel
+    : cleanModel;
+
+  return {
+    essentialWeight: Number(raw.essentialWeight ?? DEFAULT_CONFIG.essentialWeight),
+    optionalWeight: Number(raw.optionalWeight ?? DEFAULT_CONFIG.optionalWeight),
+    reinforcementFactor: Number(raw.reinforcementFactor ?? DEFAULT_CONFIG.reinforcementFactor),
+    onlyApprovedMappings: Boolean(raw.onlyApprovedMappings ?? DEFAULT_CONFIG.onlyApprovedMappings),
+    e5Threshold: Number(raw.e5Threshold ?? DEFAULT_CONFIG.e5Threshold),
+    anonymizeBeforeLLM: raw.anonymizeBeforeLLM !== undefined ? Boolean(raw.anonymizeBeforeLLM) : true,
+    strictCitations: raw.strictCitations !== undefined ? Boolean(raw.strictCitations) : true,
+    aiProvider: raw.aiProvider === 'local' ? 'local' : 'gemini',
+    geminiApiKey: String(raw.geminiApiKey || '').trim(),
+    geminiModel: resolvedModel
+  };
+}
+
+class Store {
+  constructor() {
+    this.state = this.load();
+    this.listeners = new Set();
+    this.serverSyncStatus = 'checking'; // 'checking' | 'synced' | 'local_only'
+  }
+
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        parsed.config = normalizeConfig(parsed.config);
+        return ensureMultiMajorState(parsed);
+      }
+    } catch (e) {
+      console.warn('Could not load saved state, using fresh defaults:', e);
+    }
+    return createInitialState();
+  }
+
+  async syncFromServer() {
+    try {
+      const res = await fetch('/api/state', { cache: 'no-store' });
+      if (!res.ok) {
+        this.serverSyncStatus = 'local_only';
+        this.notify();
+        return;
+      }
+      const data = await res.json();
+      const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+      if (data && data.exists === false) {
+        const csvSeed = await loadDatasetsFromCSV();
+        if (csvSeed) {
+          if (csvSeed.courses?.length) this.state.courses = mergeByKey(this.state.courses, csvSeed.courses, 'code');
+          if (csvSeed.cloMappings?.length) this.state.cloMappings = mergeByKey(this.state.cloMappings, csvSeed.cloMappings, 'id');
+          if (csvSeed.skills?.length) this.state.skills = mergeByKey(this.state.skills, csvSeed.skills, 'id');
+          if (csvSeed.jdMappings?.length) this.state.jdMappings = mergeByKey(this.state.jdMappings, csvSeed.jdMappings, 'id');
+          if (csvSeed.resources?.length) this.state.resources = mergeByKey(this.state.resources, csvSeed.resources, 'id');
+        }
+        this.serverSyncStatus = 'synced';
+        await this.syncToServer();
+        this.notify();
+        return;
+      }
+      if (data && Array.isArray(data.users) && Array.isArray(data.courses)) {
+        data.config = normalizeConfig(data.config);
+        ensureMultiMajorState(data);
+        const serverTs = Number(data._updatedAtTs || 0);
+        const localTs = Number(this.state._updatedAtTs || 0);
+        if (!hasLocal || serverTs > localTs) {
+          if (this.state.currentUserId && data.users.some(u => u.id === this.state.currentUserId)) {
+            data.currentUserId = this.state.currentUserId;
+          }
+          this.state = data;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        } else {
+          this.state.config = normalizeConfig(this.state.config);
+          ensureMultiMajorState(this.state);
+          await this.syncToServer();
+        }
+        this.serverSyncStatus = 'synced';
+        this.notify();
+      }
+    } catch {
+      this.serverSyncStatus = 'local_only';
+      this.notify();
+    }
+  }
+
+  async syncToServer() {
+    try {
+      const res = await fetch('/api/state', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(this.state, null, 2)
+      });
+      if (res.ok) {
+        this.serverSyncStatus = 'synced';
+      }
+    } catch {
+      this.serverSyncStatus = 'local_only';
+    }
+  }
+
+  save() {
+    try {
+      this.state._updatedAtTs = Date.now();
+      this.state.lastUpdatedAt = new Date().toLocaleString('vi-VN');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+    } catch (e) {
+      console.warn('Could not persist state:', e);
+    }
+    this.syncToServer();
+    this.notify();
+  }
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  notify() {
+    for (const fn of this.listeners) fn(this.state);
+  }
+
+  resetAll() {
+    this.state = createInitialState();
+    localStorage.removeItem(STORAGE_KEY);
+    fetch('/api/state', { method: 'DELETE' }).catch(() => {});
+    this.notify();
+  }
+
+  getCurrentUser() {
+    return this.state.users.find(u => u.id === this.state.currentUserId) || null;
+  }
+
+  loginById(userId) {
+    const user = this.state.users.find(u => u.id === userId && u.status !== 'locked');
+    if (!user) return { ok: false, error: 'Tài khoản không tồn tại hoặc đang bị khóa.' };
+    this.state.currentUserId = user.id;
+    this.save();
+    return { ok: true, user };
+  }
+
+  loginWithCredentials(email, password) {
+    const user = this.state.users.find(
+      u => u.email.toLowerCase() === String(email).trim().toLowerCase() && u.password === String(password)
+    );
+    if (!user) return { ok: false, error: 'Email hoặc mật khẩu không chính xác.' };
+    if (user.status === 'locked') return { ok: false, error: 'Tài khoản này đã bị quản trị viên tạm khóa.' };
+    this.state.currentUserId = user.id;
+    this.save();
+    return { ok: true, user };
+  }
+
+  registerUser(payload) {
+    const name = String(payload.name || '').trim();
+    const email = String(payload.email || '').trim().toLowerCase();
+    const password = String(payload.password || '');
+    const role = ['student', 'expert', 'admin'].includes(payload.role) ? payload.role : 'student';
+
+    if (!name) return { ok: false, error: 'Vui lòng nhập họ và tên.' };
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return { ok: false, error: 'Vui lòng nhập địa chỉ email hợp lệ.' };
+    }
+    if (password.length < 3) {
+      return { ok: false, error: 'Mật khẩu phải có ít nhất 3 ký tự.' };
+    }
+    if (this.state.users.some(u => u.email.toLowerCase() === email)) {
+      return { ok: false, error: 'Email này đã được đăng ký trong hệ thống. Vui lòng dùng email khác hoặc đăng nhập.' };
+    }
+
+    // Tự sinh mã tài khoản không trùng theo vai trò
+    const prefix = role === 'student' ? 'SV' : role === 'expert' ? 'EXP' : 'ADM';
+    let nextNum = role === 'student' ? 101 : 1;
+    let newId = '';
+    do {
+      const padded = role === 'student' ? String(nextNum) : String(nextNum).padStart(2, '0');
+      newId = `${prefix}${padded}`;
+      nextNum++;
+    } while (this.state.users.some(u => u.id.toUpperCase() === newId));
+
+    const selectedMajor = this.state.majors.find(m => m.id === payload.majorId) || this.state.majors[0];
+    const facultyName = String(payload.faculty || '').trim() || selectedMajor?.faculty || 'Trường Đại học Văn Lang';
+
+    const newUser = {
+      id: newId,
+      email,
+      password,
+      role,
+      name,
+      faculty: facultyName,
+      status: 'active'
+    };
+
+    if (role === 'student') {
+      newUser.majorId = selectedMajor?.id || 'cntt_httt';
+      newUser.mssv = String(payload.mssv || '').trim() || ('237480104' + String(Date.now()).slice(-4));
+      newUser.className = String(payload.className || '').trim() || 'K29VLU01';
+      newUser.major = String(payload.major || '').trim() || selectedMajor?.name || 'Đa ngành Văn Lang';
+      newUser.cohort = 'Khóa 29 (2023 – 2027)';
+      newUser.profileTag = 'Chưa nộp bảng điểm PDF';
+      newUser.targetRoleId = null;
+      newUser.transcriptHistory = [];
+    } else if (role === 'expert') {
+      newUser.title = String(payload.className || '').trim() || `Giảng viên kiểm duyệt · ${facultyName}`;
+    } else {
+      newUser.title = String(payload.className || '').trim() || 'Quản trị viên · Trường Đại học Văn Lang';
+    }
+
+    this.state.users.push(newUser);
+    this.save();
+    return { ok: true, user: newUser };
+  }
+
+  logout() {
+    this.state.currentUserId = null;
+    this.save();
+  }
+
+  // === STUDENT ACTIONS ===
+  getActiveTranscript(user) {
+    if (!user || !user.transcriptHistory || user.transcriptHistory.length === 0) return null;
+    return user.transcriptHistory[0];
+  }
+
+  hasConfirmedTranscript(user) {
+    const tr = this.getActiveTranscript(user);
+    return !!(tr && tr.confirmed && Array.isArray(tr.rows) && tr.rows.length > 0);
+  }
+
+  saveStudentTranscript(userId, transcriptObj, pushNew = false, topRoleTitle = null) {
+    const user = this.state.users.find(u => u.id === userId);
+    if (!user) return;
+    if (!user.transcriptHistory) user.transcriptHistory = [];
+    if (pushNew || user.transcriptHistory.length === 0) {
+      user.transcriptHistory.unshift(transcriptObj);
+    } else {
+      user.transcriptHistory[0] = transcriptObj;
+    }
+    if (topRoleTitle) {
+      user.profileTag = `Đã phân tích · ${topRoleTitle}`;
+    }
+    this.save();
+  }
+
+  selectHistoryTranscript(userId, transcriptId) {
+    const user = this.state.users.find(u => u.id === userId);
+    if (!user || !user.transcriptHistory) return;
+    const idx = user.transcriptHistory.findIndex(t => t.id === transcriptId);
+    if (idx > 0) {
+      const [item] = user.transcriptHistory.splice(idx, 1);
+      user.transcriptHistory.unshift(item);
+      this.save();
+    }
+  }
+
+  setTargetRole(userId, roleId) {
+    const user = this.state.users.find(u => u.id === userId);
+    if (!user) return;
+    user.targetRoleId = roleId;
+    this.save();
+  }
+
+  setRoadmapStepStatus(userId, roleId, skillId, status) {
+    if (!this.state.roadmapProgress[userId]) this.state.roadmapProgress[userId] = {};
+    this.state.roadmapProgress[userId][`${roleId}:${skillId}`] = status;
+    this.save();
+  }
+
+  appendChatMessage(userId, msg) {
+    if (!this.state.chatHistory[userId]) this.state.chatHistory[userId] = [];
+    this.state.chatHistory[userId].push(msg);
+    this.save();
+  }
+
+  clearChatHistory(userId) {
+    this.state.chatHistory[userId] = [];
+    this.save();
+  }
+
+  addFeedback(studentId, target, rating, comment) {
+    this.state.feedbacks.unshift({
+      id: 'FB' + String(Date.now()).slice(-4),
+      studentId,
+      target,
+      rating: Number(rating) || 5,
+      comment,
+      createdAt: new Date().toLocaleString('vi-VN'),
+      status: 'new'
+    });
+    this.save();
+  }
+
+  updateStudentProfile(userId, updates) {
+    const user = this.state.users.find(u => u.id === userId);
+    if (!user) return;
+    Object.assign(user, updates);
+    this.save();
+  }
+
+  // === EXPERT HITL ACTIONS ===
+  updateCloMapping(mappingId, updates) {
+    const m = this.state.cloMappings.find(x => x.id === mappingId);
+    if (!m) return;
+    Object.assign(m, updates, { reviewedAt: new Date().toLocaleString('vi-VN') });
+    this.save();
+  }
+
+  addCloMapping(cloId, skillId, level, reason) {
+    this.state.cloMappings.push({
+      id: 'M' + String(Date.now()).slice(-5),
+      cloId,
+      skillId,
+      level: Number(level) || 2,
+      confidence: 1.0,
+      model: 'expert-manual',
+      status: 'approved',
+      reason: reason || 'Chuyên gia (Giảng viên) bổ sung ánh xạ trực tiếp.'
+    });
+    this.save();
+  }
+
+  updateJdMapping(jdmId, updates) {
+    const m = this.state.jdMappings.find(x => x.id === jdmId);
+    if (!m) return;
+    Object.assign(m, updates);
+    this.save();
+  }
+
+  addResource(resource) {
+    this.state.resources.unshift({
+      id: 'RES' + String(Date.now()).slice(-4),
+      ...resource
+    });
+    this.save();
+  }
+
+  deleteResource(resId) {
+    this.state.resources = this.state.resources.filter(r => r.id !== resId);
+    this.save();
+  }
+
+  // === ADMIN ACTIONS (Chỉ Quản trị viên Admin mới có quyền thay đổi cấu hình AI & trọng số hệ thống) ===
+  updateConfig(updates) {
+    const curUser = this.getCurrentUser();
+    if (!curUser || curUser.role !== 'admin') {
+      return { ok: false, error: 'Chỉ Quản trị viên (Admin) mới có quyền kết nối và thay đổi cấu hình API Gemini!' };
+    }
+    this.state.config = normalizeConfig({ ...this.state.config, ...updates });
+    this.save();
+    return { ok: true };
+  }
+
+  addMajor(majorPayload) {
+    const name = String(majorPayload.name || '').trim();
+    const faculty = String(majorPayload.faculty || '').trim();
+    if (!name || !faculty) return { ok: false, error: 'Vui lòng nhập đầy đủ Tên Khoa và Tên Ngành.' };
+    const id = 'maj_' + String(Date.now()).slice(-5);
+    const shortName = String(majorPayload.shortName || name).trim().slice(0, 26);
+    const codePrefix = String(majorPayload.codePrefix || '71VL').trim().toUpperCase();
+    const newMajor = {
+      id,
+      faculty,
+      name,
+      shortName,
+      codePrefix,
+      domainLabels: {
+        web_dev: 'Nghiệp vụ Cốt lõi',
+        data_db: 'Phân tích & Dữ liệu',
+        ba_process: 'Quy trình & Thực hành',
+        sys_cloud: 'Công cụ Chuyên ngành',
+        math_analytics: 'Tư duy & Chiến lược',
+        soft_skills: 'Kỹ năng mềm & Ngoại ngữ'
+      }
+    };
+    this.state.majors.push(newMajor);
+    this.save();
+    return { ok: true, major: newMajor };
+  }
+
+  addCourseWithClos(courseObj, proposedMappings = [], newSkills = []) {
+    for (const ns of newSkills) {
+      if (!this.state.skills.some(s => s.id === ns.id)) {
+        this.state.skills.push(ns);
+      }
+    }
+    this.state.courses.push(courseObj);
+    for (const pm of proposedMappings) {
+      this.state.cloMappings.push(pm);
+    }
+    this.save();
+  }
+
+  /**
+   * Nạp JD mới kèm danh sách kỹ năng do AI trích xuất (hỗ trợ cả tạo nhóm vị trí nghề mới của bất kỳ ngành nào)
+   */
+  ingestJdWithAIMapping({ roleId, newRoleTitle, majorId, salaryRange, jdObj, extractedReqs = [], newlyCreatedSkills = [], aiMethod = 'AI Mapper' }) {
+    for (const sk of newlyCreatedSkills) {
+      if (!this.state.skills.some(s => s.id === sk.id)) {
+        this.state.skills.push(sk);
+      }
+    }
+
+    let role = roleId && roleId !== '__NEW__'
+      ? this.state.jobRoles.find(r => r.id === roleId)
+      : null;
+
+    if (!role) {
+      const cleanTitle = String(newRoleTitle || jdObj.title || 'Vị trí việc làm mới').trim();
+      role = {
+        id: 'role_' + String(Date.now()).slice(-6),
+        majorId: majorId || 'ALL',
+        title: cleanTitle,
+        shortTitle: cleanTitle.length > 32 ? cleanTitle.slice(0, 30).trim() + '…' : cleanTitle,
+        jdCount: 1,
+        sources: { escoOnet: 1, topdev: jdObj.source === 'TopDev' ? 1 : 0, vietjobs: jdObj.source !== 'TopDev' ? 1 : 0 },
+        levelTags: ['Intern', 'Fresher', 'Junior'],
+        salaryRange: salaryRange || jdObj.salary || '10 – 20 triệu VNĐ',
+        description: `Vị trí việc làm thuộc nhóm ngành được tạo và chuẩn hóa yêu cầu năng lực tự động bằng ${aiMethod}.`,
+        requiredSkills: extractedReqs.map(r => ({
+          skillId: r.skillId,
+          requiredLevel: r.requiredLevel,
+          prevalence: r.prevalence,
+          essential: r.essential
+        })),
+        sampleJDs: [jdObj]
+      };
+      this.state.jobRoles.unshift(role);
+    } else {
+      role.jdCount += 1;
+      if (!role.sampleJDs) role.sampleJDs = [];
+      role.sampleJDs.unshift(jdObj);
+
+      // Cập nhật / bổ sung các kỹ năng yêu cầu mới phát hiện từ JD vào nhóm vị trí này
+      for (const req of extractedReqs) {
+        const existingReq = role.requiredSkills.find(x => x.skillId === req.skillId);
+        if (existingReq) {
+          existingReq.prevalence = Math.min(99, Math.round((existingReq.prevalence * 2 + req.prevalence) / 3));
+          existingReq.requiredLevel = +((existingReq.requiredLevel + req.requiredLevel) / 2).toFixed(1);
+          if (req.essential) existingReq.essential = true;
+        } else {
+          role.requiredSkills.push({
+            skillId: req.skillId,
+            requiredLevel: req.requiredLevel,
+            prevalence: req.prevalence,
+            essential: req.essential
+          });
+        }
+      }
+    }
+
+    // Lưu từng câu bằng chứng JD -> Kỹ năng vào kho kiểm duyệt HITL
+    extractedReqs.forEach((req, idx) => {
+      this.state.jdMappings.unshift({
+        id: `JDM_${String(Date.now()).slice(-5)}_${idx}`,
+        jdId: jdObj.id,
+        jobRoleId: role.id,
+        majorId: role.majorId || majorId,
+        source: jdObj.source,
+        jobTitle: jdObj.title,
+        sentence: req.sentence,
+        skillId: req.skillId,
+        level: Math.round(req.requiredLevel),
+        confidence: req.confidence,
+        model: aiMethod,
+        status: req.confidence >= 0.80 ? 'approved' : 'pending',
+        reason: req.reason
+      });
+    });
+
+    this.save();
+    return role;
+  }
+
+  addJobPosting(roleId, jdObj) {
+    const role = this.state.jobRoles.find(r => r.id === roleId);
+    if (!role) return;
+    role.jdCount += 1;
+    role.sampleJDs.unshift(jdObj);
+    this.save();
+  }
+
+  addUser(userObj) {
+    const id = String(userObj.id || '').trim().toUpperCase();
+    const email = String(userObj.email || '').trim().toLowerCase();
+    if (!id || !email) return { ok: false, error: 'Vui lòng nhập đầy đủ mã tài khoản và email.' };
+    if (this.state.users.some(u => u.id.toUpperCase() === id)) {
+      return { ok: false, error: `Mã tài khoản ${id} đã tồn tại.` };
+    }
+    if (this.state.users.some(u => u.email.toLowerCase() === email)) {
+      return { ok: false, error: `Email ${email} đã tồn tại trong hệ thống.` };
+    }
+    const created = {
+      status: 'active',
+      transcriptHistory: [],
+      ...userObj,
+      id,
+      email
+    };
+    this.state.users.push(created);
+    this.save();
+    return { ok: true, user: created };
+  }
+
+  toggleUserStatus(userId) {
+    const u = this.state.users.find(x => x.id === userId);
+    if (!u || u.id === this.state.currentUserId) return;
+    u.status = u.status === 'locked' ? 'active' : 'locked';
+    this.save();
+  }
+
+  changeUserPassword(userId, newPassword) {
+    const pw = String(newPassword || '');
+    if (pw.length < 3) {
+      return { ok: false, error: 'Mật khẩu mới phải có ít nhất 3 ký tự.' };
+    }
+    const u = this.state.users.find(x => x.id === userId);
+    if (!u) return { ok: false, error: 'Không tìm thấy tài khoản cần đổi mật khẩu.' };
+    u.password = pw;
+    this.save();
+    return { ok: true, user: u };
+  }
+
+  deleteUser(userId) {
+    if (userId === this.state.currentUserId) {
+      return { ok: false, error: 'Không thể tự xóa tài khoản Admin đang đăng nhập.' };
+    }
+    const idx = this.state.users.findIndex(x => x.id === userId);
+    if (idx === -1) return { ok: false, error: 'Không tìm thấy tài khoản cần xóa.' };
+    const [removed] = this.state.users.splice(idx, 1);
+    delete this.state.roadmapProgress[userId];
+    delete this.state.chatHistory[userId];
+    this.save();
+    return { ok: true, user: removed };
+  }
+
+  importFullDatabase(parsed) {
+    if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.courses) || !Array.isArray(parsed.jobRoles)) {
+      return { ok: false, error: 'File JSON không đúng cấu trúc CSDL của hệ thống NăngLực Nghề.' };
+    }
+    const currentId = this.state.currentUserId;
+    parsed.config = normalizeConfig(parsed.config);
+    if (currentId && parsed.users.some(u => u.id === currentId)) {
+      parsed.currentUserId = currentId;
+    }
+    this.state = parsed;
+    this.save();
+    return { ok: true };
+  }
+}
+
+export const store = new Store();
+
+/**
+ * Helper xuất file CSV có UTF-8 BOM để mở tiếng Việt chuẩn trên Excel
+ */
+export function downloadCSV(filename, headers, rows) {
+  const escapeCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [
+    headers.map(escapeCell).join(','),
+    ...rows.map(r => r.map(escapeCell).join(','))
+  ];
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}

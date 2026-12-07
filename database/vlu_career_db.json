@@ -1,0 +1,5158 @@
+{
+  "currentUserId": null,
+  "users": [
+    {
+      "id": "SV101",
+      "email": "sv101@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Nguyễn Minh Anh",
+      "mssv": "2374801040101",
+      "className": "K29HTTT01",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "major": "Hệ thống thông tin (Chuyển đổi số)",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Thế mạnh Web / Fullstack",
+      "status": "active",
+      "targetRoleId": "software_eng",
+      "transcriptHistory": [
+        {
+          "id": "TR_101_1",
+          "fileName": "GIA_LAP_bang_diem_SV101.csv",
+          "uploadedAt": "22:12 16/11/2026",
+          "confirmed": true,
+          "method": "CSV",
+          "rows": [
+            {
+              "code": "71ITSE30503",
+              "name": "Lập trình ứng dụng Web",
+              "credits": 3,
+              "grade": 9.5
+            },
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 9
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 8.5
+            },
+            {
+              "code": "71ITIS30203",
+              "name": "Hệ quản trị cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 8
+            },
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn hệ thống thông tin",
+              "credits": 3,
+              "grade": 7.5
+            },
+            {
+              "code": "71ITSE41103",
+              "name": "Kỹ thuật lấy yêu cầu",
+              "credits": 3,
+              "grade": 6.5
+            },
+            {
+              "code": "71ISDT40203",
+              "name": "Quản lý quy trình nghiệp vụ",
+              "credits": 3,
+              "grade": 6
+            },
+            {
+              "code": "71ISDT40703",
+              "name": "Phân tích dữ liệu",
+              "credits": 3,
+              "grade": 7
+            },
+            {
+              "code": "71ITMA10104",
+              "name": "Toán cao cấp và ứng dụng",
+              "credits": 4,
+              "grade": 7
+            },
+            {
+              "code": "71MATL10053",
+              "name": "Đại số tuyến tính và ứng dụng",
+              "credits": 3,
+              "grade": 6.5
+            }
+          ]
+        }
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "SV102",
+      "email": "sv102@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Trần Quốc Bảo",
+      "mssv": "2374801040102",
+      "className": "K29HTTT01",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "major": "Hệ thống thông tin (Chuyển đổi số)",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Thế mạnh Data Analyst / BI",
+      "status": "active",
+      "targetRoleId": "web_dev",
+      "transcriptHistory": [
+        {
+          "id": "TR_102_1",
+          "fileName": "GIA_LAP_bang_diem_SV102.csv",
+          "uploadedAt": "14:05 18/11/2026",
+          "confirmed": true,
+          "method": "CSV",
+          "rows": [
+            {
+              "code": "71ISDT40703",
+              "name": "Phân tích dữ liệu",
+              "credits": 3,
+              "grade": 9.6
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 9.2
+            },
+            {
+              "code": "71ITIS30203",
+              "name": "Hệ quản trị cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 9
+            },
+            {
+              "code": "71ITMA10104",
+              "name": "Toán cao cấp và ứng dụng",
+              "credits": 4,
+              "grade": 8.8
+            },
+            {
+              "code": "71MATL10053",
+              "name": "Đại số tuyến tính và ứng dụng",
+              "credits": 3,
+              "grade": 9
+            },
+            {
+              "code": "71ISDT40903",
+              "name": "Hệ thống thông tin quản lý và ERP",
+              "credits": 3,
+              "grade": 8.5
+            },
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn hệ thống thông tin",
+              "credits": 3,
+              "grade": 8
+            },
+            {
+              "code": "71ITSE30503",
+              "name": "Lập trình ứng dụng Web",
+              "credits": 3,
+              "grade": 6.2
+            },
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 6.5
+            },
+            {
+              "code": "71ITSE41103",
+              "name": "Kỹ thuật lấy yêu cầu",
+              "credits": 3,
+              "grade": 7.2
+            }
+          ]
+        }
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "SV103",
+      "email": "sv103@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Lê Thảo Vy",
+      "mssv": "2374801040103",
+      "className": "K29HTTT02",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "major": "Hệ thống thông tin (Chuyển đổi số)",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Thế mạnh IT Business Analyst",
+      "status": "active",
+      "targetRoleId": "it_ba",
+      "transcriptHistory": [
+        {
+          "id": "TR_103_1",
+          "fileName": "GIA_LAP_bang_diem_SV103.csv",
+          "uploadedAt": "09:30 19/11/2026",
+          "confirmed": true,
+          "method": "CSV",
+          "rows": [
+            {
+              "code": "71ITSE41103",
+              "name": "Kỹ thuật lấy yêu cầu",
+              "credits": 3,
+              "grade": 9.6
+            },
+            {
+              "code": "71ISDT40203",
+              "name": "Quản lý quy trình nghiệp vụ",
+              "credits": 3,
+              "grade": 9.4
+            },
+            {
+              "code": "71ITSE30803",
+              "name": "Phân tích và thiết kế hệ thống thông tin",
+              "credits": 3,
+              "grade": 9.2
+            },
+            {
+              "code": "71ISDT40903",
+              "name": "Hệ thống thông tin quản lý và ERP",
+              "credits": 3,
+              "grade": 9
+            },
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn hệ thống thông tin",
+              "credits": 3,
+              "grade": 8.8
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 8
+            },
+            {
+              "code": "71ISDT40703",
+              "name": "Phân tích dữ liệu",
+              "credits": 3,
+              "grade": 7.5
+            },
+            {
+              "code": "71ITSE30503",
+              "name": "Lập trình ứng dụng Web",
+              "credits": 3,
+              "grade": 6
+            },
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 5.8
+            }
+          ]
+        }
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "SV104",
+      "email": "sv104@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Phạm Đức Huy",
+      "mssv": "2374801040104",
+      "className": "K29HTTT02",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "major": "Hệ thống thông tin (Chuyển đổi số)",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Thế mạnh Software Engineer",
+      "status": "active",
+      "targetRoleId": "software_eng",
+      "transcriptHistory": [
+        {
+          "id": "TR_104_1",
+          "fileName": "GIA_LAP_bang_diem_SV104.csv",
+          "uploadedAt": "16:40 19/11/2026",
+          "confirmed": true,
+          "method": "CSV",
+          "rows": [
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 9.5
+            },
+            {
+              "code": "71ITSE30503",
+              "name": "Lập trình ứng dụng Web",
+              "credits": 3,
+              "grade": 8.8
+            },
+            {
+              "code": "71ITSE30803",
+              "name": "Phân tích và thiết kế hệ thống thông tin",
+              "credits": 3,
+              "grade": 8.9
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 8.6
+            },
+            {
+              "code": "71ITIS30203",
+              "name": "Hệ quản trị cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 8.8
+            },
+            {
+              "code": "71MATL10053",
+              "name": "Đại số tuyến tính và ứng dụng",
+              "credits": 3,
+              "grade": 8.5
+            },
+            {
+              "code": "71ITMA10104",
+              "name": "Toán cao cấp và ứng dụng",
+              "credits": 4,
+              "grade": 8.2
+            },
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn hệ thống thông tin",
+              "credits": 3,
+              "grade": 7.8
+            }
+          ]
+        }
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "SV105",
+      "email": "sv105@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Hoàng Gia Hân",
+      "mssv": "2474801040105",
+      "className": "K30HTTT01",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "major": "Hệ thống thông tin",
+      "cohort": "Khóa 30 (2024 – 2028)",
+      "profileTag": "Sinh viên năm 2 — Nền tảng",
+      "status": "active",
+      "targetRoleId": "web_dev",
+      "transcriptHistory": [
+        {
+          "id": "TR_105_1",
+          "fileName": "GIA_LAP_bang_diem_SV105.csv",
+          "uploadedAt": "10:15 20/11/2026",
+          "confirmed": true,
+          "method": "Image OCR",
+          "rows": [
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn hệ thống thông tin",
+              "credits": 3,
+              "grade": 7.2
+            },
+            {
+              "code": "71ITMA10104",
+              "name": "Toán cao cấp và ứng dụng",
+              "credits": 4,
+              "grade": 6.5
+            },
+            {
+              "code": "71MATL10053",
+              "name": "Đại số tuyến tính và ứng dụng",
+              "credits": 3,
+              "grade": 6
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 6.8
+            },
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 6.2
+            }
+          ]
+        }
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "EXP01",
+      "email": "mi.ndq@vlu.edu.vn",
+      "password": "123",
+      "role": "expert",
+      "name": "ThS. Nguyễn Đắc Quỳnh Mi",
+      "title": "Giảng viên Hướng dẫn · Khoa CNTT",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "status": "active"
+    },
+    {
+      "id": "ADM01",
+      "email": "admin.cntt@vlu.edu.vn",
+      "password": "123",
+      "role": "admin",
+      "name": "Quản trị Hệ thống VLU",
+      "title": "Quản trị viên · Trường Công nghệ Văn Lang",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "status": "active"
+    },
+    {
+      "id": "SV106",
+      "email": "phat.2374801040013@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Đào Hoàng Phát",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "status": "active",
+      "mssv": "2374801040013",
+      "className": "K29HTTT01",
+      "major": "Hệ thống thông tin (Chuyển đổi số)",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Đã phân tích · Phân tích Hệ thống / PO",
+      "targetRoleId": "software_eng",
+      "transcriptHistory": [
+        {
+          "id": "TR_1795609470647",
+          "fileName": "BangDiem_HoangPhat.pdf",
+          "uploadedAt": "19:24:30 25/11/2026",
+          "confirmed": true,
+          "method": "Google Gemini Vision (gemini-3-flash-preview) (4 trang PDF ảnh)",
+          "rows": [
+            {
+              "code": "71ENG010012",
+              "name": "Anh văn dự bị (AV0)",
+              "credits": 2,
+              "grade": null,
+              "rowStatus": "exempt"
+            },
+            {
+              "code": "71ENG010000",
+              "name": "Kiểm tra tiếng Anh đầu khóa",
+              "credits": 0,
+              "grade": 5,
+              "rowStatus": "zero_credit"
+            },
+            {
+              "code": "71ENG110013",
+              "name": "Anh văn 1 (AV1)",
+              "credits": 3,
+              "grade": 7.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITBS10103",
+              "name": "Nhập môn công nghệ thông tin",
+              "credits": 3,
+              "grade": 6.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITBS10203",
+              "name": "Cơ sở lập trình",
+              "credits": 3,
+              "grade": 8.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD110013",
+              "name": "GDQP1: Đường lối QP và AN của ĐCSVN",
+              "credits": 3,
+              "grade": 6.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD210022",
+              "name": "GDQP2: Công tác quốc phòng và an ninh",
+              "credits": 2,
+              "grade": 7.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71SSK110023",
+              "name": "Kỹ năng công dân toàn cầu",
+              "credits": 3,
+              "grade": 6.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITMA10104",
+              "name": "Toán cao cấp và ứng dụng",
+              "credits": 4,
+              "grade": 5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITNW30103",
+              "name": "Nhập môn mạng máy tính và điện toán đám mây",
+              "credits": 3,
+              "grade": 6.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE30103",
+              "name": "Kỹ thuật lập trình",
+              "credits": 3,
+              "grade": 5.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71PEFU10082",
+              "name": "Futsal",
+              "credits": 2,
+              "grade": 8.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLP10013",
+              "name": "Triết học Mác-Lênin",
+              "credits": 3,
+              "grade": 5.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 5.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE30303",
+              "name": "Cấu trúc dữ liệu và giải thuật",
+              "credits": 3,
+              "grade": 6.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71MATL10053",
+              "name": "Đại số tuyến tính và ứng dụng",
+              "credits": 3,
+              "grade": 5.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD310032",
+              "name": "GDQP3: Quân sự chung",
+              "credits": 2,
+              "grade": 8.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71NAD410044",
+              "name": "GDQP4: Kỹ thuật chiến đấu bộ binh và chiến thuật",
+              "credits": 4,
+              "grade": 7.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLE10022",
+              "name": "Kinh tế chính trị Mác-Lênin",
+              "credits": 2,
+              "grade": 8.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn Hệ thống thông tin",
+              "credits": 3,
+              "grade": 6.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITMA10403",
+              "name": "Toán rời rạc",
+              "credits": 4,
+              "grade": 7.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE30203",
+              "name": "Lập trình hướng đối tượng",
+              "credits": 3,
+              "grade": 6.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71PESW10042",
+              "name": "Bơi lội",
+              "credits": 2,
+              "grade": null,
+              "rowStatus": "absent"
+            },
+            {
+              "code": "71POLS10032",
+              "name": "Chủ nghĩa xã hội khoa học",
+              "credits": 2,
+              "grade": 5.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG210023",
+              "name": "Anh văn 2 (AV2)",
+              "credits": 3,
+              "grade": 6.1,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 7.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITIS30203",
+              "name": "Hệ quản trị cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 5.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE30503",
+              "name": "Lập trình ứng dụng Web",
+              "credits": 3,
+              "grade": 8.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE41103",
+              "name": "Kỹ thuật lấy yêu cầu",
+              "credits": 3,
+              "grade": 5.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLH10042",
+              "name": "Tư tưởng Hồ Chí Minh",
+              "credits": 2,
+              "grade": 6.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG310033",
+              "name": "Anh văn 3 (AV3)",
+              "credits": 3,
+              "grade": 5.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISBC30203",
+              "name": "Phân tích và thiết kế hệ thống",
+              "credits": 3,
+              "grade": 7.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40103",
+              "name": "Nhập môn chuyển đổi số",
+              "credits": 3,
+              "grade": 6.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71POLC10052",
+              "name": "Lịch sử Đảng Cộng sản Việt Nam",
+              "credits": 2,
+              "grade": 6.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG410043",
+              "name": "Anh văn 4 (AV4)",
+              "credits": 3,
+              "grade": 5.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40203",
+              "name": "Quản lý quy trình nghiệp vụ",
+              "credits": 3,
+              "grade": 7.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40403",
+              "name": "Hoạch định nguồn lực doanh nghiệp",
+              "credits": 3,
+              "grade": 6.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40703",
+              "name": "Phân tích dữ liệu",
+              "credits": 3,
+              "grade": 7.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG510053",
+              "name": "Anh văn 5 (AV5)",
+              "credits": 3,
+              "grade": 5.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40303",
+              "name": "Hệ quản trị CSDL nâng cao",
+              "credits": 3,
+              "grade": 6.6,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40503",
+              "name": "Lý thuyết hệ thống thông tin và thực tiễn",
+              "credits": 3,
+              "grade": 9.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40603",
+              "name": "Quản lý dự án hệ thống thông tin",
+              "credits": 3,
+              "grade": 6.9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISGR40303",
+              "name": "Chuyên đề Hệ thống thông tin Y tế",
+              "credits": 3,
+              "grade": 7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITIS30503",
+              "name": "Chuyên đề Thương mại điện tử",
+              "credits": 3,
+              "grade": 8.3,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENG610063",
+              "name": "Anh văn 6 (AV6) (Học cải thiện từ 4.7)",
+              "credits": 3,
+              "grade": 6.7,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ENVH10012",
+              "name": "Môi trường và con người",
+              "credits": 2,
+              "grade": 8.4,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISIN40104",
+              "name": "Đồ án thực tập",
+              "credits": 4,
+              "grade": 9.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71LAWG10012",
+              "name": "Pháp luật đại cương",
+              "credits": 2,
+              "grade": 7.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISGR40106",
+              "name": "Đồ án tốt nghiệp",
+              "credits": 6,
+              "grade": null,
+              "rowStatus": "in_progress"
+            },
+            {
+              "code": "71PEKC10062",
+              "name": "Cờ vua",
+              "credits": 2,
+              "grade": null,
+              "rowStatus": "in_progress"
+            }
+          ]
+        },
+        {
+          "id": "TR_1795436933513",
+          "fileName": "BangDiem_Mau_SV106.csv",
+          "uploadedAt": "19:28:53 23/11/2026",
+          "confirmed": true,
+          "method": "Sample",
+          "rows": [
+            {
+              "code": "71ITSE30503",
+              "name": "Lập trình ứng dụng Web",
+              "credits": 3,
+              "grade": 8.5
+            },
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 8
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 8.2
+            },
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn hệ thống thông tin",
+              "credits": 3,
+              "grade": 7.8
+            },
+            {
+              "code": "71ITSE41103",
+              "name": "Kỹ thuật lấy yêu cầu",
+              "credits": 3,
+              "grade": 7.5
+            },
+            {
+              "code": "71ISDT40703",
+              "name": "Phân tích dữ liệu",
+              "credits": 3,
+              "grade": 8
+            }
+          ]
+        }
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "SV107",
+      "email": "phong.2374801040014@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Nguyễn Thanh Phong",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "status": "active",
+      "mssv": "2374801040014",
+      "className": "K29HTTT01",
+      "major": "Hệ thống thông tin (Chuyển đổi số)",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Chưa nộp bảng điểm PDF",
+      "targetRoleId": null,
+      "transcriptHistory": [],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "SV201",
+      "email": "sv201.mkt@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Nguyễn Ngọc Trâm",
+      "mssv": "2373401150201",
+      "className": "K29MKT01",
+      "majorId": "qtkd_mkt",
+      "faculty": "Khoa Quản trị Kinh doanh & Thương mại",
+      "major": "Quản trị Kinh doanh & Digital Marketing",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Marketing & Thương mại",
+      "status": "active",
+      "targetRoleId": "digital_marketing",
+      "transcriptHistory": [
+        {
+          "id": "TR_201_1",
+          "fileName": "BangDiem_Mau_Marketing_SV201.pdf",
+          "uploadedAt": "10:30 22/11/2026",
+          "confirmed": true,
+          "method": "PDF Verified",
+          "rows": [
+            {
+              "code": "71MKTG30103",
+              "name": "Marketing căn bản và Chiến lược thương hiệu",
+              "credits": 3,
+              "grade": 9.2
+            },
+            {
+              "code": "71MKTG40203",
+              "name": "Digital Marketing và Quảng cáo trực tuyến",
+              "credits": 3,
+              "grade": 9.5
+            },
+            {
+              "code": "71MKTG30503",
+              "name": "Nghiên cứu thị trường và Hành vi khách hàng",
+              "credits": 3,
+              "grade": 8.8
+            },
+            {
+              "code": "71BUSI30403",
+              "name": "Quản trị bán hàng, Đàm phán và CRM",
+              "credits": 3,
+              "grade": 8.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SV301",
+      "email": "sv301.tckt@vanlanguni.vn",
+      "password": "123",
+      "role": "student",
+      "name": "Đặng Minh Khôi",
+      "mssv": "2373403010301",
+      "className": "K29TCKT02",
+      "majorId": "tc_kt",
+      "faculty": "Khoa Tài chính – Ngân hàng & Kế toán",
+      "major": "Tài chính – Ngân hàng & Kế toán – Kiểm toán",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Tài chính & Kế toán",
+      "status": "active",
+      "targetRoleId": "sys_product",
+      "transcriptHistory": [
+        {
+          "id": "TR_301_1",
+          "fileName": "BangDiem_Mau_TaiChinhKeToan_SV301.pdf",
+          "uploadedAt": "15:15 22/11/2026",
+          "confirmed": true,
+          "method": "PDF Verified",
+          "rows": [
+            {
+              "code": "71ACCT30103",
+              "name": "Kế toán tài chính doanh nghiệp 1 & 2",
+              "credits": 3,
+              "grade": 9.4
+            },
+            {
+              "code": "71ACCT40303",
+              "name": "Thuế và Kế toán thuế thực hành",
+              "credits": 3,
+              "grade": 9
+            },
+            {
+              "code": "71FINA40103",
+              "name": "Phân tích Tài chính Doanh nghiệp và Đầu tư",
+              "credits": 3,
+              "grade": 8.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SV108",
+      "email": "a.2374801040109@vanlanguni.vn",
+      "password": "123123123",
+      "role": "student",
+      "name": "Đào Văn A",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "status": "active",
+      "majorId": "cntt_httt",
+      "mssv": "2374801040109",
+      "className": "K29VLU01",
+      "major": "Hệ thống thông tin & Công nghệ thông tin",
+      "cohort": "Khóa 29 (2023 – 2027)",
+      "profileTag": "Chưa nộp bảng điểm PDF",
+      "targetRoleId": null,
+      "transcriptHistory": []
+    }
+  ],
+  "courses": [
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITSE30503",
+      "name": "Lập trình ứng dụng Web",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ITSE30503.CLO1",
+          "bloom": "Hiểu",
+          "text": "Trình bày kiến trúc Client-Server, giao thức HTTP và cấu trúc ứng dụng Web hiện đại."
+        },
+        {
+          "id": "71ITSE30503.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Xây dựng giao diện Web tương tác chuẩn HTML5, CSS3, JavaScript và thiết kế đáp ứng đa thiết bị."
+        },
+        {
+          "id": "71ITSE30503.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo ngôn ngữ lập trình PHP và kết nối Cơ sở dữ liệu MySQL để phát triển Website động."
+        },
+        {
+          "id": "71ITSE30503.CLO4",
+          "bloom": "Phân tích",
+          "text": "Thiết kế xác thực phiên làm việc, phân quyền người dùng và phòng chống các lỗ hổng bảo mật Web phổ biến (SQL Injection, XSS)."
+        },
+        {
+          "id": "71ITSE30503.CLO5",
+          "bloom": "Sáng tạo",
+          "text": "Làm việc nhóm phát triển và triển khai hoàn chỉnh một ứng dụng Web thực tế có quản lý mã nguồn bằng Git."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITDS30103",
+      "name": "Các nền tảng phát triển phần mềm",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Cơ sở ngành",
+      "clos": [
+        {
+          "id": "71ITDS30103.CLO1",
+          "bloom": "Hiểu",
+          "text": "Giải thích kiến trúc nền tảng .NET/JVM và vòng đời xây dựng phần mềm doanh nghiệp."
+        },
+        {
+          "id": "71ITDS30103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng lập trình hướng đối tượng (OOP), Design Patterns và nguyên lý SOLID với C# / .NET."
+        },
+        {
+          "id": "71ITDS30103.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Xây dựng và tiêu thụ các dịch vụ RESTful API trao đổi dữ liệu định dạng JSON."
+        },
+        {
+          "id": "71ITDS30103.CLO4",
+          "bloom": "Phân tích",
+          "text": "Thực hiện kiểm thử đơn vị (Unit Test), gỡ lỗi và kiểm soát chất lượng mã nguồn trên Git."
+        },
+        {
+          "id": "71ITDS30103.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Vận dụng quy trình phát triển phần mềm Agile/Scrum khi cộng tác xây dựng ứng dụng theo nhóm."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITIS30103",
+      "name": "Cơ sở dữ liệu",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Cơ sở ngành",
+      "clos": [
+        {
+          "id": "71ITIS30103.CLO1",
+          "bloom": "Hiểu",
+          "text": "Trình bày các khái niệm cốt lõi của hệ cơ sở dữ liệu quan hệ, đại số quan hệ và ràng buộc toàn vẹn."
+        },
+        {
+          "id": "71ITIS30103.CLO2",
+          "bloom": "Phân tích",
+          "text": "Phân tích bài toán thực tế để thiết kế mô hình thực thể – mối kết hợp (ERD) và chuyển đổi sang mô hình quan hệ."
+        },
+        {
+          "id": "71ITIS30103.CLO3",
+          "bloom": "Phân tích",
+          "text": "Chuẩn hóa lược đồ cơ sở dữ liệu đến dạng chuẩn 3NF/BCNF nhằm loại bỏ dư thừa và dị thường dữ liệu."
+        },
+        {
+          "id": "71ITIS30103.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Viết thành thạo các câu lệnh SQL (DDL, DML, Join, Subquery, Group By) truy vấn dữ liệu từ nhiều bảng."
+        },
+        {
+          "id": "71ITIS30103.CLO5",
+          "bloom": "Đánh giá",
+          "text": "Kiểm chứng tính toàn vẹn dữ liệu và trình bày báo cáo thiết kế CSDL cho một hệ thống quản lý thực tế."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITIS30203",
+      "name": "Hệ quản trị cơ sở dữ liệu",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ITIS30203.CLO1",
+          "bloom": "Hiểu",
+          "text": "Giải thích kiến trúc lưu trữ, cơ chế giao dịch (ACID) và quản lý đồng thời trong hệ quản trị CSDL SQL Server."
+        },
+        {
+          "id": "71ITIS30203.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Lập trình Stored Procedure, Function, View và Trigger để thực thi nghiệp vụ dữ liệu phía máy chủ."
+        },
+        {
+          "id": "71ITIS30203.CLO3",
+          "bloom": "Phân tích",
+          "text": "Phân tích kế hoạch thực thi và sử dụng chỉ mục (Index) để tối ưu hiệu năng truy vấn SQL."
+        },
+        {
+          "id": "71ITIS30203.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Thiết lập chính sách phân quyền truy cập, sao lưu (Backup) và phục hồi (Restore) đảm bảo an toàn dữ liệu."
+        },
+        {
+          "id": "71ITIS30203.CLO5",
+          "bloom": "Đánh giá",
+          "text": "Đánh giá rủi ro khóa chết (Deadlock) và đề xuất phương án quản trị CSDL doanh nghiệp."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISBC30103",
+      "name": "Nhập môn hệ thống thông tin",
+      "credits": 3,
+      "semester": "HK2",
+      "group": "Cơ sở ngành",
+      "clos": [
+        {
+          "id": "71ISBC30103.CLO1",
+          "bloom": "Nhớ",
+          "text": "Trình bày các thành phần của hệ thống thông tin và cách thức mà các thành phần làm việc với nhau để tạo thành hệ thống thông tin."
+        },
+        {
+          "id": "71ISBC30103.CLO2",
+          "bloom": "Hiểu",
+          "text": "Phân loại các hệ thống thông tin doanh nghiệp (TPS, MIS, DSS, ERP, CRM) và vai trò chiến lược trong tổ chức."
+        },
+        {
+          "id": "71ISBC30103.CLO3",
+          "bloom": "Hiểu",
+          "text": "Giải thích vai trò của hạ tầng điện toán đám mây, dữ liệu lớn và chuyển đổi số trong doanh nghiệp hiện đại."
+        },
+        {
+          "id": "71ISBC30103.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Nhận diện các nguy cơ an toàn thông tin và biện pháp kiểm soát rủi ro trong vận hành hệ thống."
+        },
+        {
+          "id": "71ISBC30103.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Thuyết trình phân tích tình huống ứng dụng hệ thống thông tin tại một doanh nghiệp thực tế theo nhóm."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITSE41103",
+      "name": "Kỹ thuật lấy yêu cầu",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ITSE41103.CLO1",
+          "bloom": "Hiểu",
+          "text": "Phân biệt yêu cầu nghiệp vụ, yêu cầu người dùng, yêu cầu chức năng và yêu cầu phi chức năng trong dự án phần mềm."
+        },
+        {
+          "id": "71ITSE41103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng các kỹ thuật khơi gợi yêu cầu (phỏng vấn, khảo sát, workshop, quan sát) với các bên liên quan."
+        },
+        {
+          "id": "71ITSE41103.CLO3",
+          "bloom": "Phân tích",
+          "text": "Soạn thảo tài liệu đặc tả yêu cầu phần mềm chuẩn (SRS/BRD), User Stories và tiêu chí chấp nhận (Acceptance Criteria)."
+        },
+        {
+          "id": "71ITSE41103.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Thiết kế bản mẫu giao diện (Wireframe/Prototype trên Figma) nhằm xác nhận yêu cầu trực quan với khách hàng."
+        },
+        {
+          "id": "71ITSE41103.CLO5",
+          "bloom": "Đánh giá",
+          "text": "Thẩm định, quản lý thay đổi yêu cầu và giải quyết xung đột ưu tiên sản phẩm cùng nhóm dự án."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40203",
+      "name": "Quản lý quy trình nghiệp vụ",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40203.CLO1",
+          "bloom": "Hiểu",
+          "text": "Giải thích vòng đời quản trị quy trình nghiệp vụ (BPM) và mối liên hệ với chiến lược chuyển đổi số."
+        },
+        {
+          "id": "71ISDT40203.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Mô hình hóa quy trình nghiệp vụ thực tế (As-Is) chuẩn xác bằng ký pháp quốc tế BPMN 2.0."
+        },
+        {
+          "id": "71ISDT40203.CLO3",
+          "bloom": "Phân tích",
+          "text": "Phân tích điểm nghẽn, thời gian chu kỳ và rủi ro vận hành trong quy trình doanh nghiệp."
+        },
+        {
+          "id": "71ISDT40203.CLO4",
+          "bloom": "Sáng tạo",
+          "text": "Tái thiết kế quy trình mục tiêu (To-Be) gắn với tự động hóa luồng công việc và đo lường KPI."
+        },
+        {
+          "id": "71ISDT40203.CLO5",
+          "bloom": "Đánh giá",
+          "text": "Trình bày đề xuất cải tiến quy trình trước hội đồng phản biện bằng lập luận định lượng thuyết phục."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40703",
+      "name": "Phân tích dữ liệu",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40703.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện thu thập, làm sạch, xử lý giá trị thiếu và tiền xử lý tập dữ liệu thực tế bằng Python (Pandas/NumPy)."
+        },
+        {
+          "id": "71ISDT40703.CLO2",
+          "bloom": "Phân tích",
+          "text": "Tiến hành phân tích dữ liệu khám phá (EDA), tính toán thống kê mô tả và kiểm định giả thuyết."
+        },
+        {
+          "id": "71ISDT40703.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Xây dựng mô hình trực quan hóa dữ liệu và Dashboard kinh doanh thông minh trên Power BI / Tableau."
+        },
+        {
+          "id": "71ISDT40703.CLO4",
+          "bloom": "Phân tích",
+          "text": "Ứng dụng các thuật toán khai phá dữ liệu cơ bản (hồi quy, phân cụm, phân loại) để dự báo xu hướng kinh doanh."
+        },
+        {
+          "id": "71ISDT40703.CLO5",
+          "bloom": "Đánh giá",
+          "text": "Diễn giải kết quả phân tích dữ liệu thành khuyến nghị hành động (Data Storytelling) cho lãnh đạo."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITMA10104",
+      "name": "Toán cao cấp và ứng dụng",
+      "credits": 4,
+      "semester": "HK1",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71ITMA10104.CLO1",
+          "bloom": "Hiểu",
+          "text": "Nắm vững khái niệm giới hạn, đạo hàm, vi phân và tích phân hàm một biến và nhiều biến."
+        },
+        {
+          "id": "71ITMA10104.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Giải quyết các bài toán cực trị, tối ưu hóa có ràng buộc ứng dụng trong kỹ thuật và kinh tế."
+        },
+        {
+          "id": "71ITMA10104.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Vận dụng xác suất cơ bản và phân phối thống kê để mô hình hóa các biến ngẫu nhiên."
+        },
+        {
+          "id": "71ITMA10104.CLO4",
+          "bloom": "Phân tích",
+          "text": "Mô hình hóa bài toán thực tế thành biểu thức toán học và kiểm chứng tính hợp lý của nghiệm."
+        },
+        {
+          "id": "71ITMA10104.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng tư duy logic suy diễn chính xác trong trình bày lời giải toán ứng dụng CNTT."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71MATL10053",
+      "name": "Đại số tuyến tính và ứng dụng",
+      "credits": 3,
+      "semester": "HK1",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71MATL10053.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện thành thạo các phép toán ma trận, định thức và giải hệ phương trình tuyến tính."
+        },
+        {
+          "id": "71MATL10053.CLO2",
+          "bloom": "Hiểu",
+          "text": "Hiểu không gian vector, cơ sở trực chuẩn, tích vô hướng và ứng dụng đo độ tương đồng trong AI."
+        },
+        {
+          "id": "71MATL10053.CLO3",
+          "bloom": "Phân tích",
+          "text": "Tính toán trị riêng, vector riêng và phân rã ma trận ứng dụng trong giảm chiều dữ liệu (PCA)."
+        },
+        {
+          "id": "71MATL10053.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Chuyển đổi bài toán xử lý dữ liệu đa chiều sang mô hình ma trận tính toán bằng máy tính."
+        },
+        {
+          "id": "71MATL10053.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Rèn luyện tư duy phản biện và khả năng tự học tài liệu toán tin học bằng tiếng Anh."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITSE30803",
+      "name": "Phân tích và thiết kế hệ thống thông tin",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ITSE30803.CLO1",
+          "bloom": "Phân tích",
+          "text": "Khảo sát nghiệp vụ và vẽ sơ đồ luồng dữ liệu (DFD) từ mức ngữ cảnh đến mức chi tiết."
+        },
+        {
+          "id": "71ITSE30803.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Xây dựng bộ sơ đồ UML chuẩn (Use Case, Activity, Sequence, Class Diagram) đặc tả hành vi và cấu trúc hệ thống."
+        },
+        {
+          "id": "71ITSE30803.CLO3",
+          "bloom": "Phân tích",
+          "text": "Thiết kế kiến trúc phân tầng, giao diện người dùng và ánh xạ lớp đối tượng xuống lược đồ CSDL."
+        },
+        {
+          "id": "71ITSE30803.CLO4",
+          "bloom": "Đánh giá",
+          "text": "Đánh giá tính nhất quán giữa yêu cầu người dùng, kịch bản kiểm thử và thiết kế hệ thống."
+        },
+        {
+          "id": "71ITSE30803.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Phối hợp nhóm xây dựng hồ sơ phân tích thiết kế hoàn chỉnh cho một bài toán hệ thống thông tin."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40903",
+      "name": "Hệ thống thông tin quản lý và ERP",
+      "credits": 3,
+      "semester": "HK6",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40903.CLO1",
+          "bloom": "Hiểu",
+          "text": "Giải thích kiến trúc phân hệ cốt lõi của hệ thống ERP (Bán hàng, Mua hàng, Kho, Kế toán, Nhân sự)."
+        },
+        {
+          "id": "71ISDT40903.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Cấu hình và vận hành quy trình nghiệp vụ liên phòng ban trên nền tảng ERP thực tế (Odoo/SAP)."
+        },
+        {
+          "id": "71ISDT40903.CLO3",
+          "bloom": "Phân tích",
+          "text": "Phân tích dữ liệu vận hành từ hệ thống MIS/ERP để xây dựng báo cáo Kinh doanh thông minh (BI)."
+        },
+        {
+          "id": "71ISDT40903.CLO4",
+          "bloom": "Đánh giá",
+          "text": "Đánh giá mức độ phù hợp (Fit-Gap) giữa quy trình doanh nghiệp và giải pháp ERP khi triển khai chuyển đổi số."
+        },
+        {
+          "id": "71ISDT40903.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Trình bày phương án triển khai ERP, quản lý thay đổi và đào tạo người dùng cuối."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "code": "71MKTG30103",
+      "name": "Marketing căn bản và Chiến lược thương hiệu",
+      "credits": 3,
+      "semester": "HK2",
+      "group": "Cơ sở ngành",
+      "clos": [
+        {
+          "id": "71MKTG30103.CLO1",
+          "bloom": "Hiểu",
+          "text": "Phân tích mô hình Marketing Mix (4Ps/7Ps), phân khúc thị trường (STP) và định vị thương hiệu."
+        },
+        {
+          "id": "71MKTG30103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Xây dựng kế hoạch nội dung truyền thông thương hiệu tích hợp (IMC) cho sản phẩm thực tế."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "code": "71MKTG40203",
+      "name": "Digital Marketing và Quảng cáo trực tuyến",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71MKTG40203.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thiết lập và tối ưu chiến dịch SEO, Google Ads, Facebook/TikTok Ads theo ngân sách và KPI chuyển đổi."
+        },
+        {
+          "id": "71MKTG40203.CLO2",
+          "bloom": "Phân tích",
+          "text": "Đo lường hiệu quả chiến dịch số qua Google Analytics (GA4) và vận hành gian hàng Thương mại điện tử."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "code": "71MKTG30503",
+      "name": "Nghiên cứu thị trường và Hành vi khách hàng",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71MKTG30503.CLO1",
+          "bloom": "Phân tích",
+          "text": "Thiết kế bảng hỏi khảo sát, xử lý dữ liệu nghiên cứu thị trường và giải mã insight người tiêu dùng."
+        },
+        {
+          "id": "71MKTG30503.CLO2",
+          "bloom": "Đánh giá",
+          "text": "Thuyết trình báo cáo phân tích thị trường và đề xuất chiến lược kinh doanh trước hội đồng."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "code": "71BUSI30403",
+      "name": "Quản trị bán hàng, Đàm phán và CRM",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71BUSI30403.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thực hành kỹ năng đàm phán thương mại B2B/B2C, xây dựng kịch bản bán hàng và quản lý phễu khách hàng CRM."
+        },
+        {
+          "id": "71BUSI30403.CLO2",
+          "bloom": "Phân tích",
+          "text": "Lập kế hoạch kinh doanh, dự báo doanh số và phối hợp nhóm triển khai dự án thương mại."
+        }
+      ]
+    },
+    {
+      "majorId": "tc_kt",
+      "code": "71ACCT30103",
+      "name": "Kế toán tài chính doanh nghiệp 1 & 2",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ACCT30103.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Định khoản chuẩn xác các nghiệp vụ kế toán doanh nghiệp và lập bộ Báo cáo tài chính theo chuẩn VAS/IFRS."
+        },
+        {
+          "id": "71ACCT30103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Thực hành sổ sách và kết chuyển số liệu trên phần mềm kế toán MISA / Excel tài chính."
+        }
+      ]
+    },
+    {
+      "majorId": "tc_kt",
+      "code": "71ACCT40303",
+      "name": "Thuế và Kế toán thuế thực hành",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ACCT40303.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Lập tờ khai và quyết toán thuế GTGT, TNDN, TNCN cùng quản lý hóa đơn điện tử đúng quy định pháp luật."
+        },
+        {
+          "id": "71ACCT40303.CLO2",
+          "bloom": "Đánh giá",
+          "text": "Nhận diện sai sót chứng từ kế toán và kiểm soát rủi ro tuân thủ thuế cho doanh nghiệp."
+        }
+      ]
+    },
+    {
+      "majorId": "tc_kt",
+      "code": "71FINA40103",
+      "name": "Phân tích Tài chính Doanh nghiệp và Đầu tư",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71FINA40103.CLO1",
+          "bloom": "Phân tích",
+          "text": "Phân tích chuyên sâu báo cáo tài chính, dòng tiền (Cashflow) và thẩm định hiệu quả dự án đầu tư NPV/IRR."
+        },
+        {
+          "id": "71FINA40103.CLO2",
+          "bloom": "Đánh giá",
+          "text": "Đánh giá rủi ro tín dụng, kiểm soát nội bộ và trình bày khuyến nghị tài chính."
+        }
+      ]
+    },
+    {
+      "majorId": "dl_tt",
+      "code": "71TOUR30203",
+      "name": "Thiết kế và Điều hành Chương trình Du lịch",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71TOUR30203.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thiết kế lịch trình tour, chiết tính giá thành tour và điều hành dịch vụ lữ hành thực tế."
+        },
+        {
+          "id": "71TOUR30203.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Giao tiếp tiếng Anh du lịch và xử lý tình huống phát sinh phục vụ đoàn khách quốc tế."
+        }
+      ]
+    },
+    {
+      "majorId": "dl_tt",
+      "code": "71HOSP30503",
+      "name": "Quản trị Tiền sảnh Khách sạn và Dịch vụ Lưu trú",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71HOSP30503.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thực hành quy trình đón tiếp khách sạn, vận hành hệ thống quản lý PMS/Opera và kênh OTA."
+        }
+      ]
+    },
+    {
+      "majorId": "dl_tt",
+      "code": "71PRCO40103",
+      "name": "Quan hệ Công chúng (PR) và Tổ chức Sự kiện",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71PRCO40103.CLO1",
+          "bloom": "Sáng tạo",
+          "text": "Soạn thảo thông cáo báo chí, lập kế hoạch truyền thông PR và kịch bản xử lý khủng hoảng."
+        },
+        {
+          "id": "71PRCO40103.CLO2",
+          "bloom": "Sáng tạo",
+          "text": "Lập đề án, dự toán và trực tiếp điều phối sản xuất một sự kiện truyền thông / MICE hoàn chỉnh."
+        }
+      ]
+    },
+    {
+      "majorId": "tk_nt",
+      "code": "71DESI30103",
+      "name": "Thiết kế Nhận diện Thương hiệu và Nghệ thuật Chữ",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71DESI30103.CLO1",
+          "bloom": "Sáng tạo",
+          "text": "Thiết kế hoàn chỉnh hệ thống nhận diện thương hiệu (Logo, Typography, Brand Guidelines, Bao bì)."
+        },
+        {
+          "id": "71DESI30103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo Adobe Illustrator, Photoshop và InDesign chuẩn kỹ thuật in ấn và kỹ thuật số."
+        }
+      ]
+    },
+    {
+      "majorId": "tk_nt",
+      "code": "71DESI40403",
+      "name": "Thiết kế Giao diện UI/UX và Đồ họa Động (Motion)",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71DESI40403.CLO1",
+          "bloom": "Sáng tạo",
+          "text": "Thiết kế Wireframe, Design System và Prototype tương tác sản phẩm số trên Figma."
+        },
+        {
+          "id": "71DESI40403.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Sản xuất video truyền thông và đồ họa chuyển động Motion Graphics bằng Premiere & After Effects."
+        }
+      ]
+    }
+  ],
+  "cloMappings": [
+    {
+      "id": "M001",
+      "cloId": "71ITSE30503.CLO1",
+      "skillId": "ESCO_92f1a104",
+      "level": 2,
+      "confidence": 0.85,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "CLO trình bày kiến trúc Client-Server và cấu trúc Web hiện đại — nền tảng phát triển Web Full-stack."
+    },
+    {
+      "id": "M002",
+      "cloId": "71ITSE30503.CLO2",
+      "skillId": "ESCO_71c8b210",
+      "level": 3,
+      "confidence": 0.91,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Xây dựng trực tiếp giao diện HTML5, CSS3, JavaScript và responsive tương ứng kỹ năng Front-end."
+    },
+    {
+      "id": "M003",
+      "cloId": "71ITSE30503.CLO3",
+      "skillId": "ESCO_4350c38d",
+      "level": 3,
+      "confidence": 0.93,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Sử dụng thành thạo PHP kết nối MySQL xây dựng Website động — khớp trực tiếp kỹ năng ESCO Lập trình PHP & Web Backend."
+    },
+    {
+      "id": "M004",
+      "cloId": "71ITSE30503.CLO3",
+      "skillId": "ESCO_92f1a104",
+      "level": 3,
+      "confidence": 0.86,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Kết nối xử lý Backend với CSDL tạo hoàn chỉnh chức năng ứng dụng Web Full-stack."
+    },
+    {
+      "id": "M005",
+      "cloId": "71ITSE30503.CLO4",
+      "skillId": "IS2020_SEC01",
+      "level": 2,
+      "confidence": 0.88,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Phòng chống SQL Injection, XSS và thiết lập xác thực/phân quyền Web."
+    },
+    {
+      "id": "M006",
+      "cloId": "71ITSE30503.CLO5",
+      "skillId": "ESCO_git001",
+      "level": 2,
+      "confidence": 0.84,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thực hành quản lý mã nguồn nhóm bằng Git trong dự án Web thực tế."
+    },
+    {
+      "id": "M007",
+      "cloId": "71ITSE30503.CLO5",
+      "skillId": "ONET_2B2C",
+      "level": 2,
+      "confidence": 0.81,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Phối hợp làm việc nhóm phát triển và triển khai sản phẩm Web hoàn chỉnh."
+    },
+    {
+      "id": "M008",
+      "cloId": "71ITDS30103.CLO1",
+      "skillId": "ESCO_66d2e119",
+      "level": 2,
+      "confidence": 0.86,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Hiểu kiến trúc .NET/JVM làm nền tảng lập trình ứng dụng doanh nghiệp."
+    },
+    {
+      "id": "M009",
+      "cloId": "71ITDS30103.CLO2",
+      "skillId": "ESCO_24a9d801",
+      "level": 3,
+      "confidence": 0.92,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Vận dụng OOP, Design Patterns và SOLID vào kiến trúc phần mềm."
+    },
+    {
+      "id": "M010",
+      "cloId": "71ITDS30103.CLO2",
+      "skillId": "ESCO_66d2e119",
+      "level": 3,
+      "confidence": 0.89,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thực hành trực tiếp phát triển ứng dụng trên ngôn ngữ C# / .NET."
+    },
+    {
+      "id": "M011",
+      "cloId": "71ITDS30103.CLO3",
+      "skillId": "ESCO_api02",
+      "level": 3,
+      "confidence": 0.9,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Xây dựng và tích hợp dịch vụ RESTful API trao đổi dữ liệu JSON."
+    },
+    {
+      "id": "M012",
+      "cloId": "71ITDS30103.CLO4",
+      "skillId": "ESCO_qa001",
+      "level": 2,
+      "confidence": 0.79,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Thực hành Unit Test và gỡ lỗi kiểm soát chất lượng phần mềm."
+    },
+    {
+      "id": "M013",
+      "cloId": "71ITDS30103.CLO4",
+      "skillId": "ESCO_git001",
+      "level": 2,
+      "confidence": 0.83,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Kiểm soát phiên bản mã nguồn trên Git."
+    },
+    {
+      "id": "M014",
+      "cloId": "71ITDS30103.CLO5",
+      "skillId": "IS2020_DEV01",
+      "level": 2,
+      "confidence": 0.87,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Áp dụng quy trình Agile/Scrum trong thực hành phát triển phần mềm."
+    },
+    {
+      "id": "M015",
+      "cloId": "71ITIS30103.CLO1",
+      "skillId": "ESCO_db101",
+      "level": 2,
+      "confidence": 0.88,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Nắm vững nền tảng mô hình quan hệ và toàn vẹn dữ liệu."
+    },
+    {
+      "id": "M016",
+      "cloId": "71ITIS30103.CLO2",
+      "skillId": "ESCO_db101",
+      "level": 3,
+      "confidence": 0.93,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thiết kế mô hình ERD và chuyển đổi sang lược đồ CSDL quan hệ."
+    },
+    {
+      "id": "M017",
+      "cloId": "71ITIS30103.CLO3",
+      "skillId": "ESCO_db101",
+      "level": 3,
+      "confidence": 0.9,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Chuẩn hóa lược đồ CSDL 3NF/BCNF loại bỏ dị thường dữ liệu."
+    },
+    {
+      "id": "M018",
+      "cloId": "71ITIS30103.CLO4",
+      "skillId": "ESCO_sql202",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Viết thành thạo truy vấn SQL nhiều bảng (Join, Subquery, Group By)."
+    },
+    {
+      "id": "M019",
+      "cloId": "71ITIS30103.CLO5",
+      "skillId": "ONET_2A1B",
+      "level": 2,
+      "confidence": 0.76,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Trình bày báo cáo thiết kế CSDL cho bài toán quản lý thực tế."
+    },
+    {
+      "id": "M020",
+      "cloId": "71ITIS30203.CLO1",
+      "skillId": "ESCO_sql202",
+      "level": 2,
+      "confidence": 0.86,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Hiểu cơ chế ACID và kiến trúc hệ quản trị SQL Server."
+    },
+    {
+      "id": "M021",
+      "cloId": "71ITIS30203.CLO2",
+      "skillId": "ESCO_sql202",
+      "level": 3,
+      "confidence": 0.92,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Lập trình Stored Procedure, Function và Trigger xử lý nghiệp vụ trên DBMS."
+    },
+    {
+      "id": "M022",
+      "cloId": "71ITIS30203.CLO3",
+      "skillId": "ESCO_sql202",
+      "level": 3,
+      "confidence": 0.89,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Tối ưu truy vấn SQL bằng Index và phân tích Execution Plan."
+    },
+    {
+      "id": "M023",
+      "cloId": "71ITIS30203.CLO4",
+      "skillId": "IS2020_DM02",
+      "level": 3,
+      "confidence": 0.88,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thiết lập phân quyền truy cập, sao lưu và phục hồi bảo mật dữ liệu."
+    },
+    {
+      "id": "M024",
+      "cloId": "71ITIS30203.CLO5",
+      "skillId": "ONET_2B1A",
+      "level": 2,
+      "confidence": 0.75,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Đánh giá rủi ro khóa chết và đề xuất giải pháp quản trị CSDL."
+    },
+    {
+      "id": "M025",
+      "cloId": "71ISBC30103.CLO1",
+      "skillId": "IS2020_FND01",
+      "level": 2,
+      "confidence": 0.82,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Sinh viên trình bày và nhận diện được các thành phần cấu trúc của hệ thống thông tin."
+    },
+    {
+      "id": "M026",
+      "cloId": "71ISBC30103.CLO2",
+      "skillId": "IS2020_ERP03",
+      "level": 2,
+      "confidence": 0.81,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Phân loại các hệ thống thông tin doanh nghiệp MIS, DSS, ERP, CRM."
+    },
+    {
+      "id": "M027",
+      "cloId": "71ISBC30103.CLO3",
+      "skillId": "ESCO_cld01",
+      "level": 2,
+      "confidence": 0.83,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Giải thích vai trò điện toán đám mây trong chuyển đổi số doanh nghiệp."
+    },
+    {
+      "id": "M028",
+      "cloId": "71ISBC30103.CLO4",
+      "skillId": "IS2020_SEC01",
+      "level": 2,
+      "confidence": 0.84,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Nhận diện nguy cơ an toàn thông tin và kiểm soát rủi ro hệ thống."
+    },
+    {
+      "id": "M029",
+      "cloId": "71ISBC30103.CLO5",
+      "skillId": "ONET_2A1B",
+      "level": 2,
+      "confidence": 0.8,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thuyết trình phân tích tình huống ứng dụng HTTT theo nhóm."
+    },
+    {
+      "id": "M030",
+      "cloId": "71ITSE41103.CLO1",
+      "skillId": "IS2020_BA01",
+      "level": 2,
+      "confidence": 0.89,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Phân biệt chính xác các loại yêu cầu nghiệp vụ, chức năng và phi chức năng."
+    },
+    {
+      "id": "M031",
+      "cloId": "71ITSE41103.CLO2",
+      "skillId": "IS2020_BA01",
+      "level": 3,
+      "confidence": 0.91,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Áp dụng kỹ thuật phỏng vấn, workshop khơi gợi yêu cầu từ các bên liên quan."
+    },
+    {
+      "id": "M032",
+      "cloId": "71ITSE41103.CLO2",
+      "skillId": "ONET_2A1B",
+      "level": 3,
+      "confidence": 0.86,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Giao tiếp trực tiếp, phỏng vấn và tổng hợp thông tin với khách hàng/stakeholders."
+    },
+    {
+      "id": "M033",
+      "cloId": "71ITSE41103.CLO3",
+      "skillId": "IS2020_BA01",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Soạn thảo tài liệu SRS/BRD, User Stories và Acceptance Criteria."
+    },
+    {
+      "id": "M034",
+      "cloId": "71ITSE41103.CLO4",
+      "skillId": "ESCO_ux01",
+      "level": 3,
+      "confidence": 0.9,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thiết kế Wireframe và Prototype trực quan trên Figma."
+    },
+    {
+      "id": "M035",
+      "cloId": "71ITSE41103.CLO5",
+      "skillId": "IS2020_PM04",
+      "level": 3,
+      "confidence": 0.85,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thẩm định và quản lý độ ưu tiên sản phẩm cùng các bên liên quan."
+    },
+    {
+      "id": "M036",
+      "cloId": "71ISDT40203.CLO1",
+      "skillId": "ESCO_bpm01",
+      "level": 2,
+      "confidence": 0.87,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Hiểu vòng đời quản trị quy trình nghiệp vụ (BPM)."
+    },
+    {
+      "id": "M037",
+      "cloId": "71ISDT40203.CLO2",
+      "skillId": "ESCO_bpm01",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Mô hình hóa trực tiếp quy trình nghiệp vụ chuẩn quốc tế BPMN 2.0."
+    },
+    {
+      "id": "M038",
+      "cloId": "71ISDT40203.CLO3",
+      "skillId": "ONET_2B1A",
+      "level": 3,
+      "confidence": 0.84,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Phân tích điểm nghẽn và nguyên nhân gốc rễ trong quy trình vận hành."
+    },
+    {
+      "id": "M039",
+      "cloId": "71ISDT40203.CLO4",
+      "skillId": "ESCO_bpm01",
+      "level": 3,
+      "confidence": 0.91,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Tái thiết kế quy trình To-Be và đo lường hiệu suất KPI."
+    },
+    {
+      "id": "M040",
+      "cloId": "71ISDT40203.CLO5",
+      "skillId": "ONET_2A1B",
+      "level": 3,
+      "confidence": 0.83,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Thuyết trình bảo vệ phương án cải tiến quy trình trước hội đồng."
+    },
+    {
+      "id": "M041",
+      "cloId": "71ISDT40703.CLO1",
+      "skillId": "ESCO_58e0c442",
+      "level": 3,
+      "confidence": 0.92,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Sử dụng Python (Pandas/NumPy) để thu thập và làm sạch tập dữ liệu thực tế."
+    },
+    {
+      "id": "M042",
+      "cloId": "71ISDT40703.CLO2",
+      "skillId": "ESCO_stat02",
+      "level": 3,
+      "confidence": 0.9,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Phân tích EDA, thống kê mô tả và kiểm định giả thuyết trên dữ liệu."
+    },
+    {
+      "id": "M043",
+      "cloId": "71ISDT40703.CLO3",
+      "skillId": "ESCO_da303",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Xây dựng Dashboard trực quan hóa dữ liệu trên Power BI / Tableau."
+    },
+    {
+      "id": "M044",
+      "cloId": "71ISDT40703.CLO4",
+      "skillId": "ESCO_dm606",
+      "level": 2,
+      "confidence": 0.86,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Ứng dụng hồi quy, phân cụm và phân loại khai phá dữ liệu."
+    },
+    {
+      "id": "M045",
+      "cloId": "71ISDT40703.CLO5",
+      "skillId": "ESCO_bi404",
+      "level": 2,
+      "confidence": 0.82,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Diễn giải insight dữ liệu thành khuyến nghị kinh doanh thông minh."
+    },
+    {
+      "id": "M046",
+      "cloId": "71ITMA10104.CLO1",
+      "skillId": "ESCO_mth01",
+      "level": 2,
+      "confidence": 0.89,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Kiến thức nền tảng giải tích hàm một biến và nhiều biến."
+    },
+    {
+      "id": "M047",
+      "cloId": "71ITMA10104.CLO2",
+      "skillId": "ESCO_mth01",
+      "level": 3,
+      "confidence": 0.87,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Giải bài toán tối ưu hóa ứng dụng trong kỹ thuật và kinh tế."
+    },
+    {
+      "id": "M048",
+      "cloId": "71ITMA10104.CLO3",
+      "skillId": "ESCO_stat02",
+      "level": 2,
+      "confidence": 0.84,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Ứng dụng xác suất và phân phối thống kê mô hình hóa biến ngẫu nhiên."
+    },
+    {
+      "id": "M049",
+      "cloId": "71ITMA10104.CLO4",
+      "skillId": "IS2020_ALG01",
+      "level": 2,
+      "confidence": 0.77,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Chuyển đổi bài toán thực tế thành mô hình toán học tính toán."
+    },
+    {
+      "id": "M050",
+      "cloId": "71ITMA10104.CLO5",
+      "skillId": "ONET_2B1A",
+      "level": 2,
+      "confidence": 0.78,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Tư duy logic suy diễn chặt chẽ trong giải quyết vấn đề."
+    },
+    {
+      "id": "M051",
+      "cloId": "71MATL10053.CLO1",
+      "skillId": "ESCO_mth01",
+      "level": 2,
+      "confidence": 0.88,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thành thạo phép toán ma trận và hệ phương trình tuyến tính."
+    },
+    {
+      "id": "M052",
+      "cloId": "71MATL10053.CLO2",
+      "skillId": "ESCO_mth01",
+      "level": 3,
+      "confidence": 0.85,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Hiểu không gian vector và tích vô hướng ứng dụng trong học máy/AI."
+    },
+    {
+      "id": "M053",
+      "cloId": "71MATL10053.CLO3",
+      "skillId": "ESCO_dm606",
+      "level": 2,
+      "confidence": 0.74,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Ứng dụng phân rã ma trận và giảm chiều dữ liệu PCA."
+    },
+    {
+      "id": "M054",
+      "cloId": "71MATL10053.CLO4",
+      "skillId": "IS2020_ALG01",
+      "level": 2,
+      "confidence": 0.8,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Mô hình hóa tính toán dữ liệu đa chiều bằng ma trận."
+    },
+    {
+      "id": "M055",
+      "cloId": "71MATL10053.CLO5",
+      "skillId": "ONET_2C3D",
+      "level": 2,
+      "confidence": 0.81,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Tự học và đọc hiểu tài liệu chuyên ngành bằng tiếng Anh."
+    },
+    {
+      "id": "M056",
+      "cloId": "71ITSE30803.CLO1",
+      "skillId": "IS2020_SA02",
+      "level": 3,
+      "confidence": 0.93,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Xây dựng sơ đồ luồng dữ liệu DFD nhiều mức mô tả hệ thống."
+    },
+    {
+      "id": "M057",
+      "cloId": "71ITSE30803.CLO2",
+      "skillId": "IS2020_SA02",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thiết kế bộ sơ đồ UML chuẩn (Use Case, Sequence, Activity, Class)."
+    },
+    {
+      "id": "M058",
+      "cloId": "71ITSE30803.CLO3",
+      "skillId": "IS2020_FND01",
+      "level": 3,
+      "confidence": 0.87,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thiết kế kiến trúc phân tầng và ánh xạ đối tượng xuống CSDL."
+    },
+    {
+      "id": "M059",
+      "cloId": "71ITSE30803.CLO4",
+      "skillId": "ESCO_qa001",
+      "level": 2,
+      "confidence": 0.73,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Đối chiếu tính nhất quán giữa yêu cầu người dùng và kịch bản kiểm thử."
+    },
+    {
+      "id": "M060",
+      "cloId": "71ITSE30803.CLO5",
+      "skillId": "ONET_2B2C",
+      "level": 3,
+      "confidence": 0.85,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Phối hợp nhóm hoàn thành hồ sơ phân tích thiết kế hệ thống."
+    },
+    {
+      "id": "M061",
+      "cloId": "71ISDT40903.CLO1",
+      "skillId": "IS2020_ERP03",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Hiểu sâu kiến trúc các phân hệ cốt lõi của hệ thống ERP."
+    },
+    {
+      "id": "M062",
+      "cloId": "71ISDT40903.CLO2",
+      "skillId": "IS2020_ERP03",
+      "level": 3,
+      "confidence": 0.91,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Thực hành cấu hình quy trình doanh nghiệp trên Odoo/SAP."
+    },
+    {
+      "id": "M063",
+      "cloId": "71ISDT40903.CLO3",
+      "skillId": "ESCO_bi404",
+      "level": 3,
+      "confidence": 0.89,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Xây dựng báo cáo quản trị Kinh doanh thông minh (BI) từ dữ liệu ERP."
+    },
+    {
+      "id": "M064",
+      "cloId": "71ISDT40903.CLO4",
+      "skillId": "IS2020_PM04",
+      "level": 2,
+      "confidence": 0.83,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Phân tích Fit-Gap giữa quy trình doanh nghiệp và giải pháp phần mềm."
+    },
+    {
+      "id": "M065",
+      "cloId": "71ISDT40903.CLO5",
+      "skillId": "ONET_2C3D",
+      "level": 2,
+      "confidence": 0.77,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Quản lý thay đổi và đào tạo người dùng trong triển khai hệ thống mới."
+    },
+    {
+      "id": "MX01",
+      "cloId": "71MKTG30103.CLO1",
+      "skillId": "ONET_strat01",
+      "level": 2,
+      "confidence": 0.9,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Phân tích STP và chiến lược Marketing Mix cho thương hiệu."
+    },
+    {
+      "id": "MX02",
+      "cloId": "71MKTG30103.CLO2",
+      "skillId": "ESCO_mkt103",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Xây dựng trực tiếp kế hoạch Content Marketing và truyền thông IMC."
+    },
+    {
+      "id": "MX03",
+      "cloId": "71MKTG40203.CLO1",
+      "skillId": "ESCO_mkt101",
+      "level": 3,
+      "confidence": 0.96,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Triển khai thực chiến SEO, Google Ads, Facebook/TikTok Ads."
+    },
+    {
+      "id": "MX04",
+      "cloId": "71MKTG40203.CLO2",
+      "skillId": "ESCO_ecom01",
+      "level": 3,
+      "confidence": 0.92,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Đo lường GA4 và vận hành sàn Thương mại điện tử."
+    },
+    {
+      "id": "MX05",
+      "cloId": "71MKTG30503.CLO1",
+      "skillId": "ESCO_mkt102",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Thiết kế khảo sát và phân tích dữ liệu hành vi khách hàng."
+    },
+    {
+      "id": "MX06",
+      "cloId": "71MKTG30503.CLO2",
+      "skillId": "ONET_2A1B",
+      "level": 3,
+      "confidence": 0.88,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Thuyết trình báo cáo chiến lược nghiên cứu thị trường."
+    },
+    {
+      "id": "MX07",
+      "cloId": "71BUSI30403.CLO1",
+      "skillId": "ONET_bus201",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Đàm phán thương mại và quản lý hệ thống khách hàng CRM."
+    },
+    {
+      "id": "MX08",
+      "cloId": "71BUSI30403.CLO2",
+      "skillId": "ONET_strat01",
+      "level": 3,
+      "confidence": 0.89,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Lập kế hoạch kinh doanh và dự báo doanh số vận hành."
+    },
+    {
+      "id": "MX09",
+      "cloId": "71ACCT30103.CLO1",
+      "skillId": "ESCO_acc101",
+      "level": 3,
+      "confidence": 0.96,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Hạch toán kế toán và lập Báo cáo tài chính chuẩn VAS/IFRS."
+    },
+    {
+      "id": "MX10",
+      "cloId": "71ACCT30103.CLO2",
+      "skillId": "ESCO_accsoft01",
+      "level": 3,
+      "confidence": 0.93,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Thực hành phần mềm kế toán MISA và Excel tài chính."
+    },
+    {
+      "id": "MX11",
+      "cloId": "71ACCT40303.CLO1",
+      "skillId": "ESCO_tax102",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Kê khai và quyết toán thuế GTGT, TNDN, TNCN và hóa đơn điện tử."
+    },
+    {
+      "id": "MX12",
+      "cloId": "71ACCT40303.CLO2",
+      "skillId": "ONET_audit01",
+      "level": 2,
+      "confidence": 0.87,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Kiểm soát sai sót chứng từ và rủi ro tuân thủ."
+    },
+    {
+      "id": "MX13",
+      "cloId": "71FINA40103.CLO1",
+      "skillId": "ESCO_fin201",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Phân tích dòng tiền và thẩm định đầu tư NPV/IRR."
+    },
+    {
+      "id": "MX14",
+      "cloId": "71FINA40103.CLO2",
+      "skillId": "ONET_audit01",
+      "level": 3,
+      "confidence": 0.9,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Đánh giá rủi ro tín dụng và kiểm soát nội bộ."
+    },
+    {
+      "id": "MX15",
+      "cloId": "71TOUR30203.CLO1",
+      "skillId": "ESCO_tour101",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Thiết kế lịch trình, tính giá và điều hành chương trình tour."
+    },
+    {
+      "id": "MX16",
+      "cloId": "71TOUR30203.CLO2",
+      "skillId": "ONET_eng01",
+      "level": 3,
+      "confidence": 0.89,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Giao tiếp tiếng Anh chuyên ngành du lịch quốc tế."
+    },
+    {
+      "id": "MX17",
+      "cloId": "71HOSP30503.CLO1",
+      "skillId": "ESCO_hosp102",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Quản trị tiền sảnh khách sạn và phần mềm PMS/OTA."
+    },
+    {
+      "id": "MX18",
+      "cloId": "71PRCO40103.CLO1",
+      "skillId": "ESCO_pr201",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Soạn thông cáo báo chí, kế hoạch PR và xử lý khủng hoảng."
+    },
+    {
+      "id": "MX19",
+      "cloId": "71PRCO40103.CLO2",
+      "skillId": "ESCO_event01",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Lập đề án và điều phối tổ chức sự kiện thực tế."
+    },
+    {
+      "id": "MX20",
+      "cloId": "71DESI30103.CLO1",
+      "skillId": "ESCO_des101",
+      "level": 3,
+      "confidence": 0.96,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Thiết kế bộ nhận diện thương hiệu, Typography và ấn phẩm."
+    },
+    {
+      "id": "MX21",
+      "cloId": "71DESI30103.CLO2",
+      "skillId": "ESCO_des102",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Sử dụng thành thạo bộ công cụ Adobe Illustrator, Photoshop, InDesign."
+    },
+    {
+      "id": "MX22",
+      "cloId": "71DESI40403.CLO1",
+      "skillId": "ESCO_ux01",
+      "level": 3,
+      "confidence": 0.93,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Thiết kế giao diện UI/UX và Prototype trên Figma."
+    },
+    {
+      "id": "MX23",
+      "cloId": "71DESI40403.CLO2",
+      "skillId": "ESCO_motion01",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini",
+      "status": "approved",
+      "reason": "Dựng phim và thiết kế đồ họa động Motion Graphics."
+    }
+  ],
+  "jobRoles": [
+    {
+      "majorId": "cntt_httt",
+      "id": "web_dev",
+      "title": "Lập trình viên Web (Backend / Frontend / Fullstack)",
+      "shortTitle": "Lập trình viên Web",
+      "jdCount": 149,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 18,
+        "vietjobs": 129
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "10 – 22 triệu VNĐ",
+      "description": "Phát triển, bảo trì và tối ưu hệ thống ứng dụng Web (Frontend, Backend, API, CSDL) phục vụ sản phẩm thương mại điện tử, cổng thông tin và SaaS.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_92f1a104",
+          "requiredLevel": 2.2,
+          "prevalence": 92,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_71c8b210",
+          "requiredLevel": 2.2,
+          "prevalence": 84,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_4350c38d",
+          "requiredLevel": 2.3,
+          "prevalence": 76,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_sql202",
+          "requiredLevel": 2,
+          "prevalence": 78,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_api02",
+          "requiredLevel": 2,
+          "prevalence": 72,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_git001",
+          "requiredLevel": 2,
+          "prevalence": 81,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_db101",
+          "requiredLevel": 2,
+          "prevalence": 64,
+          "essential": false
+        },
+        {
+          "skillId": "IS2020_SEC01",
+          "requiredLevel": 1.8,
+          "prevalence": 42,
+          "essential": false
+        },
+        {
+          "skillId": "IS2020_DEV01",
+          "requiredLevel": 1.8,
+          "prevalence": 48,
+          "essential": false
+        },
+        {
+          "skillId": "ESCO_cld01",
+          "requiredLevel": 1.8,
+          "prevalence": 38,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B2C",
+          "requiredLevel": 2,
+          "prevalence": 68,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:TOPDEV_012",
+          "source": "TopDev",
+          "title": "Fresher Fullstack Web Developer (PHP/React/MySQL)",
+          "company": "Công ty TNHH Giải pháp Số Nam Việt (TP.HCM)",
+          "level": "Fresher",
+          "salary": "12 – 18 triệu",
+          "evidence": "Thành thạo PHP/Laravel hoặc Node.js, HTML5/CSS3/JS/React, thiết kế RESTful API, truy vấn MySQL/SQL Server tối ưu và sử dụng thành thạo Git trong môi trường Agile."
+        },
+        {
+          "id": "JD:VIETJOBS_104",
+          "source": "VietJobs",
+          "title": "Junior Web Backend Developer (API & SQL)",
+          "company": "Tập đoàn Thương mại Điện tử Sài Gòn Tech",
+          "level": "Junior",
+          "salary": "15 – 22 triệu",
+          "evidence": "Xây dựng hệ thống Backend web bảo mật (phòng chống SQL Injection/XSS), làm việc với cơ sở dữ liệu quan hệ, phân quyền RBAC và triển khai trên Cloud."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "id": "it_ba",
+      "title": "Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst)",
+      "shortTitle": "IT Business Analyst",
+      "jdCount": 54,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 11,
+        "vietjobs": 41
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "11 – 24 triệu VNĐ",
+      "description": "Cầu nối giữa khách hàng/đơn vị nghiệp vụ và đội ngũ kỹ thuật: khảo sát yêu cầu, vẽ quy trình BPMN/UML, viết SRS/User Story, thiết kế prototype Figma và nghiệm thu UAT.",
+      "requiredSkills": [
+        {
+          "skillId": "IS2020_BA01",
+          "requiredLevel": 2.4,
+          "prevalence": 96,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_bpm01",
+          "requiredLevel": 2.2,
+          "prevalence": 85,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_SA02",
+          "requiredLevel": 2.2,
+          "prevalence": 82,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_ux01",
+          "requiredLevel": 2,
+          "prevalence": 74,
+          "essential": true
+        },
+        {
+          "skillId": "ONET_2A1B",
+          "requiredLevel": 2.4,
+          "prevalence": 91,
+          "essential": true
+        },
+        {
+          "skillId": "ONET_2B1A",
+          "requiredLevel": 2.2,
+          "prevalence": 88,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_sql202",
+          "requiredLevel": 1.8,
+          "prevalence": 61,
+          "essential": false
+        },
+        {
+          "skillId": "IS2020_ERP03",
+          "requiredLevel": 1.8,
+          "prevalence": 46,
+          "essential": false
+        },
+        {
+          "skillId": "IS2020_PM04",
+          "requiredLevel": 2,
+          "prevalence": 68,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B2C",
+          "requiredLevel": 2,
+          "prevalence": 79,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:TOPDEV_031",
+          "source": "TopDev",
+          "title": "Fresher / Junior IT Business Analyst (Fintech & ERP)",
+          "company": "Ngân hàng Số Phương Nam (TP.HCM)",
+          "level": "Fresher",
+          "salary": "13 – 20 triệu",
+          "evidence": "Strong logical thinking and problem-solving skills. Thu thập yêu cầu, viết SRS/User Stories, mô hình hóa BPMN 2.0, UML (Use Case, Sequence) và dựng Wireframe Figma."
+        },
+        {
+          "id": "JD:VIETJOBS_218",
+          "source": "VietJobs",
+          "title": "Business Analyst – Hệ thống Chuyển đổi số Doanh nghiệp",
+          "company": "Công ty Cổ phần Phần mềm Vạn Xuân",
+          "level": "Junior",
+          "salary": "15 – 24 triệu",
+          "evidence": "Phân tích Fit-Gap quy trình ERP/CRM, giao tiếp thuyết trình tốt với các bên liên quan, có kiến thức cơ bản về SQL để kiểm tra dữ liệu."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "id": "data_analyst",
+      "title": "Chuyên viên Phân tích Dữ liệu (Data Analyst / BI)",
+      "shortTitle": "Phân tích Dữ liệu (DA/BI)",
+      "jdCount": 43,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 6,
+        "vietjobs": 35
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "11 – 23 triệu VNĐ",
+      "description": "Khai thác, làm sạch, phân tích thống kê dữ liệu kinh doanh bằng SQL & Python, xây dựng Dashboard Power BI/Tableau và đề xuất quyết định dựa trên dữ liệu.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_da303",
+          "requiredLevel": 2.4,
+          "prevalence": 95,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_sql202",
+          "requiredLevel": 2.4,
+          "prevalence": 93,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_58e0c442",
+          "requiredLevel": 2.2,
+          "prevalence": 81,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_stat02",
+          "requiredLevel": 2.2,
+          "prevalence": 79,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_bi404",
+          "requiredLevel": 2,
+          "prevalence": 72,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_dm606",
+          "requiredLevel": 1.8,
+          "prevalence": 49,
+          "essential": false
+        },
+        {
+          "skillId": "ESCO_mth01",
+          "requiredLevel": 1.8,
+          "prevalence": 53,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B1A",
+          "requiredLevel": 2.2,
+          "prevalence": 84,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2A1B",
+          "requiredLevel": 2,
+          "prevalence": 70,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:VIETJOBS_089",
+          "source": "VietJobs",
+          "title": "Fresher Data Analyst (SQL, Python, Power BI)",
+          "company": "Tập đoàn Bán lẻ Minh Long Retail",
+          "level": "Fresher",
+          "salary": "12 – 18 triệu",
+          "evidence": "Thành thạo truy vấn SQL phức tạp, xử lý dữ liệu bằng Python (Pandas), xây dựng báo cáo KPI tự động trên Power BI và phân tích thống kê tìm insight kinh doanh."
+        },
+        {
+          "id": "JD:TOPDEV_044",
+          "source": "TopDev",
+          "title": "Business Intelligence Analyst",
+          "company": "VinaPay Digital Finance",
+          "level": "Junior",
+          "salary": "16 – 23 triệu",
+          "evidence": "Thiết kế mô hình Data Warehouse, trực quan hóa dữ liệu trên Tableau/Power BI và trình bày Data Storytelling trước Ban Giám đốc."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "id": "software_eng",
+      "title": "Kỹ sư Phần mềm (Software Engineer)",
+      "shortTitle": "Kỹ sư Phần mềm",
+      "jdCount": 38,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 7,
+        "vietjobs": 29
+      },
+      "levelTags": [
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "13 – 26 triệu VNĐ",
+      "description": "Thiết kế kiến trúc, phát triển và tối ưu hệ thống phần mềm quy mô doanh nghiệp (.NET, Java, Microservices, API, CSDL và quy trình CI/CD).",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_24a9d801",
+          "requiredLevel": 2.4,
+          "prevalence": 92,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_66d2e119",
+          "requiredLevel": 2.3,
+          "prevalence": 84,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_api02",
+          "requiredLevel": 2.2,
+          "prevalence": 87,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_git001",
+          "requiredLevel": 2.2,
+          "prevalence": 89,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_sql202",
+          "requiredLevel": 2,
+          "prevalence": 76,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_ALG01",
+          "requiredLevel": 2.2,
+          "prevalence": 71,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_DEV01",
+          "requiredLevel": 2,
+          "prevalence": 68,
+          "essential": false
+        },
+        {
+          "skillId": "ESCO_qa001",
+          "requiredLevel": 1.8,
+          "prevalence": 55,
+          "essential": false
+        },
+        {
+          "skillId": "ESCO_cld01",
+          "requiredLevel": 2,
+          "prevalence": 61,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B1A",
+          "requiredLevel": 2,
+          "prevalence": 74,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:TOPDEV_019",
+          "source": "TopDev",
+          "title": "Junior Software Engineer (.NET / C# / SQL Server)",
+          "company": "FPT Software HCM (Khối Enterprise)",
+          "level": "Junior",
+          "salary": "14 – 24 triệu",
+          "evidence": "Nắm vững OOP, SOLID, Design Patterns trên C#/.NET, phát triển RESTful API, tối ưu SQL Server, viết Unit Test và làm việc theo mô hình Agile/Scrum."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "id": "qa_tester",
+      "title": "Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester)",
+      "shortTitle": "Kiểm thử Phần mềm (QA/QC)",
+      "jdCount": 29,
+      "sources": {
+        "escoOnet": 1,
+        "topdev": 2,
+        "vietjobs": 26
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "9 – 19 triệu VNĐ",
+      "description": "Đảm bảo chất lượng phần mềm thông qua phân tích SRS, thiết kế kịch bản kiểm thử (Test Plan/Test Case), kiểm thử API/SQL và xây dựng script kiểm thử tự động.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_qa001",
+          "requiredLevel": 2.5,
+          "prevalence": 97,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_BA01",
+          "requiredLevel": 2,
+          "prevalence": 76,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_sql202",
+          "requiredLevel": 1.8,
+          "prevalence": 69,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_api02",
+          "requiredLevel": 1.8,
+          "prevalence": 65,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_DEV01",
+          "requiredLevel": 1.8,
+          "prevalence": 72,
+          "essential": false
+        },
+        {
+          "skillId": "IS2020_SEC01",
+          "requiredLevel": 1.6,
+          "prevalence": 38,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B1A",
+          "requiredLevel": 2,
+          "prevalence": 83,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B2C",
+          "requiredLevel": 2,
+          "prevalence": 79,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:VIETJOBS_302",
+          "source": "VietJobs",
+          "title": "Fresher Manual & Automation QA Engineer",
+          "company": "KMS Technology Vietnam",
+          "level": "Fresher",
+          "salary": "10 – 16 triệu",
+          "evidence": "Đọc hiểu tài liệu SRS/User Stories, viết Test Case chi tiết, kiểm thử API qua Postman, truy vấn SQL kiểm tra dữ liệu và làm quen Selenium/Playwright."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "id": "data_eng",
+      "title": "Kỹ sư Dữ liệu (Data Engineer)",
+      "shortTitle": "Kỹ sư Dữ liệu (DE)",
+      "jdCount": 23,
+      "sources": {
+        "escoOnet": 1,
+        "topdev": 2,
+        "vietjobs": 20
+      },
+      "levelTags": [
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "14 – 28 triệu VNĐ",
+      "description": "Xây dựng và vận hành đường ống dữ liệu (ETL/ELT), thiết kế Data Warehouse/Data Lake trên Cloud, đảm bảo chất lượng và bảo mật dữ liệu quy mô lớn.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_etl505",
+          "requiredLevel": 2.4,
+          "prevalence": 91,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_sql202",
+          "requiredLevel": 2.5,
+          "prevalence": 96,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_58e0c442",
+          "requiredLevel": 2.4,
+          "prevalence": 91,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_db101",
+          "requiredLevel": 2.2,
+          "prevalence": 83,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_cld01",
+          "requiredLevel": 2.2,
+          "prevalence": 78,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_bi404",
+          "requiredLevel": 2,
+          "prevalence": 70,
+          "essential": false
+        },
+        {
+          "skillId": "IS2020_DM02",
+          "requiredLevel": 2,
+          "prevalence": 65,
+          "essential": false
+        },
+        {
+          "skillId": "ESCO_git001",
+          "requiredLevel": 1.8,
+          "prevalence": 61,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:TOPDEV_046",
+          "source": "TopDev",
+          "title": "Junior Data Engineer (Python, SQL, Airflow, Cloud)",
+          "company": "Công ty Công nghệ Dữ liệu Mekong AI",
+          "level": "Junior",
+          "salary": "16 – 26 triệu",
+          "evidence": "Xây dựng pipeline ETL bằng Python/SQL/Airflow, tối ưu truy vấn Data Warehouse, triển khai lưu trữ trên AWS/GCP và tuân thủ quản trị bảo mật dữ liệu."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "id": "mobile_dev",
+      "title": "Lập trình viên Mobile (iOS / Android / Flutter)",
+      "shortTitle": "Lập trình viên Mobile",
+      "jdCount": 44,
+      "sources": {
+        "escoOnet": 1,
+        "topdev": 1,
+        "vietjobs": 42
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "11 – 23 triệu VNĐ",
+      "description": "Phát triển ứng dụng di động đa nền tảng (Flutter, React Native) hoặc native (Kotlin, Swift), tích hợp RESTful API và tối ưu hiệu năng trải nghiệm người dùng.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_mob001",
+          "requiredLevel": 2.5,
+          "prevalence": 98,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_24a9d801",
+          "requiredLevel": 2.2,
+          "prevalence": 80,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_api02",
+          "requiredLevel": 2,
+          "prevalence": 84,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_ux01",
+          "requiredLevel": 2,
+          "prevalence": 66,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_git001",
+          "requiredLevel": 2,
+          "prevalence": 82,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_qa001",
+          "requiredLevel": 1.6,
+          "prevalence": 43,
+          "essential": false
+        },
+        {
+          "skillId": "IS2020_DEV01",
+          "requiredLevel": 1.8,
+          "prevalence": 52,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2C3D",
+          "requiredLevel": 2,
+          "prevalence": 68,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:VIETJOBS_155",
+          "source": "VietJobs",
+          "title": "Fresher Flutter / React Native Mobile Developer",
+          "company": "AppViet Studio TP.HCM",
+          "level": "Fresher",
+          "salary": "11 – 18 triệu",
+          "evidence": "Xây dựng ứng dụng di động hoàn chỉnh đa nền tảng, nắm vững OOP, tích hợp RESTful API, cắt giao diện chuẩn từ Figma và quản lý mã nguồn Git."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "id": "sys_product",
+      "title": "Phân tích Hệ thống / Product Owner (SA / PO)",
+      "shortTitle": "Phân tích Hệ thống / PO",
+      "jdCount": 17,
+      "sources": {
+        "escoOnet": 1,
+        "topdev": 0,
+        "vietjobs": 16
+      },
+      "levelTags": [
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "13 – 25 triệu VNĐ",
+      "description": "Thiết kế kiến trúc hệ thống thông tin tổng thể, hoạch định lộ trình sản phẩm số (Product Backlog), tư vấn giải pháp ERP/Chuyển đổi số và điều phối liên phòng ban.",
+      "requiredSkills": [
+        {
+          "skillId": "IS2020_SA02",
+          "requiredLevel": 2.4,
+          "prevalence": 94,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_FND01",
+          "requiredLevel": 2.2,
+          "prevalence": 88,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_PM04",
+          "requiredLevel": 2.3,
+          "prevalence": 88,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_ERP03",
+          "requiredLevel": 2.2,
+          "prevalence": 76,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_bpm01",
+          "requiredLevel": 2,
+          "prevalence": 71,
+          "essential": true
+        },
+        {
+          "skillId": "IS2020_BA01",
+          "requiredLevel": 2,
+          "prevalence": 82,
+          "essential": false
+        },
+        {
+          "skillId": "ESCO_db101",
+          "requiredLevel": 2,
+          "prevalence": 65,
+          "essential": false
+        },
+        {
+          "skillId": "IS2020_SEC01",
+          "requiredLevel": 1.8,
+          "prevalence": 53,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2A1B",
+          "requiredLevel": 2.2,
+          "prevalence": 88,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B2C",
+          "requiredLevel": 2.2,
+          "prevalence": 82,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:VIETJOBS_368",
+          "source": "VietJobs",
+          "title": "System Analyst / Junior ERP Implementation Consultant",
+          "company": "Công ty Giải pháp Doanh nghiệp Đông Nam Á",
+          "level": "Junior",
+          "salary": "14 – 24 triệu",
+          "evidence": "Phân tích thiết kế kiến trúc hệ thống thông tin (DFD, UML, ERD), tư vấn triển khai ERP/Odoo, quản lý Product Backlog và điều phối đội ngũ phát triển."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "id": "digital_marketing",
+      "title": "Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử",
+      "shortTitle": "Digital Marketing Specialist",
+      "jdCount": 68,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 8,
+        "vietjobs": 58
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "10 – 20 triệu VNĐ",
+      "description": "Lập kế hoạch và triển khai chiến dịch quảng cáo số (Facebook, TikTok, Google), sáng tạo nội dung thương hiệu, vận hành sàn TMĐT và tối ưu tỷ lệ chuyển đổi.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_mkt101",
+          "requiredLevel": 2.4,
+          "prevalence": 94,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_mkt103",
+          "requiredLevel": 2.3,
+          "prevalence": 89,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_ecom01",
+          "requiredLevel": 2,
+          "prevalence": 76,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_mkt102",
+          "requiredLevel": 2,
+          "prevalence": 72,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_da303",
+          "requiredLevel": 1.8,
+          "prevalence": 54,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2A1B",
+          "requiredLevel": 2.2,
+          "prevalence": 82,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_eng01",
+          "requiredLevel": 1.8,
+          "prevalence": 61,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:VNWORKS_401",
+          "source": "VietnamWorks",
+          "title": "Digital Marketing Executive (Performance & Social Content)",
+          "company": "Công ty Cổ phần Truyền thông & Bán lẻ NovaBrand (TP.HCM)",
+          "level": "Fresher",
+          "salary": "11 – 17 triệu",
+          "evidence": "Lên kế hoạch IMC, chạy quảng cáo Facebook/TikTok/Google Ads, sáng tạo nội dung fanpage, đọc báo cáo Google Analytics 4 và phối hợp vận hành Shopee Mall."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "id": "biz_dev_sales",
+      "title": "Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account)",
+      "shortTitle": "Phát triển Kinh doanh (BD)",
+      "jdCount": 52,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 4,
+        "vietjobs": 46
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "11 – 24 triệu VNĐ (+ Hoa hồng)",
+      "description": "Mở rộng đối tác khách hàng doanh nghiệp, tư vấn giải pháp thương mại, đàm phán hợp đồng, quản lý hệ thống CRM và phối hợp triển khai dự án.",
+      "requiredSkills": [
+        {
+          "skillId": "ONET_bus201",
+          "requiredLevel": 2.5,
+          "prevalence": 96,
+          "essential": true
+        },
+        {
+          "skillId": "ONET_strat01",
+          "requiredLevel": 2.2,
+          "prevalence": 84,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_mkt102",
+          "requiredLevel": 2,
+          "prevalence": 75,
+          "essential": true
+        },
+        {
+          "skillId": "ONET_2A1B",
+          "requiredLevel": 2.4,
+          "prevalence": 92,
+          "essential": true
+        },
+        {
+          "skillId": "ONET_eng01",
+          "requiredLevel": 2,
+          "prevalence": 68,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B2C",
+          "requiredLevel": 2,
+          "prevalence": 78,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:TOPCV_512",
+          "source": "TopCV",
+          "title": "Junior Business Development / Account Executive",
+          "company": "Tập đoàn Giải pháp Thương mại Á Châu",
+          "level": "Fresher",
+          "salary": "12 – 22 triệu",
+          "evidence": "Khảo sát nhu cầu thị trường, tìm kiếm và đàm phán khách hàng B2B, quản trị dữ liệu CRM, giao tiếp thuyết trình tốt và tiếng Anh giao tiếp công việc."
+        }
+      ]
+    },
+    {
+      "majorId": "tc_kt",
+      "id": "fin_accountant",
+      "title": "Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán",
+      "shortTitle": "Kế toán & Phân tích Tài chính",
+      "jdCount": 61,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 0,
+        "vietjobs": 59
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "10 – 21 triệu VNĐ",
+      "description": "Hạch toán nghiệp vụ kế toán, lập báo cáo tài chính VAS/IFRS, kê khai quyết toán thuế, phân tích dòng tiền doanh nghiệp và kiểm soát chứng từ trên MISA/SAP.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_acc101",
+          "requiredLevel": 2.5,
+          "prevalence": 97,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_tax102",
+          "requiredLevel": 2.3,
+          "prevalence": 88,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_accsoft01",
+          "requiredLevel": 2.3,
+          "prevalence": 91,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_fin201",
+          "requiredLevel": 2.1,
+          "prevalence": 79,
+          "essential": true
+        },
+        {
+          "skillId": "ONET_audit01",
+          "requiredLevel": 2,
+          "prevalence": 67,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2B1A",
+          "requiredLevel": 2,
+          "prevalence": 74,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:VNWORKS_608",
+          "source": "VietnamWorks",
+          "title": "Fresher / Junior General Accountant & Financial Analyst",
+          "company": "Công ty TNHH Kiểm toán & Tư vấn Tài chính Thái Bình Dương",
+          "level": "Fresher",
+          "salary": "11 – 18 triệu",
+          "evidence": "Nắm vững chuẩn mực kế toán VAS, lập báo cáo tài chính, kê khai thuế GTGT/TNDN/TNCN, sử dụng thành thạo phần mềm MISA/SAP và Excel phân tích dòng tiền."
+        }
+      ]
+    },
+    {
+      "majorId": "dl_tt",
+      "id": "tour_pr_event",
+      "title": "Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện",
+      "shortTitle": "Du lịch, Khách sạn & PR-Event",
+      "jdCount": 49,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 0,
+        "vietjobs": 47
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "9 – 19 triệu VNĐ (+ Service Charge)",
+      "description": "Thiết kế và điều hành tour lữ hành, quản trị tiền sảnh khách sạn quốc tế (PMS/OTA), hoặc phụ trách truyền thông PR báo chí và sản xuất sự kiện MICE.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_tour101",
+          "requiredLevel": 2.2,
+          "prevalence": 82,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_hosp102",
+          "requiredLevel": 2.2,
+          "prevalence": 78,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_pr201",
+          "requiredLevel": 2.2,
+          "prevalence": 80,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_event01",
+          "requiredLevel": 2.1,
+          "prevalence": 76,
+          "essential": true
+        },
+        {
+          "skillId": "ONET_eng01",
+          "requiredLevel": 2.4,
+          "prevalence": 92,
+          "essential": true
+        },
+        {
+          "skillId": "ONET_2A1B",
+          "requiredLevel": 2.2,
+          "prevalence": 88,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:HOTELJOB_702",
+          "source": "HotelJob / TopCV",
+          "title": "Chuyên viên Điều hành MICE Tour & Truyền thông Sự kiện",
+          "company": "Saigon Heritage Travel & Hospitality Group",
+          "level": "Fresher",
+          "salary": "10 – 18 triệu",
+          "evidence": "Thiết kế tour MICE, điều phối dịch vụ lưu trú khách sạn/OTA, viết thông cáo PR sự kiện, điều phối chương trình thực tế và giao tiếp tiếng Anh lưu loát (IELTS 6.0+/TOEIC 650+)."
+        }
+      ]
+    },
+    {
+      "majorId": "tk_nt",
+      "id": "graphic_multimedia",
+      "title": "Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",
+      "shortTitle": "Thiết kế Đồ họa & Multimedia",
+      "jdCount": 57,
+      "sources": {
+        "escoOnet": 2,
+        "topdev": 6,
+        "vietjobs": 49
+      },
+      "levelTags": [
+        "Intern",
+        "Fresher",
+        "Junior"
+      ],
+      "salaryRange": "10 – 22 triệu VNĐ",
+      "description": "Sáng tạo bộ nhận diện thương hiệu, ấn phẩm truyền thông chiến dịch, thiết kế giao diện UI/UX trên Figma và sản xuất video/motion graphics.",
+      "requiredSkills": [
+        {
+          "skillId": "ESCO_des101",
+          "requiredLevel": 2.5,
+          "prevalence": 95,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_des102",
+          "requiredLevel": 2.5,
+          "prevalence": 96,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_ux01",
+          "requiredLevel": 2.1,
+          "prevalence": 74,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_motion01",
+          "requiredLevel": 2,
+          "prevalence": 68,
+          "essential": true
+        },
+        {
+          "skillId": "ESCO_mkt103",
+          "requiredLevel": 1.8,
+          "prevalence": 52,
+          "essential": false
+        },
+        {
+          "skillId": "ONET_2A1B",
+          "requiredLevel": 2,
+          "prevalence": 70,
+          "essential": false
+        }
+      ],
+      "sampleJDs": [
+        {
+          "id": "JD:TOPCV_815",
+          "source": "TopCV",
+          "title": "Graphic & Multimedia Designer (Branding / Social / Motion)",
+          "company": "Creative Hub Agency Vietnam (Quận 1, TP.HCM)",
+          "level": "Fresher",
+          "salary": "12 – 20 triệu",
+          "evidence": "Thành thạo Illustrator, Photoshop, Figma; tư duy bố cục & màu sắc tốt để thiết kế Key Visual, Brand Identity và dựng Motion ngắn trên Premiere/After Effects."
+        }
+      ]
+    }
+  ],
+  "jdMappings": [
+    {
+      "id": "JDM01",
+      "jdId": "JD:TOPDEV_031",
+      "jobRoleId": "it_ba",
+      "source": "TopDev",
+      "jobTitle": "Fresher / Junior IT Business Analyst",
+      "sentence": "Strong logical thinking and problem-solving skills when analyzing complex business workflows.",
+      "skillId": "ONET_2B1A",
+      "level": 3,
+      "confidence": 0.91,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Câu gốc yêu cầu trực tiếp tư duy logic và giải quyết vấn đề phức tạp."
+    },
+    {
+      "id": "JDM02",
+      "jdId": "JD:TOPDEV_012",
+      "jobRoleId": "web_dev",
+      "source": "TopDev",
+      "jobTitle": "Fresher Fullstack Web Developer",
+      "sentence": "Có khả năng xây dựng ứng dụng Web bằng PHP/Laravel kết nối MySQL và RESTful API.",
+      "skillId": "ESCO_4350c38d",
+      "level": 3,
+      "confidence": 0.94,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Yêu cầu trực tiếp lập trình PHP Backend và kết nối cơ sở dữ liệu MySQL."
+    },
+    {
+      "id": "JDM03",
+      "jdId": "JD:VIETJOBS_104",
+      "jobRoleId": "web_dev",
+      "source": "VietJobs",
+      "jobTitle": "Junior Web Backend Developer",
+      "sentence": "Ưu tiên ứng viên biết đóng gói ứng dụng Web responsive hoạt động mượt trên trình duyệt di động.",
+      "skillId": "ESCO_mob001",
+      "level": 2,
+      "confidence": 0.69,
+      "model": "e5-auto",
+      "status": "rejected",
+      "reason": "e5 tự động ghép do có từ khóa \"di động\" — CẦN CHUYÊN GIA KIỂM TRA (dễ gây nhiễu sang kỹ năng Mobile App)."
+    },
+    {
+      "id": "JDM04",
+      "jdId": "JD:VIETJOBS_089",
+      "jobRoleId": "data_analyst",
+      "source": "VietJobs",
+      "jobTitle": "Fresher Data Analyst (SQL, Python, Power BI)",
+      "sentence": "Thiết kế Dashboard báo cáo doanh thu định kỳ trên Power BI và viết truy vấn SQL tối ưu.",
+      "skillId": "ESCO_da303",
+      "level": 3,
+      "confidence": 0.93,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Khớp trực tiếp kỹ năng phân tích dữ liệu và trực quan hóa trên Power BI."
+    },
+    {
+      "id": "JDM05",
+      "jdId": "JD:TOPDEV_046",
+      "jobRoleId": "data_eng",
+      "source": "TopDev",
+      "jobTitle": "Junior Data Engineer",
+      "sentence": "Thiết kế luồng thu thập, biến đổi và nạp dữ liệu tự động bằng Apache Airflow và Python.",
+      "skillId": "ESCO_etl505",
+      "level": 3,
+      "confidence": 0.89,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Apache Airflow kết hợp Python tương ứng trực tiếp xây dựng đường ống ETL."
+    },
+    {
+      "id": "JDM06",
+      "jdId": "JD:VIETJOBS_302",
+      "jobRoleId": "qa_tester",
+      "source": "VietJobs",
+      "jobTitle": "Fresher Manual & Automation QA Engineer",
+      "sentence": "Viết kịch bản kiểm thử API với Postman và xây dựng bộ test tự động bằng Playwright/Selenium.",
+      "skillId": "ESCO_qa001",
+      "level": 3,
+      "confidence": 0.95,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Yêu cầu cốt lõi về kiểm thử phần mềm và tự động hóa QA."
+    },
+    {
+      "id": "JDM07",
+      "jdId": "JD:VIETJOBS_218",
+      "jobRoleId": "it_ba",
+      "source": "VietJobs",
+      "jobTitle": "Business Analyst – Chuyển đổi số",
+      "sentence": "Vẽ sơ đồ quy trình As-Is / To-Be theo chuẩn BPMN 2.0 và viết tài liệu SRS rõ ràng.",
+      "skillId": "ESCO_bpm01",
+      "level": 3,
+      "confidence": 0.92,
+      "model": "e5+gemini-flash",
+      "status": "pending",
+      "reason": "Khớp trực tiếp chuẩn mô hình hóa quy trình nghiệp vụ BPMN 2.0."
+    },
+    {
+      "id": "JDM08",
+      "jdId": "JD:TOPDEV_019",
+      "jobRoleId": "software_eng",
+      "source": "TopDev",
+      "jobTitle": "Junior Software Engineer (.NET / C#)",
+      "sentence": "Áp dụng Clean Architecture, SOLID và Design Patterns để xây dựng dịch vụ chịu tải cao.",
+      "skillId": "ESCO_24a9d801",
+      "level": 3,
+      "confidence": 0.9,
+      "model": "e5+gemini-flash",
+      "status": "approved",
+      "reason": "Clean Architecture, SOLID và Design Patterns thuộc nhóm thiết kế kiến trúc phần mềm OOP."
+    }
+  ],
+  "resources": [
+    {
+      "id": "RES01",
+      "skillId": "ESCO_mob001",
+      "title": "Flutter & Dart — Xây dựng ứng dụng di động hoàn chỉnh",
+      "type": "Khóa học thực hành",
+      "provider": "Google Flutter Docs / VLU CLB CNTT",
+      "duration": "6 tuần",
+      "vluElective": "71ITSE41503 · Phát triển ứng dụng di động (Tự chọn HK6)",
+      "url": "https://docs.flutter.dev/get-started/codelab",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES02",
+      "skillId": "ESCO_92f1a104",
+      "title": "Full Stack Open — React, Node.js, REST API & PostgreSQL",
+      "type": "Khóa học chuẩn đại học",
+      "provider": "University of Helsinki (Miễn phí)",
+      "duration": "8 tuần",
+      "vluElective": "71ITSE41203 · Công nghệ Web nâng cao (Tự chọn HK6)",
+      "url": "https://fullstackopen.com/en/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES03",
+      "skillId": "ESCO_qa001",
+      "title": "Kiểm thử phần mềm thực chiến: Test Case, Postman API & Playwright",
+      "type": "Tài liệu & Lab thực hành",
+      "provider": "Playwright Official + ISTQB Foundation",
+      "duration": "4 tuần",
+      "vluElective": "71ITSE40903 · Kiểm thử và đảm bảo chất lượng phần mềm",
+      "url": "https://playwright.dev/docs/intro",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES04",
+      "skillId": "ESCO_etl505",
+      "title": "Data Engineering Zoomcamp — Python, SQL, Airflow & dbt",
+      "type": "Dự án thực hành",
+      "provider": "DataTalks.Club (Open Source)",
+      "duration": "6 tuần",
+      "vluElective": "71ISDT41403 · Kho dữ liệu và Khai phá dữ liệu",
+      "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES05",
+      "skillId": "ESCO_cld01",
+      "title": "AWS Cloud Practitioner & Triển khai Web App với Docker",
+      "type": "Chứng chỉ & Lab",
+      "provider": "AWS Skill Builder (Miễn phí)",
+      "duration": "5 tuần",
+      "vluElective": "71ISDT41603 · Điện toán đám mây ứng dụng",
+      "url": "https://explore.skillbuilder.aws/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES06",
+      "skillId": "IS2020_BA01",
+      "title": "Thực hành viết SRS, User Story & Backlog theo chuẩn BABOK v3",
+      "type": "Tài liệu mẫu & Case Study",
+      "provider": "IIBA BABOK Guide / Khoa CNTT VLU",
+      "duration": "4 tuần",
+      "vluElective": "71ITSE41103 · Kỹ thuật lấy yêu cầu (Ôn tập nâng cao)",
+      "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES07",
+      "skillId": "ESCO_bpm01",
+      "title": "Mô hình hóa quy trình nghiệp vụ chuyên sâu với BPMN 2.0 & Camunda",
+      "type": "Lab công cụ",
+      "provider": "Camunda Academy",
+      "duration": "3 tuần",
+      "vluElective": "71ISDT40203 · Quản lý quy trình nghiệp vụ",
+      "url": "https://academy.camunda.com/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES08",
+      "skillId": "ESCO_da303",
+      "title": "Microsoft Power BI Data Analyst (PL-300) & Data Storytelling",
+      "type": "Lộ trình chứng chỉ",
+      "provider": "Microsoft Learn (Miễn phí)",
+      "duration": "5 tuần",
+      "vluElective": "71ISDT40703 · Phân tích dữ liệu",
+      "url": "https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES09",
+      "skillId": "ESCO_git001",
+      "title": "Git Workflow chuyên nghiệp, GitHub Actions & CI/CD cơ bản",
+      "type": "Lab thực hành",
+      "provider": "GitHub Skills",
+      "duration": "2 tuần",
+      "vluElective": "Đồ án chuyên ngành HTTT (Thực hành nhóm)",
+      "url": "https://skills.github.com/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES10",
+      "skillId": "ESCO_ux01",
+      "title": "Thiết kế Wireframe & Interactive Prototype chuyên nghiệp trên Figma",
+      "type": "Thực hành dự án",
+      "provider": "Figma Learn",
+      "duration": "3 tuần",
+      "vluElective": "71ITSE31203 · Tương tác người - máy (HCI)",
+      "url": "https://help.figma.com/hc/en-us/categories/360002051613",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES11",
+      "skillId": "ESCO_api02",
+      "title": "Thiết kế RESTful API chuẩn OpenAPI, JWT Auth & FastAPI",
+      "type": "Dự án thực hành",
+      "provider": "FastAPI Official Tutorial",
+      "duration": "4 tuần",
+      "vluElective": "71ITSE41303 · Kiến trúc hướng dịch vụ & API",
+      "url": "https://fastapi.tiangolo.com/tutorial/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES12",
+      "skillId": "IS2020_DEV01",
+      "title": "Scrum Guide & Quản lý Sprint thực chiến với Jira",
+      "type": "Tài liệu chuẩn",
+      "provider": "Scrum.org & Atlassian University",
+      "duration": "2 tuần",
+      "vluElective": "71ISDT41003 · Quản lý dự án CNTT",
+      "url": "https://www.atlassian.com/agile/tutorials",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES13",
+      "skillId": "ESCO_58e0c442",
+      "title": "Python cho Khoa học Dữ liệu: Pandas, NumPy & Scikit-learn",
+      "type": "Khóa học tương tác",
+      "provider": "Kaggle Learn (Miễn phí)",
+      "duration": "4 tuần",
+      "vluElective": "71ISDT40703 · Phân tích dữ liệu",
+      "url": "https://www.kaggle.com/learn/pandas",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES14",
+      "skillId": "ESCO_sql202",
+      "title": "SQL Nâng cao: Window Functions, CTE & Tối ưu Index",
+      "type": "Bài tập thực chiến",
+      "provider": "PostgreSQL Exercises / SQLBolt",
+      "duration": "3 tuần",
+      "vluElective": "71ITIS30203 · Hệ quản trị cơ sở dữ liệu",
+      "url": "https://pgexercises.com/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES15",
+      "skillId": "IS2020_ALG01",
+      "title": "Cấu trúc dữ liệu, Giải thuật & Giải quyết bài toán hệ thống",
+      "type": "Luyện tập tư duy",
+      "provider": "NeetCode 75 / VisuAlgo",
+      "duration": "6 tuần",
+      "vluElective": "71ITDS20203 · Cấu trúc dữ liệu và giải thuật",
+      "url": "https://visualgo.net/en",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES_MKT01",
+      "skillId": "ESCO_mkt101",
+      "title": "Google Digital Marketing & E-Commerce Professional Certificate",
+      "type": "Chứng chỉ quốc tế",
+      "provider": "Google Career Certificates / Coursera",
+      "duration": "5 tuần",
+      "vluElective": "71MKTG40203 · Digital Marketing và Quảng cáo trực tuyến",
+      "url": "https://grow.google/certificates/digital-marketing-ecommerce/",
+      "approvedBy": "Hội đồng Chuyên môn Khoa QTKD & Marketing VLU"
+    },
+    {
+      "id": "RES_ACC01",
+      "skillId": "ESCO_acc101",
+      "title": "Thực hành Lập Báo cáo Tài chính VAS/IFRS & Kế toán tổng hợp trên MISA",
+      "type": "Khóa học nghiệp vụ",
+      "provider": "ACCA Global / CLB Kế toán – Kiểm toán VLU",
+      "duration": "6 tuần",
+      "vluElective": "71ACCT30103 · Kế toán tài chính doanh nghiệp",
+      "url": "https://www.accaglobal.com/",
+      "approvedBy": "Hội đồng Chuyên môn Khoa Tài chính – Kế toán VLU"
+    },
+    {
+      "id": "RES_FIN01",
+      "skillId": "ESCO_fin201",
+      "title": "Financial Modeling & Valuation Analyst (FMVA) Foundations",
+      "type": "Tài liệu & Mô hình Excel",
+      "provider": "Corporate Finance Institute (CFI)",
+      "duration": "4 tuần",
+      "vluElective": "71FINA40103 · Phân tích Tài chính Doanh nghiệp",
+      "url": "https://corporatefinanceinstitute.com/",
+      "approvedBy": "Hội đồng Chuyên môn Khoa Tài chính – Kế toán VLU"
+    },
+    {
+      "id": "RES_TOUR01",
+      "skillId": "ESCO_pr201",
+      "title": "Chiến lược PR hiện đại, Quan hệ Báo chí & Tổ chức Sự kiện MICE",
+      "type": "Dự án thực chiến",
+      "provider": "Khoa QHCC – Truyền thông & Du lịch VLU",
+      "duration": "4 tuần",
+      "vluElective": "71PRCO40103 · Quan hệ Công chúng và Tổ chức Sự kiện",
+      "url": "https://www.cipr.co.uk/",
+      "approvedBy": "Hội đồng Chuyên môn Du lịch & Truyền thông VLU"
+    },
+    {
+      "id": "RES_DES01",
+      "skillId": "ESCO_des101",
+      "title": "Brand Identity Systems, Typography & Visual Art Direction",
+      "type": "Portfolio Workshop",
+      "provider": "Adobe Learn / Khoa Thiết kế & Nghệ thuật VLU",
+      "duration": "5 tuần",
+      "vluElective": "71DESI30103 · Thiết kế Nhận diện Thương hiệu",
+      "url": "https://helpx.adobe.com/illustrator/tutorials.html",
+      "approvedBy": "Hội đồng Chuyên môn Khoa Thiết kế & Nghệ thuật VLU"
+    },
+    {
+      "id": "RES_ENG01",
+      "skillId": "ONET_eng01",
+      "title": "Tiếng Anh Thương mại & Phỏng vấn Doanh nghiệp Đa quốc gia",
+      "type": "Kỹ năng liên ngành",
+      "provider": "Cambridge Business English / Trung tâm Ngoại ngữ VLU",
+      "duration": "6 tuần",
+      "vluElective": "Tiếng Anh chuyên ngành nâng cao (Toàn trường)",
+      "url": "https://www.cambridgeenglish.org/learning-english/",
+      "approvedBy": "Hội đồng Đào tạo Đại học Văn Lang"
+    }
+  ],
+  "config": {
+    "essentialWeight": 1.5,
+    "optionalWeight": 0.75,
+    "reinforcementFactor": 0.25,
+    "onlyApprovedMappings": false,
+    "e5Threshold": 0.72,
+    "anonymizeBeforeLLM": true,
+    "strictCitations": true,
+    "aiProvider": "gemini",
+    "geminiApiKey": "AQ.Ab8RN6LMAOU5BAKN7ITHdGU_1wIu5nbjRZoadL7f8ROqfahqGw",
+    "geminiModel": "gemini-3.8-flash"
+  },
+  "roadmapProgress": {
+    "SV101": {
+      "web_dev:ESCO_git001": "in_progress",
+      "software_eng:IS2020_ALG01": "not_started"
+    }
+  },
+  "chatHistory": {
+    "SV101": [],
+    "SV201": [
+      {
+        "role": "user",
+        "text": "Tôi phù hợp với nghề gì nhất và vì sao?",
+        "time": "17:30"
+      },
+      {
+        "role": "ai",
+        "text": "Dựa trên hồ sơ năng lực của bạn, bạn phù hợp nhất với vị trí **Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử**. Dưới đây là những lý do cụ thể:\n\n### 1. **Điểm số cao trong các môn học liên quan:**\n   - **Digital Marketing và Quảng cáo trực tuyến (71MKTG40203)**: Bạn đạt 9.5/10, cho thấy bạn có kiến thức vững về lập kế hoạch và triển khai các chiến dịch marketing đa kênh, điều này rất quan trọng trong lĩnh vực Digital Marketing. [CLO:71MKTG40203.CLO1]\n   - **Marketing căn bản và Chiến lược thương hiệu (71MKTG30103)**: Điểm 9.2/10 cho thấy bạn có khả năng sáng tạo nội dung và quản trị thương hiệu, điều này cũng rất cần thiết trong lĩnh vực này. [CLO:71MKTG30103.CLO2]\n\n### 2. **Kỹ năng phù hợp với yêu cầu công việc:**\n   - Bạn đã đáp ứng đầy đủ các yêu cầu thiết yếu cho vị trí này (4/4), với điểm số cao trong các kỹ năng như lập kế hoạch Digital Marketing, sáng tạo nội dung và vận hành sàn thương mại điện tử. Điều này cho thấy bạn có khả năng thực hiện tốt các nhiệm vụ của công việc. [KSA:ESCO_mkt101], [KSA:ESCO_mkt103], [KSA:ESCO_ecom01]\n\n### 3. **Mức lương hấp dẫn:**\n   - Mức lương cho vị trí này dao động từ 10 – 20 triệu VNĐ, điều này cho thấy đây là một lựa chọn nghề nghiệp không chỉ phù hợp mà còn có tiềm năng thu nhập tốt.\n\n### 4. **Nhu cầu thị trường:**\n   - Với sự phát triển mạnh mẽ của thương mại điện tử và marketing kỹ thuật số, nhu cầu tuyển dụng cho vị trí này đang tăng cao, điều này mang lại nhiều cơ hội việc làm cho bạn trong tương lai.\n\n### **Kết luận:**\nVới điểm GPA cao (3.88) và các môn học liên quan đến marketing, bạn có nền tảng vững chắc để theo đuổi sự nghiệp trong lĩnh vực Digital Marketing. Nếu bạn có thêm kỹ năng tiếng Anh thương mại và phân tích dữ liệu, bạn sẽ càng tăng cường khả năng cạnh tranh của mình trong thị trường lao động. \n\nNếu bạn cần thêm thông tin hoặc muốn thảo luận về cách phát triển kỹ năng, hãy cho tôi biết nhé!",
+        "provider": "Custom AI (openai/gpt-4o-mini)",
+        "retrievedCount": 8,
+        "time": "17:30"
+      },
+      {
+        "role": "user",
+        "text": "Tôi muốn chuyển hướng sang IT được không",
+        "time": "17:30"
+      },
+      {
+        "role": "ai",
+        "text": "Chuyển hướng sang lĩnh vực IT là một lựa chọn hoàn toàn khả thi, đặc biệt là khi bạn đã có nền tảng kiến thức và kỹ năng từ các môn học liên quan đến marketing và quản lý. Tuy nhiên, để thành công trong lĩnh vực này, bạn cần xem xét một số yếu tố sau:\n\n### 1. **Đánh giá kỹ năng hiện tại:**\n   - Hiện tại, bạn chưa có điểm số trong các môn học liên quan đến lập trình, phát triển ứng dụng hay phân tích dữ liệu, điều này có thể là một rào cản. Bạn cần bổ sung kiến thức và kỹ năng trong các lĩnh vực như lập trình, quản trị cơ sở dữ liệu, và phân tích dữ liệu.\n\n### 2. **Các vị trí IT tiềm năng:**\n   - **Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst)**: Đây là vị trí có yêu cầu giao tiếp kỹ thuật và trình bày giải pháp, mà bạn đã có một số điểm mạnh từ môn Nghiên cứu thị trường và Hành vi khách hàng (8.8/10). Tuy nhiên, bạn cần cải thiện kỹ năng về kỹ thuật lấy yêu cầu phần mềm và tư duy phản biện.\n   - **Lập trình viên Web (Backend / Frontend / Fullstack)**: Đây là một lĩnh vực đang rất hot, nhưng bạn cần học các ngôn ngữ lập trình như JavaScript, Python, hoặc Java, cùng với các công nghệ web như HTML, CSS, và các framework liên quan.\n   - **Chuyên viên Phân tích Dữ liệu (Data Analyst)**: Nếu bạn có hứng thú với dữ liệu, bạn có thể học về SQL, Python và các công cụ phân tích dữ liệu như Power BI.\n\n### 3. **Học tập và phát triển kỹ năng:**\n   - **Khóa học và chứng chỉ**: Bạn có thể tham gia các khóa học trực tuyến về lập trình, phân tích dữ liệu, hoặc quản trị hệ thống. Một số khóa học gợi ý:\n     - **Full Stack Open**: Học về React, Node.js, REST API và PostgreSQL.\n     - **Kiểm thử phần mềm thực chiến**: Học về kiểm thử và đảm bảo chất lượng phần mềm.\n     - **Data Engineering Zoomcamp**: Học về Python, SQL, và các công cụ ETL.\n\n### 4. **Xây dựng dự án cá nhân:**\n   - Thực hiện các dự án nhỏ để áp dụng kiến thức đã học. Điều này không chỉ giúp bạn củng cố kỹ năng mà còn tạo ra portfolio để trình bày với nhà tuyển dụng.\n\n### 5. **Mạng lưới và kết nối:**\n   - Tham gia các cộng đồng IT, tham gia các sự kiện, hội thảo để mở rộng mối quan hệ và tìm kiếm cơ hội việc làm.\n\n### **Kết luận:**\nChuyển hướng sang IT là hoàn toàn khả thi, nhưng bạn cần chuẩn bị kỹ lưỡng về kiến thức và kỹ năng. Nếu bạn cần thêm thông tin hoặc hỗ trợ trong việc lựa chọn khóa học, hãy cho tôi biết nhé!",
+        "provider": "Custom AI (openai/gpt-4o-mini)",
+        "retrievedCount": 8,
+        "time": "17:31"
+      }
+    ],
+    "SV106": [
+      {
+        "role": "user",
+        "text": "với điểm số hiện tại của tôi thì tôi phù hợp với nghề gì",
+        "time": "16:31"
+      },
+      {
+        "role": "ai",
+        "text": "**Kết quả định hướng nghề nghiệp dựa trên bảng điểm đã xác nhận của bạn:**\n\n**Top 3 vị trí phù hợp nhất:**\n1. **Phân tích Hệ thống / Product Owner (SA / PO)** — Độ phù hợp **100%** (dựa trên 17 tin tuyển dụng) [JD:VIETJOBS_368]\n2. **Lập trình viên Web (Backend / Frontend / Fullstack)** — Độ phù hợp **98.8%** (149 tin tuyển dụng)\n3. **Kỹ sư Phần mềm (Software Engineer)** — Độ phù hợp **97.2%** (38 tin tuyển dụng)\n\n**Vì sao Phân tích Hệ thống / PO xếp hạng #1?**\n• Học phần **Phân tích và thiết kế hệ thống** đạt **7.9/10 điểm**, hình thành năng lực **Phân tích & Thiết kế Hệ thống Thông tin (UML/DFD)** ở mức **2.86/3.0** (P = 0.95) [CLO:71ITSE30803.CLO1] [KSA:IS2020_SA02].\n• Học phần **Lý thuyết hệ thống thông tin và thực tiễn** đạt **9.2/10 điểm**, hình thành năng lực **Kiến trúc & Thiết kế Hệ thống Thông tin tổng thể** ở mức **3/3.0** (P = 1.00) [CLO:71ISDT40503.AUTO] [KSA:IS2020_FND01].\n• Học phần **Quản lý dự án hệ thống thông tin** đạt **6.9/10 điểm**, hình thành năng lực **Quản lý sản phẩm & Xác định nhu cầu khách hàng** ở mức **2.66/3.0** (P = 0.89) [CLO:71ISDT40603.AUTO] [KSA:IS2020_PM04].",
+        "provider": "Local RAG Engine (Deterministic XAI)",
+        "retrievedCount": 4,
+        "time": "16:32"
+      },
+      {
+        "role": "user",
+        "text": "Vì sao tôi lại phù hợp với Phân tích hệ thống",
+        "time": "16:33"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn, đây là một câu hỏi rất hay! Việc bạn đạt độ phù hợp **100%** cho vị trí **Phân tích Hệ thống (System Analyst - SA)** không phải ngẫu nhiên, mà dựa trên sự hội tụ của ba nhóm năng lực cốt lõi trong bảng điểm của bạn:\n\n### 1. Năng lực thiết kế \"xương sống\" cho hệ thống (Trọng số cao nhất)\nĐể làm SA, bạn cần biết cách chuyển hóa yêu cầu kinh doanh thành sơ đồ kỹ thuật. \n*   **Bằng chứng:** Bạn đạt **7.9/10** môn *Phân tích và thiết kế hệ thống* (71ISBC30203). Điểm số này chứng minh bạn đã nắm vững cách xây dựng bộ sơ đồ UML chuẩn (Use Case, Sequence, Class Diagram) để đặc tả hành vi hệ thống [CLO:71ITSE30803.CLO2].\n*   **Tầm quan trọng:** Đây là kỹ năng \"sống còn\" để đội ngũ lập trình hiểu họ cần phải xây dựng cái gì [KSA:IS2020_SA02].\n\n### 2. Tư duy hệ thống tổng thể (Điểm số ấn tượng nhất)\nMột SA giỏi không chỉ nhìn vào code mà phải nhìn vào bức tranh lớn: con người, quy trình và dữ liệu phối hợp thế nào.\n*   **Bằng chứng:** Bạn đạt điểm gần như tuyệt đối **9.2/10** môn *Lý thuyết hệ thống thông tin và thực tiễn* (71ISDT40503). \n*   **Ý nghĩa:** Con số này cho thấy bạn có khả năng hiểu sâu sắc về kiến trúc hệ thống thông tin doanh nghiệp, từ phần cứng đến phần mềm và cách chúng tương tác để tạo ra giá trị [KSA:IS2020_FND01].\n\n### 3. Khả năng quản lý quy trình và dự án\nSA thường đóng vai trò điều phối giữa các bên liên quan (Stakeholders).\n*   **Bằng chứng:** Bạn có nền tảng tốt ở các môn:\n    *   *Quản lý quy trình nghiệp vụ* (71ISDT40203): **7.9/10** – Giúp bạn phân tích được các nút thắt trong vận hành doanh nghiệp [CLO:71ISDT40203.CLO3].\n    *   *Quản lý dự án hệ thống thông tin* (71ISDT40603): **6.9/10** – Đảm bảo bạn hiểu cách vận hành một dự án theo tiến độ và nguồn lực [CLO:71ISDT40603.AUTO].\n*   **Thực tế:** Điểm **9.5/10** môn *Đồ án thực tập* (71ISIN40104) là minh chứng cuối cùng cho thấy bạn có khả năng phối hợp nhóm và giải quyết bài toán thực tế rất tốt [CLO:71ISIN40104.AUTO].\n\n### 4. Sự phù hợp với nhu cầu thị trường\nTheo dữ liệu từ các tin tuyển dụng như [JD:VIETJOBS_368], vị trí SA/Junior ERP Consultant đòi hỏi khả năng phân tích Fit-Gap (so khớp nhu cầu và giải pháp). Với điểm số cao ở các môn về **ERP (6.8)** và **Chuyển đổi số (6.2)**, bạn đang có lợi thế rất lớn để tham gia vào các dự án triển khai phần mềm quản trị cho doanh nghiệp.\n\n**Lời khuyên từ cố vấn:** \nDù điểm chuyên môn rất cao, nhưng môn *Kỹ thuật lấy yêu cầu* của bạn đang ở mức **5.7**. Để trở thành một SA xuất sắc, bạn nên rèn luyện thêm kỹ năng giao tiếp và đặt câu hỏi để khai thác thông tin từ khách hàng tốt hơn. \n\nBạn có muốn thầy gợi ý thêm về một vài chứng chỉ quốc tế hoặc phần mềm (như Jira, Draw.io, Figma) để làm đẹp thêm CV cho vị trí SA này không?",
+        "provider": "Google Gemini (gemini-3-flash-preview)",
+        "retrievedCount": 8,
+        "time": "16:35"
+      },
+      {
+        "role": "user",
+        "text": "Tôi có thể hỏi bao nhiều lần nữa",
+        "time": "16:37"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn, bạn có thể hỏi mình **bao nhiêu lần tùy thích** nhé! \n\nLà Cố vấn Hướng nghiệp của Đại học Văn Lang, mình luôn sẵn sàng đồng hành cùng bạn trong suốt quá trình định hướng, từ lúc phân tích bảng điểm cho đến khi bạn chuẩn bị hồ sơ ứng tuyển. Chúng ta có thể trò chuyện qua nhiều lượt để làm rõ mọi khía cạnh, ví dụ như:\n\n1.  **So sánh các hướng đi:** Nếu bạn đang phân vân giữa làm *Phân tích hệ thống (SA)* và *Lập trình viên Web*, mình sẽ giúp bạn so sánh dựa trên điểm mạnh thực tế của bạn.\n2.  **Lên kế hoạch \"vượt rào\":** Với những kỹ năng bạn còn thiếu hoặc điểm chưa cao (như mảng *Cloud* hay *UI/UX*), mình sẽ gợi ý các khóa học hoặc học phần tự chọn tại Văn Lang để bạn cải thiện [KSA:ESCO_cld01].\n3.  **Tư vấn CV & Đồ án:** Mình có thể gợi ý bạn nên đưa những môn học điểm cao nào (như môn *Lý thuyết hệ thống thông tin* đạt 9.2) vào CV để gây ấn tượng với nhà tuyển dụng.\n4.  **Giải đáp về thị trường:** Bạn có thể hỏi thêm về mức lương, môi trường làm việc của các vị trí mà mình đã gợi ý.\n\nMục tiêu của mình là giúp bạn tận dụng tối đa những gì bạn đã học được tại trường. Vậy nên, đừng ngần ngại nhé! \n\n**Bạn có muốn mình phân tích sâu hơn về vị trí xếp thứ 2 là \"Lập trình viên Web\" (độ phù hợp 98.8%) để bạn có thêm phương án dự phòng không?**",
+        "provider": "Google Gemini (gemini-3-flash-preview)",
+        "retrievedCount": 8,
+        "time": "16:37"
+      }
+    ],
+    "SV301": [
+      {
+        "role": "user",
+        "text": "Tôi phù hợp với nghề gì nhất và vì sao?",
+        "time": "10:25"
+      },
+      {
+        "role": "ai",
+        "text": "Chào em, Thầy rất ấn tượng với bảng điểm mà em đã đạt được! Với tư cách là Cố vấn Hướng nghiệp tại Văn Lang, Thầy đã phân tích kỹ hồ sơ năng lực của em và đây là kết quả chi tiết:\n\nDựa trên các học phần em đã hoàn thành, nghề nghiệp phù hợp nhất với em hiện tại là: **Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán** với độ tương thích (fitScore) lên đến **91.3%** [JD:VNWORKS_608].\n\nDưới đây là 3 lý do chính vì sao em cực kỳ \"sáng giá\" ở vị trí này:\n\n1.  **Năng lực chuyên môn Kế toán xuất sắc (Cộng 22.8% độ phù hợp):**\n    *   Em đạt điểm gần như tuyệt đối **9.4/10** ở học phần *Kế toán tài chính doanh nghiệp 1 & 2* (71ACCT30103). Điều này chứng tỏ em đã làm chủ kỹ năng hạch toán và lập Báo cáo tài chính theo chuẩn VAS/IFRS [CLO:71ACCT30103.CLO1], [KSA:ESCO_acc101].\n2.  **Am hiểu sâu về Thuế và Pháp luật tài chính (Cộng 20.7% độ phù hợp):**\n    *   Với điểm số **9.0/10** môn *Thuế và Kế toán thuế thực hành* (71ACCT40303), em hoàn toàn tự tin trong việc kê khai, quyết toán thuế và đảm bảo tính tuân thủ cho doanh nghiệp [CLO:71ACCT40303.CLO1], [KSA:ESCO_tax102].\n3.  **Khả năng Phân tích Tài chính & Đầu tư nhạy bén:**\n    *   Học phần *Phân tích Tài chính Doanh nghiệp và Đầu tư* (71FINA40103) em đạt **8.9/10**. Đây là nền tảng quan trọng để em không chỉ làm kế toán thuần túy mà còn có thể tiến xa hơn ở vị trí Chuyên viên phân tích, hỗ trợ ban lãnh đạo ra quyết định kinh doanh.\n\n**Một vài thông tin thêm để em tự tin hơn:**\n*   **Mức lương tham khảo:** Vị trí này trên thị trường đang có mức thu nhập dao động từ **10 – 21 triệu VNĐ** [JD:VNWORKS_608].\n*   **Cơ hội:** Hiện có khoảng **61 tin tuyển dụng** đang tìm kiếm ứng viên có bộ kỹ năng giống như em.\n\n**Điểm em cần lưu ý để hoàn thiện 100%:**\nHiện tại, trong bảng điểm chưa thể hiện rõ các học phần rèn luyện **Tư duy phản biện & Giải quyết vấn đề phức tạp** (đang bị trừ khoảng 8.7% độ phù hợp) [KSA:ONET_2B1A]. Nếu em đã từng tham gia các cuộc thi giải quyết tình huống kinh doanh (Case Study) hoặc làm các đồ án thực tế, hãy đưa ngay vào CV để bù đắp khoảng trống này nhé!\n\nNgược lại, các nhóm ngành khác như **IT, Marketing hay Thiết kế** đều đang ở mức **0%** vì bảng điểm hiện tại của em tập trung hoàn toàn vào khối kiến thức Tài chính - Kế toán chuyên sâu.\n\nEm có muốn Thầy hướng dẫn cách đưa những con số \"biết nói\" (như điểm 9.4 môn Kế toán) vào CV sao cho ấn tượng với các công ty Kiểm toán lớn (Big4) không? Hay em muốn tìm hiểu thêm về một hướng đi khác? Thầy luôn sẵn sàng hỗ trợ em!",
+        "provider": "Google Gemini (gemini-3-flash-preview)",
+        "retrievedCount": 8,
+        "time": "10:25"
+      },
+      {
+        "role": "user",
+        "text": "Tôi muốn chuyển sang làm BA được không",
+        "time": "10:26"
+      },
+      {
+        "role": "ai",
+        "text": "Hoàn toàn được chứ em! Thực tế, trong ngành Công nghệ thông tin, những **Business Analyst (BA)** xuất sắc nhất thường là những người bước ra từ chính nghiệp vụ chuyên môn (Domain Expert). Với nền tảng Kế toán - Tài chính cực kỳ vững chắc (GPA 9.1), em có lợi thế rất lớn để trở thành một **Finance BA** hoặc **ERP BA** (chuyên về các hệ thống quản trị doanh nghiệp như SAP, Oracle, MISA).\n\nTuy nhiên, Thầy cần chia sẻ thẳng thắn lộ trình mà em cần chinh phục, vì hiện tại hệ thống đang đánh giá độ tương thích của em với vị trí IT BA là **0%** [JD:TOPDEV_031].\n\n### 1. Tại sao hiện tại lại là 0%?\nLý do là vì bảng điểm của em hiện đang tập trung 100% vào nghiệp vụ Kế toán, trong khi một BA cần các kỹ năng \"bắc cầu\" sang kỹ thuật mà em chưa có bằng chứng trong hồ sơ:\n*   **Kỹ thuật lấy và đặc tả yêu cầu (SRS/User Story):** Đây là \"vũ khí\" của BA nhưng em đang thiếu (trừ 14.9% độ phù hợp) [KSA:IS2020_BA01].\n*   **Giao tiếp kỹ thuật:** Cách truyền đạt nghiệp vụ kế toán cho lập trình viên hiểu (trừ 14.2%) [KSA:ONET_2A1B].\n*   **Tư duy hệ thống:** Khả năng nhìn một bảng cân đối kế toán dưới dạng các luồng dữ liệu (trừ 13.7%) [KSA:ONET_2B1A].\n\n### 2. Lợi thế \"vàng\" của em (The Accounting Advantage)\nĐừng lo lắng về con số 0% đó, vì nó chỉ là \"hiện tại\". Khi chuyển sang làm BA, em có thứ mà các bạn sinh viên CNTT không có:\n*   **Hiểu logic nghiệp vụ khó nhất:** Lập trình viên có thể học code nhanh, nhưng để hiểu tại sao một bút toán phải ghi Nợ/Có hoặc cách vận hành của hệ thống Thuế [CLO:71ACCT40303.CLO1] là cực kỳ khó. Em đã có sẵn điều này với điểm số **9.4** và **9.0**.\n*   **Thị trường ngách lương cao:** Các công ty làm phần mềm tài chính, ngân hàng (Fintech) hoặc các tập đoàn triển khai ERP luôn khao khát những BA hiểu sâu về *Kế toán tài chính doanh nghiệp* [CLO:71ACCT30103.CLO1].\n\n### 3. Lộ trình \"chuyển mình\" dành riêng cho em tại Văn Lang\nĐể bù đắp các khoảng trống, em nên tận dụng các học phần tự chọn hoặc các khóa học ngắn hạn sau:\n\n*   **Học cách vẽ quy trình:** Đăng ký học phần **71ISDT40203 – Quản lý quy trình nghiệp vụ**. Em sẽ học cách vẽ lại các nghiệp vụ kế toán bằng ký hiệu BPMN 2.0 [KSA:ESCO_bpm01].\n*   **Học cách viết yêu cầu phần mềm:** Tham khảo học phần **71ITSE41103 – Kỹ thuật lấy yêu cầu**. Đây là nơi em học cách viết một tài liệu SRS chuẩn chỉnh [KSA:IS2020_BA01].\n*   **Kỹ năng truy vấn dữ liệu:** Một BA cần biết SQL để kiểm tra dữ liệu tài chính. Em có thể tự học thêm về **SQL Server hoặc PostgreSQL** (thời gian khoảng 4-5 tuần) [KSA:ESCO_sql202].\n\n**Lời khuyên của Thầy:**\nThay vì làm một BA chung chung, em hãy định hướng mình là một **ERP Consultant (Cố vấn giải pháp ERP)**. Đây là sự kết hợp hoàn hảo giữa điểm 9.4 Kế toán của em và tư duy hệ thống của BA. Mức lương cho vị trí này thường cao hơn mặt bằng chung của BA mới ra trường.\n\nEm có muốn Thầy gợi ý một vài đề tài đồ án hoặc dự án cá nhân để em \"thử vai\" BA ngay từ bây giờ không? Ví dụ như: *\"Phân tích và thiết kế quy trình tự động hóa quyết toán thuế",
+        "provider": "Google Gemini (gemini-3-flash-preview)",
+        "retrievedCount": 8,
+        "time": "10:26"
+      }
+    ]
+  },
+  "feedbacks": [
+    {
+      "id": "FB01",
+      "studentId": "SV101",
+      "target": "Gợi ý nghề: Lập trình viên Web",
+      "rating": 5,
+      "comment": "Truy vết trực tiếp tới môn Lập trình ứng dụng Web (9.5 điểm) và CLO3 rất rõ ràng, giúp em biết ngay cần bổ sung CI/CD và Cloud.",
+      "createdAt": "19/11/2026 14:20",
+      "status": "reviewed"
+    },
+    {
+      "id": "FB02",
+      "studentId": "SV103",
+      "target": "Chatbot RAG tư vấn nghề IT BA",
+      "rating": 5,
+      "comment": "Chatbot trích dẫn đúng mã CLO môn Kỹ thuật lấy yêu cầu và BPMN, số % phù hợp khớp hoàn toàn với bảng điểm.",
+      "createdAt": "20/11/2026 09:45",
+      "status": "reviewed"
+    },
+    {
+      "id": "FB03",
+      "studentId": "SV102",
+      "target": "Lộ trình học Data Analyst",
+      "rating": 4,
+      "comment": "Đề xuất chứng chỉ Microsoft PL-300 và môn Kho dữ liệu rất sát thực tế tuyển dụng.",
+      "createdAt": "21/11/2026 16:10",
+      "status": "new"
+    }
+  ],
+  "lastUpdatedAt": "13:27:11 7/12/2026",
+  "_updatedAtTs": 1796624831455,
+  "majors": [
+    {
+      "id": "cntt_httt",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "name": "Hệ thống thông tin & Công nghệ thông tin",
+      "shortName": "CNTT / HTTT",
+      "codePrefix": "71IT",
+      "domainLabels": {
+        "web_dev": "Web & Phần mềm",
+        "data_db": "Dữ liệu & CSDL",
+        "ba_process": "BA & Quy trình",
+        "sys_cloud": "Hệ thống & Cloud",
+        "math_analytics": "Toán & Phân tích",
+        "soft_skills": "Kỹ năng mềm"
+      }
+    },
+    {
+      "id": "qtkd_mkt",
+      "faculty": "Khoa Quản trị Kinh doanh & Thương mại",
+      "name": "Quản trị Kinh doanh & Digital Marketing",
+      "shortName": "QTKD & Marketing",
+      "codePrefix": "71MK",
+      "domainLabels": {
+        "web_dev": "Digital Marketing",
+        "data_db": "Nghiên cứu & Dữ liệu TT",
+        "ba_process": "Bán hàng & CRM",
+        "sys_cloud": "Công cụ Martech & TMĐT",
+        "math_analytics": "Chiến lược Kinh doanh",
+        "soft_skills": "Giao tiếp & Đàm phán"
+      }
+    },
+    {
+      "id": "tc_kt",
+      "faculty": "Khoa Tài chính – Ngân hàng & Kế toán",
+      "name": "Tài chính – Ngân hàng & Kế toán – Kiểm toán",
+      "shortName": "Tài chính & Kế toán",
+      "codePrefix": "71FI",
+      "domainLabels": {
+        "web_dev": "Kế toán & Báo cáo TC",
+        "data_db": "Phân tích Tài chính",
+        "ba_process": "Thuế & Kiểm soát nội bộ",
+        "sys_cloud": "Phần mềm Kế toán / ERP",
+        "math_analytics": "Định giá & Quản trị rủi ro",
+        "soft_skills": "Đạo đức nghề & Giao tiếp"
+      }
+    },
+    {
+      "id": "dl_tt",
+      "faculty": "Khoa Du lịch & Quan hệ Công chúng – Truyền thông",
+      "name": "Quản trị Du lịch – Nhà hàng – Khách sạn & PR",
+      "shortName": "Du lịch & Truyền thông",
+      "codePrefix": "71TR",
+      "domainLabels": {
+        "web_dev": "Truyền thông & PR",
+        "data_db": "Tổ chức Sự kiện & Media",
+        "ba_process": "Điều hành Tour & Lữ hành",
+        "sys_cloud": "Quản trị Khách sạn & OTA",
+        "math_analytics": "Văn hóa & Trải nghiệm KH",
+        "soft_skills": "Ngoại ngữ & Dịch vụ"
+      }
+    },
+    {
+      "id": "tk_nt",
+      "faculty": "Khoa Thiết kế & Nghệ thuật",
+      "name": "Thiết kế Đồ họa & Truyền thông Đa phương tiện",
+      "shortName": "Thiết kế & Sáng tạo",
+      "codePrefix": "71DE",
+      "domainLabels": {
+        "web_dev": "Thiết kế Đồ họa & Nhận diện",
+        "data_db": "Motion & Video dựng phim",
+        "ba_process": "UI/UX & Sản phẩm số",
+        "sys_cloud": "Công cụ Adobe / Figma / 3D",
+        "math_analytics": "Thẩm mỹ, Bố cục & Màu sắc",
+        "soft_skills": "Thuyết trình Sáng tạo"
+      }
+    },
+    {
+      "id": "nn_luat_khac",
+      "faculty": "Các Khoa Ngôn ngữ, Luật, Sức khỏe & Kỹ thuật",
+      "name": "Ngôn ngữ Anh / Luật Kinh tế / Dược / Kỹ thuật (Đa ngành mở rộng)",
+      "shortName": "Đa ngành mở rộng",
+      "codePrefix": "71VL",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Chuyên môn",
+        "data_db": "Phân tích & Tra cứu",
+        "ba_process": "Quy trình & Pháp chế",
+        "sys_cloud": "Công cụ & Công nghệ ngành",
+        "math_analytics": "Tư duy Phản biện & Nghiên cứu",
+        "soft_skills": "Ngoại ngữ & Giao tiếp"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "ESCO_4350c38d",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Lập trình PHP & Web Backend",
+      "nameEn": "PHP & Web Backend Programming",
+      "description": "Xây dựng ứng dụng Web phía máy chủ với PHP/Node/REST API, kết nối cơ sở dữ liệu MySQL/SQL Server và xử lý nghiệp vụ bảo mật.",
+      "marketDemandPct": 46,
+      "keywords": [
+        "php",
+        "mysql",
+        "backend",
+        "website",
+        "web",
+        "server",
+        "api",
+        "laravel"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_92f1a104",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Phát triển ứng dụng Web Full-stack",
+      "nameEn": "Full-stack Web Application Development",
+      "description": "Thiết kế và triển khai đồng bộ giao diện Frontend (HTML/CSS/JS/React) cùng dịch vụ Backend, API và cơ sở dữ liệu hoàn chỉnh.",
+      "marketDemandPct": 56,
+      "keywords": [
+        "fullstack",
+        "web",
+        "frontend",
+        "backend",
+        "react",
+        "javascript",
+        "html",
+        "css"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_71c8b210",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Lập trình Front-end cơ bản & nâng cao",
+      "nameEn": "Frontend Web Development (HTML/CSS/JS/React)",
+      "description": "Phát triển giao diện người dùng tương tác, responsive, quản lý trạng thái và kết nối RESTful API.",
+      "marketDemandPct": 39,
+      "keywords": [
+        "frontend",
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "typescript",
+        "ui",
+        "giao diện"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_24a9d801",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Thiết kế phần mềm & Kiến trúc OOP",
+      "nameEn": "Software Design & Object-Oriented Architecture",
+      "description": "Áp dụng lập trình hướng đối tượng (OOP), mẫu thiết kế (Design Patterns) và nguyên lý SOLID để tổ chức mã nguồn dễ bảo trì.",
+      "marketDemandPct": 41,
+      "keywords": [
+        "oop",
+        "thiết kế phần mềm",
+        "design pattern",
+        "c#",
+        "java",
+        ".net",
+        "kiến trúc"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_58e0c442",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Lập trình Python ứng dụng",
+      "nameEn": "Python Programming",
+      "description": "Viết mã Python cho tự động hóa, xử lý dữ liệu, phát triển backend (FastAPI/Django) và phân tích thống kê.",
+      "marketDemandPct": 44,
+      "keywords": [
+        "python",
+        "pandas",
+        "fastapi",
+        "script",
+        "lập trình"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_66d2e119",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Lập trình C# / .NET / Java",
+      "nameEn": "Enterprise Application Development (C#/.NET/Java)",
+      "description": "Phát triển phần mềm doanh nghiệp trên nền tảng .NET, Visual Studio hoặc Java Spring Boot.",
+      "marketDemandPct": 35,
+      "keywords": [
+        "c#",
+        ".net",
+        "asp.net",
+        "java",
+        "visual studio",
+        "spring"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_mob001",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Xây dựng ứng dụng di động hoàn chỉnh",
+      "nameEn": "Mobile Application Development (iOS/Android/Flutter)",
+      "description": "Thiết kế, tích hợp API và triển khai ứng dụng di động đa nền tảng hoặc native (Flutter, React Native, Swift, Kotlin).",
+      "marketDemandPct": 24,
+      "keywords": [
+        "mobile",
+        "android",
+        "ios",
+        "flutter",
+        "react native",
+        "swift",
+        "kotlin",
+        "di động"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_qa001",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Kiểm thử phần mềm & Automation QA",
+      "nameEn": "Software Testing & Automated QA Tools",
+      "description": "Thiết kế test case, kiểm thử chức năng, kiểm thử API (Postman) và kiểm thử tự động (Selenium/Playwright/Cypress).",
+      "marketDemandPct": 28,
+      "keywords": [
+        "test",
+        "qa",
+        "qc",
+        "kiểm thử",
+        "selenium",
+        "postman",
+        "bug",
+        "automation"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_git001",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Quản lý mã nguồn & Quy trình CI/CD",
+      "nameEn": "Version Control (Git) & Software Delivery Lifecycle",
+      "description": "Sử dụng Git/GitHub, quản lý nhánh, code review, đóng gói Docker và tự động hóa triển khai CI/CD.",
+      "marketDemandPct": 48,
+      "keywords": [
+        "git",
+        "github",
+        "ci/cd",
+        "docker",
+        "devops",
+        "quy trình phát triển"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_DEV01",
+      "framework": "IS2020",
+      "domain": "web_dev",
+      "nameVi": "Sử dụng mô hình phát triển phần mềm (Agile/Scrum)",
+      "nameEn": "Software Development Methodologies (Agile/Scrum/Waterfall)",
+      "description": "Vận dụng hiệu quả các mô hình phát triển hệ thống như Agile/Scrum, Iterative và quản lý sprint sản phẩm.",
+      "marketDemandPct": 34,
+      "keywords": [
+        "agile",
+        "scrum",
+        "waterfall",
+        "sdlc",
+        "mô hình phát triển"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_db101",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Thiết kế & Quản lý Cơ sở dữ liệu quan hệ",
+      "nameEn": "Relational Database Design & Management",
+      "description": "Phân tích mô hình ERD, chuẩn hóa dữ liệu (1NF-3NF), thiết kế lược đồ bảng và toàn vẹn tham chiếu.",
+      "marketDemandPct": 52,
+      "keywords": [
+        "cơ sở dữ liệu",
+        "erd",
+        "chuẩn hóa",
+        "rdbms",
+        "csdl",
+        "database"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_sql202",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Quản trị CSDL SQL Server / PostgreSQL & Truy vấn SQL",
+      "nameEn": "SQL Querying, Optimization & DBMS Administration",
+      "description": "Viết truy vấn SQL nâng cao, Stored Procedure, Trigger, Index, phân quyền bảo mật và sao lưu phục hồi CSDL.",
+      "marketDemandPct": 58,
+      "keywords": [
+        "sql",
+        "sql server",
+        "postgresql",
+        "mysql",
+        "stored procedure",
+        "trigger",
+        "index",
+        "truy vấn"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_da303",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Phân tích dữ liệu & Trực quan hóa (Power BI / Tableau)",
+      "nameEn": "Data Analysis & Business Intelligence Visualization",
+      "description": "Làm sạch dữ liệu, phân tích khám phá (EDA) và xây dựng dashboard quản trị trực quan hỗ trợ ra quyết định.",
+      "marketDemandPct": 38,
+      "keywords": [
+        "phân tích dữ liệu",
+        "power bi",
+        "tableau",
+        "dashboard",
+        "bi",
+        "eda",
+        "trực quan hóa"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_bi404",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Kinh doanh thông minh (Business Intelligence) & Data Warehouse",
+      "nameEn": "Business Intelligence & Data Warehousing",
+      "description": "Thiết kế kho dữ liệu (Star/Snowflake Schema), OLAP và chuyển đổi dữ liệu doanh nghiệp thành chỉ số KPI.",
+      "marketDemandPct": 26,
+      "keywords": [
+        "kinh doanh thông minh",
+        "bi",
+        "data warehouse",
+        "olap",
+        "kpi"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_etl505",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Xây dựng đường ống dữ liệu & Công cụ ETL",
+      "nameEn": "Data Pipeline Engineering & ETL Tools",
+      "description": "Thu thập, biến đổi và nạp dữ liệu quy mô lớn bằng các công cụ ETL (Airflow, Spark, dbt, SSIS).",
+      "marketDemandPct": 22,
+      "keywords": [
+        "etl",
+        "pipeline",
+        "airflow",
+        "spark",
+        "data engineer",
+        "khai phá"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_dm606",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Khai phá dữ liệu & Học máy cơ bản",
+      "nameEn": "Data Mining & Applied Machine Learning",
+      "description": "Ứng dụng phân cụm, hồi quy, phân loại và khai phá tri thức từ tập dữ liệu lớn.",
+      "marketDemandPct": 19,
+      "keywords": [
+        "khai phá dữ liệu",
+        "data mining",
+        "machine learning",
+        "dự báo",
+        "mô hình"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_DM02",
+      "framework": "IS2020",
+      "domain": "data_db",
+      "nameVi": "Quản trị & Bảo mật dữ liệu doanh nghiệp",
+      "nameEn": "Enterprise Data Governance & Information Management",
+      "description": "Đảm bảo chất lượng dữ liệu, phân quyền truy cập, tuân thủ bảo mật và quản trị vòng đời dữ liệu tổ chức.",
+      "marketDemandPct": 25,
+      "keywords": [
+        "quản trị dữ liệu",
+        "bảo mật dữ liệu",
+        "governance",
+        "information management"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_BA01",
+      "framework": "IS2020",
+      "domain": "ba_process",
+      "nameVi": "Kỹ thuật lấy & Đặc tả yêu cầu phần mềm (SRS/User Story)",
+      "nameEn": "Requirements Elicitation & Specification (SRS/BRD)",
+      "description": "Phỏng vấn các bên liên quan, phân tích yêu cầu chức năng/phi chức năng, viết tài liệu SRS, BRD và User Stories.",
+      "marketDemandPct": 37,
+      "keywords": [
+        "lấy yêu cầu",
+        "srs",
+        "brd",
+        "user story",
+        "backlog",
+        "business analyst",
+        "yêu cầu"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_bpm01",
+      "framework": "ESCO",
+      "domain": "ba_process",
+      "nameVi": "Tạo mô hình & Tối ưu quy trình nghiệp vụ (BPMN 2.0)",
+      "nameEn": "Business Process Modeling & Optimization (BPMN)",
+      "description": "Phân tích quy trình hiện trạng (As-Is), thiết kế quy trình mục tiêu (To-Be) bằng BPMN 2.0 nhằm tối ưu vận hành.",
+      "marketDemandPct": 31,
+      "keywords": [
+        "bpmn",
+        "quy trình nghiệp vụ",
+        "as-is",
+        "to-be",
+        "workflow",
+        "tối ưu"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_SA02",
+      "framework": "IS2020",
+      "domain": "ba_process",
+      "nameVi": "Phân tích & Thiết kế Hệ thống Thông tin (UML/DFD)",
+      "nameEn": "Information Systems Analysis & Design (UML/DFD)",
+      "description": "Mô hình hóa hệ thống bằng Use Case, Sequence Diagram, Activity Diagram, Class Diagram và DFD nhiều mức.",
+      "marketDemandPct": 33,
+      "keywords": [
+        "uml",
+        "dfd",
+        "use case",
+        "sequence",
+        "phân tích hệ thống",
+        "thiết kế hệ thống"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_ux01",
+      "framework": "ESCO",
+      "domain": "ba_process",
+      "nameVi": "Thiết kế Wireframe, Prototype & Giao diện người dùng (Figma)",
+      "nameEn": "Wireframing, Prototyping & UI/UX Design",
+      "description": "Thiết kế luồng trải nghiệm người dùng, mockup màn hình và prototype tương tác trên Figma phục vụ trao đổi với dev/khách hàng.",
+      "marketDemandPct": 29,
+      "keywords": [
+        "figma",
+        "wireframe",
+        "prototype",
+        "mockup",
+        "ui",
+        "ux",
+        "giao diện người dùng"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_ERP03",
+      "framework": "IS2020",
+      "domain": "ba_process",
+      "nameVi": "Hoạch định nguồn lực doanh nghiệp (ERP) & Chuyển đổi số",
+      "nameEn": "Enterprise Resource Planning (ERP) & Digital Transformation",
+      "description": "Hiểu quy trình tích hợp bán hàng, kho, kế toán, nhân sự trên hệ thống ERP (Odoo/SAP) và tư vấn chuyển đổi số.",
+      "marketDemandPct": 21,
+      "keywords": [
+        "erp",
+        "sap",
+        "odoo",
+        "chuyển đổi số",
+        "quản trị doanh nghiệp",
+        "httt quản lý"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_PM04",
+      "framework": "IS2020",
+      "domain": "ba_process",
+      "nameVi": "Quản lý sản phẩm & Xác định nhu cầu khách hàng",
+      "nameEn": "Product Discovery & Stakeholder Needs Analysis",
+      "description": "Xác định bài toán khách hàng, ưu tiên tính năng (Product Backlog), đánh giá ROI và theo dõi chỉ số sản phẩm.",
+      "marketDemandPct": 27,
+      "keywords": [
+        "product",
+        "khách hàng",
+        "stakeholder",
+        "backlog",
+        "nghiệp vụ",
+        "giải pháp"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_FND01",
+      "framework": "IS2020",
+      "domain": "sys_cloud",
+      "nameVi": "Kiến trúc & Thiết kế Hệ thống Thông tin tổng thể",
+      "nameEn": "Information Systems Foundations & Architecture",
+      "description": "Hiểu cấu thành phần cứng, phần mềm, dữ liệu, mạng và con người phối hợp tạo thành hệ thống thông tin doanh nghiệp.",
+      "marketDemandPct": 30,
+      "keywords": [
+        "kiến trúc hệ thống",
+        "hệ thống thông tin",
+        "tích hợp",
+        "thành phần"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_cld01",
+      "framework": "ESCO",
+      "domain": "sys_cloud",
+      "nameVi": "Công nghệ Điện toán đám mây (AWS / Azure / GCP)",
+      "nameEn": "Cloud Computing & Infrastructure Deployment",
+      "description": "Triển khai ứng dụng, lưu trữ, cân bằng tải và quản trị dịch vụ trên nền tảng đám mây.",
+      "marketDemandPct": 36,
+      "keywords": [
+        "cloud",
+        "aws",
+        "azure",
+        "gcp",
+        "đám mây",
+        "triển khai",
+        "hạ tầng"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_api02",
+      "framework": "ESCO",
+      "domain": "sys_cloud",
+      "nameVi": "Tích hợp hệ thống & Thiết kế RESTful API",
+      "nameEn": "System Integration & RESTful API Architecture",
+      "description": "Thiết kế giao diện lập trình ứng dụng chuẩn REST/JSON, xác thực JWT/OAuth2 và tích hợp dịch vụ bên thứ ba.",
+      "marketDemandPct": 43,
+      "keywords": [
+        "api",
+        "rest",
+        "json",
+        "jwt",
+        "tích hợp",
+        "microservice",
+        "webhook"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_SEC01",
+      "framework": "IS2020",
+      "domain": "sys_cloud",
+      "nameVi": "An toàn & Bảo mật Hệ thống Thông tin",
+      "nameEn": "Information Security & Risk Management",
+      "description": "Nhận diện lỗ hổng bảo mật web/CSDL (OWASP, SQL Injection, XSS), phân quyền RBAC và mã hóa dữ liệu.",
+      "marketDemandPct": 28,
+      "keywords": [
+        "bảo mật",
+        "security",
+        "rbac",
+        "owasp",
+        "mã hóa",
+        "an toàn thông tin"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_mth01",
+      "framework": "ESCO",
+      "domain": "math_analytics",
+      "nameVi": "Toán học ứng dụng & Mô hình hóa định lượng",
+      "nameEn": "Applied Mathematics & Quantitative Modeling",
+      "description": "Vận dụng giải tích, tối ưu hóa và đại số tuyến tính để mô hình hóa bài toán kỹ thuật và khoa học dữ liệu.",
+      "marketDemandPct": 22,
+      "keywords": [
+        "toán cao cấp",
+        "đại số tuyến tính",
+        "ma trận",
+        "tối ưu",
+        "định lượng",
+        "vector"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ESCO_stat02",
+      "framework": "ESCO",
+      "domain": "math_analytics",
+      "nameVi": "Thống kê phân tích & Kiểm định giả thuyết",
+      "nameEn": "Statistical Analysis & Hypothesis Testing",
+      "description": "Áp dụng thống kê mô tả, tương quan, hồi quy và kiểm định để rút ra kết luận khách quan từ dữ liệu.",
+      "marketDemandPct": 29,
+      "keywords": [
+        "thống kê",
+        "xác suất",
+        "hồi quy",
+        "kiểm định",
+        "phân tích định lượng"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "IS2020_ALG01",
+      "framework": "IS2020",
+      "domain": "math_analytics",
+      "nameVi": "Giải quyết bài toán thiết kế tính toán bằng hệ thống thông tin",
+      "nameEn": "Computational Problem Solving via Information Systems",
+      "description": "Phân rã bài toán phức tạp thành cấu trúc dữ liệu, thuật toán và mô hình xử lý tính toán hiệu quả.",
+      "marketDemandPct": 32,
+      "keywords": [
+        "thuật toán",
+        "giải quyết bài toán",
+        "tính toán",
+        "logic",
+        "cấu trúc dữ liệu"
+      ],
+      "majorId": "cntt_httt"
+    },
+    {
+      "id": "ONET_2B1A",
+      "framework": "O*NET",
+      "domain": "soft_skills",
+      "nameVi": "Tư duy phản biện & Giải quyết vấn đề phức tạp",
+      "nameEn": "Critical Thinking & Complex Problem Solving",
+      "description": "Sử dụng lập luận logic để phân tích nguyên nhân gốc rễ, so sánh các phương án và chọn giải pháp tối ưu.",
+      "marketDemandPct": 62,
+      "keywords": [
+        "tư duy phản biện",
+        "giải quyết vấn đề",
+        "logical thinking",
+        "problem solving",
+        "phân tích"
+      ],
+      "majorId": "ALL"
+    },
+    {
+      "id": "ONET_2A1B",
+      "framework": "O*NET",
+      "domain": "soft_skills",
+      "nameVi": "Giao tiếp kỹ thuật & Trình bày giải pháp hiệu quả",
+      "nameEn": "Technical Communication & Stakeholder Presentation",
+      "description": "Truyền đạt rõ ràng yêu cầu nghiệp vụ, tài liệu kỹ thuật và thuyết trình giải pháp trước đội ngũ kỹ thuật và khách hàng.",
+      "marketDemandPct": 55,
+      "keywords": [
+        "giao tiếp",
+        "thuyết trình",
+        "communication",
+        "trình bày",
+        "tài liệu",
+        "khách hàng"
+      ],
+      "majorId": "ALL"
+    },
+    {
+      "id": "ONET_2B2C",
+      "framework": "O*NET",
+      "domain": "soft_skills",
+      "nameVi": "Làm việc nhóm liên chức năng & Phối hợp Agile",
+      "nameEn": "Cross-functional Teamwork & Collaboration",
+      "description": "Phối hợp hiệu quả giữa BA, Dev, QA và khách hàng trong môi trường dự án công nghệ thực tế.",
+      "marketDemandPct": 59,
+      "keywords": [
+        "làm việc nhóm",
+        "teamwork",
+        "phối hợp",
+        "hợp tác",
+        "nhóm"
+      ],
+      "majorId": "ALL"
+    },
+    {
+      "id": "ONET_2C3D",
+      "framework": "O*NET",
+      "domain": "soft_skills",
+      "nameVi": "Tự học công nghệ mới & Chủ động thích ứng",
+      "nameEn": "Active Learning & Proactiveness",
+      "description": "Chủ động nghiên cứu tài liệu chuyên ngành tiếng Anh, cập nhật công nghệ mới và thích ứng nhanh với yêu cầu dự án.",
+      "marketDemandPct": 51,
+      "keywords": [
+        "chủ động",
+        "tự học",
+        "tiếng anh",
+        "đọc hiểu tài liệu",
+        "thích ứng"
+      ],
+      "majorId": "ALL"
+    },
+    {
+      "id": "ESCO_mkt101",
+      "majorId": "qtkd_mkt",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Lập kế hoạch & Triển khai Digital Marketing đa kênh (SEO/SEM/Social)",
+      "nameEn": "Multi-channel Digital Marketing & Performance Campaigns",
+      "description": "Xây dựng chiến dịch truyền thông số trên Facebook, TikTok, Google Ads, tối ưu SEO/SEM và đo lường tỷ lệ chuyển đổi ROI/ROAS.",
+      "marketDemandPct": 68,
+      "keywords": [
+        "digital marketing",
+        "seo",
+        "sem",
+        "google ads",
+        "facebook ads",
+        "tiktok",
+        "truyền thông số",
+        "quảng cáo",
+        "roas",
+        "content"
+      ]
+    },
+    {
+      "id": "ESCO_mkt102",
+      "majorId": "qtkd_mkt",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Nghiên cứu thị trường & Phân tích hành vi người tiêu dùng",
+      "nameEn": "Market Research & Consumer Behavior Analytics",
+      "description": "Thiết kế khảo sát định tính/định lượng, phân tích đối thủ cạnh tranh, phân khúc khách hàng và thấu hiểu insight người tiêu dùng.",
+      "marketDemandPct": 54,
+      "keywords": [
+        "nghiên cứu thị trường",
+        "hành vi người tiêu dùng",
+        "customer insight",
+        "khảo sát",
+        "phân khúc",
+        "thị trường",
+        "spss"
+      ]
+    },
+    {
+      "id": "ESCO_mkt103",
+      "majorId": "qtkd_mkt",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Sáng tạo nội dung (Content Marketing) & Quản trị Thương hiệu",
+      "nameEn": "Content Strategy, Copywriting & Brand Management",
+      "description": "Định vị thương hiệu, viết bài chuẩn truyền thông (Copywriting/Storytelling), xây dựng lịch nội dung IMC và quản trị truyền thông mạng xã hội.",
+      "marketDemandPct": 64,
+      "keywords": [
+        "content",
+        "copywriting",
+        "thương hiệu",
+        "brand",
+        "imc",
+        "storytelling",
+        "nội dung",
+        "social media"
+      ]
+    },
+    {
+      "id": "ONET_bus201",
+      "majorId": "qtkd_mkt",
+      "framework": "O*NET",
+      "domain": "ba_process",
+      "nameVi": "Phát triển kinh doanh, Đàm phán thương mại & Quản trị CRM",
+      "nameEn": "Business Development, Sales Negotiation & CRM Operations",
+      "description": "Tìm kiếm khách hàng B2B/B2C, tư vấn giải pháp, đàm phán hợp đồng, chăm sóc khách hàng và quản lý phễu bán hàng trên hệ thống CRM.",
+      "marketDemandPct": 61,
+      "keywords": [
+        "kinh doanh",
+        "bán hàng",
+        "sales",
+        "crm",
+        "đàm phán",
+        "khách hàng",
+        "b2b",
+        "thương mại",
+        "chốt sale"
+      ]
+    },
+    {
+      "id": "ESCO_ecom01",
+      "majorId": "qtkd_mkt",
+      "framework": "ESCO",
+      "domain": "sys_cloud",
+      "nameVi": "Vận hành Sàn Thương mại Điện tử & Công cụ Martech (GA4/Shopee/TikTok Shop)",
+      "nameEn": "E-Commerce Store Operations & Marketing Analytics Tools",
+      "description": "Quản trị gian hàng Shopee/Lazada/TikTok Shop, tối ưu chuyển đổi trang sản phẩm, livestream thương mại và đọc báo cáo Google Analytics 4.",
+      "marketDemandPct": 52,
+      "keywords": [
+        "thương mại điện tử",
+        "ecommerce",
+        "shopee",
+        "lazada",
+        "tiktok shop",
+        "ga4",
+        "google analytics",
+        "martech"
+      ]
+    },
+    {
+      "id": "ONET_strat01",
+      "majorId": "qtkd_mkt",
+      "framework": "O*NET",
+      "domain": "math_analytics",
+      "nameVi": "Hoạch định chiến lược kinh doanh & Quản trị dự án vận hành",
+      "nameEn": "Strategic Business Planning & Operations Management",
+      "description": "Phân tích SWOT/PESTEL, lập kế hoạch kinh doanh, quản trị chuỗi cung ứng cơ bản và kiểm soát KPI mục tiêu phòng ban.",
+      "marketDemandPct": 49,
+      "keywords": [
+        "chiến lược",
+        "quản trị kinh doanh",
+        "swot",
+        "vận hành",
+        "chuỗi cung ứng",
+        "kpi",
+        "lập kế hoạch"
+      ]
+    },
+    {
+      "id": "ESCO_acc101",
+      "majorId": "tc_kt",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Hạch toán Kế toán tài chính & Lập Báo cáo tài chính (VAS / IFRS)",
+      "nameEn": "Financial Accounting & Financial Statement Preparation (VAS/IFRS)",
+      "description": "Định khoản nghiệp vụ kinh tế phát sinh, ghi sổ kế toán, đối chiếu công nợ và lập bộ Báo cáo tài chính theo chuẩn mực VAS/IFRS.",
+      "marketDemandPct": 74,
+      "keywords": [
+        "kế toán",
+        "báo cáo tài chính",
+        "hạch toán",
+        "vas",
+        "ifrs",
+        "công nợ",
+        "sổ sách",
+        "kế toán tổng hợp"
+      ]
+    },
+    {
+      "id": "ESCO_tax102",
+      "majorId": "tc_kt",
+      "framework": "ESCO",
+      "domain": "ba_process",
+      "nameVi": "Kê khai Thuế, Quyết toán thuế & Tuân thủ Pháp luật Tài chính",
+      "nameEn": "Tax Compliance, VAT/CIT/PIT Filing & Financial Regulations",
+      "description": "Thực hiện kê khai thuế GTGT, TNDN, TNCN, hóa đơn điện tử, quyết toán thuế định kỳ và kiểm soát rủi ro tuân thủ pháp lý.",
+      "marketDemandPct": 66,
+      "keywords": [
+        "thuế",
+        "kê khai thuế",
+        "gtgt",
+        "tndn",
+        "tncn",
+        "hóa đơn điện tử",
+        "quyết toán",
+        "luật thuế",
+        "kiểm toán"
+      ]
+    },
+    {
+      "id": "ESCO_fin201",
+      "majorId": "tc_kt",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Phân tích Tài chính Doanh nghiệp, Dòng tiền & Thẩm định Đầu tư",
+      "nameEn": "Corporate Financial Analysis, Cashflow Modeling & Valuation",
+      "description": "Phân tích tỷ số tài chính (ROE, ROA, biên lợi nhuận), lập kế hoạch dòng tiền, định giá dự án đầu tư (NPV, IRR) trên Excel nâng cao.",
+      "marketDemandPct": 63,
+      "keywords": [
+        "phân tích tài chính",
+        "dòng tiền",
+        "cashflow",
+        "npv",
+        "irr",
+        "định giá",
+        "tài chính doanh nghiệp",
+        "đầu tư",
+        "ngân hàng",
+        "tín dụng"
+      ]
+    },
+    {
+      "id": "ESCO_accsoft01",
+      "majorId": "tc_kt",
+      "framework": "ESCO",
+      "domain": "sys_cloud",
+      "nameVi": "Sử dụng Phần mềm Kế toán (MISA / Bravo / SAP FI) & Excel Tài chính",
+      "nameEn": "Accounting Software (MISA/SAP) & Advanced Financial Excel",
+      "description": "Thành thạo nhập liệu, kết chuyển trên phần mềm MISA/FAST/SAP FI và sử dụng PivotTable, VLOOKUP/XLOOKUP, Macro trong kế toán - tài chính.",
+      "marketDemandPct": 71,
+      "keywords": [
+        "misa",
+        "fast",
+        "sap",
+        "excel",
+        "phần mềm kế toán",
+        "pivot",
+        "xlookup",
+        "kế toán máy"
+      ]
+    },
+    {
+      "id": "ONET_audit01",
+      "majorId": "tc_kt",
+      "framework": "O*NET",
+      "domain": "math_analytics",
+      "nameVi": "Kiểm soát nội bộ, Kiểm toán & Quản trị rủi ro tín dụng",
+      "nameEn": "Internal Control, Auditing Procedures & Credit Risk Assessment",
+      "description": "Đánh giá hệ thống kiểm soát nội bộ, thực hiện thủ tục kiểm toán chứng từ, thẩm định hồ sơ tín dụng và phòng ngừa gian lận tài chính.",
+      "marketDemandPct": 55,
+      "keywords": [
+        "kiểm toán",
+        "kiểm soát nội bộ",
+        "rủi ro",
+        "tín dụng",
+        "thẩm định",
+        "ngân hàng",
+        "chứng từ"
+      ]
+    },
+    {
+      "id": "ESCO_tour101",
+      "majorId": "dl_tt",
+      "framework": "ESCO",
+      "domain": "ba_process",
+      "nameVi": "Thiết kế chương trình Tour, Điều hành Lữ hành & Nghiệp vụ Hướng dẫn",
+      "nameEn": "Tour Itinerary Design, Travel Operations & Tour Guiding",
+      "description": "Xây dựng chương trình du lịch trong và ngoài nước, tính giá tour, điều phối dịch vụ vận chuyển - lưu trú và xử lý tình huống đoàn khách.",
+      "marketDemandPct": 62,
+      "keywords": [
+        "du lịch",
+        "lữ hành",
+        "điều hành tour",
+        "hướng dẫn viên",
+        "tính giá tour",
+        "tour",
+        "travel"
+      ]
+    },
+    {
+      "id": "ESCO_hosp102",
+      "majorId": "dl_tt",
+      "framework": "ESCO",
+      "domain": "sys_cloud",
+      "nameVi": "Quản trị Vận hành Khách sạn – Nhà hàng & Hệ thống PMS / OTA",
+      "nameEn": "Hotel & F&B Operations Management (PMS/Opera/Booking OTA)",
+      "description": "Quản lý nghiệp vụ Tiền sảnh (Front Office), Buồng phòng, F&B, vận hành phần mềm PMS (Opera/Smile) và kênh đặt phòng OTA (Booking, Agoda).",
+      "marketDemandPct": 59,
+      "keywords": [
+        "khách sạn",
+        "nhà hàng",
+        "front office",
+        "lễ tân",
+        "f&b",
+        "pms",
+        "opera",
+        "ota",
+        "lưu trú",
+        "hospitality"
+      ]
+    },
+    {
+      "id": "ESCO_pr201",
+      "majorId": "dl_tt",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Quan hệ Công chúng (PR), Quan hệ Báo chí & Quản trị Khủng hoảng truyền thông",
+      "nameEn": "Public Relations, Media Relations & Crisis Communication",
+      "description": "Soạn thảo thông cáo báo chí, xây dựng mạng lưới KOL/KOC & báo chí, lập kế hoạch PR thương hiệu và xử lý khủng hoảng truyền thông.",
+      "marketDemandPct": 57,
+      "keywords": [
+        "quan hệ công chúng",
+        "pr",
+        "thông cáo báo chí",
+        "báo chí",
+        "kol",
+        "koc",
+        "khủng hoảng truyền thông",
+        "truyền thông"
+      ]
+    },
+    {
+      "id": "ESCO_event01",
+      "majorId": "dl_tt",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Tổ chức Sự kiện (Event/MICE), Kịch bản Chương trình & Điều phối sản xuất",
+      "nameEn": "Event & MICE Planning, Scriptwriting & On-site Production",
+      "description": "Lên ý tưởng concept sự kiện, lập dự toán ngân sách, viết kịch bản MC/timeline, làm việc với nhà cung cấp âm thanh ánh sáng và điều phối hiện trường.",
+      "marketDemandPct": 53,
+      "keywords": [
+        "sự kiện",
+        "event",
+        "mice",
+        "kịch bản",
+        "điều phối",
+        "tổ chức sự kiện",
+        "activation"
+      ]
+    },
+    {
+      "id": "ESCO_des101",
+      "majorId": "tk_nt",
+      "framework": "ESCO",
+      "domain": "web_dev",
+      "nameVi": "Thiết kế Nhận diện Thương hiệu, Typography & Ấn phẩm Truyền thông",
+      "nameEn": "Brand Identity Design, Typography & Visual Communication",
+      "description": "Thiết kế logo, bộ quy chuẩn thương hiệu (Brand Guidelines), poster, bao bì sản phẩm, dàn trang ấn phẩm số & in ấn.",
+      "marketDemandPct": 69,
+      "keywords": [
+        "thiết kế đồ họa",
+        "graphic design",
+        "nhận diện thương hiệu",
+        "logo",
+        "typography",
+        "poster",
+        "bao bì",
+        "layout",
+        "bố cục"
+      ]
+    },
+    {
+      "id": "ESCO_des102",
+      "majorId": "tk_nt",
+      "framework": "ESCO",
+      "domain": "sys_cloud",
+      "nameVi": "Thành thạo Công cụ Thiết kế Chuyên nghiệp (Illustrator, Photoshop, InDesign)",
+      "nameEn": "Adobe Creative Suite Mastery (Photoshop, Illustrator, InDesign)",
+      "description": "Xử lý hình ảnh, vẽ minh họa vector, chỉnh màu kỹ thuật số và xuất file chuẩn in ấn / truyền thông đa nền tảng.",
+      "marketDemandPct": 75,
+      "keywords": [
+        "photoshop",
+        "illustrator",
+        "indesign",
+        "adobe",
+        "chỉnh ảnh",
+        "vector",
+        "minh họa",
+        "2d"
+      ]
+    },
+    {
+      "id": "ESCO_motion01",
+      "majorId": "tk_nt",
+      "framework": "ESCO",
+      "domain": "data_db",
+      "nameVi": "Dựng phim, Motion Graphics & Sản xuất Video Đa phương tiện (Premiere / After Effects)",
+      "nameEn": "Video Editing, Motion Graphics & Multimedia Production",
+      "description": "Quay dựng video thương mại, thiết kế chuyển động 2D/3D cơ bản bằng Premiere Pro, After Effects, CapCut Pro phục vụ truyền thông số.",
+      "marketDemandPct": 58,
+      "keywords": [
+        "premiere",
+        "after effects",
+        "motion",
+        "dựng phim",
+        "video",
+        "animation",
+        "multimedia",
+        "đa phương tiện"
+      ]
+    },
+    {
+      "id": "ONET_eng01",
+      "majorId": "ALL",
+      "framework": "O*NET",
+      "domain": "soft_skills",
+      "nameVi": "Tiếng Anh thương mại & Giao tiếp chuyên ngành quốc tế",
+      "nameEn": "Business English & Professional Cross-cultural Communication",
+      "description": "Sử dụng tiếng Anh giao tiếp, viết email công việc, đọc tài liệu chuyên môn và làm việc trong môi trường doanh nghiệp đa quốc gia (IELTS/TOEIC).",
+      "marketDemandPct": 65,
+      "keywords": [
+        "tiếng anh",
+        "english",
+        "toeic",
+        "ielts",
+        "ngoại ngữ",
+        "giao tiếp quốc tế",
+        "song ngữ"
+      ]
+    }
+  ]
+}

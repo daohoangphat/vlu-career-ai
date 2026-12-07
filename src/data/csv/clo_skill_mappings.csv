@@ -1,0 +1,89 @@
+﻿mapping_id,clo_id,skill_id,proficiency_level,confidence,ai_model,status,reason
+M001,71ITSE30503.CLO1,ESCO_92f1a104,2,0.85,e5+gemini-flash,approved,CLO trình bày kiến trúc Client-Server và cấu trúc Web hiện đại — nền tảng phát triển Web Full-stack.
+M002,71ITSE30503.CLO2,ESCO_71c8b210,3,0.91,e5+gemini-flash,approved,"Xây dựng trực tiếp giao diện HTML5, CSS3, JavaScript và responsive tương ứng kỹ năng Front-end."
+M003,71ITSE30503.CLO3,ESCO_4350c38d,3,0.93,e5+gemini-flash,approved,Sử dụng thành thạo PHP kết nối MySQL xây dựng Website động — khớp trực tiếp kỹ năng ESCO Lập trình PHP & Web Backend.
+M004,71ITSE30503.CLO3,ESCO_92f1a104,3,0.86,e5+gemini-flash,approved,Kết nối xử lý Backend với CSDL tạo hoàn chỉnh chức năng ứng dụng Web Full-stack.
+M005,71ITSE30503.CLO4,IS2020_SEC01,2,0.88,e5+gemini-flash,approved,"Phòng chống SQL Injection, XSS và thiết lập xác thực/phân quyền Web."
+M006,71ITSE30503.CLO5,ESCO_git001,2,0.84,e5+gemini-flash,approved,Thực hành quản lý mã nguồn nhóm bằng Git trong dự án Web thực tế.
+M007,71ITSE30503.CLO5,ONET_2B2C,2,0.81,e5+gemini-flash,pending,Phối hợp làm việc nhóm phát triển và triển khai sản phẩm Web hoàn chỉnh.
+M008,71ITDS30103.CLO1,ESCO_66d2e119,2,0.86,e5+gemini-flash,approved,Hiểu kiến trúc .NET/JVM làm nền tảng lập trình ứng dụng doanh nghiệp.
+M009,71ITDS30103.CLO2,ESCO_24a9d801,3,0.92,e5+gemini-flash,approved,"Vận dụng OOP, Design Patterns và SOLID vào kiến trúc phần mềm."
+M010,71ITDS30103.CLO2,ESCO_66d2e119,3,0.89,e5+gemini-flash,approved,Thực hành trực tiếp phát triển ứng dụng trên ngôn ngữ C# / .NET.
+M011,71ITDS30103.CLO3,ESCO_api02,3,0.9,e5+gemini-flash,approved,Xây dựng và tích hợp dịch vụ RESTful API trao đổi dữ liệu JSON.
+M012,71ITDS30103.CLO4,ESCO_qa001,2,0.79,e5+gemini-flash,pending,Thực hành Unit Test và gỡ lỗi kiểm soát chất lượng phần mềm.
+M013,71ITDS30103.CLO4,ESCO_git001,2,0.83,e5+gemini-flash,approved,Kiểm soát phiên bản mã nguồn trên Git.
+M014,71ITDS30103.CLO5,IS2020_DEV01,2,0.87,e5+gemini-flash,approved,Áp dụng quy trình Agile/Scrum trong thực hành phát triển phần mềm.
+M015,71ITIS30103.CLO1,ESCO_db101,2,0.88,e5+gemini-flash,approved,Nắm vững nền tảng mô hình quan hệ và toàn vẹn dữ liệu.
+M016,71ITIS30103.CLO2,ESCO_db101,3,0.93,e5+gemini-flash,approved,Thiết kế mô hình ERD và chuyển đổi sang lược đồ CSDL quan hệ.
+M017,71ITIS30103.CLO3,ESCO_db101,3,0.9,e5+gemini-flash,approved,Chuẩn hóa lược đồ CSDL 3NF/BCNF loại bỏ dị thường dữ liệu.
+M018,71ITIS30103.CLO4,ESCO_sql202,3,0.94,e5+gemini-flash,approved,"Viết thành thạo truy vấn SQL nhiều bảng (Join, Subquery, Group By)."
+M019,71ITIS30103.CLO5,ONET_2A1B,2,0.76,e5+gemini-flash,pending,Trình bày báo cáo thiết kế CSDL cho bài toán quản lý thực tế.
+M020,71ITIS30203.CLO1,ESCO_sql202,2,0.86,e5+gemini-flash,approved,Hiểu cơ chế ACID và kiến trúc hệ quản trị SQL Server.
+M021,71ITIS30203.CLO2,ESCO_sql202,3,0.92,e5+gemini-flash,approved,"Lập trình Stored Procedure, Function và Trigger xử lý nghiệp vụ trên DBMS."
+M022,71ITIS30203.CLO3,ESCO_sql202,3,0.89,e5+gemini-flash,approved,Tối ưu truy vấn SQL bằng Index và phân tích Execution Plan.
+M023,71ITIS30203.CLO4,IS2020_DM02,3,0.88,e5+gemini-flash,approved,"Thiết lập phân quyền truy cập, sao lưu và phục hồi bảo mật dữ liệu."
+M024,71ITIS30203.CLO5,ONET_2B1A,2,0.75,e5+gemini-flash,pending,Đánh giá rủi ro khóa chết và đề xuất giải pháp quản trị CSDL.
+M025,71ISBC30103.CLO1,IS2020_FND01,2,0.82,e5+gemini-flash,pending,Sinh viên trình bày và nhận diện được các thành phần cấu trúc của hệ thống thông tin.
+M026,71ISBC30103.CLO2,IS2020_ERP03,2,0.81,e5+gemini-flash,approved,"Phân loại các hệ thống thông tin doanh nghiệp MIS, DSS, ERP, CRM."
+M027,71ISBC30103.CLO3,ESCO_cld01,2,0.83,e5+gemini-flash,approved,Giải thích vai trò điện toán đám mây trong chuyển đổi số doanh nghiệp.
+M028,71ISBC30103.CLO4,IS2020_SEC01,2,0.84,e5+gemini-flash,approved,Nhận diện nguy cơ an toàn thông tin và kiểm soát rủi ro hệ thống.
+M029,71ISBC30103.CLO5,ONET_2A1B,2,0.8,e5+gemini-flash,approved,Thuyết trình phân tích tình huống ứng dụng HTTT theo nhóm.
+M030,71ITSE41103.CLO1,IS2020_BA01,2,0.89,e5+gemini-flash,approved,"Phân biệt chính xác các loại yêu cầu nghiệp vụ, chức năng và phi chức năng."
+M031,71ITSE41103.CLO2,IS2020_BA01,3,0.91,e5+gemini-flash,approved,"Áp dụng kỹ thuật phỏng vấn, workshop khơi gợi yêu cầu từ các bên liên quan."
+M032,71ITSE41103.CLO2,ONET_2A1B,3,0.86,e5+gemini-flash,approved,"Giao tiếp trực tiếp, phỏng vấn và tổng hợp thông tin với khách hàng/stakeholders."
+M033,71ITSE41103.CLO3,IS2020_BA01,3,0.95,e5+gemini-flash,approved,"Soạn thảo tài liệu SRS/BRD, User Stories và Acceptance Criteria."
+M034,71ITSE41103.CLO4,ESCO_ux01,3,0.9,e5+gemini-flash,approved,Thiết kế Wireframe và Prototype trực quan trên Figma.
+M035,71ITSE41103.CLO5,IS2020_PM04,3,0.85,e5+gemini-flash,approved,Thẩm định và quản lý độ ưu tiên sản phẩm cùng các bên liên quan.
+M036,71ISDT40203.CLO1,ESCO_bpm01,2,0.87,e5+gemini-flash,approved,Hiểu vòng đời quản trị quy trình nghiệp vụ (BPM).
+M037,71ISDT40203.CLO2,ESCO_bpm01,3,0.95,e5+gemini-flash,approved,Mô hình hóa trực tiếp quy trình nghiệp vụ chuẩn quốc tế BPMN 2.0.
+M038,71ISDT40203.CLO3,ONET_2B1A,3,0.84,e5+gemini-flash,approved,Phân tích điểm nghẽn và nguyên nhân gốc rễ trong quy trình vận hành.
+M039,71ISDT40203.CLO4,ESCO_bpm01,3,0.91,e5+gemini-flash,approved,Tái thiết kế quy trình To-Be và đo lường hiệu suất KPI.
+M040,71ISDT40203.CLO5,ONET_2A1B,3,0.83,e5+gemini-flash,pending,Thuyết trình bảo vệ phương án cải tiến quy trình trước hội đồng.
+M041,71ISDT40703.CLO1,ESCO_58e0c442,3,0.92,e5+gemini-flash,approved,Sử dụng Python (Pandas/NumPy) để thu thập và làm sạch tập dữ liệu thực tế.
+M042,71ISDT40703.CLO2,ESCO_stat02,3,0.9,e5+gemini-flash,approved,"Phân tích EDA, thống kê mô tả và kiểm định giả thuyết trên dữ liệu."
+M043,71ISDT40703.CLO3,ESCO_da303,3,0.94,e5+gemini-flash,approved,Xây dựng Dashboard trực quan hóa dữ liệu trên Power BI / Tableau.
+M044,71ISDT40703.CLO4,ESCO_dm606,2,0.86,e5+gemini-flash,approved,"Ứng dụng hồi quy, phân cụm và phân loại khai phá dữ liệu."
+M045,71ISDT40703.CLO5,ESCO_bi404,2,0.82,e5+gemini-flash,pending,Diễn giải insight dữ liệu thành khuyến nghị kinh doanh thông minh.
+M046,71ITMA10104.CLO1,ESCO_mth01,2,0.89,e5+gemini-flash,approved,Kiến thức nền tảng giải tích hàm một biến và nhiều biến.
+M047,71ITMA10104.CLO2,ESCO_mth01,3,0.87,e5+gemini-flash,approved,Giải bài toán tối ưu hóa ứng dụng trong kỹ thuật và kinh tế.
+M048,71ITMA10104.CLO3,ESCO_stat02,2,0.84,e5+gemini-flash,approved,Ứng dụng xác suất và phân phối thống kê mô hình hóa biến ngẫu nhiên.
+M049,71ITMA10104.CLO4,IS2020_ALG01,2,0.77,e5+gemini-flash,pending,Chuyển đổi bài toán thực tế thành mô hình toán học tính toán.
+M050,71ITMA10104.CLO5,ONET_2B1A,2,0.78,e5+gemini-flash,approved,Tư duy logic suy diễn chặt chẽ trong giải quyết vấn đề.
+M051,71MATL10053.CLO1,ESCO_mth01,2,0.88,e5+gemini-flash,approved,Thành thạo phép toán ma trận và hệ phương trình tuyến tính.
+M052,71MATL10053.CLO2,ESCO_mth01,3,0.85,e5+gemini-flash,approved,Hiểu không gian vector và tích vô hướng ứng dụng trong học máy/AI.
+M053,71MATL10053.CLO3,ESCO_dm606,2,0.74,e5+gemini-flash,pending,Ứng dụng phân rã ma trận và giảm chiều dữ liệu PCA.
+M054,71MATL10053.CLO4,IS2020_ALG01,2,0.8,e5+gemini-flash,approved,Mô hình hóa tính toán dữ liệu đa chiều bằng ma trận.
+M055,71MATL10053.CLO5,ONET_2C3D,2,0.81,e5+gemini-flash,approved,Tự học và đọc hiểu tài liệu chuyên ngành bằng tiếng Anh.
+M056,71ITSE30803.CLO1,IS2020_SA02,3,0.93,e5+gemini-flash,approved,Xây dựng sơ đồ luồng dữ liệu DFD nhiều mức mô tả hệ thống.
+M057,71ITSE30803.CLO2,IS2020_SA02,3,0.95,e5+gemini-flash,approved,"Thiết kế bộ sơ đồ UML chuẩn (Use Case, Sequence, Activity, Class)."
+M058,71ITSE30803.CLO3,IS2020_FND01,3,0.87,e5+gemini-flash,approved,Thiết kế kiến trúc phân tầng và ánh xạ đối tượng xuống CSDL.
+M059,71ITSE30803.CLO4,ESCO_qa001,2,0.73,e5+gemini-flash,pending,Đối chiếu tính nhất quán giữa yêu cầu người dùng và kịch bản kiểm thử.
+M060,71ITSE30803.CLO5,ONET_2B2C,3,0.85,e5+gemini-flash,approved,Phối hợp nhóm hoàn thành hồ sơ phân tích thiết kế hệ thống.
+M061,71ISDT40903.CLO1,IS2020_ERP03,3,0.94,e5+gemini-flash,approved,Hiểu sâu kiến trúc các phân hệ cốt lõi của hệ thống ERP.
+M062,71ISDT40903.CLO2,IS2020_ERP03,3,0.91,e5+gemini-flash,approved,Thực hành cấu hình quy trình doanh nghiệp trên Odoo/SAP.
+M063,71ISDT40903.CLO3,ESCO_bi404,3,0.89,e5+gemini-flash,approved,Xây dựng báo cáo quản trị Kinh doanh thông minh (BI) từ dữ liệu ERP.
+M064,71ISDT40903.CLO4,IS2020_PM04,2,0.83,e5+gemini-flash,pending,Phân tích Fit-Gap giữa quy trình doanh nghiệp và giải pháp phần mềm.
+M065,71ISDT40903.CLO5,ONET_2C3D,2,0.77,e5+gemini-flash,pending,Quản lý thay đổi và đào tạo người dùng trong triển khai hệ thống mới.
+MX01,71MKTG30103.CLO1,ONET_strat01,2,0.9,e5+gemini,approved,Phân tích STP và chiến lược Marketing Mix cho thương hiệu.
+MX02,71MKTG30103.CLO2,ESCO_mkt103,3,0.94,e5+gemini,approved,Xây dựng trực tiếp kế hoạch Content Marketing và truyền thông IMC.
+MX03,71MKTG40203.CLO1,ESCO_mkt101,3,0.96,e5+gemini,approved,"Triển khai thực chiến SEO, Google Ads, Facebook/TikTok Ads."
+MX04,71MKTG40203.CLO2,ESCO_ecom01,3,0.92,e5+gemini,approved,Đo lường GA4 và vận hành sàn Thương mại điện tử.
+MX05,71MKTG30503.CLO1,ESCO_mkt102,3,0.95,e5+gemini,approved,Thiết kế khảo sát và phân tích dữ liệu hành vi khách hàng.
+MX06,71MKTG30503.CLO2,ONET_2A1B,3,0.88,e5+gemini,approved,Thuyết trình báo cáo chiến lược nghiên cứu thị trường.
+MX07,71BUSI30403.CLO1,ONET_bus201,3,0.94,e5+gemini,approved,Đàm phán thương mại và quản lý hệ thống khách hàng CRM.
+MX08,71BUSI30403.CLO2,ONET_strat01,3,0.89,e5+gemini,approved,Lập kế hoạch kinh doanh và dự báo doanh số vận hành.
+MX09,71ACCT30103.CLO1,ESCO_acc101,3,0.96,e5+gemini,approved,Hạch toán kế toán và lập Báo cáo tài chính chuẩn VAS/IFRS.
+MX10,71ACCT30103.CLO2,ESCO_accsoft01,3,0.93,e5+gemini,approved,Thực hành phần mềm kế toán MISA và Excel tài chính.
+MX11,71ACCT40303.CLO1,ESCO_tax102,3,0.95,e5+gemini,approved,"Kê khai và quyết toán thuế GTGT, TNDN, TNCN và hóa đơn điện tử."
+MX12,71ACCT40303.CLO2,ONET_audit01,2,0.87,e5+gemini,approved,Kiểm soát sai sót chứng từ và rủi ro tuân thủ.
+MX13,71FINA40103.CLO1,ESCO_fin201,3,0.95,e5+gemini,approved,Phân tích dòng tiền và thẩm định đầu tư NPV/IRR.
+MX14,71FINA40103.CLO2,ONET_audit01,3,0.9,e5+gemini,approved,Đánh giá rủi ro tín dụng và kiểm soát nội bộ.
+MX15,71TOUR30203.CLO1,ESCO_tour101,3,0.95,e5+gemini,approved,"Thiết kế lịch trình, tính giá và điều hành chương trình tour."
+MX16,71TOUR30203.CLO2,ONET_eng01,3,0.89,e5+gemini,approved,Giao tiếp tiếng Anh chuyên ngành du lịch quốc tế.
+MX17,71HOSP30503.CLO1,ESCO_hosp102,3,0.94,e5+gemini,approved,Quản trị tiền sảnh khách sạn và phần mềm PMS/OTA.
+MX18,71PRCO40103.CLO1,ESCO_pr201,3,0.95,e5+gemini,approved,"Soạn thông cáo báo chí, kế hoạch PR và xử lý khủng hoảng."
+MX19,71PRCO40103.CLO2,ESCO_event01,3,0.94,e5+gemini,approved,Lập đề án và điều phối tổ chức sự kiện thực tế.
+MX20,71DESI30103.CLO1,ESCO_des101,3,0.96,e5+gemini,approved,"Thiết kế bộ nhận diện thương hiệu, Typography và ấn phẩm."
+MX21,71DESI30103.CLO2,ESCO_des102,3,0.95,e5+gemini,approved,"Sử dụng thành thạo bộ công cụ Adobe Illustrator, Photoshop, InDesign."
+MX22,71DESI40403.CLO1,ESCO_ux01,3,0.93,e5+gemini,approved,Thiết kế giao diện UI/UX và Prototype trên Figma.
+MX23,71DESI40403.CLO2,ESCO_motion01,3,0.94,e5+gemini,approved,Dựng phim và thiết kế đồ họa động Motion Graphics.
