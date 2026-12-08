@@ -1,0 +1,11 @@
+{
+  "_ghi_chu": "Cấu hình service e5. Máy yếu (RAM < 8 GB) có thể đổi model sang intfloat/multilingual-e5-small (384 chiều) rồi bấm 'Index lại kho RAG' trong Admin.",
+  "model": "intfloat/multilingual-e5-large-instruct",
+  "port": 8090,
+  "batch_size": 16,
+  "chi_dan_e5": {
+    "bang_chung": "Given a question about a student's career fit, retrieve relevant passages from curricula, job postings and skill frameworks",
+    "clo_ksa": "Given a course learning outcome, retrieve the occupational skills it develops",
+    "jd_ksa": "Given a job requirement, retrieve the occupational skills it requires"
+  }
+}

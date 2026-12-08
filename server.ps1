@@ -1,4 +1,4 @@
-param(
+﻿param(
   [int]$Port = 8080,
   [string]$Root = $PSScriptRoot,
   [switch]$OpenBrowser
@@ -66,6 +66,64 @@ $dbFile = Join-Path $dbDir "vlu_career_db.json"
 $csvDir = Join-Path $fullRoot "src\data\csv"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $utf8Bom = New-Object System.Text.UTF8Encoding($true)
+
+# === TÁCH KHÓA GEMINI KHỎI CSDL ===
+# Khóa Gemini KHÔNG được lưu trong database/vlu_career_db.json (file này được commit lên GitHub).
+# Khi trình duyệt POST trạng thái: khóa được tách ra và ghi vào database/secret.local.json (bị .gitignore).
+# Khi trình duyệt GET trạng thái: khóa được ghép lại vào config.geminiApiKey trước khi trả về.
+$secretFile = Join-Path $dbDir "secret.local.json"
+$geminiKeyPattern = '"geminiApiKey"\s*:\s*"((?:[^"\\]|\\.)*)"'
+
+function Read-GeminiSecret {
+  if (-not (Test-Path $secretFile -PathType Leaf)) { return "" }
+  try {
+    $obj = [System.IO.File]::ReadAllText($secretFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    if ($obj -and $obj.geminiApiKey) { return [string]$obj.geminiApiKey }
+  } catch {}
+  return ""
+}
+
+function Split-GeminiSecret([string]$jsonStr) {
+  # Trả về JSON đã xóa khóa; đồng thời cập nhật file secret.local.json theo khóa mới nhất
+  $m = [regex]::Match($jsonStr, $geminiKeyPattern)
+  if (-not $m.Success) { return $jsonStr }
+  $key = $m.Groups[1].Value
+  try {
+    if ($key) {
+      $secretJson = '{ "geminiApiKey": "' + $key + '" }'
+      [System.IO.File]::WriteAllText($secretFile, $secretJson, $utf8NoBom)
+    } elseif (Test-Path $secretFile -PathType Leaf) {
+      # Admin đã xóa khóa trên giao diện -> xóa luôn file bí mật
+      Remove-Item -Path $secretFile -Force -ErrorAction SilentlyContinue
+    }
+  } catch {}
+  return [regex]::Replace($jsonStr, $geminiKeyPattern, '"geminiApiKey": ""')
+}
+
+function Join-GeminiSecret([string]$jsonStr) {
+  $key = Read-GeminiSecret
+  if (-not $key) { return $jsonStr }
+  # Khóa chỉ gồm ký tự an toàn (AQ..., AIza...) nhưng vẫn escape ký tự đặc biệt cho chắc chắn
+  $safeKey = $key.Replace('\', '\\').Replace('"', '\"').Replace('$', '$$')
+  return [regex]::Replace($jsonStr, $geminiKeyPattern, ('"geminiApiKey": "' + $safeKey + '"'))
+}
+
+# === BÁO SERVICE E5 (PYTHON, CỔNG 8090) INDEX LẠI KHO RAG ===
+# Gửi POST /reindex?wait=0 (service tự chạy nền và trả lời ngay). Nếu service tắt thì bỏ qua, không chờ quá 2 giây.
+function Request-E5Reindex {
+  try {
+    $wr = [System.Net.WebRequest]::Create("http://127.0.0.1:8090/reindex?wait=0")
+    $wr.Method = "POST"
+    $wr.Timeout = 2000
+    $wr.ReadWriteTimeout = 2000
+    $wr.Proxy = $null
+    $wr.ContentLength = 0
+    $resp = $wr.GetResponse()
+    $resp.Close()
+  } catch {
+    # Service e5 chưa bật -> web vẫn chạy bình thường bằng BM25
+  }
+}
 
 function Format-CsvCell([object]$val) {
   if ($null -eq $val) { return "" }
@@ -273,7 +331,8 @@ try {
 
         if ($req.HttpMethod -eq "GET") {
           if (Test-Path $dbFile -PathType Leaf) {
-            $bytes = [System.IO.File]::ReadAllBytes($dbFile)
+            $dbText = [System.IO.File]::ReadAllText($dbFile, [System.Text.Encoding]::UTF8)
+            $bytes = $utf8NoBom.GetBytes((Join-GeminiSecret $dbText))
             $res.StatusCode = 200
             $res.ContentLength64 = $bytes.Length
             $res.OutputStream.Write($bytes, 0, $bytes.Length)
@@ -294,6 +353,7 @@ try {
           if (-not (Test-Path $dbDir)) {
             New-Item -ItemType Directory -Path $dbDir -Force | Out-Null
           }
+          $body = Split-GeminiSecret $body
           [System.IO.File]::WriteAllText($dbFile, $body, $utf8NoBom)
           Sync-CsvDatasetsFromJson $body
           $okBytes = $utf8NoBom.GetBytes('{"ok":true,"file":"database/vlu_career_db.json","csvSynced":true}')
@@ -301,6 +361,8 @@ try {
           $res.ContentLength64 = $okBytes.Length
           $res.OutputStream.Write($okBytes, 0, $okBytes.Length)
           $res.Close()
+          # Sau khi đã trả lời trình duyệt mới báo service e5 index lại (không làm chậm thao tác lưu)
+          Request-E5Reindex
           continue
         }
 

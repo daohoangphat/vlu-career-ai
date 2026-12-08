@@ -1,5 +1,5 @@
 {
-  "currentUserId": "SV109",
+  "currentUserId": null,
   "users": [
     {
       "id": "SV101",
@@ -4685,7 +4685,7 @@
     "anonymizeBeforeLLM": true,
     "strictCitations": true,
     "aiProvider": "gemini",
-    "geminiApiKey": "AQ.Ab8RN6LMAOU5BAKN7ITHdGU_1wIu5nbjRZoadL7f8ROqfahqGw",
+    "geminiApiKey": "",
     "geminiModel": "gemini-3.8-flash"
   },
   "roadmapProgress": {
@@ -4855,8 +4855,8 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "14:53:53 7/12/2026",
-  "_updatedAtTs": 1796630033912,
+  "lastUpdatedAt": "14:04:59 8/12/2026",
+  "_updatedAtTs": 1796713499437,
   "majors": [
     {
       "id": "cntt_httt",
