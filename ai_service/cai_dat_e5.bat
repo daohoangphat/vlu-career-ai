@@ -30,9 +30,9 @@ if not defined PY_CMD (
 if not defined PY_CMD (
   echo [LOI] Khong tim thay Python tren may!
   echo Hay cai Python 3.11, 3.12 hoac 3.14 tu https://www.python.org/downloads/
-  echo (Nho tich "Add python.exe to PATH"), sau do chay lai file nay.
+  echo Nho tich "Add python.exe to PATH", sau do chay lai file nay.
   echo.
-  echo Luu y: Web van chay binh thuong khong can Python (tu dong dung BM25).
+  echo Luu y: Web van chay binh thuong khong can Python - tu dong dung BM25.
   pause
   exit /b 1
 )

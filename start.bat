@@ -15,7 +15,7 @@ if "%HAS_PY%"=="0" (
 
 if "%HAS_PY%"=="1" (
   if exist "%~dp0ai_service\chay_e5.bat" (
-    echo Dang mo cua so Service e5 (cong 8090)...
+    echo Dang mo cua so Service e5 - cong 8090...
     start "" "%~dp0ai_service\chay_e5.bat"
   )
 ) else (
