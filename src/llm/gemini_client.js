@@ -4,6 +4,43 @@
 
 let cachedWorkingGeminiModel = null;
 let cachedWorkingEndpointIdx = 0;
+let lastGeminiApiKey = '';
+
+// Cấu hình bảo vệ chống treo mạng và hết lượt (429 / RESOURCE_EXHAUSTED)
+const PER_FETCH_TIMEOUT_MS = 20_000;   // Timeout 20 giây cho mỗi lần fetch tới Gemini
+const TOTAL_CALL_TIMEOUT_MS = 30_000;  // Giới hạn tổng thời gian gọi Gemini tối đa 30 giây
+const MAX_MODEL_ATTEMPTS = 3;          // Chỉ thử tối đa 3 model trong một lần gọi rồi dừng
+const exhaustedGeminiModels = new Set(); // Ghi nhớ các model đã gặp 429 / RESOURCE_EXHAUSTED trong phiên
+
+/**
+ * Gọi fetch kèm AbortController timeout để tránh treo giao diện khi Gemini phản hồi chậm
+ */
+async function fetchWithTimeout(url, options = {}, timeoutMs = PER_FETCH_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const safeMs = Math.max(500, Math.floor(timeoutMs));
+  const timer = setTimeout(() => controller.abort(), safeMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (e) {
+    if (e?.name === 'AbortError') {
+      const err = new Error(`Hết thời gian chờ phản hồi từ Gemini (${Math.round(safeMs / 1000)}s).`);
+      err.isTimeout = true;
+      throw err;
+    }
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Nhận diện lỗi hết hạn mức (HTTP 429 / RESOURCE_EXHAUSTED)
+ */
+function isQuotaExhaustedError(status, errStatus, errMsg) {
+  if (status === 429) return true;
+  const combined = `${errStatus || ''} ${errMsg || ''}`;
+  return /RESOURCE_EXHAUSTED|quota\s*exceeded|rate\s*limit|too\s*many\s*requests/i.test(combined);
+}
 
 /**
  * Kiểm tra xem Quản trị viên (Admin) đã cấu hình khóa Google Gemini API hay chưa
@@ -33,6 +70,16 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
     return { ok: false, error: 'Khóa Google Gemini API không hợp lệ (cần bắt đầu bằng AQ. hoặc AIza...).' };
   }
 
+  // Nếu Admin đổi sang khóa API khác -> xóa bộ nhớ model hết lượt của khóa cũ
+  if (cleanKey !== lastGeminiApiKey) {
+    exhaustedGeminiModels.clear();
+    cachedWorkingGeminiModel = null;
+    cachedWorkingEndpointIdx = 0;
+    lastGeminiApiKey = cleanKey;
+  }
+
+  const deadline = Date.now() + TOTAL_CALL_TIMEOUT_MS;
+
   const normalizedBody = {
     ...requestBody,
     ...(Array.isArray(requestBody?.contents)
@@ -48,7 +95,8 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
   const candidates = [];
   const pushUnique = (m) => {
     const c = String(m || '').replace(/^models\//i, '').trim();
-    if (c && !candidates.includes(c)) candidates.push(c);
+    // Bỏ qua các model đã được ghi nhớ hết lượt (429/RESOURCE_EXHAUSTED) trong phiên
+    if (c && !exhaustedGeminiModels.has(c) && !candidates.includes(c)) candidates.push(c);
   };
 
   if (cachedWorkingGeminiModel) pushUnique(cachedWorkingGeminiModel);
@@ -59,6 +107,14 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
   pushUnique('gemini-2.0-flash');
   pushUnique('gemini-2.5-pro');
   pushUnique('gemini-flash-latest');
+
+  if (candidates.length === 0) {
+    return {
+      ok: false,
+      exhausted: true,
+      error: 'Các model Gemini đã hết lượt (429/RESOURCE_EXHAUSTED) trong phiên này.'
+    };
+  }
 
   const baseEndpoints = [
     (m) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(cleanKey)}`,
@@ -74,6 +130,9 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
 
   const tried = new Set();
   const errors = [];
+  let attempts = 0;
+  let anyQuotaExhausted = false;
+  let timedOut = false;
 
   const tryOneModel = async (model) => {
     tried.add(model);
@@ -82,12 +141,23 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
     let allEndpointsInvalidKey = true;
 
     for (const epIdx of endpointOrder) {
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) {
+        timedOut = true;
+        errors.push(`Gemini (${model}): Quá tổng thời gian chờ 30s.`);
+        return { ok: false, status: 0, isInvalidKey: false, timedOut: true };
+      }
+
       const buildUrl = baseEndpoints[epIdx];
-      const res = await fetch(buildUrl(model), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(normalizedBody)
-      });
+      const res = await fetchWithTimeout(
+        buildUrl(model),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(normalizedBody)
+        },
+        Math.min(PER_FETCH_TIMEOUT_MS, remainingMs)
+      );
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
@@ -98,7 +168,17 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
         }
       }
       lastStatus = res.status;
+      const errStatus = data?.error?.status || '';
       lastErrMsg = data?.error?.message || `HTTP ${res.status}`;
+
+      // Gặp lỗi 429 / RESOURCE_EXHAUSTED -> ghi nhớ model này hết lượt trong phiên, không thử lại
+      if (isQuotaExhaustedError(res.status, errStatus, lastErrMsg)) {
+        exhaustedGeminiModels.add(model);
+        if (cachedWorkingGeminiModel === model) cachedWorkingGeminiModel = null;
+        anyQuotaExhausted = true;
+        errors.push(`Gemini (${model}): Hết lượt (${res.status} ${errStatus || 'RESOURCE_EXHAUSTED'}).`);
+        return { ok: false, status: res.status, isInvalidKey: false, isQuotaExhausted: true };
+      }
 
       const thisInvalidKey = (res.status === 400 || res.status === 401 || res.status === 403) && /api[_ ]?key\s+not\s+valid|unauthenticated|invalid\s+api\s+key/i.test(lastErrMsg);
       if (!thisInvalidKey) {
@@ -107,7 +187,7 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
 
       const suggestedMatches = [...lastErrMsg.matchAll(/use\s+models\/([a-zA-Z0-9._-]+)/gi)];
       for (const sm of suggestedMatches) {
-        if (sm[1] && !tried.has(sm[1]) && !candidates.includes(sm[1])) {
+        if (sm[1] && !tried.has(sm[1]) && !exhaustedGeminiModels.has(sm[1]) && !candidates.includes(sm[1])) {
           candidates.unshift(sm[1]);
         }
       }
@@ -117,51 +197,89 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
     return { ok: false, status: lastStatus, isInvalidKey: allEndpointsInvalidKey };
   };
 
-  while (candidates.length > 0) {
+  while (candidates.length > 0 && attempts < MAX_MODEL_ATTEMPTS) {
+    if (Date.now() >= deadline) {
+      timedOut = true;
+      break;
+    }
     const nextModel = candidates.shift();
-    if (tried.has(nextModel)) continue;
+    if (tried.has(nextModel) || exhaustedGeminiModels.has(nextModel)) continue;
+    attempts++;
     try {
       const attempt = await tryOneModel(nextModel);
       if (attempt.ok) return attempt;
       if (attempt.isInvalidKey) {
         return { ok: false, error: errors[errors.length - 1] };
       }
+      if (attempt.timedOut) {
+        timedOut = true;
+        break;
+      }
     } catch (e) {
-      errors.push(`Gemini (${nextModel}): ${e.message}`);
-    }
-  }
-
-  // Bước dự phòng cuối: Tự động truy vấn danh sách model khả dụng trực tiếp từ Google API
-  try {
-    const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`);
-    if (listRes.ok) {
-      const listData = await listRes.json();
-      const available = (listData.models || [])
-        .filter(m =>
-          Array.isArray(m.supportedGenerationMethods) &&
-          m.supportedGenerationMethods.includes('generateContent') &&
-          !/embedding|imagen|veo|tts|aqa|audio|robotics/i.test(m.name || '')
-        )
-        .map(m => String(m.name || '').replace(/^models\//i, ''))
-        .filter(name => name && !tried.has(name));
-
-      available.sort((a, b) => {
-        const aFlash = a.includes('flash') && !a.includes('lite') ? 1 : 0;
-        const bFlash = b.includes('flash') && !b.includes('lite') ? 1 : 0;
-        if (bFlash !== aFlash) return bFlash - aFlash;
-        return b.localeCompare(a, undefined, { numeric: true });
-      });
-
-      for (const discovered of available.slice(0, 3)) {
-        const attempt = await tryOneModel(discovered);
-        if (attempt.ok) return attempt;
+      if (e?.isTimeout) {
+        errors.push(`Gemini (${nextModel}): ${e.message}`);
+        if (Date.now() >= deadline) {
+          timedOut = true;
+          break;
+        }
+      } else {
+        errors.push(`Gemini (${nextModel}): ${e.message}`);
       }
     }
-  } catch (e) {
-    console.warn('Gemini dynamic model discovery failed:', e);
   }
 
-  return { ok: false, error: errors[0] || 'Không kết nối được Gemini API.' };
+  // Bước dự phòng cuối: chỉ tự dò danh sách model khi CHƯA hết lượt, chưa quá 30s và chưa thử đủ 3 model
+  const skipDiscovery = anyQuotaExhausted || exhaustedGeminiModels.size > 0 || timedOut || attempts >= MAX_MODEL_ATTEMPTS || Date.now() >= deadline;
+  if (!skipDiscovery) {
+    try {
+      const remainingMs = deadline - Date.now();
+      const listRes = await fetchWithTimeout(
+        `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey)}`,
+        {},
+        Math.min(PER_FETCH_TIMEOUT_MS, remainingMs)
+      );
+      if (listRes.ok) {
+        const listData = await listRes.json();
+        const available = (listData.models || [])
+          .filter(m =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            !/embedding|imagen|veo|tts|aqa|audio|robotics/i.test(m.name || '')
+          )
+          .map(m => String(m.name || '').replace(/^models\//i, ''))
+          .filter(name => name && !tried.has(name) && !exhaustedGeminiModels.has(name));
+
+        available.sort((a, b) => {
+          const aFlash = a.includes('flash') && !a.includes('lite') ? 1 : 0;
+          const bFlash = b.includes('flash') && !b.includes('lite') ? 1 : 0;
+          if (bFlash !== aFlash) return bFlash - aFlash;
+          return b.localeCompare(a, undefined, { numeric: true });
+        });
+
+        const remainingSlots = Math.max(0, MAX_MODEL_ATTEMPTS - attempts);
+        for (const discovered of available.slice(0, remainingSlots)) {
+          if (Date.now() >= deadline) {
+            timedOut = true;
+            break;
+          }
+          attempts++;
+          const attempt = await tryOneModel(discovered);
+          if (attempt.ok) return attempt;
+          if (attempt.isQuotaExhausted || attempt.timedOut) break;
+        }
+      }
+    } catch (e) {
+      if (e?.isTimeout) timedOut = true;
+      console.warn('Gemini dynamic model discovery failed:', e);
+    }
+  }
+
+  return {
+    ok: false,
+    exhausted: anyQuotaExhausted || exhaustedGeminiModels.size > 0,
+    timedOut,
+    error: errors[0] || (timedOut ? 'Gemini quá thời gian chờ (30s).' : 'Không kết nối được Gemini API.')
+  };
 }
 
 /**
@@ -202,7 +320,12 @@ export async function callGeminiChat(reqPayload, config) {
     };
   }
 
-  return { ok: false, error: gemRes.error || 'Không kết nối được Google Gemini API.' };
+  return {
+    ok: false,
+    exhausted: !!gemRes.exhausted,
+    timedOut: !!gemRes.timedOut,
+    error: gemRes.error || 'Không kết nối được Google Gemini API.'
+  };
 }
 
 /**

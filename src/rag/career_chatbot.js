@@ -12,6 +12,7 @@ export async function askCareerChatbot(question, context) {
   const { jobRecs, profileMap, transcriptSummary, resources, registry, config, chatHistory = [] } = context;
 
   // 1. Nếu Admin đã cấu hình Google Gemini API -> truy xuất lai BM25 + e5 và gọi Gemini Multi-turn RAG
+  let geminiFallback = false;
   if (hasLiveAIConfigured(config)) {
     const retrieved = await retrieveEvidenceHybrid(question, registry, RAG_RETRIEVAL_CONFIG.chatTopK, config);
     const systemInstruction = buildStrictChatSystemPrompt(jobRecs, profileMap, transcriptSummary, resources, retrieved);
@@ -33,12 +34,16 @@ export async function askCareerChatbot(question, context) {
         retrievalMode: retrieved.mode || 'bm25'
       };
     }
+    geminiFallback = true;
     console.warn('Live Gemini chat failed, falling back to Local RAG Engine:', live.error);
   }
 
   // Kiểm tra nhanh trạng thái e5 (đọc từ cache 30s) để báo đúng chế độ truy xuất trên giao diện
   const e5Ready = await isE5Available();
   const localRetrievalMode = e5Ready ? 'hybrid' : 'bm25';
+  const localProvider = geminiFallback
+    ? 'Local RAG Engine (Gemini hết lượt/quá thời gian, đã dùng chế độ cục bộ)'
+    : 'Local RAG Engine (Deterministic XAI)';
 
   // 2. Bộ định tuyến ngữ nghĩa cục bộ (Local Deterministic RAG Router — hỗ trợ mọi Khoa/Ngành VLU)
   const q = normalizeRagText(question);
@@ -77,7 +82,7 @@ export async function askCareerChatbot(question, context) {
       gB ? `• Khoảng trống lớn nhất: **${gB.skill.nameVi}** (thiếu ${gB.gap} mức, tăng +${gB.fitGainIfClosed}% nếu bù đắp) [KSA:${gB.skillId}].` : '',
       `\n**Khuyến nghị:** Hiện tại **${rA.fitScore >= rB.fitScore ? rA.role.shortTitle : rB.role.shortTitle}** có lợi thế cao hơn **${Math.abs(rA.fitScore - rB.fitScore).toFixed(1)}%** nhờ điểm học phần thực tế tốt hơn.`
     ].filter(Boolean);
-    return { text: lines.join('\n'), provider: 'Local RAG Engine (Deterministic XAI)', retrievedCount: 5, retrievalMode: localRetrievalMode };
+    return { text: lines.join('\n'), provider: localProvider, retrievedCount: 5, retrievalMode: localRetrievalMode };
   }
 
   // Ý định 2: Lộ trình học bù kỹ năng thiếu
@@ -101,7 +106,7 @@ export async function askCareerChatbot(question, context) {
         lines.push(`• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên ${g.requiredLevel}/3.0.`);
       }
     });
-    return { text: lines.join('\n'), provider: 'Local RAG Engine (Deterministic XAI)', retrievedCount: topGaps.length + 2, retrievalMode: localRetrievalMode };
+    return { text: lines.join('\n'), provider: localProvider, retrievedCount: topGaps.length + 2, retrievalMode: localRetrievalMode };
   }
 
   // Ý định 3: Đóng góp của học phần / bảng điểm
@@ -109,7 +114,7 @@ export async function askCareerChatbot(question, context) {
     if (!transcriptSummary.rows || transcriptSummary.rows.length === 0) {
       return {
         text: `Hiện tại tài khoản của bạn **chưa có bảng điểm đã xác nhận** trong hệ thống.\n\nHãy vào mục **Bảng điểm PDF**, tải lên file PDF bảng điểm rồi bấm **Xác nhận**, sau đó quay lại hỏi tôi để truy vết chi tiết từng môn học và mã CLO nhé!`,
-        provider: 'Local RAG Engine (Deterministic XAI)',
+        provider: localProvider,
         retrievedCount: 0,
         retrievalMode: localRetrievalMode
       };
@@ -137,7 +142,7 @@ export async function askCareerChatbot(question, context) {
         });
       }
     }
-    return { text: lines.join('\n'), provider: 'Local RAG Engine (Deterministic XAI)', retrievedCount: rowsToExplain.length * 2, retrievalMode: localRetrievalMode };
+    return { text: lines.join('\n'), provider: localProvider, retrievedCount: rowsToExplain.length * 2, retrievalMode: localRetrievalMode };
   }
 
   // Ý định 3B: Hỏi về nghề KHÔNG PHÙ HỢP & Căn cứ
@@ -145,7 +150,7 @@ export async function askCareerChatbot(question, context) {
     const bottom2 = jobRecs.slice(-2).reverse();
     if (mentionedRole) {
       const exp = await generateJobExplanation(mentionedRole, profileMap, registry, { geminiApiKey: '' });
-      return { text: exp.text, provider: exp.provider, retrievedCount: 6, retrievalMode: localRetrievalMode };
+      return { text: exp.text, provider: geminiFallback ? localProvider : exp.provider, retrievedCount: 6, retrievalMode: localRetrievalMode };
     }
     const lines = [
       `**Các vị trí CHƯA PHÙ HỢP nhất với bảng điểm PDF của bạn & lý do cụ thể:**`
@@ -160,13 +165,13 @@ export async function askCareerChatbot(question, context) {
       }
     }
     lines.push(`\n**Hệ thống dựa vào đâu để kết luận?** Toàn bộ đánh giá dựa trên 3 căn cứ kiểm chứng được: (1) điểm từng học phần trong file bảng điểm PDF của bạn, (2) chuẩn đầu ra [CLO] của đề cương đa ngành VLU theo thang Bloom, và (3) tần suất yêu cầu thực tế từ **${totalJdsCount} tin tuyển dụng** thuộc **${jobRecs.length} nhóm nghề** chuẩn hóa theo ESCO/O*NET/IS2020.`);
-    return { text: lines.join('\n'), provider: 'Local RAG Engine (Deterministic XAI)', retrievedCount: 6, retrievalMode: localRetrievalMode };
+    return { text: lines.join('\n'), provider: localProvider, retrievedCount: 6, retrievalMode: localRetrievalMode };
   }
 
   // Ý định 4: Hỏi đích danh 1 nghề cụ thể
   if (mentionedRole) {
     const exp = await generateJobExplanation(mentionedRole, profileMap, registry, { geminiApiKey: '' });
-    return { text: exp.text, provider: exp.provider, retrievedCount: 5, retrievalMode: localRetrievalMode };
+    return { text: exp.text, provider: geminiFallback ? localProvider : exp.provider, retrievedCount: 5, retrievalMode: localRetrievalMode };
   }
 
   // Ý định 5 (Mặc định): Gợi ý Top 3 nghề phù hợp nhất
@@ -202,7 +207,7 @@ export async function askCareerChatbot(question, context) {
   if (!q.includes('phu hop') && !q.includes('nghe') && !q.includes('viec') && !q.includes('vi sao') && retrieved.length === 0) {
     return {
       text: `Xin lỗi, câu hỏi của bạn nằm ngoài phạm vi dữ liệu bảng điểm, chuẩn đầu ra CLO và **${totalJdsCount} tin tuyển dụng đa ngành** hiện có trong hệ thống.\n\nTôi có thể hỗ trợ chính xác và có trích dẫn nguồn cho các câu hỏi về:\n• Vị trí việc làm phù hợp nhất dựa trên bảng điểm PDF của bạn\n• Điểm mạnh, khoảng trống kỹ năng và truy vết từng học phần/CLO\n• So sánh độ phù hợp giữa **${jobRecs.length} nhóm nghề đa ngành** của toàn trường\n• Gợi ý lộ trình học kỳ tới theo tài nguyên giảng viên duyệt.`,
-      provider: 'Local RAG Engine (Guardrail Active)',
+      provider: geminiFallback ? localProvider : 'Local RAG Engine (Guardrail Active)',
       retrievedCount: 0,
       retrievalMode: retrieved.mode || localRetrievalMode
     };
@@ -220,7 +225,7 @@ export async function askCareerChatbot(question, context) {
 
   return {
     text: lines.join('\n'),
-    provider: 'Local RAG Engine (Deterministic XAI)',
+    provider: localProvider,
     retrievedCount: retrieved.length > 0 ? retrieved.length : 4,
     retrievalMode: retrieved.mode || localRetrievalMode
   };
