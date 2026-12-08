@@ -14,7 +14,9 @@ import {
   generateJobExplanation,
   askCareerChatbot,
   testAIConnection,
-  hasLiveAIConfigured
+  hasLiveAIConfigured,
+  getE5Health,
+  e5Reindex
 } from './engine/rag.js';
 import {
   extractTranscriptFromPDF,
@@ -98,7 +100,11 @@ const uiState = {
   adminDbTable: 'users',
   lastJdMappingReport: null,
   aiTesting: false,
-  aiTestResult: null
+  aiTestResult: null,
+  e5Health: null,
+  e5Checking: false,
+  e5Reindexing: false,
+  e5ReindexResult: null
 };
 
 let latestEvidenceRegistry = {};
@@ -203,7 +209,21 @@ function navigate(route) {
   uiState.route = user ? enforceRoleRoute(user, route) : (route === 'login' ? 'login' : 'login');
   uiState.sidebarOpen = false;
   render();
+  if (uiState.route === 'admin/config') {
+    refreshE5Status(false);
+  }
   window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+async function refreshE5Status(forceRefresh = false) {
+  if (uiState.e5Checking) return;
+  uiState.e5Checking = true;
+  render();
+  const health = await getE5Health(forceRefresh);
+  uiState.e5Health = health;
+  uiState.e5Checking = false;
+  render();
+  return health;
 }
 
 function render() {
@@ -702,6 +722,7 @@ async function sendChatQuestion(question, ctx) {
     text: reply.text,
     provider: reply.provider,
     retrievedCount: reply.retrievedCount,
+    retrievalMode: reply.retrievalMode || 'bm25',
     time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
   });
 }
@@ -1085,6 +1106,33 @@ document.addEventListener('click', async (e) => {
       showToast(res.error, 'error');
     }
     render();
+  } else if (action === 'refresh-e5-health') {
+    const h = await refreshE5Status(true);
+    if (h?.ok) {
+      showToast(`Service e5 đang chạy (${h.chunks || 0} mảnh đã index).`, 'success');
+    } else {
+      showToast('Service e5 hiện chưa bật (web đang dùng BM25 dự phòng).', 'warning');
+    }
+  } else if (action === 'reindex-e5') {
+    if (user?.role !== 'admin') {
+      showToast('Chỉ Quản trị viên (Admin) mới có quyền index lại kho RAG!', 'error');
+      return;
+    }
+    uiState.e5Reindexing = true;
+    uiState.e5ReindexResult = null;
+    render();
+    const res = await e5Reindex();
+    uiState.e5Reindexing = false;
+    uiState.e5ReindexResult = res;
+    const h = await getE5Health(true);
+    uiState.e5Health = h;
+    render();
+    if (res.ok) {
+      const total = res.chunks?.total ?? res.chunks_total ?? h?.chunks ?? 0;
+      showToast(`Đã index lại kho RAG thành công (${total} mảnh)!`, 'success');
+    } else {
+      showToast(res.error || 'Không thể index lại kho RAG.', 'error');
+    }
   } else if (action === 'close-jd-report') {
     uiState.lastJdMappingReport = null;
     render();

@@ -7,8 +7,9 @@ export const GEMINI_SYSTEM_INSTRUCTIONS = {
 
 /**
  * Prompt diễn giải báo cáo XAI 4 phần cho một vị trí nghề nghiệp cụ thể (chống ảo giác số liệu 100%)
+ * Nhận thêm mảng `retrieved` (kết quả truy xuất lai BM25 + e5) để Gemini trích dẫn chính xác [CLO]/[KSA]/[JD].
  */
-export function buildStrictJobPrompt(jobRec) {
+export function buildStrictJobPrompt(jobRec, retrieved = []) {
   const summary = {
     role: jobRec.role.title,
     jdCount: jobRec.role.jdCount,
@@ -33,7 +34,15 @@ export function buildStrictJobPrompt(jobRec) {
       basisTranscript: g.basisTranscript,
       basisMarket: g.basisMarket
     })),
-    sampleJDs: jobRec.role.sampleJDs
+    sampleJDs: jobRec.role.sampleJDs,
+    retrievedEvidence: (retrieved || []).map(d => ({
+      tag: d.tag,
+      type: d.type,
+      title: d.title,
+      matchSource: d.matchSource || 'bm25',
+      cosineScore: d.cosineScore ?? null,
+      content: d.content
+    }))
   };
 
   return `Bạn là Cố vấn Hướng nghiệp AI Đa ngành của Trường Đại học Văn Lang.

@@ -3,18 +3,33 @@
 
 import { hasLiveAIConfigured, callGeminiChat } from '../llm/gemini_client.js';
 import { GEMINI_SYSTEM_INSTRUCTIONS, buildStrictJobPrompt } from '../llm/prompts.js';
+import { retrieveEvidenceHybrid } from './vector_store.js';
 
 export async function generateJobExplanation(jobRec, profileMap, registry, config) {
-  // 1. Nếu Admin đã kết nối Google Gemini API -> gọi Gemini diễn giải kèm ràng buộc trích dẫn nghiêm ngặt
+  // 1. Nếu Admin đã kết nối Google Gemini API -> truy xuất thêm bằng chứng Hybrid BM25 + e5 rồi gọi Gemini diễn giải
   if (hasLiveAIConfigured(config)) {
-    const prompt = buildStrictJobPrompt(jobRec, profileMap);
+    const gapNames = (jobRec.gaps || [])
+      .slice(0, 5)
+      .map(g => g.skill?.nameVi || g.skillName || '')
+      .filter(Boolean);
+    const hybridQuery = [jobRec.role?.title || '', ...gapNames].filter(Boolean).join(' ');
+    const retrieved = await retrieveEvidenceHybrid(hybridQuery, registry, 6, {
+      ...config,
+      majorId: jobRec.role?.majorId && jobRec.role.majorId !== 'ALL' ? jobRec.role.majorId : null
+    });
+    const prompt = buildStrictJobPrompt(jobRec, retrieved);
     const live = await callGeminiChat({
       systemInstruction: GEMINI_SYSTEM_INSTRUCTIONS.jobExplainer,
       history: [],
       userMessage: prompt
     }, config);
     if (live.ok) {
-      return { text: live.text, provider: live.provider };
+      return {
+        text: live.text,
+        provider: live.provider,
+        retrievalMode: retrieved.mode,
+        retrievedCount: retrieved.length
+      };
     }
   }
 

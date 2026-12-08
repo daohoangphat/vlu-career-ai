@@ -1286,6 +1286,11 @@ export function renderStudentChatbot(ctx) {
                   <span>Nguồn: <strong>${escapeHtml(m.provider || 'RAG Engine')}</strong> · ${m.retrievedCount || 0} bằng chứng đối chiếu</span>
                   <span class="tabular-nums">${escapeHtml(m.time || '')}</span>
                 </div>
+                <div class="text-xs text-muted" style="margin-top:3px;opacity:0.85;">
+                  ${m.retrievalMode === 'hybrid'
+                    ? `Truy xuất: Hybrid BM25 + e5 (${m.retrievedCount || 0} mảnh)`
+                    : `Truy xuất: BM25 (e5 chưa bật)`}
+                </div>
               ` : ''}
             </div>
           `).join('')}

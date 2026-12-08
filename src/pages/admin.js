@@ -610,7 +610,8 @@ export function renderAdminConfig(ctx) {
     </div>
 
     <form id="admin-config-form" class="grid-2">
-      <!-- Cột trái: Công thức xác định -->
+      <!-- Cột trái: Công thức xác định & Trạng thái Service e5 -->
+      <div class="stack-md">
       <div class="card">
         <h3 class="section-title">1. Tham số Chấm điểm Xác định</h3>
         <div class="field">
@@ -642,6 +643,61 @@ export function renderAdminConfig(ctx) {
           </label>
         </div>
         <button type="submit" class="btn btn-crimson">Lưu cấu hình &amp; Tính lại toàn hệ thống</button>
+      </div>
+
+      <!-- Trạng thái Service Embedding e5 & Nút Index lại kho RAG -->
+      <div class="card">
+        ${(() => {
+          const e5 = ctx.uiState.e5Health;
+          const e5Checking = !!ctx.uiState.e5Checking;
+          const e5Reindexing = !!ctx.uiState.e5Reindexing;
+          const e5ReindexRes = ctx.uiState.e5ReindexResult;
+          const isRunning = Boolean(e5 && e5.ok);
+          const isLoading = Boolean(e5 && !e5.ok && (e5.phase === 'loading_model' || e5.phase === 'indexing' || e5.phase === 'starting'));
+          const badgeCls = isRunning ? 'badge-emerald' : (isLoading ? 'badge-amber' : 'badge-slate');
+          const statusLabel = e5Checking
+            ? 'Đang kiểm tra...'
+            : isRunning
+              ? 'Service e5: đang chạy'
+              : isLoading
+                ? 'Service e5: đang nạp mô hình...'
+                : 'Service e5: tắt';
+          return `
+            <div class="flex-between flex-wrap mb-1" style="gap:8px;">
+              <h3 class="section-title" style="margin:0;">3. Service Embedding e5 (RAG Hybrid)</h3>
+              <span class="badge ${badgeCls}">${statusLabel}</span>
+            </div>
+            <p class="text-xs text-muted" style="margin:6px 0 12px;">
+              Dịch vụ vector cục bộ (<code class="mono">localhost:8090</code>) kết hợp cùng BM25 bằng Reciprocal Rank Fusion. Khi tắt, hệ thống tự quay về BM25.
+            </p>
+            <div class="card card-compact card-soft mb-2 text-xs" style="line-height:1.7;">
+              <div><strong>Trạng thái:</strong> ${isRunning ? 'Đang hoạt động (Hybrid BM25 + e5)' : isLoading ? 'Đang khởi tạo mô hình / chỉ mục...' : 'Chưa bật (đang dùng BM25 dự phòng)'}</div>
+              <div><strong>Số mảnh đã index:</strong> <strong class="tabular-nums">${e5?.chunks ?? 0}</strong> mảnh RAG${e5?.skills ? ` · <strong class="tabular-nums">${e5.skills}</strong> kỹ năng` : ''}</div>
+              ${isRunning ? `<div><strong>Mô hình:</strong> <code class="mono">${escapeHtml(e5.model || '')}</code> (${e5.dim || 1024} chiều)</div>` : ''}
+              ${!isRunning && !isLoading ? `<div class="text-muted">Mở <code class="mono">ai_service\\chay_e5.bat</code> (hoặc <code class="mono">start.bat</code>) để bật e5.</div>` : ''}
+            </div>
+            ${e5ReindexRes ? `
+              <div class="card card-compact mb-2 text-xs" style="border-color:${e5ReindexRes.ok ? 'var(--emerald-border)' : 'var(--vlu-red-border)'};background:${e5ReindexRes.ok ? 'var(--emerald-soft)' : 'var(--vlu-red-soft)'};">
+                <strong style="color:${e5ReindexRes.ok ? 'var(--emerald)' : 'var(--vlu-red)'};">
+                  ${e5ReindexRes.ok
+                    ? `Index xong ${e5ReindexRes.chunks?.total ?? e5ReindexRes.chunks_total ?? 0} mảnh (mã hóa mới: ${e5ReindexRes.chunks?.encoded ?? 0}, dùng lại cache: ${e5ReindexRes.chunks?.reused ?? 0}, ${e5ReindexRes.chunks?.seconds ?? 0}s).`
+                    : `Lỗi index: ${escapeHtml(e5ReindexRes.error || 'Không kết nối được service e5')}`}
+                </strong>
+              </div>
+            ` : ''}
+            <div class="flex-between flex-wrap" style="gap:8px;">
+              <button type="button" class="btn btn-sm" data-action="refresh-e5-health" ${e5Checking ? 'disabled' : ''}>
+                ${svgIcon('refresh', 14)}
+                <span>${e5Checking ? 'Đang kiểm tra...' : 'Kiểm tra trạng thái'}</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="reindex-e5" ${e5Reindexing || !isRunning ? 'disabled' : ''}>
+                ${svgIcon('database', 14)}
+                <span>${e5Reindexing ? 'Đang index kho RAG...' : 'Index lại kho RAG'}</span>
+              </button>
+            </div>
+          `;
+        })()}
+      </div>
       </div>
 
       <!-- Cột phải: Kết nối duy nhất Google Gemini API -->
