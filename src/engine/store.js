@@ -427,6 +427,22 @@ class Store {
     this.save();
   }
 
+  addCloMappingsBatch(newMappings = []) {
+    if (!Array.isArray(newMappings) || newMappings.length === 0) return 0;
+    const pairSet = new Set(this.state.cloMappings.map(m => `${m.cloId}::${m.skillId}`));
+    let added = 0;
+    for (const item of newMappings) {
+      if (!item || !item.cloId || !item.skillId) continue;
+      const key = `${item.cloId}::${item.skillId}`;
+      if (pairSet.has(key)) continue;
+      pairSet.add(key);
+      this.state.cloMappings.push(item);
+      added++;
+    }
+    if (added > 0) this.save();
+    return added;
+  }
+
   updateJdMapping(jdmId, updates) {
     const m = this.state.jdMappings.find(x => x.id === jdmId);
     if (!m) return;

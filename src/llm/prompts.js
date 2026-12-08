@@ -176,3 +176,40 @@ ${JSON.stringify(candidateCatalog)}
 NỘI DUNG TIN TUYỂN DỤNG (JD):
 ${jdText}`;
 }
+
+/**
+ * Prompt cho Google Gemini chọn tối đa 3 kỹ năng chuẩn từ Top-8 ứng viên do e5 truy xuất cho mỗi CLO
+ */
+export function buildCloSkillSelectionPrompt(cloBatch) {
+  const blocks = cloBatch.map(item => {
+    const candLines = (item.candidates || [])
+      .map(c => `    - ${c.skill_id} | ${c.name_vi} (${c.name_en}, ${c.framework}, cosine=${Number(c.score).toFixed(3)})`)
+      .join('\n');
+    return `* ${item.cloId} | Học phần: ${item.courseName} | Bloom: ${item.bloom || 'Chưa rõ'}\n  Nội dung CLO: "${item.cloText}"\n  Top ứng viên từ e5:\n${candLines}`;
+  });
+
+  return `Bạn là chuyên gia đảm bảo chất lượng đào tạo Trường Đại học Văn Lang.
+Với MỖI CLO dưới đây, hãy chọn tối đa 3 kỹ năng (từ 1 đến 3 kỹ năng) mà CLO thực sự phát triển.
+QUY TẮC BẮT BUỘC:
+1. CHỈ chọn skillId nằm trong danh sách "Top ứng viên từ e5" của chính CLO đó. KHÔNG bịa skillId ngoài danh sách.
+2. Căn cứ vào động từ hành động (thang Bloom) và nội dung CLO. Nếu không có ứng viên nào thực sự phù hợp thì trả "mappings": [].
+3. CLO về kiến thức/kỹ năng chuyên môn thì ưu tiên kỹ năng chuyên môn; chỉ chọn kỹ năng mềm/thái độ (ONET) khi CLO nêu rõ giao tiếp, làm việc nhóm, tự học, thuyết trình, đạo đức.
+4. "level" là số nguyên từ 1 đến 3:
+   - 1 = Nhận biết / Hiểu (Bloom: Nhớ, Hiểu)
+   - 2 = Vận dụng có hướng dẫn (Bloom: Vận dụng)
+   - 3 = Phân tích / Đánh giá / Thiết kế độc lập thành thạo (Bloom: Phân tích, Đánh giá, Sáng tạo)
+5. "reason": giải thích ngắn gọn bằng tiếng Việt (1 câu).
+
+Trả về DUY NHẤT một JSON array thuần (không thêm văn bản ngoài JSON) theo mẫu:
+[
+  {
+    "cloId": "71ITSE30503.CLO1",
+    "mappings": [
+      { "skillId": "ESCO_...", "level": 2, "reason": "Giải thích ngắn gọn bằng tiếng Việt." }
+    ]
+  }
+]
+
+DANH SÁCH CLO CẦN ÁNH XẠ:
+${blocks.join('\n\n')}`;
+}

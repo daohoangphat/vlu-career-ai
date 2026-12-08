@@ -136,11 +136,17 @@ export function renderExpertCloReview(ctx) {
   const lowConfOnly = !!uiState.expLowConfOnly;
 
   const allClos = [];
+  let unmappedClosCount = 0;
   for (const c of state.courses) {
-    if (courseFilter !== 'ALL' && c.code !== courseFilter) continue;
     for (const clo of c.clos) {
       const mappings = state.cloMappings.filter(m => m.cloId === clo.id);
-      const matchesStatus = statusFilter === 'ALL' || mappings.some(m => m.status === statusFilter);
+      if (mappings.length === 0) unmappedClosCount++;
+      if (courseFilter !== 'ALL' && c.code !== courseFilter) continue;
+      const matchesStatus = statusFilter === 'ALL'
+        ? true
+        : statusFilter === 'unmapped'
+          ? mappings.length === 0
+          : mappings.some(m => m.status === statusFilter);
       const matchesConf = !lowConfOnly || mappings.some(m => m.confidence < 0.82);
       if (matchesStatus && matchesConf) {
         allClos.push({ ...clo, courseCode: c.code, courseName: c.name, mappings });
@@ -152,6 +158,7 @@ export function renderExpertCloReview(ctx) {
   if (curIdx >= allClos.length) curIdx = 0;
   if (curIdx < 0) curIdx = Math.max(0, allClos.length - 1);
   const currentClo = allClos[curIdx] || null;
+  const aiBusy = !!uiState.expAiSuggesting;
 
   return `
     <div class="page-header">
@@ -160,7 +167,13 @@ export function renderExpertCloReview(ctx) {
         <h1 class="page-title">Thẩm định CLO → Kỹ năng chuẩn</h1>
         <p class="page-subtitle">Xem xét đề xuất kỹ năng từ AI cho từng chuẩn đầu ra học phần. Chấp nhận, hiệu chỉnh mức độ (1–3) hoặc từ chối đề xuất sai ngữ cảnh.</p>
       </div>
-      <span class="badge badge-emerald">${svgIcon('check', 12)} Đồng bộ tức thì vào hồ sơ sinh viên</span>
+      <div class="toolbar">
+        <button class="btn btn-primary btn-sm" data-action="ai-suggest-unmapped-clos" ${aiBusy ? 'disabled' : ''}>
+          ${svgIcon('sparkles', 14)}
+          <span id="exp-ai-suggest-btn-label">${aiBusy ? escapeHtml(uiState.expAiSuggestProgress || 'Đang chạy e5...') : `AI đề xuất cho CLO chưa có ánh xạ${unmappedClosCount > 0 ? ` (${unmappedClosCount})` : ''}`}</span>
+        </button>
+        <span class="badge badge-emerald">${svgIcon('check', 12)} Đồng bộ tức thì vào hồ sơ sinh viên</span>
+      </div>
     </div>
 
     <!-- Thanh bộ lọc -->
@@ -171,8 +184,9 @@ export function renderExpertCloReview(ctx) {
           ${state.courses.map(c => `<option value="${c.code}" ${courseFilter === c.code ? 'selected' : ''}>${escapeHtml(c.code)} · ${escapeHtml(c.name)}</option>`).join('')}
         </select>
 
-        <select class="select select-sm" style="width:170px;" id="exp-status-filter">
+        <select class="select select-sm" style="width:185px;" id="exp-status-filter">
           <option value="pending" ${statusFilter === 'pending' ? 'selected' : ''}>Chờ duyệt</option>
+          <option value="unmapped" ${statusFilter === 'unmapped' ? 'selected' : ''}>Chưa có ánh xạ (${unmappedClosCount})</option>
           <option value="ALL" ${statusFilter === 'ALL' ? 'selected' : ''}>Tất cả trạng thái</option>
           <option value="approved" ${statusFilter === 'approved' ? 'selected' : ''}>Đã duyệt</option>
           <option value="rejected" ${statusFilter === 'rejected' ? 'selected' : ''}>Đã từ chối</option>
@@ -251,7 +265,7 @@ export function renderExpertCloReview(ctx) {
                   <div>
                     <strong style="font-size:15px;color:var(--heading);">${escapeHtml(skill?.nameVi || m.skillId)}</strong>
                     <div class="text-xs text-muted mt-1">
-                      ${escapeHtml(skill?.nameEn || '')} · <strong>${escapeHtml(skill?.framework || '')}</strong> · Mức <strong>${m.level}/3</strong> · e5: <strong class="tabular-nums">${m.confidence}</strong>
+                      ${escapeHtml(skill?.nameEn || '')} · <strong>${escapeHtml(skill?.framework || '')}</strong> · Mức <strong>${m.level}/3</strong> · ${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'}: <strong class="tabular-nums">${m.confidence}</strong>
                     </div>
                   </div>
                   ${statusBadge}
@@ -315,8 +329,8 @@ export function renderExpertJdReview(ctx) {
                 <span class="mono font-bold text-xs">${escapeHtml(m.jdId)}</span>
                 <strong style="color:var(--heading);">${escapeHtml(m.jobTitle)}</strong>
                 ${isLow
-                  ? `<span class="badge badge-crimson">Cảnh báo nhiễu · e5 = ${m.confidence}</span>`
-                  : `<span class="badge badge-slate tabular-nums">e5 = ${m.confidence}</span>`}
+                  ? `<span class="badge badge-crimson">Cảnh báo nhiễu · ${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'} = ${m.confidence}</span>`
+                  : `<span class="badge badge-slate tabular-nums">${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'} = ${m.confidence}</span>`}
               </div>
               ${statusBadge}
             </div>

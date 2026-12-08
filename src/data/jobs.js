@@ -312,7 +312,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ONET_2B1A',
     level: 3,
     confidence: 0.91,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'approved',
     reason: 'Câu gốc yêu cầu trực tiếp tư duy logic và giải quyết vấn đề phức tạp.'
   },
@@ -326,7 +326,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_4350c38d',
     level: 3,
     confidence: 0.94,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'approved',
     reason: 'Yêu cầu trực tiếp lập trình PHP Backend và kết nối cơ sở dữ liệu MySQL.'
   },
@@ -340,7 +340,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_mob001',
     level: 2,
     confidence: 0.69,
-    model: 'e5-auto',
+    model: 'seed',
     status: 'pending',
     reason: 'e5 tự động ghép do có từ khóa "di động" — CẦN CHUYÊN GIA KIỂM TRA (dễ gây nhiễu sang kỹ năng Mobile App).'
   },
@@ -354,7 +354,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_da303',
     level: 3,
     confidence: 0.93,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'approved',
     reason: 'Khớp trực tiếp kỹ năng phân tích dữ liệu và trực quan hóa trên Power BI.'
   },
@@ -368,7 +368,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_etl505',
     level: 3,
     confidence: 0.89,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'pending',
     reason: 'Apache Airflow kết hợp Python tương ứng trực tiếp xây dựng đường ống ETL.'
   },
@@ -382,7 +382,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_qa001',
     level: 3,
     confidence: 0.95,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'pending',
     reason: 'Yêu cầu cốt lõi về kiểm thử phần mềm và tự động hóa QA.'
   },
@@ -396,7 +396,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_bpm01',
     level: 3,
     confidence: 0.92,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'pending',
     reason: 'Khớp trực tiếp chuẩn mô hình hóa quy trình nghiệp vụ BPMN 2.0.'
   },
@@ -410,7 +410,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_24a9d801',
     level: 3,
     confidence: 0.90,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'approved',
     reason: 'Clean Architecture, SOLID và Design Patterns thuộc nhóm thiết kế kiến trúc phần mềm OOP.'
   }

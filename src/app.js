@@ -16,7 +16,8 @@ import {
   testAIConnection,
   hasLiveAIConfigured,
   getE5Health,
-  e5Reindex
+  e5Reindex,
+  suggestMappingsForUnmappedClos
 } from './engine/rag.js';
 import {
   extractTranscriptFromPDF,
@@ -94,6 +95,8 @@ const uiState = {
   expStatusFilter: 'pending',
   expLowConfOnly: false,
   expCloIndex: 0,
+  expAiSuggesting: false,
+  expAiSuggestProgress: '',
   adminMajorFilter: 'ALL',
   adminDataMajorFilter: 'ALL',
   adminDataTab: 'jobs',
@@ -1149,6 +1152,46 @@ document.addEventListener('click', async (e) => {
   } else if (action === 'open-add-clo-mapping') {
     if (user?.role !== 'expert') { showToast('Chỉ Giảng viên chuyên môn mới có quyền thẩm định CLO.', 'error'); return; }
     openAddCloMappingModal(btn.dataset.cloId, state);
+  } else if (action === 'ai-suggest-unmapped-clos') {
+    if (user?.role !== 'expert') { showToast('Chỉ Giảng viên chuyên môn mới có quyền chạy đề xuất CLO.', 'error'); return; }
+    if (uiState.expAiSuggesting) return;
+    uiState.expAiSuggesting = true;
+    uiState.expAiSuggestProgress = 'Đang kiểm tra service e5...';
+    render();
+    const res = await suggestMappingsForUnmappedClos({
+      courses: state.courses,
+      cloMappings: state.cloMappings,
+      config: state.config,
+      onProgress: (msg) => {
+        uiState.expAiSuggestProgress = msg;
+        const lbl = document.getElementById('exp-ai-suggest-btn-label');
+        if (lbl) lbl.textContent = msg;
+      }
+    });
+    uiState.expAiSuggesting = false;
+    uiState.expAiSuggestProgress = '';
+    if (!res.ok) {
+      showToast(res.error || 'Không thể chạy đề xuất ánh xạ CLO.', 'error');
+      render();
+      return;
+    }
+    if (res.unmappedCount === 0) {
+      showToast('Tất cả các CLO hiện đều đã có ánh xạ kỹ năng.', 'info');
+      render();
+      return;
+    }
+    const added = store.addCloMappingsBatch(res.mappings);
+    if (added > 0) {
+      uiState.expStatusFilter = 'pending';
+      uiState.expCloIndex = 0;
+      const modeDesc = res.geminiUsedCount > 0 && res.e5OnlyCount > 0
+        ? `e5+gemini (${res.geminiUsedCount} CLO) & e5 (${res.e5OnlyCount} CLO)`
+        : (res.geminiUsedCount > 0 ? 'e5+gemini' : 'e5');
+      showToast(`Đã tạo ${added} ánh xạ chờ duyệt cho ${res.mappedCloCount}/${res.unmappedCount} CLO bằng ${modeDesc}!`, 'success');
+    } else {
+      showToast(`Không có ứng viên nào đạt ngưỡng cosine ≥ ${state.config.e5Threshold} cho ${res.unmappedCount} CLO chưa có ánh xạ.`, 'warning');
+    }
+    render();
   } else if (action === 'open-add-resource-modal') {
     if (user?.role !== 'expert') { showToast('Chỉ Giảng viên chuyên môn mới có quyền quản lý tài nguyên lộ trình.', 'error'); return; }
     openAddResourceModal(user, state);

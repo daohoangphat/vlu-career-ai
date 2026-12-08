@@ -2382,7 +2382,7 @@
       "skillId": "ESCO_92f1a104",
       "level": 2,
       "confidence": 0.85,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "CLO trình bày kiến trúc Client-Server và cấu trúc Web hiện đại — nền tảng phát triển Web Full-stack."
     },
@@ -2392,7 +2392,7 @@
       "skillId": "ESCO_71c8b210",
       "level": 3,
       "confidence": 0.91,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Xây dựng trực tiếp giao diện HTML5, CSS3, JavaScript và responsive tương ứng kỹ năng Front-end."
     },
@@ -2402,7 +2402,7 @@
       "skillId": "ESCO_4350c38d",
       "level": 3,
       "confidence": 0.93,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Sử dụng thành thạo PHP kết nối MySQL xây dựng Website động — khớp trực tiếp kỹ năng ESCO Lập trình PHP & Web Backend."
     },
@@ -2412,7 +2412,7 @@
       "skillId": "ESCO_92f1a104",
       "level": 3,
       "confidence": 0.86,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Kết nối xử lý Backend với CSDL tạo hoàn chỉnh chức năng ứng dụng Web Full-stack."
     },
@@ -2422,7 +2422,7 @@
       "skillId": "IS2020_SEC01",
       "level": 2,
       "confidence": 0.88,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Phòng chống SQL Injection, XSS và thiết lập xác thực/phân quyền Web."
     },
@@ -2432,7 +2432,7 @@
       "skillId": "ESCO_git001",
       "level": 2,
       "confidence": 0.84,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thực hành quản lý mã nguồn nhóm bằng Git trong dự án Web thực tế."
     },
@@ -2442,7 +2442,7 @@
       "skillId": "ONET_2B2C",
       "level": 2,
       "confidence": 0.81,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Phối hợp làm việc nhóm phát triển và triển khai sản phẩm Web hoàn chỉnh."
     },
@@ -2452,7 +2452,7 @@
       "skillId": "ESCO_66d2e119",
       "level": 2,
       "confidence": 0.86,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Hiểu kiến trúc .NET/JVM làm nền tảng lập trình ứng dụng doanh nghiệp."
     },
@@ -2462,7 +2462,7 @@
       "skillId": "ESCO_24a9d801",
       "level": 3,
       "confidence": 0.92,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Vận dụng OOP, Design Patterns và SOLID vào kiến trúc phần mềm."
     },
@@ -2472,7 +2472,7 @@
       "skillId": "ESCO_66d2e119",
       "level": 3,
       "confidence": 0.89,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thực hành trực tiếp phát triển ứng dụng trên ngôn ngữ C# / .NET."
     },
@@ -2482,7 +2482,7 @@
       "skillId": "ESCO_api02",
       "level": 3,
       "confidence": 0.9,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Xây dựng và tích hợp dịch vụ RESTful API trao đổi dữ liệu JSON."
     },
@@ -2492,7 +2492,7 @@
       "skillId": "ESCO_qa001",
       "level": 2,
       "confidence": 0.79,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Thực hành Unit Test và gỡ lỗi kiểm soát chất lượng phần mềm."
     },
@@ -2502,7 +2502,7 @@
       "skillId": "ESCO_git001",
       "level": 2,
       "confidence": 0.83,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Kiểm soát phiên bản mã nguồn trên Git."
     },
@@ -2512,7 +2512,7 @@
       "skillId": "IS2020_DEV01",
       "level": 2,
       "confidence": 0.87,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Áp dụng quy trình Agile/Scrum trong thực hành phát triển phần mềm."
     },
@@ -2522,7 +2522,7 @@
       "skillId": "ESCO_db101",
       "level": 2,
       "confidence": 0.88,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Nắm vững nền tảng mô hình quan hệ và toàn vẹn dữ liệu."
     },
@@ -2532,7 +2532,7 @@
       "skillId": "ESCO_db101",
       "level": 3,
       "confidence": 0.93,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết kế mô hình ERD và chuyển đổi sang lược đồ CSDL quan hệ."
     },
@@ -2542,7 +2542,7 @@
       "skillId": "ESCO_db101",
       "level": 3,
       "confidence": 0.9,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Chuẩn hóa lược đồ CSDL 3NF/BCNF loại bỏ dị thường dữ liệu."
     },
@@ -2552,7 +2552,7 @@
       "skillId": "ESCO_sql202",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Viết thành thạo truy vấn SQL nhiều bảng (Join, Subquery, Group By)."
     },
@@ -2562,7 +2562,7 @@
       "skillId": "ONET_2A1B",
       "level": 2,
       "confidence": 0.76,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Trình bày báo cáo thiết kế CSDL cho bài toán quản lý thực tế."
     },
@@ -2572,7 +2572,7 @@
       "skillId": "ESCO_sql202",
       "level": 2,
       "confidence": 0.86,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Hiểu cơ chế ACID và kiến trúc hệ quản trị SQL Server."
     },
@@ -2582,7 +2582,7 @@
       "skillId": "ESCO_sql202",
       "level": 3,
       "confidence": 0.92,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Lập trình Stored Procedure, Function và Trigger xử lý nghiệp vụ trên DBMS."
     },
@@ -2592,7 +2592,7 @@
       "skillId": "ESCO_sql202",
       "level": 3,
       "confidence": 0.89,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Tối ưu truy vấn SQL bằng Index và phân tích Execution Plan."
     },
@@ -2602,7 +2602,7 @@
       "skillId": "IS2020_DM02",
       "level": 3,
       "confidence": 0.88,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết lập phân quyền truy cập, sao lưu và phục hồi bảo mật dữ liệu."
     },
@@ -2612,7 +2612,7 @@
       "skillId": "ONET_2B1A",
       "level": 2,
       "confidence": 0.75,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Đánh giá rủi ro khóa chết và đề xuất giải pháp quản trị CSDL."
     },
@@ -2622,7 +2622,7 @@
       "skillId": "IS2020_FND01",
       "level": 2,
       "confidence": 0.82,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Sinh viên trình bày và nhận diện được các thành phần cấu trúc của hệ thống thông tin."
     },
@@ -2632,7 +2632,7 @@
       "skillId": "IS2020_ERP03",
       "level": 2,
       "confidence": 0.81,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Phân loại các hệ thống thông tin doanh nghiệp MIS, DSS, ERP, CRM."
     },
@@ -2642,7 +2642,7 @@
       "skillId": "ESCO_cld01",
       "level": 2,
       "confidence": 0.83,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Giải thích vai trò điện toán đám mây trong chuyển đổi số doanh nghiệp."
     },
@@ -2652,7 +2652,7 @@
       "skillId": "IS2020_SEC01",
       "level": 2,
       "confidence": 0.84,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Nhận diện nguy cơ an toàn thông tin và kiểm soát rủi ro hệ thống."
     },
@@ -2662,7 +2662,7 @@
       "skillId": "ONET_2A1B",
       "level": 2,
       "confidence": 0.8,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thuyết trình phân tích tình huống ứng dụng HTTT theo nhóm."
     },
@@ -2672,7 +2672,7 @@
       "skillId": "IS2020_BA01",
       "level": 2,
       "confidence": 0.89,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Phân biệt chính xác các loại yêu cầu nghiệp vụ, chức năng và phi chức năng."
     },
@@ -2682,7 +2682,7 @@
       "skillId": "IS2020_BA01",
       "level": 3,
       "confidence": 0.91,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Áp dụng kỹ thuật phỏng vấn, workshop khơi gợi yêu cầu từ các bên liên quan."
     },
@@ -2692,7 +2692,7 @@
       "skillId": "ONET_2A1B",
       "level": 3,
       "confidence": 0.86,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Giao tiếp trực tiếp, phỏng vấn và tổng hợp thông tin với khách hàng/stakeholders."
     },
@@ -2702,7 +2702,7 @@
       "skillId": "IS2020_BA01",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Soạn thảo tài liệu SRS/BRD, User Stories và Acceptance Criteria."
     },
@@ -2712,7 +2712,7 @@
       "skillId": "ESCO_ux01",
       "level": 3,
       "confidence": 0.9,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết kế Wireframe và Prototype trực quan trên Figma."
     },
@@ -2722,7 +2722,7 @@
       "skillId": "IS2020_PM04",
       "level": 3,
       "confidence": 0.85,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thẩm định và quản lý độ ưu tiên sản phẩm cùng các bên liên quan."
     },
@@ -2732,7 +2732,7 @@
       "skillId": "ESCO_bpm01",
       "level": 2,
       "confidence": 0.87,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Hiểu vòng đời quản trị quy trình nghiệp vụ (BPM)."
     },
@@ -2742,7 +2742,7 @@
       "skillId": "ESCO_bpm01",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Mô hình hóa trực tiếp quy trình nghiệp vụ chuẩn quốc tế BPMN 2.0."
     },
@@ -2752,7 +2752,7 @@
       "skillId": "ONET_2B1A",
       "level": 3,
       "confidence": 0.84,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Phân tích điểm nghẽn và nguyên nhân gốc rễ trong quy trình vận hành."
     },
@@ -2762,7 +2762,7 @@
       "skillId": "ESCO_bpm01",
       "level": 3,
       "confidence": 0.91,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Tái thiết kế quy trình To-Be và đo lường hiệu suất KPI."
     },
@@ -2772,7 +2772,7 @@
       "skillId": "ONET_2A1B",
       "level": 3,
       "confidence": 0.83,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Thuyết trình bảo vệ phương án cải tiến quy trình trước hội đồng."
     },
@@ -2782,7 +2782,7 @@
       "skillId": "ESCO_58e0c442",
       "level": 3,
       "confidence": 0.92,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Sử dụng Python (Pandas/NumPy) để thu thập và làm sạch tập dữ liệu thực tế."
     },
@@ -2792,7 +2792,7 @@
       "skillId": "ESCO_stat02",
       "level": 3,
       "confidence": 0.9,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Phân tích EDA, thống kê mô tả và kiểm định giả thuyết trên dữ liệu."
     },
@@ -2802,7 +2802,7 @@
       "skillId": "ESCO_da303",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Xây dựng Dashboard trực quan hóa dữ liệu trên Power BI / Tableau."
     },
@@ -2812,7 +2812,7 @@
       "skillId": "ESCO_dm606",
       "level": 2,
       "confidence": 0.86,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Ứng dụng hồi quy, phân cụm và phân loại khai phá dữ liệu."
     },
@@ -2822,7 +2822,7 @@
       "skillId": "ESCO_bi404",
       "level": 2,
       "confidence": 0.82,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Diễn giải insight dữ liệu thành khuyến nghị kinh doanh thông minh."
     },
@@ -2832,7 +2832,7 @@
       "skillId": "ESCO_mth01",
       "level": 2,
       "confidence": 0.89,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Kiến thức nền tảng giải tích hàm một biến và nhiều biến."
     },
@@ -2842,7 +2842,7 @@
       "skillId": "ESCO_mth01",
       "level": 3,
       "confidence": 0.87,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Giải bài toán tối ưu hóa ứng dụng trong kỹ thuật và kinh tế."
     },
@@ -2852,7 +2852,7 @@
       "skillId": "ESCO_stat02",
       "level": 2,
       "confidence": 0.84,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Ứng dụng xác suất và phân phối thống kê mô hình hóa biến ngẫu nhiên."
     },
@@ -2862,7 +2862,7 @@
       "skillId": "IS2020_ALG01",
       "level": 2,
       "confidence": 0.77,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Chuyển đổi bài toán thực tế thành mô hình toán học tính toán."
     },
@@ -2872,7 +2872,7 @@
       "skillId": "ONET_2B1A",
       "level": 2,
       "confidence": 0.78,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Tư duy logic suy diễn chặt chẽ trong giải quyết vấn đề."
     },
@@ -2882,7 +2882,7 @@
       "skillId": "ESCO_mth01",
       "level": 2,
       "confidence": 0.88,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thành thạo phép toán ma trận và hệ phương trình tuyến tính."
     },
@@ -2892,7 +2892,7 @@
       "skillId": "ESCO_mth01",
       "level": 3,
       "confidence": 0.85,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Hiểu không gian vector và tích vô hướng ứng dụng trong học máy/AI."
     },
@@ -2902,7 +2902,7 @@
       "skillId": "ESCO_dm606",
       "level": 2,
       "confidence": 0.74,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Ứng dụng phân rã ma trận và giảm chiều dữ liệu PCA."
     },
@@ -2912,7 +2912,7 @@
       "skillId": "IS2020_ALG01",
       "level": 2,
       "confidence": 0.8,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Mô hình hóa tính toán dữ liệu đa chiều bằng ma trận."
     },
@@ -2922,7 +2922,7 @@
       "skillId": "ONET_2C3D",
       "level": 2,
       "confidence": 0.81,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Tự học và đọc hiểu tài liệu chuyên ngành bằng tiếng Anh."
     },
@@ -2932,7 +2932,7 @@
       "skillId": "IS2020_SA02",
       "level": 3,
       "confidence": 0.93,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Xây dựng sơ đồ luồng dữ liệu DFD nhiều mức mô tả hệ thống."
     },
@@ -2942,7 +2942,7 @@
       "skillId": "IS2020_SA02",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết kế bộ sơ đồ UML chuẩn (Use Case, Sequence, Activity, Class)."
     },
@@ -2952,7 +2952,7 @@
       "skillId": "IS2020_FND01",
       "level": 3,
       "confidence": 0.87,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết kế kiến trúc phân tầng và ánh xạ đối tượng xuống CSDL."
     },
@@ -2962,7 +2962,7 @@
       "skillId": "ESCO_qa001",
       "level": 2,
       "confidence": 0.73,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Đối chiếu tính nhất quán giữa yêu cầu người dùng và kịch bản kiểm thử."
     },
@@ -2972,7 +2972,7 @@
       "skillId": "ONET_2B2C",
       "level": 3,
       "confidence": 0.85,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Phối hợp nhóm hoàn thành hồ sơ phân tích thiết kế hệ thống."
     },
@@ -2982,7 +2982,7 @@
       "skillId": "IS2020_ERP03",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Hiểu sâu kiến trúc các phân hệ cốt lõi của hệ thống ERP."
     },
@@ -2992,7 +2992,7 @@
       "skillId": "IS2020_ERP03",
       "level": 3,
       "confidence": 0.91,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Thực hành cấu hình quy trình doanh nghiệp trên Odoo/SAP."
     },
@@ -3002,7 +3002,7 @@
       "skillId": "ESCO_bi404",
       "level": 3,
       "confidence": 0.89,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Xây dựng báo cáo quản trị Kinh doanh thông minh (BI) từ dữ liệu ERP."
     },
@@ -3012,7 +3012,7 @@
       "skillId": "IS2020_PM04",
       "level": 2,
       "confidence": 0.83,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Phân tích Fit-Gap giữa quy trình doanh nghiệp và giải pháp phần mềm."
     },
@@ -3022,7 +3022,7 @@
       "skillId": "ONET_2C3D",
       "level": 2,
       "confidence": 0.77,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Quản lý thay đổi và đào tạo người dùng trong triển khai hệ thống mới."
     },
@@ -3032,7 +3032,7 @@
       "skillId": "ONET_strat01",
       "level": 2,
       "confidence": 0.9,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Phân tích STP và chiến lược Marketing Mix cho thương hiệu."
     },
@@ -3042,7 +3042,7 @@
       "skillId": "ESCO_mkt103",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Xây dựng trực tiếp kế hoạch Content Marketing và truyền thông IMC."
     },
@@ -3052,7 +3052,7 @@
       "skillId": "ESCO_mkt101",
       "level": 3,
       "confidence": 0.96,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Triển khai thực chiến SEO, Google Ads, Facebook/TikTok Ads."
     },
@@ -3062,7 +3062,7 @@
       "skillId": "ESCO_ecom01",
       "level": 3,
       "confidence": 0.92,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Đo lường GA4 và vận hành sàn Thương mại điện tử."
     },
@@ -3072,7 +3072,7 @@
       "skillId": "ESCO_mkt102",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết kế khảo sát và phân tích dữ liệu hành vi khách hàng."
     },
@@ -3082,7 +3082,7 @@
       "skillId": "ONET_2A1B",
       "level": 3,
       "confidence": 0.88,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Thuyết trình báo cáo chiến lược nghiên cứu thị trường."
     },
@@ -3092,7 +3092,7 @@
       "skillId": "ONET_bus201",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Đàm phán thương mại và quản lý hệ thống khách hàng CRM."
     },
@@ -3102,7 +3102,7 @@
       "skillId": "ONET_strat01",
       "level": 3,
       "confidence": 0.89,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Lập kế hoạch kinh doanh và dự báo doanh số vận hành."
     },
@@ -3112,7 +3112,7 @@
       "skillId": "ESCO_acc101",
       "level": 3,
       "confidence": 0.96,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Hạch toán kế toán và lập Báo cáo tài chính chuẩn VAS/IFRS."
     },
@@ -3122,7 +3122,7 @@
       "skillId": "ESCO_accsoft01",
       "level": 3,
       "confidence": 0.93,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Thực hành phần mềm kế toán MISA và Excel tài chính."
     },
@@ -3132,7 +3132,7 @@
       "skillId": "ESCO_tax102",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Kê khai và quyết toán thuế GTGT, TNDN, TNCN và hóa đơn điện tử."
     },
@@ -3142,7 +3142,7 @@
       "skillId": "ONET_audit01",
       "level": 2,
       "confidence": 0.87,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Kiểm soát sai sót chứng từ và rủi ro tuân thủ."
     },
@@ -3152,7 +3152,7 @@
       "skillId": "ESCO_fin201",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Phân tích dòng tiền và thẩm định đầu tư NPV/IRR."
     },
@@ -3162,7 +3162,7 @@
       "skillId": "ONET_audit01",
       "level": 3,
       "confidence": 0.9,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Đánh giá rủi ro tín dụng và kiểm soát nội bộ."
     },
@@ -3172,7 +3172,7 @@
       "skillId": "ESCO_tour101",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết kế lịch trình, tính giá và điều hành chương trình tour."
     },
@@ -3182,7 +3182,7 @@
       "skillId": "ONET_eng01",
       "level": 3,
       "confidence": 0.89,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Giao tiếp tiếng Anh chuyên ngành du lịch quốc tế."
     },
@@ -3192,7 +3192,7 @@
       "skillId": "ESCO_hosp102",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Quản trị tiền sảnh khách sạn và phần mềm PMS/OTA."
     },
@@ -3202,7 +3202,7 @@
       "skillId": "ESCO_pr201",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Soạn thông cáo báo chí, kế hoạch PR và xử lý khủng hoảng."
     },
@@ -3212,7 +3212,7 @@
       "skillId": "ESCO_event01",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Lập đề án và điều phối tổ chức sự kiện thực tế."
     },
@@ -3222,7 +3222,7 @@
       "skillId": "ESCO_des101",
       "level": 3,
       "confidence": 0.96,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết kế bộ nhận diện thương hiệu, Typography và ấn phẩm."
     },
@@ -3232,7 +3232,7 @@
       "skillId": "ESCO_des102",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Sử dụng thành thạo bộ công cụ Adobe Illustrator, Photoshop, InDesign."
     },
@@ -3242,7 +3242,7 @@
       "skillId": "ESCO_ux01",
       "level": 3,
       "confidence": 0.93,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Thiết kế giao diện UI/UX và Prototype trên Figma."
     },
@@ -3252,7 +3252,7 @@
       "skillId": "ESCO_motion01",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini",
+      "model": "seed",
       "status": "approved",
       "reason": "Dựng phim và thiết kế đồ họa động Motion Graphics."
     }
@@ -4340,7 +4340,7 @@
       "skillId": "ONET_2B1A",
       "level": 3,
       "confidence": 0.91,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Câu gốc yêu cầu trực tiếp tư duy logic và giải quyết vấn đề phức tạp."
     },
@@ -4354,7 +4354,7 @@
       "skillId": "ESCO_4350c38d",
       "level": 3,
       "confidence": 0.94,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Yêu cầu trực tiếp lập trình PHP Backend và kết nối cơ sở dữ liệu MySQL."
     },
@@ -4368,7 +4368,7 @@
       "skillId": "ESCO_mob001",
       "level": 2,
       "confidence": 0.69,
-      "model": "e5-auto",
+      "model": "seed",
       "status": "rejected",
       "reason": "e5 tự động ghép do có từ khóa \"di động\" — CẦN CHUYÊN GIA KIỂM TRA (dễ gây nhiễu sang kỹ năng Mobile App)."
     },
@@ -4382,7 +4382,7 @@
       "skillId": "ESCO_da303",
       "level": 3,
       "confidence": 0.93,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Khớp trực tiếp kỹ năng phân tích dữ liệu và trực quan hóa trên Power BI."
     },
@@ -4396,7 +4396,7 @@
       "skillId": "ESCO_etl505",
       "level": 3,
       "confidence": 0.89,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Apache Airflow kết hợp Python tương ứng trực tiếp xây dựng đường ống ETL."
     },
@@ -4410,7 +4410,7 @@
       "skillId": "ESCO_qa001",
       "level": 3,
       "confidence": 0.95,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Yêu cầu cốt lõi về kiểm thử phần mềm và tự động hóa QA."
     },
@@ -4424,7 +4424,7 @@
       "skillId": "ESCO_bpm01",
       "level": 3,
       "confidence": 0.92,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "pending",
       "reason": "Khớp trực tiếp chuẩn mô hình hóa quy trình nghiệp vụ BPMN 2.0."
     },
@@ -4438,7 +4438,7 @@
       "skillId": "ESCO_24a9d801",
       "level": 3,
       "confidence": 0.9,
-      "model": "e5+gemini-flash",
+      "model": "seed",
       "status": "approved",
       "reason": "Clean Architecture, SOLID và Design Patterns thuộc nhóm thiết kế kiến trúc phần mềm OOP."
     }

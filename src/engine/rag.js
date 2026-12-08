@@ -48,3 +48,8 @@ export {
 export {
   askCareerChatbot
 } from '../rag/career_chatbot.js';
+
+export {
+  findUnmappedClos,
+  suggestMappingsForUnmappedClos
+} from '../rag/clo_mapper.js';
