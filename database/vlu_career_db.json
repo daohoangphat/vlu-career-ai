@@ -2136,6 +2136,11 @@
           "id": "71ISDT40903.CLO5",
           "bloom": "Vận dụng",
           "text": "Trình bày phương án triển khai ERP, quản lý thay đổi và đào tạo người dùng cuối."
+        },
+        {
+          "id": "71ISDT40903.CLO6",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tinh thần làm việc tích cực và cầu tiến thông qua hoàn thành các công việc cá nhân và nhóm."
         }
       ]
     },
@@ -2371,6 +2376,251 @@
           "id": "71DESI40403.CLO2",
           "bloom": "Vận dụng",
           "text": "Sản xuất video truyền thông và đồ họa chuyển động Motion Graphics bằng Premiere & After Effects."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ENG210023",
+      "name": "Anh văn 2 (AV2)",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71ENG210023.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo phần lớn các từ và cụm từ đã học (chủ yếu ở cấp độ A2-) với các chủ đề quen thuộc và các cấu trúc ngữ pháp ở cấp độ A2- để phân tích các bài tập nghe, đọc và thực hiện các bài tập nói, viết."
+        },
+        {
+          "id": "71ENG210023.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện các bài tập đọc – hiểu theo hình thức luyện thi với các văn bản ngắn, đơn giản (khoảng 300 đến 400 từ) chứa các từ vựng thường gặp nhất."
+        },
+        {
+          "id": "71ENG210023.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện các bài tập nghe theo hình thức luyện thi, nhận biết các từ và cụm từ về các chủ đề quen thuộc với các bài nghe có tốc độ chậm và được phát âm rõ ràng."
+        },
+        {
+          "id": "71ENG210023.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng các cụm từ và câu ngắn để giới thiệu bản thân, phát biểu dài và trả lời câu hỏi về các chủ đề đơn giản có liên quan đến bản thân trong tối thiểu 3.5 phút."
+        },
+        {
+          "id": "71ENG210023.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện viết các đoạn văn (tối thiểu 80 từ) thuộc các thể loại quen thuộc như mô tả hoặc nghị luận, sử dụng các cụm từ và câu đơn giản được liên kết bởi các từ nối đơn giản."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40103",
+      "name": "Nhập môn chuyển đổi số",
+      "credits": 3,
+      "semester": "HK6",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40103.CLO1",
+          "bloom": "Hiểu",
+          "text": "Hiểu được khái niệm và vai trò của chuyển đổi số trong doanh nghiệp và xã hội."
+        },
+        {
+          "id": "71ISDT40103.CLO2",
+          "bloom": "Phân tích",
+          "text": "Phân tích và mô tả được các xu hướng công nghệ then chốt thúc đẩy quá trình chuyển đổi số"
+        },
+        {
+          "id": "71ISDT40103.CLO3",
+          "bloom": "Phân tích",
+          "text": "Phân tích mức độ sẵn sàng về mặt công nghệ, nhân lực và quy trình của một tổ chức để thực hiện chuyển đổi số."
+        },
+        {
+          "id": "71ISDT40103.CLO4",
+          "bloom": "Hiểu",
+          "text": "Thể hiện khả năng làm việc nhóm hiệu quả trong bối cảnh chuyển đổi số"
+        },
+        {
+          "id": "71ISDT40103.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Chủ động học hỏi và nâng cao năng lực bản thân trong thời đại số"
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40303",
+      "name": "Hệ quản trị CSDL nâng cao",
+      "credits": 3,
+      "semester": "HK8",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40303.CLO1",
+          "bloom": "Phân tích",
+          "text": "Phân tích các nguyên tắc hoạt động, kiến trúc phân tán và các thành phần cốt lõi của một hệ quản trị cơ sở dữ liệu phân tán so với hệ quản trị cơ sở dữ liệu tập trung."
+        },
+        {
+          "id": "71ISDT40303.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng các phương pháp như phân tán dữ liệu, tối ưu hóa truy vấn và xử lý giao dịch trong hệ thống cơ sở dữ liệu phân tán, đảm bảo tính nhất quán và sẵn sàng cao của dữ liệu."
+        },
+        {
+          "id": "71ISDT40303.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thành thạo công cụ, phần mềm hệ quản trị cơ sở dữ liệu để thực hiện phân tán dữ liệu, truy vấn phức tạp trong môi trường cơ sở dữ liệu phân tán và tối ưu hóa hiệu suất hệ thống."
+        },
+        {
+          "id": "71ISDT40303.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Giao tiếp và làm việc nhóm hiệu quả để đạt mục tiêu chung."
+        },
+        {
+          "id": "71ISDT40303.CLO5",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tinh thần học hỏi suốt đời và trách nhiệm nghề nghiệp."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71POLE10022",
+      "name": "Kinh tế chính trị Mác-Lênin",
+      "credits": 2,
+      "semester": "HK3",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71POLE10022.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng những kiến thức cơ bản của Chủ nghĩa Mác – Lênin về giá trị, giá trị thặng dư và độc quyền trong nền kinh tế thị trường tư bản chủ nghĩa"
+        },
+        {
+          "id": "71POLE10022.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng những vấn đề về công nghiệp hóa, hiện đại hóa và hội nhập kinh tế quốc tế trong quá trình phát triển kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam"
+        },
+        {
+          "id": "71POLE10022.CLO3",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tư duy độc lập trong nghiên cứu và thực hiện các hoạt động nhóm trong học tập"
+        },
+        {
+          "id": "71POLE10022.CLO4",
+          "bloom": "Hiểu",
+          "text": "Tuân thủ đường lối phát triển kinh tế của Đảng và Nhà nước"
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71POLP10013",
+      "name": "Triết học Mác-Lênin",
+      "credits": 3,
+      "semester": "HK2",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71POLP10013.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng những nội dung cơ bản về vai trò của triết học, triết học Mác Lênin vào phạm vi ngành nghề."
+        },
+        {
+          "id": "71POLP10013.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng những nội dung cơ bản về chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử giải quyết các vấn đề thực tiễn."
+        },
+        {
+          "id": "71POLP10013.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện kỹ năng làm việc nhóm."
+        },
+        {
+          "id": "71POLP10013.CLO4",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tư duy biện chứng trong xử lý và đánh giá thông tin, lập luận và đưa ra kết luận."
+        },
+        {
+          "id": "71POLP10013.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Chủ động giải quyết công việc."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISGR40303",
+      "name": "Chuyên đề Hệ thống thông tin Y tế",
+      "credits": 3,
+      "semester": "HK8",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISGR40303.CLO1",
+          "bloom": "Hiểu",
+          "text": "Giải thích được hệ sinh thái y tế, các quy trình nghiệp vụ cốt lõi và vai trò của hệ thống thông tin y tế trong vận hành và quản trị bệnh viện."
+        },
+        {
+          "id": "71ISGR40303.CLO2",
+          "bloom": "Phân tích",
+          "text": "Phân tích các phương pháp thu thập yêu cầu nghiệp vụ, và các kỹ thuật mô hình hóa phục vụ thiết kế kiến trúc dữ liệu và quy trình cho phần mềm y tế."
+        },
+        {
+          "id": "71ISGR40303.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thiết kế kiến trúc dữ liệu và quy trình cho hệ thống thông tin y tế."
+        },
+        {
+          "id": "71ISGR40303.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Phát triển các mô-đun cốt lõi của hệ thống thông tin y tế."
+        },
+        {
+          "id": "71ISGR40303.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Chủ động nâng cao năng lực chuyên môn và cập nhật kiến thức mới trong lĩnh vực hệ thống thông tin y tế."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71PESW10042",
+      "name": "Bơi lội (*)",
+      "credits": 2,
+      "semester": "HK4",
+      "group": "Điều kiện (*)",
+      "clos": [
+        {
+          "id": "71PESW10042.CLO1",
+          "bloom": "Hiểu",
+          "text": "Trình bày được vị trí, ý nghĩa, lợi ích tác dụng của môn học Giáo dục thể chất nói chung và môn Bơi lội nói riêng đối với sinh viên."
+        },
+        {
+          "id": "71PESW10042.CLO2",
+          "bloom": "Hiểu",
+          "text": "Phân biệt được những kiến thức cơ bản và phương pháp tập luyện của môn Bơi lội"
+        },
+        {
+          "id": "71PESW10042.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện được những kỹ thuật cơ bản của môn Bơi lội theo quy định trong chương trình."
+        },
+        {
+          "id": "71PESW10042.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Biết cách tổ chức thi đấu một giải bơi lội của lớp của khoa và trường."
+        },
+        {
+          "id": "71PESW10042.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Vận dụng kiến thức, kỹ năng môn Bơi lội đã học để tự tập luyện nhằm tăng cường bảo vệ sức khỏe, phát triển tố chất thể lực chung."
+        },
+        {
+          "id": "71PESW10042.CLO6",
+          "bloom": "Hiểu",
+          "text": "Có thói quen vận động, tự giác, tích cực tập luyện thể dục thể thao, rèn luyện sức khỏe. Đồng thời, biết vận động người khác cùng tham gia vào phong trào thể dục thể thao của trường và địa phương."
         }
       ]
     }
@@ -3255,6 +3505,446 @@
       "model": "seed",
       "status": "approved",
       "reason": "Dựng phim và thiết kế đồ họa động Motion Graphics."
+    },
+    {
+      "id": "ME5_570435_1",
+      "cloId": "71ISDT40903.CLO6",
+      "skillId": "ONET_2B2C",
+      "level": 1,
+      "confidence": 0.8686,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển kỹ năng làm việc nhóm và tinh thần tích cực thông qua hoàn thành nhiệm vụ chung."
+    },
+    {
+      "id": "ME5_570435_2",
+      "cloId": "71ENG210023.CLO1",
+      "skillId": "ONET_eng01",
+      "level": 2,
+      "confidence": 0.8701,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng từ vựng và ngữ pháp tiếng Anh để thực hiện các bài tập nghe, đọc, nói và viết."
+    },
+    {
+      "id": "ME5_570435_3",
+      "cloId": "71ENG210023.CLO2",
+      "skillId": "ONET_eng01",
+      "level": 2,
+      "confidence": 0.8687,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng đọc hiểu văn bản tiếng Anh thông qua các bài tập luyện thi."
+    },
+    {
+      "id": "ME5_570435_4",
+      "cloId": "71ENG210023.CLO3",
+      "skillId": "ONET_eng01",
+      "level": 2,
+      "confidence": 0.8568,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng nghe hiểu tiếng Anh qua các bài tập nhận biết từ vựng quen thuộc."
+    },
+    {
+      "id": "ME5_570435_5",
+      "cloId": "71ENG210023.CLO4",
+      "skillId": "ONET_eng01",
+      "level": 2,
+      "confidence": 0.8611,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng giao tiếp tiếng Anh để giới thiệu bản thân và trả lời câu hỏi."
+    },
+    {
+      "id": "ME5_570435_6",
+      "cloId": "71ENG210023.CLO4",
+      "skillId": "ONET_2A1B",
+      "level": 2,
+      "confidence": 0.8558,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sử dụng câu ngắn để trình bày thông tin cá nhân cơ bản bằng tiếng Anh."
+    },
+    {
+      "id": "ME5_570435_7",
+      "cloId": "71ENG210023.CLO5",
+      "skillId": "ONET_eng01",
+      "level": 2,
+      "confidence": 0.8616,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng viết tiếng Anh để tạo ra các đoạn văn mô tả hoặc nghị luận đơn giản."
+    },
+    {
+      "id": "ME5_570435_8",
+      "cloId": "71ISDT40103.CLO1",
+      "skillId": "IS2020_ERP03",
+      "level": 1,
+      "confidence": 0.8741,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hiểu rõ khái niệm và vai trò của chuyển đổi số và hoạch định nguồn lực doanh nghiệp."
+    },
+    {
+      "id": "ME5_570435_9",
+      "cloId": "71ISDT40103.CLO2",
+      "skillId": "IS2020_ERP03",
+      "level": 3,
+      "confidence": 0.8654,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích các xu hướng công nghệ liên quan đến chuyển đổi số trong doanh nghiệp."
+    },
+    {
+      "id": "ME5_570435_10",
+      "cloId": "71ISDT40103.CLO3",
+      "skillId": "IS2020_ERP03",
+      "level": 3,
+      "confidence": 0.8882,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích mức độ sẵn sàng chuyển đổi số thông qua các hệ thống doanh nghiệp."
+    },
+    {
+      "id": "ME5_570435_11",
+      "cloId": "71ISDT40103.CLO3",
+      "skillId": "ESCO_bpm01",
+      "level": 3,
+      "confidence": 0.857,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích và tối ưu hóa quy trình nghiệp vụ của tổ chức."
+    },
+    {
+      "id": "ME5_570435_12",
+      "cloId": "71ISDT40103.CLO4",
+      "skillId": "ONET_2B2C",
+      "level": 1,
+      "confidence": 0.8882,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện kỹ năng làm việc nhóm liên chức năng và phối hợp hiệu quả."
+    },
+    {
+      "id": "ME5_570435_13",
+      "cloId": "71ISDT40103.CLO5",
+      "skillId": "ONET_2C3D",
+      "level": 2,
+      "confidence": 0.8696,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Chủ động thực hành tự học công nghệ mới và thích ứng trong môi trường số."
+    },
+    {
+      "id": "ME5_570435_14",
+      "cloId": "71ISDT40303.CLO1",
+      "skillId": "ESCO_db101",
+      "level": 3,
+      "confidence": 0.8857,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích kiến trúc và nguyên tắc hoạt động của cơ sở dữ liệu."
+    },
+    {
+      "id": "ME5_570435_15",
+      "cloId": "71ISDT40303.CLO1",
+      "skillId": "ESCO_sql202",
+      "level": 3,
+      "confidence": 0.885,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích sâu các thành phần cốt lõi của hệ quản trị cơ sở dữ liệu."
+    },
+    {
+      "id": "ME5_570435_16",
+      "cloId": "71ISDT40303.CLO2",
+      "skillId": "ESCO_sql202",
+      "level": 2,
+      "confidence": 0.8957,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Áp dụng các kỹ thuật truy vấn và quản trị cơ sở dữ liệu nâng cao."
+    },
+    {
+      "id": "ME5_570435_17",
+      "cloId": "71ISDT40303.CLO2",
+      "skillId": "ESCO_db101",
+      "level": 2,
+      "confidence": 0.8819,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kiến thức thiết kế và quản lý cơ sở dữ liệu quan hệ."
+    },
+    {
+      "id": "ME5_570435_18",
+      "cloId": "71ISDT40303.CLO3",
+      "skillId": "ESCO_sql202",
+      "level": 2,
+      "confidence": 0.8972,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sử dụng công cụ quản trị CSDL để thực hiện truy vấn và tối ưu hiệu suất."
+    },
+    {
+      "id": "ME5_570435_19",
+      "cloId": "71ISDT40303.CLO3",
+      "skillId": "ESCO_db101",
+      "level": 2,
+      "confidence": 0.881,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng phần mềm quản lý cơ sở dữ liệu trong môi trường phân tán."
+    },
+    {
+      "id": "ME5_570435_20",
+      "cloId": "71ISDT40303.CLO4",
+      "skillId": "ONET_2B2C",
+      "level": 2,
+      "confidence": 0.8868,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển kỹ năng làm việc nhóm liên chức năng và phối hợp hiệu quả."
+    },
+    {
+      "id": "ME5_570435_21",
+      "cloId": "71ISDT40303.CLO4",
+      "skillId": "ONET_2A1B",
+      "level": 2,
+      "confidence": 0.8725,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Giao tiếp kỹ thuật và trình bày giải pháp rõ ràng với các bên liên quan."
+    },
+    {
+      "id": "ME5_570435_22",
+      "cloId": "71POLE10022.CLO1",
+      "skillId": "ONET_2B1A",
+      "level": 2,
+      "confidence": 0.8199,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng tư duy phản biện để phân tích các vấn đề kinh tế phức tạp."
+    },
+    {
+      "id": "ME5_570435_23",
+      "cloId": "71POLE10022.CLO2",
+      "skillId": "ONET_2C3D",
+      "level": 2,
+      "confidence": 0.8251,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện tính chủ động thích ứng và học hỏi các vấn đề hội nhập kinh tế."
+    },
+    {
+      "id": "ME5_570435_24",
+      "cloId": "71POLE10022.CLO2",
+      "skillId": "ONET_2B1A",
+      "level": 2,
+      "confidence": 0.8253,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Áp dụng tư duy phản biện vào quá trình công nghiệp hóa và hội nhập."
+    },
+    {
+      "id": "ME5_570435_25",
+      "cloId": "71POLE10022.CLO3",
+      "skillId": "ONET_2B1A",
+      "level": 1,
+      "confidence": 0.853,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển tư duy độc lập thông qua việc phân tích và giải quyết vấn đề."
+    },
+    {
+      "id": "ME5_570435_26",
+      "cloId": "71POLE10022.CLO3",
+      "skillId": "ONET_2B2C",
+      "level": 1,
+      "confidence": 0.8413,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện các hoạt động nhóm trong học tập và hợp tác hiệu quả."
+    },
+    {
+      "id": "ME5_570435_27",
+      "cloId": "71POLP10013.CLO1",
+      "skillId": "ONET_2B1A",
+      "level": 2,
+      "confidence": 0.8431,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng tư duy phản biện để áp dụng triết học vào thực tiễn ngành nghề."
+    },
+    {
+      "id": "ME5_570435_28",
+      "cloId": "71POLP10013.CLO2",
+      "skillId": "ONET_2B1A",
+      "level": 2,
+      "confidence": 0.8689,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng tư duy phản biện và giải quyết vấn đề thực tiễn dựa trên triết học Mác-Lênin."
+    },
+    {
+      "id": "ME5_570435_29",
+      "cloId": "71POLP10013.CLO3",
+      "skillId": "ONET_2B2C",
+      "level": 2,
+      "confidence": 0.8772,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện và vận dụng kỹ năng làm việc nhóm trong học tập."
+    },
+    {
+      "id": "ME5_570435_30",
+      "cloId": "71POLP10013.CLO4",
+      "skillId": "ONET_2B1A",
+      "level": 1,
+      "confidence": 0.8853,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện tư duy biện chứng, phản biện trong xử lý thông tin và lập luận."
+    },
+    {
+      "id": "ME5_570435_31",
+      "cloId": "71POLP10013.CLO5",
+      "skillId": "ONET_2C3D",
+      "level": 2,
+      "confidence": 0.848,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển kỹ năng tự học và chủ động thích ứng trong công việc."
+    },
+    {
+      "id": "ME5_570435_32",
+      "cloId": "71POLP10013.CLO5",
+      "skillId": "ONET_2B1A",
+      "level": 2,
+      "confidence": 0.8728,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng tư duy phản biện để giải quyết các vấn đề phức tạp."
+    },
+    {
+      "id": "ME5_570435_33",
+      "cloId": "71ISGR40303.CLO1",
+      "skillId": "IS2020_FND01",
+      "level": 1,
+      "confidence": 0.8701,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hiểu rõ kiến trúc và nền tảng hệ thống thông tin tổng thể trong y tế."
+    },
+    {
+      "id": "ME5_570435_34",
+      "cloId": "71ISGR40303.CLO1",
+      "skillId": "ESCO_bpm01",
+      "level": 1,
+      "confidence": 0.8496,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Nhận biết và hiểu các quy trình nghiệp vụ cốt lõi của bệnh viện."
+    },
+    {
+      "id": "ME5_570435_35",
+      "cloId": "71ISGR40303.CLO2",
+      "skillId": "IS2020_SA02",
+      "level": 3,
+      "confidence": 0.8914,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích và thiết kế hệ thống thông tin bằng các kỹ thuật mô hình hóa."
+    },
+    {
+      "id": "ME5_570435_36",
+      "cloId": "71ISGR40303.CLO2",
+      "skillId": "IS2020_BA01",
+      "level": 3,
+      "confidence": 0.8778,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích các phương pháp thu thập và đặc tả yêu cầu nghiệp vụ."
+    },
+    {
+      "id": "ME5_570435_37",
+      "cloId": "71ISGR40303.CLO3",
+      "skillId": "IS2020_FND01",
+      "level": 2,
+      "confidence": 0.8857,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kiến trúc hệ thống để thiết kế giải pháp CNTT y tế."
+    },
+    {
+      "id": "ME5_570435_38",
+      "cloId": "71ISGR40303.CLO3",
+      "skillId": "ESCO_db101",
+      "level": 2,
+      "confidence": 0.8753,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thiết kế và quản lý cấu trúc cơ sở dữ liệu cho hệ thống y tế."
+    },
+    {
+      "id": "ME5_570435_39",
+      "cloId": "71ISGR40303.CLO4",
+      "skillId": "ESCO_66d2e119",
+      "level": 2,
+      "confidence": 0.8568,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng lập trình để phát triển các mô-đun phần mềm cốt lõi."
+    },
+    {
+      "id": "ME5_570435_40",
+      "cloId": "71ISGR40303.CLO4",
+      "skillId": "IS2020_SA02",
+      "level": 2,
+      "confidence": 0.8786,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Ứng dụng phân tích thiết kế hệ thống vào việc xây dựng mô-đun."
+    },
+    {
+      "id": "ME5_570435_41",
+      "cloId": "71ISGR40303.CLO5",
+      "skillId": "ONET_2C3D",
+      "level": 2,
+      "confidence": 0.8466,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Chủ động học tập và cập nhật công nghệ, kiến thức mới trong lĩnh vực."
+    },
+    {
+      "id": "ME5_570435_42",
+      "cloId": "71PESW10042.CLO5",
+      "skillId": "ONET_2C3D",
+      "level": 2,
+      "confidence": 0.8382,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển tính chủ động và tự học để rèn luyện sức khỏe cá nhân."
+    },
+    {
+      "id": "ME5_570435_43",
+      "cloId": "71PESW10042.CLO6",
+      "skillId": "ONET_2C3D",
+      "level": 1,
+      "confidence": 0.8362,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hình thành thói quen tự giác và tích cực vận động thể thao."
+    },
+    {
+      "id": "ME5_570435_44",
+      "cloId": "71PESW10042.CLO6",
+      "skillId": "ONET_2B2C",
+      "level": 1,
+      "confidence": 0.8171,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Biết vận động và kết nối người khác tham gia phong trào thể thao."
     }
   ],
   "jobRoles": [
@@ -4855,8 +5545,8 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "14:04:59 8/12/2026",
-  "_updatedAtTs": 1796713499437,
+  "lastUpdatedAt": "15:12:50 8/12/2026",
+  "_updatedAtTs": 1796717570553,
   "majors": [
     {
       "id": "cntt_httt",

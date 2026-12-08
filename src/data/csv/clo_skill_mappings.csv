@@ -87,3 +87,47 @@ MX20,71DESI30103.CLO1,ESCO_des101,3,0.96,seed,approved,"Thiết kế bộ nhận
 MX21,71DESI30103.CLO2,ESCO_des102,3,0.95,seed,approved,"Sử dụng thành thạo bộ công cụ Adobe Illustrator, Photoshop, InDesign."
 MX22,71DESI40403.CLO1,ESCO_ux01,3,0.93,seed,approved,Thiết kế giao diện UI/UX và Prototype trên Figma.
 MX23,71DESI40403.CLO2,ESCO_motion01,3,0.94,seed,approved,Dựng phim và thiết kế đồ họa động Motion Graphics.
+ME5_570435_1,71ISDT40903.CLO6,ONET_2B2C,1,0.8686,e5+gemini,pending,Phát triển kỹ năng làm việc nhóm và tinh thần tích cực thông qua hoàn thành nhiệm vụ chung.
+ME5_570435_2,71ENG210023.CLO1,ONET_eng01,2,0.8701,e5+gemini,pending,"Vận dụng từ vựng và ngữ pháp tiếng Anh để thực hiện các bài tập nghe, đọc, nói và viết."
+ME5_570435_3,71ENG210023.CLO2,ONET_eng01,2,0.8687,e5+gemini,pending,Vận dụng kỹ năng đọc hiểu văn bản tiếng Anh thông qua các bài tập luyện thi.
+ME5_570435_4,71ENG210023.CLO3,ONET_eng01,2,0.8568,e5+gemini,pending,Vận dụng kỹ năng nghe hiểu tiếng Anh qua các bài tập nhận biết từ vựng quen thuộc.
+ME5_570435_5,71ENG210023.CLO4,ONET_eng01,2,0.8611,e5+gemini,pending,Vận dụng kỹ năng giao tiếp tiếng Anh để giới thiệu bản thân và trả lời câu hỏi.
+ME5_570435_6,71ENG210023.CLO4,ONET_2A1B,2,0.8558,e5+gemini,pending,Sử dụng câu ngắn để trình bày thông tin cá nhân cơ bản bằng tiếng Anh.
+ME5_570435_7,71ENG210023.CLO5,ONET_eng01,2,0.8616,e5+gemini,pending,Vận dụng kỹ năng viết tiếng Anh để tạo ra các đoạn văn mô tả hoặc nghị luận đơn giản.
+ME5_570435_8,71ISDT40103.CLO1,IS2020_ERP03,1,0.8741,e5+gemini,pending,Hiểu rõ khái niệm và vai trò của chuyển đổi số và hoạch định nguồn lực doanh nghiệp.
+ME5_570435_9,71ISDT40103.CLO2,IS2020_ERP03,3,0.8654,e5+gemini,pending,Phân tích các xu hướng công nghệ liên quan đến chuyển đổi số trong doanh nghiệp.
+ME5_570435_10,71ISDT40103.CLO3,IS2020_ERP03,3,0.8882,e5+gemini,pending,Phân tích mức độ sẵn sàng chuyển đổi số thông qua các hệ thống doanh nghiệp.
+ME5_570435_11,71ISDT40103.CLO3,ESCO_bpm01,3,0.857,e5+gemini,pending,Phân tích và tối ưu hóa quy trình nghiệp vụ của tổ chức.
+ME5_570435_12,71ISDT40103.CLO4,ONET_2B2C,1,0.8882,e5+gemini,pending,Thể hiện kỹ năng làm việc nhóm liên chức năng và phối hợp hiệu quả.
+ME5_570435_13,71ISDT40103.CLO5,ONET_2C3D,2,0.8696,e5+gemini,pending,Chủ động thực hành tự học công nghệ mới và thích ứng trong môi trường số.
+ME5_570435_14,71ISDT40303.CLO1,ESCO_db101,3,0.8857,e5+gemini,pending,Phân tích kiến trúc và nguyên tắc hoạt động của cơ sở dữ liệu.
+ME5_570435_15,71ISDT40303.CLO1,ESCO_sql202,3,0.885,e5+gemini,pending,Phân tích sâu các thành phần cốt lõi của hệ quản trị cơ sở dữ liệu.
+ME5_570435_16,71ISDT40303.CLO2,ESCO_sql202,2,0.8957,e5+gemini,pending,Áp dụng các kỹ thuật truy vấn và quản trị cơ sở dữ liệu nâng cao.
+ME5_570435_17,71ISDT40303.CLO2,ESCO_db101,2,0.8819,e5+gemini,pending,Vận dụng kiến thức thiết kế và quản lý cơ sở dữ liệu quan hệ.
+ME5_570435_18,71ISDT40303.CLO3,ESCO_sql202,2,0.8972,e5+gemini,pending,Sử dụng công cụ quản trị CSDL để thực hiện truy vấn và tối ưu hiệu suất.
+ME5_570435_19,71ISDT40303.CLO3,ESCO_db101,2,0.881,e5+gemini,pending,Vận dụng phần mềm quản lý cơ sở dữ liệu trong môi trường phân tán.
+ME5_570435_20,71ISDT40303.CLO4,ONET_2B2C,2,0.8868,e5+gemini,pending,Phát triển kỹ năng làm việc nhóm liên chức năng và phối hợp hiệu quả.
+ME5_570435_21,71ISDT40303.CLO4,ONET_2A1B,2,0.8725,e5+gemini,pending,Giao tiếp kỹ thuật và trình bày giải pháp rõ ràng với các bên liên quan.
+ME5_570435_22,71POLE10022.CLO1,ONET_2B1A,2,0.8199,e5+gemini,pending,Vận dụng tư duy phản biện để phân tích các vấn đề kinh tế phức tạp.
+ME5_570435_23,71POLE10022.CLO2,ONET_2C3D,2,0.8251,e5+gemini,pending,Thể hiện tính chủ động thích ứng và học hỏi các vấn đề hội nhập kinh tế.
+ME5_570435_24,71POLE10022.CLO2,ONET_2B1A,2,0.8253,e5+gemini,pending,Áp dụng tư duy phản biện vào quá trình công nghiệp hóa và hội nhập.
+ME5_570435_25,71POLE10022.CLO3,ONET_2B1A,1,0.853,e5+gemini,pending,Phát triển tư duy độc lập thông qua việc phân tích và giải quyết vấn đề.
+ME5_570435_26,71POLE10022.CLO3,ONET_2B2C,1,0.8413,e5+gemini,pending,Thực hiện các hoạt động nhóm trong học tập và hợp tác hiệu quả.
+ME5_570435_27,71POLP10013.CLO1,ONET_2B1A,2,0.8431,e5+gemini,pending,Vận dụng tư duy phản biện để áp dụng triết học vào thực tiễn ngành nghề.
+ME5_570435_28,71POLP10013.CLO2,ONET_2B1A,2,0.8689,e5+gemini,pending,Vận dụng tư duy phản biện và giải quyết vấn đề thực tiễn dựa trên triết học Mác-Lênin.
+ME5_570435_29,71POLP10013.CLO3,ONET_2B2C,2,0.8772,e5+gemini,pending,Thực hiện và vận dụng kỹ năng làm việc nhóm trong học tập.
+ME5_570435_30,71POLP10013.CLO4,ONET_2B1A,1,0.8853,e5+gemini,pending,"Thể hiện tư duy biện chứng, phản biện trong xử lý thông tin và lập luận."
+ME5_570435_31,71POLP10013.CLO5,ONET_2C3D,2,0.848,e5+gemini,pending,Phát triển kỹ năng tự học và chủ động thích ứng trong công việc.
+ME5_570435_32,71POLP10013.CLO5,ONET_2B1A,2,0.8728,e5+gemini,pending,Vận dụng tư duy phản biện để giải quyết các vấn đề phức tạp.
+ME5_570435_33,71ISGR40303.CLO1,IS2020_FND01,1,0.8701,e5+gemini,pending,Hiểu rõ kiến trúc và nền tảng hệ thống thông tin tổng thể trong y tế.
+ME5_570435_34,71ISGR40303.CLO1,ESCO_bpm01,1,0.8496,e5+gemini,pending,Nhận biết và hiểu các quy trình nghiệp vụ cốt lõi của bệnh viện.
+ME5_570435_35,71ISGR40303.CLO2,IS2020_SA02,3,0.8914,e5+gemini,pending,Phân tích và thiết kế hệ thống thông tin bằng các kỹ thuật mô hình hóa.
+ME5_570435_36,71ISGR40303.CLO2,IS2020_BA01,3,0.8778,e5+gemini,pending,Phân tích các phương pháp thu thập và đặc tả yêu cầu nghiệp vụ.
+ME5_570435_37,71ISGR40303.CLO3,IS2020_FND01,2,0.8857,e5+gemini,pending,Vận dụng kiến trúc hệ thống để thiết kế giải pháp CNTT y tế.
+ME5_570435_38,71ISGR40303.CLO3,ESCO_db101,2,0.8753,e5+gemini,pending,Thiết kế và quản lý cấu trúc cơ sở dữ liệu cho hệ thống y tế.
+ME5_570435_39,71ISGR40303.CLO4,ESCO_66d2e119,2,0.8568,e5+gemini,pending,Vận dụng lập trình để phát triển các mô-đun phần mềm cốt lõi.
+ME5_570435_40,71ISGR40303.CLO4,IS2020_SA02,2,0.8786,e5+gemini,pending,Ứng dụng phân tích thiết kế hệ thống vào việc xây dựng mô-đun.
+ME5_570435_41,71ISGR40303.CLO5,ONET_2C3D,2,0.8466,e5+gemini,pending,"Chủ động học tập và cập nhật công nghệ, kiến thức mới trong lĩnh vực."
+ME5_570435_42,71PESW10042.CLO5,ONET_2C3D,2,0.8382,e5+gemini,pending,Phát triển tính chủ động và tự học để rèn luyện sức khỏe cá nhân.
+ME5_570435_43,71PESW10042.CLO6,ONET_2C3D,1,0.8362,e5+gemini,pending,Hình thành thói quen tự giác và tích cực vận động thể thao.
+ME5_570435_44,71PESW10042.CLO6,ONET_2B2C,1,0.8171,e5+gemini,pending,Biết vận động và kết nối người khác tham gia phong trào thể thao.

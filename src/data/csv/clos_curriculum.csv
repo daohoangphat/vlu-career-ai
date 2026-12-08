@@ -59,6 +59,7 @@
 71ISDT40903,cntt_httt,Hệ thống thông tin quản lý và ERP,3,HK6,Chuyên ngành,71ISDT40903.CLO3,Phân tích,Phân tích dữ liệu vận hành từ hệ thống MIS/ERP để xây dựng báo cáo Kinh doanh thông minh (BI).
 71ISDT40903,cntt_httt,Hệ thống thông tin quản lý và ERP,3,HK6,Chuyên ngành,71ISDT40903.CLO4,Đánh giá,Đánh giá mức độ phù hợp (Fit-Gap) giữa quy trình doanh nghiệp và giải pháp ERP khi triển khai chuyển đổi số.
 71ISDT40903,cntt_httt,Hệ thống thông tin quản lý và ERP,3,HK6,Chuyên ngành,71ISDT40903.CLO5,Vận dụng,"Trình bày phương án triển khai ERP, quản lý thay đổi và đào tạo người dùng cuối."
+71ISDT40903,cntt_httt,Hệ thống thông tin quản lý và ERP,3,HK6,Chuyên ngành,71ISDT40903.CLO6,Hiểu,Thể hiện tinh thần làm việc tích cực và cầu tiến thông qua hoàn thành các công việc cá nhân và nhóm.
 71MKTG30103,qtkd_mkt,Marketing căn bản và Chiến lược thương hiệu,3,HK2,Cơ sở ngành,71MKTG30103.CLO1,Hiểu,"Phân tích mô hình Marketing Mix (4Ps/7Ps), phân khúc thị trường (STP) và định vị thương hiệu."
 71MKTG30103,qtkd_mkt,Marketing căn bản và Chiến lược thương hiệu,3,HK2,Cơ sở ngành,71MKTG30103.CLO2,Vận dụng,Xây dựng kế hoạch nội dung truyền thông thương hiệu tích hợp (IMC) cho sản phẩm thực tế.
 71MKTG40203,qtkd_mkt,Digital Marketing và Quảng cáo trực tuyến,3,HK4,Chuyên ngành,71MKTG40203.CLO1,Vận dụng,"Thiết lập và tối ưu chiến dịch SEO, Google Ads, Facebook/TikTok Ads theo ngân sách và KPI chuyển đổi."
@@ -82,3 +83,38 @@
 71DESI30103,tk_nt,Thiết kế Nhận diện Thương hiệu và Nghệ thuật Chữ,3,HK3,Chuyên ngành,71DESI30103.CLO2,Vận dụng,"Sử dụng thành thạo Adobe Illustrator, Photoshop và InDesign chuẩn kỹ thuật in ấn và kỹ thuật số."
 71DESI40403,tk_nt,Thiết kế Giao diện UI/UX và Đồ họa Động (Motion),3,HK5,Chuyên ngành,71DESI40403.CLO1,Sáng tạo,"Thiết kế Wireframe, Design System và Prototype tương tác sản phẩm số trên Figma."
 71DESI40403,tk_nt,Thiết kế Giao diện UI/UX và Đồ họa Động (Motion),3,HK5,Chuyên ngành,71DESI40403.CLO2,Vận dụng,Sản xuất video truyền thông và đồ họa chuyển động Motion Graphics bằng Premiere & After Effects.
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO1,Vận dụng,"Sử dụng thành thạo phần lớn các từ và cụm từ đã học (chủ yếu ở cấp độ A2-) với các chủ đề quen thuộc và các cấu trúc ngữ pháp ở cấp độ A2- để phân tích các bài tập nghe, đọc và thực hiện các bài tập nói, viết."
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO2,Vận dụng,"Thực hiện các bài tập đọc – hiểu theo hình thức luyện thi với các văn bản ngắn, đơn giản (khoảng 300 đến 400 từ) chứa các từ vựng thường gặp nhất."
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO3,Vận dụng,"Thực hiện các bài tập nghe theo hình thức luyện thi, nhận biết các từ và cụm từ về các chủ đề quen thuộc với các bài nghe có tốc độ chậm và được phát âm rõ ràng."
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO4,Vận dụng,"Sử dụng các cụm từ và câu ngắn để giới thiệu bản thân, phát biểu dài và trả lời câu hỏi về các chủ đề đơn giản có liên quan đến bản thân trong tối thiểu 3.5 phút."
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO5,Vận dụng,"Thực hiện viết các đoạn văn (tối thiểu 80 từ) thuộc các thể loại quen thuộc như mô tả hoặc nghị luận, sử dụng các cụm từ và câu đơn giản được liên kết bởi các từ nối đơn giản."
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO1,Hiểu,Hiểu được khái niệm và vai trò của chuyển đổi số trong doanh nghiệp và xã hội.
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO2,Phân tích,Phân tích và mô tả được các xu hướng công nghệ then chốt thúc đẩy quá trình chuyển đổi số
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO3,Phân tích,"Phân tích mức độ sẵn sàng về mặt công nghệ, nhân lực và quy trình của một tổ chức để thực hiện chuyển đổi số."
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO4,Hiểu,Thể hiện khả năng làm việc nhóm hiệu quả trong bối cảnh chuyển đổi số
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO5,Vận dụng,Chủ động học hỏi và nâng cao năng lực bản thân trong thời đại số
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO1,Phân tích,"Phân tích các nguyên tắc hoạt động, kiến trúc phân tán và các thành phần cốt lõi của một hệ quản trị cơ sở dữ liệu phân tán so với hệ quản trị cơ sở dữ liệu tập trung."
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO2,Vận dụng,"Áp dụng các phương pháp như phân tán dữ liệu, tối ưu hóa truy vấn và xử lý giao dịch trong hệ thống cơ sở dữ liệu phân tán, đảm bảo tính nhất quán và sẵn sàng cao của dữ liệu."
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO3,Vận dụng,"Thành thạo công cụ, phần mềm hệ quản trị cơ sở dữ liệu để thực hiện phân tán dữ liệu, truy vấn phức tạp trong môi trường cơ sở dữ liệu phân tán và tối ưu hóa hiệu suất hệ thống."
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO4,Vận dụng,Giao tiếp và làm việc nhóm hiệu quả để đạt mục tiêu chung.
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO5,Hiểu,Thể hiện tinh thần học hỏi suốt đời và trách nhiệm nghề nghiệp.
+71POLE10022,cntt_httt,Kinh tế chính trị Mác-Lênin,2,HK3,Đại cương,71POLE10022.CLO1,Vận dụng,"Áp dụng những kiến thức cơ bản của Chủ nghĩa Mác – Lênin về giá trị, giá trị thặng dư và độc quyền trong nền kinh tế thị trường tư bản chủ nghĩa"
+71POLE10022,cntt_httt,Kinh tế chính trị Mác-Lênin,2,HK3,Đại cương,71POLE10022.CLO2,Vận dụng,"Áp dụng những vấn đề về công nghiệp hóa, hiện đại hóa và hội nhập kinh tế quốc tế trong quá trình phát triển kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam"
+71POLE10022,cntt_httt,Kinh tế chính trị Mác-Lênin,2,HK3,Đại cương,71POLE10022.CLO3,Hiểu,Thể hiện tư duy độc lập trong nghiên cứu và thực hiện các hoạt động nhóm trong học tập
+71POLE10022,cntt_httt,Kinh tế chính trị Mác-Lênin,2,HK3,Đại cương,71POLE10022.CLO4,Hiểu,Tuân thủ đường lối phát triển kinh tế của Đảng và Nhà nước
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO1,Vận dụng,"Áp dụng những nội dung cơ bản về vai trò của triết học, triết học Mác Lênin vào phạm vi ngành nghề."
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO2,Vận dụng,Áp dụng những nội dung cơ bản về chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử giải quyết các vấn đề thực tiễn.
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO3,Vận dụng,Thực hiện kỹ năng làm việc nhóm.
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO4,Hiểu,"Thể hiện tư duy biện chứng trong xử lý và đánh giá thông tin, lập luận và đưa ra kết luận."
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO5,Vận dụng,Chủ động giải quyết công việc.
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO1,Hiểu,"Giải thích được hệ sinh thái y tế, các quy trình nghiệp vụ cốt lõi và vai trò của hệ thống thông tin y tế trong vận hành và quản trị bệnh viện."
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO2,Phân tích,"Phân tích các phương pháp thu thập yêu cầu nghiệp vụ, và các kỹ thuật mô hình hóa phục vụ thiết kế kiến trúc dữ liệu và quy trình cho phần mềm y tế."
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO3,Vận dụng,Thiết kế kiến trúc dữ liệu và quy trình cho hệ thống thông tin y tế.
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO4,Vận dụng,Phát triển các mô-đun cốt lõi của hệ thống thông tin y tế.
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO5,Vận dụng,Chủ động nâng cao năng lực chuyên môn và cập nhật kiến thức mới trong lĩnh vực hệ thống thông tin y tế.
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO1,Hiểu,"Trình bày được vị trí, ý nghĩa, lợi ích tác dụng của môn học Giáo dục thể chất nói chung và môn Bơi lội nói riêng đối với sinh viên."
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO2,Hiểu,Phân biệt được những kiến thức cơ bản và phương pháp tập luyện của môn Bơi lội
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO3,Vận dụng,Thực hiện được những kỹ thuật cơ bản của môn Bơi lội theo quy định trong chương trình.
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO4,Vận dụng,Biết cách tổ chức thi đấu một giải bơi lội của lớp của khoa và trường.
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO5,Vận dụng,"Vận dụng kiến thức, kỹ năng môn Bơi lội đã học để tự tập luyện nhằm tăng cường bảo vệ sức khỏe, phát triển tố chất thể lực chung."
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO6,Hiểu,"Có thói quen vận động, tự giác, tích cực tập luyện thể dục thể thao, rèn luyện sức khỏe. Đồng thời, biết vận động người khác cùng tham gia vào phong trào thể dục thể thao của trường và địa phương."
