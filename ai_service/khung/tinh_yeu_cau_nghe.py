@@ -1,49 +1,78 @@
 # -*- coding: utf-8 -*-
 """
-Phần 4: Tính lại requiredSkills, jdCount, sampleJDs cho cả 13 nghề từ dữ liệu THẬT
-(bỏ hoàn toàn số liệu gõ tay).
+Bước 2 (v2): Tính lại requiredSkills cho cả 13 nghề (đúng 15 kỹ năng/nghề) từ dữ liệu THẬT,
+khắc phục lệch IS2020 tự động, thiếu kỹ năng ở role ít JD, trùng nghĩa và O*NET chung chung.
 
-Quy tắc:
-  - Ngành cntt_httt (8 nghề IT):
-      * prevalence    = cột prevalence_pct trong jd_prevalence_HTTT.csv
-      * requiredLevel = cột muc_yeu_cau_tb_0_3 trong jd_prevalence_HTTT.csv
-      * jdCount       = cột tong_jd_cua_nghe trong jd_prevalence_HTTT.csv
-      * essential     = true nếu prevalence >= 50 HOẶC là ESCO essential skill của nghề
-      * source        = "jd_that_HTTT"
-      * sampleJDs     = 3 JD thật từ jd_HTTT.jsonl (id, vi_tri, cong_ty, url, đoạn yeu_cau)
-  - Các ngành khác (5 nghề chưa có JD):
-      * prevalence    = round((số nghề ESCO của role có kỹ năng đó / tổng số nghề ESCO của role) * 100)
-                        (với kỹ năng O*NET: round(importance_1_5 / 5 * 100))
-      * essential     = true nếu kỹ năng là essential ở >= 1/2 số nghề ESCO của role
-                        HOẶC O*NET importance >= 3.5
-      * requiredLevel = round(level_0_7 / 7 * 3, 1) nếu có O*NET, ngược lại essential 2.0 / optional 1.5
-      * jdCount       = 0
-      * source        = "khung_chuan_chua_co_JD"
-      * sampleJDs     = []
-  - Mỗi nghề giữ tối đa 15 kỹ năng có prevalence * (1.5 nếu essential, 0.75 nếu không) cao nhất.
+Đầu ra:
+  - ai_service/khung/out/job_roles_that_v2.json
+  - ai_service/khung/out/yeu_cau_nghe_v2.md (13 nghề × 15 dòng)
+  - ai_service/khung/out/thong_ke_buoc2.json (phục vụ bao_cao_buoc_1_2.md)
 
-Chạy:
+Chạy (khi service e5 đang bật ở cổng 8090):
   D:\\demo-e5\\.venv\\Scripts\\python.exe ai_service/khung/tinh_yeu_cau_nghe.py
 """
 import csv
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
+
+import numpy as np
+import requests
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+# =====================================================================
+# THAM SỐ CẤU HÌNH (không viết cứng rải rác trong code)
+# =====================================================================
+PARAMS = {
+    "E5_URL": "http://127.0.0.1:8090",
+    "ROLE_REL_TASK": "Given an occupation description, retrieve the occupational skills, knowledge and competences most relevant to this job role",
+    # Lọc ánh xạ JD->kỹ năng (4.1)
+    "JD_E5_MIN_SCORE": 0.86,
+    "JD_KEEP_STATUSES": ("cho_duyet", "da_duyet"),
+    # Trọng số gộp JD% và Std% (4.1)
+    "SMALL_ROLE_JD_THRESHOLD": 20,
+    "WEIGHT_JD_NORMAL": 0.6,
+    "WEIGHT_STD_NORMAL": 0.4,
+    "WEIGHT_JD_SMALL": 0.3,
+    "WEIGHT_STD_SMALL": 0.7,
+    # Điểm chuẩn Std% (4.1, 4.2)
+    "STD_ESCO_ESSENTIAL": 100.0,
+    "STD_ESCO_OPTIONAL": 60.0,
+    # Điều kiện essential (4.1, 4.2)
+    "IT_ESS_JD_PCT": 40.0,
+    "IT_ESS_ESCO_AND_JD_PCT": 20.0,
+    "ONET_ESS_IMP": 3.5,
+    # Mức yêu cầu requiredLevel (4.1)
+    "LVL_FALLBACK_ESS": 2.0,
+    "LVL_FALLBACK_OPT": 1.5,
+    "LVL_MIN": 0.5,
+    "LVL_MAX": 3.0,
+    # Quy tắc chọn 15 kỹ năng / nghề (4.3)
+    "TARGET_SKILLS_PER_ROLE": 15,
+    "MIN_DOMAIN_SKILLS": 9,
+    "MAX_SOFT_SKILLS": 4,
+    "MAX_ABILITY_1A": 2,
+    "MAX_SAME_IS2020_GROUP": 5,
+    "DEDUP_COS_THRESHOLD": 0.92,
+    "FRAMEWORK_PRIORITY": {"ESCO": 3, "IS2020": 2, "ONET": 1},
+}
+
 KHUNG_DIR = Path(__file__).resolve().parent
-ROOT = KHUNG_DIR.parent.parent
+AI_DIR = KHUNG_DIR.parent
+ROOT = AI_DIR.parent
 SRC = Path(r"D:\đồ án\khung-that")
 DL = SRC / "du_lieu"
-DB_DIR = ROOT / "database"
+DB_PATH = ROOT / "database" / "vlu_career_db.json"
+SKILL_NPZ_PATH = AI_DIR / "cache" / "skill_vectors.npz"
 
 SKILLS_THAT_PATH = KHUNG_DIR / "out" / "skills_that.json"
-OUT_PATH = KHUNG_DIR / "out" / "job_roles_that.json"
-MAX_REQ_PER_ROLE = 15
+OUT_JSON = KHUNG_DIR / "out" / "job_roles_that_v2.json"
+OUT_MD = KHUNG_DIR / "out" / "yeu_cau_nghe_v2.md"
+OUT_STATS = KHUNG_DIR / "out" / "thong_ke_buoc2.json"
 
 
 def doc_csv(path):
@@ -59,12 +88,11 @@ def lam_sach_doan(txt, max_len=420):
 
 
 def chon_3_jd_mau(jd_list):
-    """Chọn tối đa 3 JD thật có đoạn yeu_cau rõ ràng và url gốc, ưu tiên đa dạng nguồn TopDev/VietJobs."""
+    """Chọn tối đa 3 JD thật có đoạn yeu_cau rõ ràng và url gốc, ưu tiên đa dạng TopDev/VietJobs."""
     hop_le = [j for j in jd_list if len(str(j.get("yeu_cau") or "").strip()) >= 40]
     if len(hop_le) < 3:
         hop_le = list(jd_list)
 
-    # Ưu tiên JD có cả url và độ dài yeu_cau vừa phải (100..1500 ký tự)
     def score_jd(j):
         yc = len(str(j.get("yeu_cau") or "").strip())
         has_url = 1 if str(j.get("url") or "").strip() else 0
@@ -72,21 +100,19 @@ def chon_3_jd_mau(jd_list):
         return (has_url, good_len, min(yc, 800))
 
     hop_le.sort(key=score_jd, reverse=True)
-    picked = []
-    seen_ids = set()
-    # Cố gắng lấy ít nhất 1 TopDev và 1 VietJobs nếu đều có
+    picked, seen = [], set()
     for src_name in ("topdev", "vietjobs"):
         for j in hop_le:
-            if j["id"] not in seen_ids and src_name in str(j.get("nguon") or "").lower():
+            if j["id"] not in seen and src_name in str(j.get("nguon") or "").lower():
                 picked.append(j)
-                seen_ids.add(j["id"])
+                seen.add(j["id"])
                 break
     for j in hop_le:
         if len(picked) >= 3:
             break
-        if j["id"] not in seen_ids:
+        if j["id"] not in seen:
             picked.append(j)
-            seen_ids.add(j["id"])
+            seen.add(j["id"])
 
     out = []
     for j in picked[:3]:
@@ -107,23 +133,190 @@ def chon_3_jd_mau(jd_list):
     return out
 
 
+def phan_loai_ky_nang(skill_id):
+    """Phân loại theo mục 4.3: 'domain' (chuyên môn) | 'soft' (mềm chung) | 'ability_1a' (ONET 1.A)."""
+    sid = str(skill_id or "")
+    if sid.startswith("ONET_1.A."):
+        return "ability_1a"
+    if (
+        sid.startswith("IS2020_DISP_")
+        or sid.startswith("ONET_2.A.")
+        or sid.startswith("ONET_2.B.1.")
+        or sid.startswith("ONET_2.B.5.")
+    ):
+        return "soft"
+    return "domain"
+
+
+def nhom_is2020(skill_id):
+    """Lấy mã nhóm IS2020 (vd IS2020_WD_7 -> IS2020_WD); trả None nếu không phải IS2020."""
+    sid = str(skill_id or "")
+    if not sid.startswith("IS2020_") or sid.startswith("IS2020_DISP_"):
+        return None
+    parts = sid.split("_")
+    return f"{parts[0]}_{parts[1]}" if len(parts) >= 3 else sid
+
+
+def doc_diem_e5_jd(row):
+    """Trích điểm e5 của chính mã ma_ksa trong dòng jd_ksa_HTTT.csv (từ ung_vien_e5 hoặc đầu bang_chung)."""
+    mk = row.get("ma_ksa", "").strip()
+    uv = row.get("ung_vien_e5", "") or ""
+    m1 = re.search(rf"(?:^|\s){re.escape(mk)}\(([0-9.]+)\)", uv)
+    if m1:
+        return float(m1.group(1)), "ung_vien_e5"
+    bc = (row.get("bang_chung", "") or "").strip()
+    m2 = re.match(r"^e5\s+([0-9.]+)\s*:", bc)
+    if m2:
+        return float(m2.group(1)), "bang_chung"
+    return None, None
+
+
+def nap_vector_ky_nang(skills_by_id):
+    """Đọc ai_service/cache/skill_vectors.npz, đảm bảo đủ 1131 kỹ năng (thiếu thì gọi /embed)."""
+    npz = np.load(SKILL_NPZ_PATH, allow_pickle=False)
+    ids = npz["ids"].tolist()
+    vecs = npz["vectors"].astype(np.float32)
+    vec_map = {sid: vecs[i] for i, sid in enumerate(ids)}
+
+    missing = [sid for sid in skills_by_id if sid not in vec_map]
+    if missing:
+        print(f"  [e5] Thiếu {len(missing)} vector trong skill_vectors.npz -> gọi POST /embed...", flush=True)
+        texts = [f"{skills_by_id[sid]['nameVi']} | {skills_by_id[sid]['nameEn']}. {skills_by_id[sid]['description']}" for sid in missing]
+        r = requests.post(f"{PARAMS['E5_URL']}/embed", json={"texts": texts, "kind": "passage"}, timeout=120)
+        r.raise_for_status()
+        for sid, v in zip(missing, r.json()["vectors"]):
+            vec_map[sid] = np.array(v, dtype=np.float32)
+    return vec_map
+
+
+def tinh_do_lien_quan_mo_ta_nghe(roles_meta, old_roles, vec_map):
+    """Gọi /embed (query) cho mô tả 13 nghề để xếp hạng ESCO essential khi hòa điểm hoặc chỉ có 1 nghề ESCO."""
+    rids = list(roles_meta.keys())
+    texts = []
+    for rid in rids:
+        old = old_roles.get(rid, {})
+        texts.append(f"{old.get('title', rid)}. {old.get('description', '')}".strip())
+
+    r = requests.post(
+        f"{PARAMS['E5_URL']}/embed",
+        json={"texts": texts, "kind": "query", "task": PARAMS["ROLE_REL_TASK"]},
+        timeout=60,
+    )
+    r.raise_for_status()
+    q_vecs = np.array(r.json()["vectors"], dtype=np.float32)
+
+    all_sids = list(vec_map.keys())
+    s_mat = np.stack([vec_map[s] for s in all_sids]).astype(np.float32)
+    sim = q_vecs @ s_mat.T  # (13 x 1131)
+
+    rel = {}
+    for ri, rid in enumerate(rids):
+        rel[rid] = {sid: float(sim[ri, si]) for si, sid in enumerate(all_sids)}
+    return rel
+
+
+def chon_15_ky_nang(candidates, vec_map):
+    """
+    Chọn đúng 15 kỹ năng theo quy tắc 4.3:
+      - Hạn mức: >= 9 domain, <= 4 soft, <= 2 ability_1a, <= 5 cùng nhóm IS2020.
+      - Khử trùng nghĩa: 2 kỹ năng cùng nghề có cos >= 0.92 -> giữ 1 (ưu tiên JD% cao hơn, sau đó ESCO > IS2020 > ONET).
+    """
+    target_n = PARAMS["TARGET_SKILLS_PER_ROLE"]
+    fw_prio = PARAMS["FRAMEWORK_PRIORITY"]
+    dedup_thr = PARAMS["DEDUP_COS_THRESHOLD"]
+
+    deduped = []
+    dedup_dropped = []
+    for cand in candidates:
+        cvec = vec_map[cand["skillId"]]
+        conflict_idx = None
+        best_sim = 0.0
+        for idx, kept in enumerate(deduped):
+            sim = float(np.dot(cvec, vec_map[kept["skillId"]]))
+            if sim >= dedup_thr and sim > best_sim:
+                best_sim = sim
+                conflict_idx = idx
+        if conflict_idx is None:
+            deduped.append(cand)
+        else:
+            kept = deduped[conflict_idx]
+            cand_key = (round(cand["jd_pct"], 2), fw_prio.get(cand["framework"], 0), cand["sort_key"])
+            kept_key = (round(kept["jd_pct"], 2), fw_prio.get(kept["framework"], 0), kept["sort_key"])
+            if cand_key > kept_key:
+                dedup_dropped.append((kept["skillId"], cand["skillId"], round(best_sim, 4)))
+                deduped[conflict_idx] = cand
+            else:
+                dedup_dropped.append((cand["skillId"], kept["skillId"], round(best_sim, 4)))
+
+    deduped.sort(key=lambda x: x["sort_key"], reverse=True)
+
+    selected = []
+    used_ids = set()
+    cnt_cat = Counter()
+    cnt_is_grp = Counter()
+
+    def can_add(c, enforce_domain_reserve=True):
+        if c["skillId"] in used_ids:
+            return False
+        cat = c["category"]
+        if cat == "soft" and cnt_cat["soft"] >= PARAMS["MAX_SOFT_SKILLS"]:
+            return False
+        if cat == "ability_1a" and cnt_cat["ability_1a"] >= PARAMS["MAX_ABILITY_1A"]:
+            return False
+        igrp = nhom_is2020(c["skillId"])
+        if igrp and cnt_is_grp[igrp] >= PARAMS["MAX_SAME_IS2020_GROUP"]:
+            return False
+        if enforce_domain_reserve and cat != "domain":
+            slots_left_after = target_n - (len(selected) + 1)
+            domain_needed = max(0, PARAMS["MIN_DOMAIN_SKILLS"] - cnt_cat["domain"])
+            if slots_left_after < domain_needed:
+                return False
+        return True
+
+    def add_item(c):
+        selected.append(c)
+        used_ids.add(c["skillId"])
+        cnt_cat[c["category"]] += 1
+        igrp = nhom_is2020(c["skillId"])
+        if igrp:
+            cnt_is_grp[igrp] += 1
+
+    for c in deduped:
+        if len(selected) >= target_n:
+            break
+        if can_add(c, enforce_domain_reserve=True):
+            add_item(c)
+
+    relaxed_note = ""
+    if len(selected) < target_n:
+        for c in deduped:
+            if len(selected) >= target_n:
+                break
+            if can_add(c, enforce_domain_reserve=False):
+                add_item(c)
+        if len(selected) < target_n:
+            relaxed_note = f"Chỉ có {len(selected)}/{target_n} ứng viên hợp lệ sau lọc."
+
+    return selected, dedup_dropped, dict(cnt_cat), relaxed_note
+
+
 def main():
     nghe_chuan = {
         k: v for k, v in json.loads((SRC / "scripts" / "nghe_chuan.json").read_text(encoding="utf-8")).items()
         if not k.startswith("_")
     }
-    skills_that = {s["id"]: s for s in json.loads(SKILLS_THAT_PATH.read_text(encoding="utf-8"))}
+    skills_list = json.loads(SKILLS_THAT_PATH.read_text(encoding="utf-8"))
+    skills_by_id = {s["id"]: s for s in skills_list}
 
-    # Đọc thông tin mô tả nghề hiện có từ DB gốc (giữ title, shortTitle, description, levelTags, salaryRange)
-    backups = sorted(DB_DIR.glob("vlu_career_db.backup_khung_*.json"))
-    db_src = backups[0] if backups else (DB_DIR / "vlu_career_db.json")
-    db = json.loads(db_src.read_text(encoding="utf-8"))
+    db = json.loads(DB_PATH.read_text(encoding="utf-8"))
     old_roles = {r["id"]: r for r in db.get("jobRoles", [])}
 
-    # 1. Đọc esco_nghe_kynang.csv
-    esco_occs_by_role = defaultdict(set)          # role_id -> set(uri_nghe)
-    esco_skill_occs = defaultdict(lambda: defaultdict(set))   # role_id -> skill_id -> set(uri_nghe)
-    esco_skill_ess = defaultdict(lambda: defaultdict(set))    # role_id -> skill_id -> set(uri_nghe essential)
+    vec_map = nap_vector_ky_nang(skills_by_id)
+    role_rel = tinh_do_lien_quan_mo_ta_nghe(nghe_chuan, old_roles, vec_map)
+
+    esco_occs_by_role = defaultdict(set)
+    esco_skill_occs = defaultdict(lambda: defaultdict(set))
+    esco_skill_ess = defaultdict(lambda: defaultdict(set))
     for r in doc_csv(DL / "esco_nghe_kynang.csv"):
         rid, uri, sid, qh = r["role_id"], r["uri_nghe"], r["ma_ky_nang"].strip(), r["quan_he"].strip()
         esco_occs_by_role[rid].add(uri)
@@ -131,8 +324,7 @@ def main():
         if qh == "essential":
             esco_skill_ess[rid][sid].add(uri)
 
-    # 2. Đọc onet_nghe_ksa.csv (nếu 1 role có nhiều mã O*NET thì lấy trung bình importance & level)
-    onet_by_role = defaultdict(lambda: defaultdict(list))  # role_id -> ma_ksa -> list[(imp, lvl)]
+    onet_by_role = defaultdict(lambda: defaultdict(list))
     onet_codes_by_role = defaultdict(set)
     for r in doc_csv(DL / "onet_nghe_ksa.csv"):
         rid, sid = r["role_id"], r["ma_ksa"].strip()
@@ -145,126 +337,247 @@ def main():
         if imp is not None:
             onet_by_role[rid][sid].append((imp, lvl))
 
-    # 3. Đọc jd_prevalence_HTTT.csv
-    jd_prev_by_role = defaultdict(list)
-    for r in doc_csv(DL / "jd_prevalence_HTTT.csv"):
-        jd_prev_by_role[r["role_id"]].append(r)
-
-    # 4. Đọc jd_HTTT.jsonl theo nhom_nghe
-    jd_by_nhom = defaultdict(list)
+    nhom_to_role = {v["nhom_nghe_jd"]: rid for rid, v in nghe_chuan.items() if v.get("nhom_nghe_jd")}
+    jd_by_role = defaultdict(list)
     with open(DL / "jd_HTTT.jsonl", encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 obj = json.loads(line)
-                jd_by_nhom[obj.get("nhom_nghe", "")].append(obj)
+                rid = nhom_to_role.get(obj.get("nhom_nghe", ""))
+                if rid:
+                    jd_by_role[rid].append(obj)
+
+    jd_ksa_rows = doc_csv(DL / "jd_ksa_HTTT.csv")
+    jd_filter_stats = {
+        "total_before": len(jd_ksa_rows),
+        "kept_total": 0,
+        "kept_cho_duyet": 0,
+        "kept_tu_dong_ge_thr": 0,
+        "dropped_tu_dong": 0,
+        "by_role": defaultdict(lambda: {"before": 0, "after": 0, "dropped": 0}),
+    }
+    jd_skill_agg = defaultdict(lambda: defaultdict(lambda: {"jd_ids": set(), "levels": []}))
+    for r in jd_ksa_rows:
+        rid = nhom_to_role.get(r.get("nhom_nghe", ""))
+        sid = r.get("ma_ksa", "").strip()
+        if not rid or sid not in skills_by_id:
+            continue
+        jd_filter_stats["by_role"][rid]["before"] += 1
+        st = r.get("trang_thai", "").strip()
+        keep = False
+        if st in PARAMS["JD_KEEP_STATUSES"]:
+            keep = True
+            jd_filter_stats["kept_cho_duyet"] += 1
+        else:
+            sc, _ = doc_diem_e5_jd(r)
+            if sc is not None and sc >= PARAMS["JD_E5_MIN_SCORE"]:
+                keep = True
+                jd_filter_stats["kept_tu_dong_ge_thr"] += 1
+        if keep:
+            jd_filter_stats["kept_total"] += 1
+            jd_filter_stats["by_role"][rid]["after"] += 1
+            jd_skill_agg[rid][sid]["jd_ids"].add(r["jd_id"].strip())
+            try:
+                lvl = float(r.get("muc_yeu_cau") or 2.0)
+            except ValueError:
+                lvl = 2.0
+            jd_skill_agg[rid][sid]["levels"].append(lvl)
+        else:
+            jd_filter_stats["dropped_tu_dong"] += 1
+            jd_filter_stats["by_role"][rid]["dropped"] += 1
+
+    print("=" * 86)
+    print("  LỌC ÁNH XẠ JD -> KỸ NĂNG (MỤC 4.1: cho_duyet/da_duyet HOẶC e5 >= 0.86)")
+    print("=" * 86)
+    print(f"  Trước lọc: {jd_filter_stats['total_before']} | Sau lọc: {jd_filter_stats['kept_total']} "
+          f"(cho_duyet={jd_filter_stats['kept_cho_duyet']}, tu_dong>=0.86={jd_filter_stats['kept_tu_dong_ge_thr']}) | "
+          f"Loại: {jd_filter_stats['dropped_tu_dong']}")
+    for rid, st in jd_filter_stats["by_role"].items():
+        print(f"    - {rid:14s}: {st['before']:3d} -> {st['after']:3d} (loại {st['dropped']:3d})")
 
     new_roles = []
-    print("=" * 84)
-    print("  TỔNG HỢP YÊU CẦU KỸ NĂNG CHO 13 NGHỀ TỪ DỮ LIỆU THẬT (PHẦN 4)")
-    print("=" * 84)
+    md_lines = [
+        "# Bảng Yêu cầu Kỹ năng cho 13 Nghề — Phiên bản 2 (13 × 15 kỹ năng)",
+        "",
+        f"- Lọc ánh xạ JD HTTT (`jd_ksa_HTTT.csv`): giữ `cho_duyet/da_duyet` hoặc điểm `e5 >= {PARAMS['JD_E5_MIN_SCORE']}` → **{jd_filter_stats['kept_total']}/{jd_filter_stats['total_before']}** ánh xạ (loại **{jd_filter_stats['dropped_tu_dong']}** ánh xạ tự động dưới ngưỡng).",
+        f"- Công thức IT (`>= {PARAMS['SMALL_ROLE_JD_THRESHOLD']}` JD): `0.6 × JD% + 0.4 × Std%`; IT (`< {PARAMS['SMALL_ROLE_JD_THRESHOLD']}` JD: `sys_product`, `data_eng`): `0.3 × JD% + 0.7 × Std%`.",
+        f"- Hạn mức 15 kỹ năng/nghề: `>= {PARAMS['MIN_DOMAIN_SKILLS']}` chuyên môn, `<= {PARAMS['MAX_SOFT_SKILLS']}` mềm chung, `<= {PARAMS['MAX_ABILITY_1A']}` O*NET 1.A, `<= {PARAMS['MAX_SAME_IS2020_GROUP']}` cùng nhóm IS2020, khử trùng nghĩa `cos >= {PARAMS['DEDUP_COS_THRESHOLD']}`.",
+        "",
+    ]
+
+    role_summaries = {}
+    print("\n" + "=" * 86)
+    print("  KẾT QUẢ YÊU CẦU NGHỀ V2 (13 NGHỀ × 15 KỸ NĂNG)")
+    print("=" * 86)
 
     for rid, meta in nghe_chuan.items():
         old = old_roles.get(rid, {})
         major_id = meta["major"]
         n_esco = len(esco_occs_by_role[rid])
         n_onet = len(onet_codes_by_role[rid])
+        is_it = (major_id == "cntt_httt")
 
-        if major_id == "cntt_httt":
-            # Ngành HTTT: tính từ jd_prevalence_HTTT.csv + đánh dấu essential từ ESCO / >= 50%
-            rows = jd_prev_by_role.get(rid, [])
-            jd_count = int(rows[0]["tong_jd_cua_nghe"]) if rows else 0
-            nhom = meta.get("nhom_nghe_jd") or ""
-            jds_raw = jd_by_nhom.get(nhom, [])
+        all_sids = (
+            set(esco_skill_occs[rid].keys())
+            | set(onet_by_role[rid].keys())
+            | (set(jd_skill_agg[rid].keys()) if is_it else set())
+        )
+
+        if is_it:
+            jds_raw = jd_by_role[rid]
+            jd_total = len(jds_raw)
+            is_small = jd_total < PARAMS["SMALL_ROLE_JD_THRESHOLD"]
+            w_jd = PARAMS["WEIGHT_JD_SMALL"] if is_small else PARAMS["WEIGHT_JD_NORMAL"]
+            w_std = PARAMS["WEIGHT_STD_SMALL"] if is_small else PARAMS["WEIGHT_STD_NORMAL"]
             topdev_cnt = sum(1 for j in jds_raw if "topdev" in str(j.get("nguon") or "").lower())
-            vietjobs_cnt = len(jds_raw) - topdev_cnt
+            vietjobs_cnt = jd_total - topdev_cnt
             sample_jds = chon_3_jd_mau(jds_raw)
-
-            cands = []
-            for r in rows:
-                sid = r["ma_ksa"].strip()
-                if sid not in skills_that:
-                    continue
-                prev = round(float(r["prevalence_pct"]), 1)
-                req_lvl = round(max(0.5, min(3.0, float(r["muc_yeu_cau_tb_0_3"]))), 1)
-                is_esco_ess = len(esco_skill_ess[rid].get(sid, set())) > 0
-                essential = (prev >= 50.0) or is_esco_ess
-                cands.append({
-                    "skillId": sid,
-                    "requiredLevel": req_lvl,
-                    "prevalence": prev,
-                    "essential": essential,
-                    "source": "jd_that_HTTT",
-                })
-
-            cands.sort(key=lambda x: (
-                x["prevalence"] * (1.5 if x["essential"] else 0.75),
-                1 if x["essential"] else 0,
-                x["requiredLevel"],
-                x["skillId"]
-            ), reverse=True)
-            req_skills = cands[:MAX_REQ_PER_ROLE]
             req_source = "jd_that_HTTT"
             sources_obj = {"escoOnet": n_esco + n_onet, "topdev": topdev_cnt, "vietjobs": vietjobs_cnt}
         else:
-            # Các ngành chưa có JD: tính theo ESCO + O*NET (đúng quy tắc đã duyệt)
-            jd_count = 0
+            jd_total = 0
+            is_small = False
+            w_jd, w_std = 0.0, 1.0
             sample_jds = []
-            all_sids = set(esco_skill_occs[rid].keys()) | set(onet_by_role[rid].keys())
-            cands = []
-            for sid in all_sids:
-                if sid not in skills_that:
-                    continue
-                occ_cnt = len(esco_skill_occs[rid].get(sid, set()))
-                ess_cnt = len(esco_skill_ess[rid].get(sid, set()))
-                onet_vals = onet_by_role[rid].get(sid, [])
-
-                onet_imp = (sum(v[0] for v in onet_vals) / len(onet_vals)) if onet_vals else None
-                lvl_vals = [v[1] for v in onet_vals if v[1] is not None]
-                onet_lvl = (sum(lvl_vals) / len(lvl_vals)) if lvl_vals else None
-
-                # essential = true nếu essential ở >= 1/2 số nghề ESCO của role HOẶC O*NET importance >= 3.5
-                ess_by_esco = (n_esco > 0) and (ess_cnt * 2 >= n_esco)
-                ess_by_onet = (onet_imp is not None) and (onet_imp >= 3.5)
-                essential = ess_by_esco or ess_by_onet
-
-                # prevalence: nếu từ ESCO = round(occ_cnt / n_esco * 100), nếu chỉ O*NET = round(imp / 5 * 100)
-                if occ_cnt > 0 and n_esco > 0:
-                    prev = round((occ_cnt / n_esco) * 100)
-                elif onet_imp is not None:
-                    prev = round((onet_imp / 5.0) * 100)
-                else:
-                    prev = 0
-
-                # requiredLevel: round(level_0_7 / 7 * 3, 1) nếu có O*NET, ngược lại essential 2.0 / optional 1.5
-                if onet_lvl is not None:
-                    req_lvl = round(max(0.5, min(3.0, (onet_lvl / 7.0) * 3.0)), 1)
-                else:
-                    req_lvl = 2.0 if essential else 1.5
-
-                cands.append({
-                    "skillId": sid,
-                    "requiredLevel": req_lvl,
-                    "prevalence": prev,
-                    "essential": essential,
-                    "source": "khung_chuan_chua_co_JD",
-                })
-
-            cands.sort(key=lambda x: (
-                x["prevalence"] * (1.5 if x["essential"] else 0.75),
-                1 if x["essential"] else 0,
-                x["requiredLevel"],
-                x["skillId"]
-            ), reverse=True)
-            req_skills = cands[:MAX_REQ_PER_ROLE]
             req_source = "khung_chuan_chua_co_JD"
             sources_obj = {"escoOnet": n_esco + n_onet, "topdev": 0, "vietjobs": 0}
 
-        role_obj = {
+        cands = []
+        for sid in all_sids:
+            if sid not in skills_by_id:
+                continue
+            sk = skills_by_id[sid]
+            occ_cnt = len(esco_skill_occs[rid].get(sid, set()))
+            ess_cnt = len(esco_skill_ess[rid].get(sid, set()))
+            is_esco_ess = ess_cnt > 0
+            is_esco_opt = (occ_cnt > 0) and (not is_esco_ess)
+
+            onet_vals = onet_by_role[rid].get(sid, [])
+            onet_imp = (sum(v[0] for v in onet_vals) / len(onet_vals)) if onet_vals else None
+            lvl_vals = [v[1] for v in onet_vals if v[1] is not None]
+            onet_lvl = (sum(lvl_vals) / len(lvl_vals)) if lvl_vals else None
+
+            if is_esco_ess:
+                std_pct = PARAMS["STD_ESCO_ESSENTIAL"]
+            elif is_esco_opt:
+                std_pct = PARAMS["STD_ESCO_OPTIONAL"]
+            elif onet_imp is not None:
+                std_pct = round((onet_imp / 5.0) * 100.0, 1)
+            else:
+                std_pct = 0.0
+
+            rel_score = role_rel[rid].get(sid, 0.0)
+            cat = phan_loai_ky_nang(sid)
+
+            if is_it:
+                jd_info = jd_skill_agg[rid].get(sid)
+                jd_hits = len(jd_info["jd_ids"]) if jd_info else 0
+                jd_pct = round((jd_hits / jd_total) * 100.0, 1) if jd_total > 0 else 0.0
+                score_select = round(w_jd * jd_pct + w_std * std_pct, 1)
+
+                if is_small:
+                    essential = is_esco_ess or (onet_imp is not None and onet_imp >= PARAMS["ONET_ESS_IMP"])
+                else:
+                    essential = (jd_pct >= PARAMS["IT_ESS_JD_PCT"]) or (is_esco_ess and jd_pct >= PARAMS["IT_ESS_ESCO_AND_JD_PCT"])
+
+                if jd_info and jd_info["levels"]:
+                    raw_lvl = sum(jd_info["levels"]) / len(jd_info["levels"])
+                elif onet_lvl is not None:
+                    raw_lvl = (onet_lvl / 7.0) * 3.0
+                else:
+                    raw_lvl = PARAMS["LVL_FALLBACK_ESS"] if essential else PARAMS["LVL_FALLBACK_OPT"]
+                req_lvl = round(max(PARAMS["LVL_MIN"], min(PARAMS["LVL_MAX"], raw_lvl)), 1)
+
+                ev_parts = []
+                if jd_hits > 0:
+                    ev_parts.append(f"JD {jd_hits}/{jd_total} ({jd_pct}%)")
+                if is_esco_ess:
+                    ev_parts.append(f"ESCO essential ({ess_cnt}/{n_esco})")
+                elif is_esco_opt:
+                    ev_parts.append(f"ESCO optional ({occ_cnt}/{n_esco})")
+                if onet_imp is not None:
+                    ev_parts.append(f"O*NET imp {onet_imp:.2f}")
+                if not ev_parts:
+                    ev_parts.append(f"e5-role {rel_score:.3f}")
+                evidence = "; ".join(ev_parts)
+
+                sort_key = (score_select, 1 if jd_hits > 0 else 0, ess_cnt, round(rel_score, 4), sid)
+            else:
+                jd_hits = 0
+                jd_pct = 0.0
+                score_select = round(std_pct, 1)
+                essential = is_esco_ess or (onet_imp is not None and onet_imp >= PARAMS["ONET_ESS_IMP"])
+
+                if onet_lvl is not None:
+                    raw_lvl = (onet_lvl / 7.0) * 3.0
+                else:
+                    raw_lvl = PARAMS["LVL_FALLBACK_ESS"] if essential else PARAMS["LVL_FALLBACK_OPT"]
+                req_lvl = round(max(PARAMS["LVL_MIN"], min(PARAMS["LVL_MAX"], raw_lvl)), 1)
+
+                is_onet_2cb_high = (
+                    (sid.startswith("ONET_2.C.") or sid.startswith("ONET_2.B."))
+                    and onet_imp is not None
+                    and onet_imp >= PARAMS["ONET_ESS_IMP"]
+                )
+                if is_esco_ess:
+                    tier = 4
+                    tier_sub = (ess_cnt, round(rel_score, 4))
+                elif is_onet_2cb_high:
+                    tier = 3
+                    tier_sub = (round(std_pct, 2), round(rel_score, 4))
+                elif is_esco_opt:
+                    tier = 2
+                    tier_sub = (occ_cnt, round(rel_score, 4))
+                else:
+                    tier = 1
+                    tier_sub = (round(std_pct, 2), round(rel_score, 4))
+
+                ev_parts = []
+                if is_esco_ess:
+                    ev_parts.append(f"ESCO essential ({ess_cnt}/{n_esco})")
+                elif is_esco_opt:
+                    ev_parts.append(f"ESCO optional ({occ_cnt}/{n_esco})")
+                if onet_imp is not None:
+                    ev_parts.append(f"O*NET imp {onet_imp:.2f}")
+                ev_parts.append(f"e5-role {rel_score:.3f}")
+                evidence = "; ".join(ev_parts)
+
+                sort_key = (tier, tier_sub[0], tier_sub[1], sid)
+
+            cands.append({
+                "skillId": sid,
+                "framework": sk["framework"],
+                "nameVi": sk.get("nameVi") or sk.get("nameEn") or sid,
+                "nameEn": sk.get("nameEn") or "",
+                "category": cat,
+                "requiredLevel": req_lvl,
+                "prevalence": score_select,
+                "jd_pct": jd_pct,
+                "std_pct": std_pct,
+                "essential": essential,
+                "source": req_source,
+                "evidence": evidence,
+                "sort_key": sort_key,
+            })
+
+        cands.sort(key=lambda x: x["sort_key"], reverse=True)
+        picked, dedup_dropped, cnt_cat, relaxed_note = chon_15_ky_nang(cands, vec_map)
+
+        req_skills = [{
+            "skillId": x["skillId"],
+            "requiredLevel": x["requiredLevel"],
+            "prevalence": x["prevalence"],
+            "essential": x["essential"],
+            "source": x["source"],
+            "evidence": x["evidence"],
+        } for x in picked]
+
+        new_roles.append({
             "id": rid,
             "majorId": major_id,
             "title": old.get("title", rid),
             "shortTitle": old.get("shortTitle", old.get("title", rid)),
-            "jdCount": jd_count,
+            "jdCount": jd_total,
             "requirementSource": req_source,
             "sources": sources_obj,
             "levelTags": old.get("levelTags", ["Intern", "Fresher", "Junior"]),
@@ -272,17 +585,50 @@ def main():
             "description": old.get("description", ""),
             "requiredSkills": req_skills,
             "sampleJDs": sample_jds,
+        })
+
+        ess_n = sum(1 for x in picked if x["essential"])
+        role_summaries[rid] = {
+            "majorId": major_id,
+            "title": old.get("title", rid),
+            "jdTotal": jd_total,
+            "count": len(picked),
+            "essential": ess_n,
+            "categories": cnt_cat,
+            "dedupDroppedCount": len(dedup_dropped),
+            "relaxedNote": relaxed_note,
         }
-        new_roles.append(role_obj)
+        print(f"  {rid:18s} | {major_id:9s} | JD={jd_total:3d} | n={len(picked):2d} | ess={ess_n:2d} | "
+              f"dom={cnt_cat.get('domain',0):2d}, soft={cnt_cat.get('soft',0)}, 1A={cnt_cat.get('ability_1a',0)} | dedup={len(dedup_dropped)}")
 
-        ess_n = sum(1 for x in req_skills if x["essential"])
-        opt_n = len(req_skills) - ess_n
-        top_ex = ", ".join(f"{x['skillId']}({x['prevalence']}%)" for x in req_skills[:3])
-        print(f"  {rid:18s} | {major_id:9s} | JD={jd_count:3d} | req={len(req_skills):2d} (ess={ess_n:2d}/opt={opt_n:2d}) | sampleJD={len(sample_jds)} | {req_source}")
-        print(f"     Top 3: {top_ex}")
+        md_lines.append(f"## {old.get('title', rid)} (`{rid}` · `{major_id}` · {jd_total} JD · `{req_source}`)")
+        md_lines.append(f"*Phân loại:* Chuyên môn `{cnt_cat.get('domain', 0)}` · Mềm chung `{cnt_cat.get('soft', 0)}` · O*NET 1.A `{cnt_cat.get('ability_1a', 0)}` · Cốt lõi `{ess_n}/{len(picked)}` · Khử trùng nghĩa `{len(dedup_dropped)}` cặp.")
+        if relaxed_note:
+            md_lines.append(f"*Ghi chú:* {relaxed_note}")
+        md_lines.append("")
+        md_lines.append("| # | Mã kỹ năng | Tên tiếng Việt | Khung / Loại | JD% | Std% | Prevalence | Essential | Level | Evidence |")
+        md_lines.append("|---:|---|---|---|---:|---:|---:|:---:|---:|---|")
+        for idx, x in enumerate(picked, 1):
+            cat_lbl = "Chuyên môn" if x["category"] == "domain" else ("Mềm" if x["category"] == "soft" else "O*NET 1.A")
+            md_lines.append(
+                f"| {idx} | `{x['skillId']}` | {x['nameVi']} | {x['framework']} / {cat_lbl} | "
+                f"{x['jd_pct']}% | {x['std_pct']}% | {x['prevalence']} | {'Có' if x['essential'] else 'Không'} | "
+                f"{x['requiredLevel']} | {x['evidence']} |"
+            )
+        md_lines.append("")
 
-    OUT_PATH.write_text(json.dumps(new_roles, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n  Đã ghi: {OUT_PATH} ({len(new_roles)} nghề)")
+    OUT_JSON.write_text(json.dumps(new_roles, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT_MD.write_text("\n".join(md_lines), encoding="utf-8")
+    OUT_STATS.write_text(json.dumps({
+        "params": PARAMS,
+        "jdFilterStats": {
+            **{k: v for k, v in jd_filter_stats.items() if k != "by_role"},
+            "by_role": dict(jd_filter_stats["by_role"]),
+        },
+        "roleSummaries": role_summaries,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"\nĐã xuất:\n  - {OUT_JSON}\n  - {OUT_MD}\n  - {OUT_STATS}")
 
 
 if __name__ == "__main__":

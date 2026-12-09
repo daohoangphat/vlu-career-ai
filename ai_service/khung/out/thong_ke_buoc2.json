@@ -1,0 +1,243 @@
+{
+  "params": {
+    "E5_URL": "http://127.0.0.1:8090",
+    "ROLE_REL_TASK": "Given an occupation description, retrieve the occupational skills, knowledge and competences most relevant to this job role",
+    "JD_E5_MIN_SCORE": 0.86,
+    "JD_KEEP_STATUSES": [
+      "cho_duyet",
+      "da_duyet"
+    ],
+    "SMALL_ROLE_JD_THRESHOLD": 20,
+    "WEIGHT_JD_NORMAL": 0.6,
+    "WEIGHT_STD_NORMAL": 0.4,
+    "WEIGHT_JD_SMALL": 0.3,
+    "WEIGHT_STD_SMALL": 0.7,
+    "STD_ESCO_ESSENTIAL": 100.0,
+    "STD_ESCO_OPTIONAL": 60.0,
+    "IT_ESS_JD_PCT": 40.0,
+    "IT_ESS_ESCO_AND_JD_PCT": 20.0,
+    "ONET_ESS_IMP": 3.5,
+    "LVL_FALLBACK_ESS": 2.0,
+    "LVL_FALLBACK_OPT": 1.5,
+    "LVL_MIN": 0.5,
+    "LVL_MAX": 3.0,
+    "TARGET_SKILLS_PER_ROLE": 15,
+    "MIN_DOMAIN_SKILLS": 9,
+    "MAX_SOFT_SKILLS": 4,
+    "MAX_ABILITY_1A": 2,
+    "MAX_SAME_IS2020_GROUP": 5,
+    "DEDUP_COS_THRESHOLD": 0.92,
+    "FRAMEWORK_PRIORITY": {
+      "ESCO": 3,
+      "IS2020": 2,
+      "ONET": 1
+    }
+  },
+  "jdFilterStats": {
+    "total_before": 1394,
+    "kept_total": 175,
+    "kept_cho_duyet": 164,
+    "kept_tu_dong_ge_thr": 11,
+    "dropped_tu_dong": 1211,
+    "by_role": {
+      "it_ba": {
+        "before": 147,
+        "after": 128,
+        "dropped": 19
+      },
+      "sys_product": {
+        "before": 11,
+        "after": 11,
+        "dropped": 0
+      },
+      "data_eng": {
+        "before": 24,
+        "after": 24,
+        "dropped": 0
+      },
+      "software_eng": {
+        "before": 112,
+        "after": 2,
+        "dropped": 110
+      },
+      "web_dev": {
+        "before": 623,
+        "after": 7,
+        "dropped": 616
+      },
+      "data_analyst": {
+        "before": 133,
+        "after": 0,
+        "dropped": 133
+      },
+      "qa_tester": {
+        "before": 181,
+        "after": 0,
+        "dropped": 181
+      },
+      "mobile_dev": {
+        "before": 155,
+        "after": 3,
+        "dropped": 152
+      }
+    }
+  },
+  "roleSummaries": {
+    "web_dev": {
+      "majorId": "cntt_httt",
+      "title": "Lập trình viên Web (Backend / Frontend / Fullstack)",
+      "jdTotal": 148,
+      "count": 15,
+      "essential": 0,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 60,
+      "relaxedNote": ""
+    },
+    "it_ba": {
+      "majorId": "cntt_httt",
+      "title": "Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst)",
+      "jdTotal": 42,
+      "count": 15,
+      "essential": 0,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 41,
+      "relaxedNote": ""
+    },
+    "data_analyst": {
+      "majorId": "cntt_httt",
+      "title": "Chuyên viên Phân tích Dữ liệu (Data Analyst / BI)",
+      "jdTotal": 46,
+      "count": 15,
+      "essential": 0,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 33,
+      "relaxedNote": ""
+    },
+    "software_eng": {
+      "majorId": "cntt_httt",
+      "title": "Kỹ sư Phần mềm (Software Engineer)",
+      "jdTotal": 27,
+      "count": 15,
+      "essential": 0,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 63,
+      "relaxedNote": ""
+    },
+    "qa_tester": {
+      "majorId": "cntt_httt",
+      "title": "Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester)",
+      "jdTotal": 67,
+      "count": 15,
+      "essential": 0,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 71,
+      "relaxedNote": ""
+    },
+    "data_eng": {
+      "majorId": "cntt_httt",
+      "title": "Kỹ sư Dữ liệu (Data Engineer)",
+      "jdTotal": 18,
+      "count": 15,
+      "essential": 15,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 81,
+      "relaxedNote": ""
+    },
+    "mobile_dev": {
+      "majorId": "cntt_httt",
+      "title": "Lập trình viên Mobile (iOS / Android / Flutter)",
+      "jdTotal": 43,
+      "count": 15,
+      "essential": 0,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 67,
+      "relaxedNote": ""
+    },
+    "sys_product": {
+      "majorId": "cntt_httt",
+      "title": "Phân tích Hệ thống / Product Owner (SA / PO)",
+      "jdTotal": 6,
+      "count": 15,
+      "essential": 15,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 74,
+      "relaxedNote": ""
+    },
+    "digital_marketing": {
+      "majorId": "qtkd_mkt",
+      "title": "Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử",
+      "jdTotal": 0,
+      "count": 15,
+      "essential": 15,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 65,
+      "relaxedNote": ""
+    },
+    "biz_dev_sales": {
+      "majorId": "qtkd_mkt",
+      "title": "Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account)",
+      "jdTotal": 0,
+      "count": 15,
+      "essential": 15,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 41,
+      "relaxedNote": ""
+    },
+    "fin_accountant": {
+      "majorId": "tc_kt",
+      "title": "Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán",
+      "jdTotal": 0,
+      "count": 15,
+      "essential": 15,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 44,
+      "relaxedNote": ""
+    },
+    "tour_pr_event": {
+      "majorId": "dl_tt",
+      "title": "Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện",
+      "jdTotal": 0,
+      "count": 15,
+      "essential": 15,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 66,
+      "relaxedNote": ""
+    },
+    "graphic_multimedia": {
+      "majorId": "tk_nt",
+      "title": "Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",
+      "jdTotal": 0,
+      "count": 15,
+      "essential": 15,
+      "categories": {
+        "domain": 15
+      },
+      "dedupDroppedCount": 41,
+      "relaxedNote": ""
+    }
+  }
+}
