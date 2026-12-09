@@ -5,8 +5,9 @@
     "cloTextReplacedCount": 49,
     "fromDatnAiCount": 60,
     "fromCloMapperCount": 122,
-    "totalNewMappings": 182,
-    "deprecatedOldMappingsCount": 131
+    "totalNewMappings": 169,
+    "deprecatedOldMappingsCount": 131,
+    "filteredOutCount": 13
   },
   "coursesUpdated": [
     {
@@ -3029,16 +3030,6 @@
       "reason": "Hiểu biết về kinh tế học liên quan đến đường lối phát triển."
     },
     {
-      "id": "ME5_245499_103",
-      "cloId": "71POLP10013.CLO1",
-      "skillId": "ONET_2.C.6",
-      "level": 2,
-      "confidence": 0.8497,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Phù hợp với nội dung vận dụng kiến thức giáo dục triết học vào chuyên ngành."
-    },
-    {
       "id": "ME5_245499_104",
       "cloId": "71POLP10013.CLO2",
       "skillId": "ONET_1.A.1.b.4",
@@ -3057,16 +3048,6 @@
       "model": "e5+gemini",
       "status": "pending",
       "reason": "Áp dụng tư duy phản biện để phân tích và giải quyết vấn đề."
-    },
-    {
-      "id": "ME5_245499_106",
-      "cloId": "71POLP10013.CLO3",
-      "skillId": "ONET_2.B.1.b",
-      "level": 2,
-      "confidence": 0.89,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Thực hiện kỹ năng phối hợp và làm việc nhóm hiệu quả."
     },
     {
       "id": "ME5_245499_107",
@@ -3117,116 +3098,6 @@
       "model": "e5+gemini",
       "status": "pending",
       "reason": "Quản lý thời gian tốt để giải quyết công việc chủ động."
-    },
-    {
-      "id": "ME5_245499_112",
-      "cloId": "71PESW10042.CLO1",
-      "skillId": "ONET_2.C.6",
-      "level": 1,
-      "confidence": 0.853,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Trình bày được ý nghĩa và vai trò của giáo dục thể chất."
-    },
-    {
-      "id": "ME5_245499_113",
-      "cloId": "71PESW10042.CLO2",
-      "skillId": "ONET_2.C.6",
-      "level": 1,
-      "confidence": 0.8523,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Phù hợp với việc tiếp thu kiến thức và phương pháp tập luyện môn bơi lội."
-    },
-    {
-      "id": "ME5_245499_114",
-      "cloId": "71PESW10042.CLO2",
-      "skillId": "ONET_1.A.1.d.1",
-      "level": 1,
-      "confidence": 0.8402,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Hỗ trợ ghi nhớ các kiến thức cơ bản về môn bơi lội."
-    },
-    {
-      "id": "ME5_245499_115",
-      "cloId": "71PESW10042.CLO3",
-      "skillId": "ONET_2.B.1.b",
-      "level": 2,
-      "confidence": 0.8441,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Vận dụng kỹ năng phối hợp vận động để thực hiện các kỹ thuật bơi lội cơ bản."
-    },
-    {
-      "id": "ME5_245499_116",
-      "cloId": "71PESW10042.CLO3",
-      "skillId": "ONET_1.A.2.c.3",
-      "level": 2,
-      "confidence": 0.8595,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Yêu cầu tốc độ chuyển động chi khi thực hành kỹ thuật bơi."
-    },
-    {
-      "id": "ME5_245499_117",
-      "cloId": "71PESW10042.CLO4",
-      "skillId": "ONET_2.B.1.b",
-      "level": 2,
-      "confidence": 0.8439,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Phối hợp các hoạt động để tổ chức giải đấu thể thao."
-    },
-    {
-      "id": "ME5_245499_118",
-      "cloId": "71PESW10042.CLO4",
-      "skillId": "ONET_2.A.1.d",
-      "level": 2,
-      "confidence": 0.8523,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Sử dụng kỹ năng nói trong việc điều hành và tổ chức giải bơi lội."
-    },
-    {
-      "id": "ME5_245499_119",
-      "cloId": "71PESW10042.CLO5",
-      "skillId": "ONET_1.A.3.b.1",
-      "level": 2,
-      "confidence": 0.8456,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Phát triển sức bền thông qua việc tự tập luyện thể thao bảo vệ sức khỏe."
-    },
-    {
-      "id": "ME5_245499_120",
-      "cloId": "71PESW10042.CLO5",
-      "skillId": "ONET_2.B.1.b",
-      "level": 2,
-      "confidence": 0.8475,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Vận dụng sự phối hợp cơ thể để rèn luyện thể lực chung."
-    },
-    {
-      "id": "ME5_245499_121",
-      "cloId": "71PESW10042.CLO6",
-      "skillId": "ONET_2.A.1.d",
-      "level": 1,
-      "confidence": 0.8545,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Vận động, thuyết phục người khác tham gia phong trào thể dục thể thao."
-    },
-    {
-      "id": "ME5_245499_122",
-      "cloId": "71PESW10042.CLO6",
-      "skillId": "ONET_2.B.1.f",
-      "level": 1,
-      "confidence": 0.8404,
-      "model": "e5+gemini",
-      "status": "pending",
-      "reason": "Định hướng dịch vụ và cộng đồng trong việc lan tỏa phong trào rèn luyện sức khỏe."
     }
   ]
 }
