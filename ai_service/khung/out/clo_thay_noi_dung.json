@@ -1,0 +1,492 @@
+[
+  {
+    "cloId": "71ITSE30503.CLO1",
+    "courseCode": "71ITSE30503",
+    "courseName": "Lập trình ứng dụng Web",
+    "oldBloom": "Hiểu",
+    "newBloom": "Vận dụng",
+    "oldText": "Trình bày kiến trúc Client-Server, giao thức HTTP và cấu trúc ứng dụng Web hiện đại.",
+    "newText": "Sử dụng các kiến thức cơ bản về HTML, CSS, JS và các kỹ thuật thiết kế website nhằm phát triển Web theo nhu cầu thị trường.",
+    "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+  },
+  {
+    "cloId": "71ITSE30503.CLO2",
+    "courseCode": "71ITSE30503",
+    "courseName": "Lập trình ứng dụng Web",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Xây dựng giao diện Web tương tác chuẩn HTML5, CSS3, JavaScript và thiết kế đáp ứng đa thiết bị.",
+    "newText": "Áp dụng các mô hình website, kiến trúc và các nguyên tắc hoạt động truyền và nhận dữ liệu vào quá trình xây dựng website.",
+    "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+  },
+  {
+    "cloId": "71ITSE30503.CLO3",
+    "courseCode": "71ITSE30503",
+    "courseName": "Lập trình ứng dụng Web",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Sử dụng thành thạo ngôn ngữ lập trình PHP và kết nối Cơ sở dữ liệu MySQL để phát triển Website động.",
+    "newText": "Sử dụng thành thạo các ngôn ngữ lập trình PHP và kết nối Cơ sở dữ liệu MySQL để phát triển Website.",
+    "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+  },
+  {
+    "cloId": "71ITSE30503.CLO4",
+    "courseCode": "71ITSE30503",
+    "courseName": "Lập trình ứng dụng Web",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Thiết kế xác thực phiên làm việc, phân quyền người dùng và phòng chống các lỗ hổng bảo mật Web phổ biến (SQL Injection, XSS).",
+    "newText": "Thực hiện đầy đủ vai trò và trách nhiệm của cá nhân để đạt mục tiêu chung.",
+    "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+  },
+  {
+    "cloId": "71ITSE30503.CLO5",
+    "courseCode": "71ITSE30503",
+    "courseName": "Lập trình ứng dụng Web",
+    "oldBloom": "Sáng tạo",
+    "newBloom": "Hiểu",
+    "oldText": "Làm việc nhóm phát triển và triển khai hoàn chỉnh một ứng dụng Web thực tế có quản lý mã nguồn bằng Git.",
+    "newText": "Thể hiện ý thức sẵn sàng trao đổi, chia sẻ và học tập từ người khác trong mọi tình huống.",
+    "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+  },
+  {
+    "cloId": "71ITDS30103.CLO1",
+    "courseCode": "71ITDS30103",
+    "courseName": "Các nền tảng phát triển phần mềm",
+    "oldBloom": "Hiểu",
+    "newBloom": "Vận dụng",
+    "oldText": "Giải thích kiến trúc nền tảng .NET/JVM và vòng đời xây dựng phần mềm doanh nghiệp.",
+    "newText": "Đề xuất các kiến thức về các mô hình dịch vụ của điện toán đám mây",
+    "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+  },
+  {
+    "cloId": "71ITDS30103.CLO2",
+    "courseCode": "71ITDS30103",
+    "courseName": "Các nền tảng phát triển phần mềm",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Sáng tạo",
+    "oldText": "Áp dụng lập trình hướng đối tượng (OOP), Design Patterns và nguyên lý SOLID với C# / .NET.",
+    "newText": "Xây dựng giải pháp phát triển phần mềm ứng dụng công nghệ mới của mô hình dịch vụ điện toán đám mây.",
+    "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+  },
+  {
+    "cloId": "71ITDS30103.CLO3",
+    "courseCode": "71ITDS30103",
+    "courseName": "Các nền tảng phát triển phần mềm",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Xây dựng và tiêu thụ các dịch vụ RESTful API trao đổi dữ liệu định dạng JSON.",
+    "newText": "Thiết lập các yêu cầu về các công nghệ mới trên nền tảng điện toán đám mây để hỗ trợ sinh viên định hướng cho các môn học của chuyên ngành sau này.",
+    "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+  },
+  {
+    "cloId": "71ITDS30103.CLO4",
+    "courseCode": "71ITDS30103",
+    "courseName": "Các nền tảng phát triển phần mềm",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Thực hiện kiểm thử đơn vị (Unit Test), gỡ lỗi và kiểm soát chất lượng mã nguồn trên Git.",
+    "newText": "Sử dụng môi trường ảo để thực hành cài đặt và làm việc với các phần mềm ứng dụng về code, database, mạng máy tính, IoT, trí tuệ nhân tạo và machine learning trên nền tảng điện toán đám mây.",
+    "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+  },
+  {
+    "cloId": "71ITDS30103.CLO5",
+    "courseCode": "71ITDS30103",
+    "courseName": "Các nền tảng phát triển phần mềm",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Hiểu",
+    "oldText": "Vận dụng quy trình phát triển phần mềm Agile/Scrum khi cộng tác xây dựng ứng dụng theo nhóm.",
+    "newText": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và chủ động nghiên cứu để củng cố kiến thức, nâng cao năng lực bản thân, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên.",
+    "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+  },
+  {
+    "cloId": "71ITIS30103.CLO1",
+    "courseCode": "71ITIS30103",
+    "courseName": "Cơ sở dữ liệu",
+    "oldBloom": "Hiểu",
+    "newBloom": "Vận dụng",
+    "oldText": "Trình bày các khái niệm cốt lõi của hệ cơ sở dữ liệu quan hệ, đại số quan hệ và ràng buộc toàn vẹn.",
+    "newText": "Phát triển cơ sở dữ liệu vào việc xây dựng phần mềm theo đúng yêu cầu của doanh nghiệp",
+    "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+  },
+  {
+    "cloId": "71ITIS30103.CLO2",
+    "courseCode": "71ITIS30103",
+    "courseName": "Cơ sở dữ liệu",
+    "oldBloom": "Phân tích",
+    "newBloom": "Đánh giá",
+    "oldText": "Phân tích bài toán thực tế để thiết kế mô hình thực thể – mối kết hợp (ERD) và chuyển đổi sang mô hình quan hệ.",
+    "newText": "Đề xuất các quy tắc chuẩn hóa hóa dữ liệu vào việc đánh giá thiết kế Cơ sở dữ liệu phù hợp cho việc xây dựng phần mềm",
+    "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+  },
+  {
+    "cloId": "71ITIS30103.CLO3",
+    "courseCode": "71ITIS30103",
+    "courseName": "Cơ sở dữ liệu",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Chuẩn hóa lược đồ cơ sở dữ liệu đến dạng chuẩn 3NF/BCNF nhằm loại bỏ dư thừa và dị thường dữ liệu.",
+    "newText": "Thực hiện trách nhiệm cá nhân vào việc thực hiện đồ án nhóm và giải quyết các vấn đề liên quan đến nhóm.",
+    "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+  },
+  {
+    "cloId": "71ITIS30103.CLO4",
+    "courseCode": "71ITIS30103",
+    "courseName": "Cơ sở dữ liệu",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Viết thành thạo các câu lệnh SQL (DDL, DML, Join, Subquery, Group By) truy vấn dữ liệu từ nhiều bảng.",
+    "newText": "Sử dụng thành thạo phần mềm Microsoft SQL Server Express 2014 trở lên vào việc thiết kế, lập trình, truy vấn Cơ sở dữ liệu.",
+    "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+  },
+  {
+    "cloId": "71ITIS30103.CLO5",
+    "courseCode": "71ITIS30103",
+    "courseName": "Cơ sở dữ liệu",
+    "oldBloom": "Đánh giá",
+    "newBloom": "Hiểu",
+    "oldText": "Kiểm chứng tính toàn vẹn dữ liệu và trình bày báo cáo thiết kế CSDL cho một hệ thống quản lý thực tế.",
+    "newText": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và nghiên cứu vào việc củng cố kiến thức, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên.",
+    "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+  },
+  {
+    "cloId": "71ITIS30203.CLO1",
+    "courseCode": "71ITIS30203",
+    "courseName": "Hệ quản trị cơ sở dữ liệu",
+    "oldBloom": "Hiểu",
+    "newBloom": "Vận dụng",
+    "oldText": "Giải thích kiến trúc lưu trữ, cơ chế giao dịch (ACID) và quản lý đồng thời trong hệ quản trị CSDL SQL Server.",
+    "newText": "Phát triển cơ sở dữ liệu vào việc phân tích và thiết kế cơ sở dữ liệu dựa trên các vấn đề về phụ thuộc hàm như cách xác định phụ thuộc hàm, các hệ luật dẫn, tìm bao đóng, tìm khóa, tìm phủ tối thiểu, tối ưu hóa câu truy vấn.",
+    "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+  },
+  {
+    "cloId": "71ITIS30203.CLO2",
+    "courseCode": "71ITIS30203",
+    "courseName": "Hệ quản trị cơ sở dữ liệu",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Sáng tạo",
+    "oldText": "Lập trình Stored Procedure, Function, View và Trigger để thực thi nghiệp vụ dữ liệu phía máy chủ.",
+    "newText": "Đề xuất các giải pháp bảo mật vào việc quản trị cơ sở dữ liệu và đảm bảo tính an toàn dữ liệu.",
+    "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+  },
+  {
+    "cloId": "71ITIS30203.CLO3",
+    "courseCode": "71ITIS30203",
+    "courseName": "Hệ quản trị cơ sở dữ liệu",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Phân tích kế hoạch thực thi và sử dụng chỉ mục (Index) để tối ưu hiệu năng truy vấn SQL.",
+    "newText": "Thực hiện trách nhiệm cá nhân vào việc thực hiện đồ án nhóm và giải quyết các vấn đề liên quan đến nhóm",
+    "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+  },
+  {
+    "cloId": "71ITIS30203.CLO4",
+    "courseCode": "71ITIS30203",
+    "courseName": "Hệ quản trị cơ sở dữ liệu",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Thiết lập chính sách phân quyền truy cập, sao lưu (Backup) và phục hồi (Restore) đảm bảo an toàn dữ liệu.",
+    "newText": "Sử dụng thành thạo phần mềm Microsoft SQL Server Express 2014 trở lên vào việc lập trình, truy vấn Cơ sở dữ liệu nâng cao.",
+    "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+  },
+  {
+    "cloId": "71ITIS30203.CLO5",
+    "courseCode": "71ITIS30203",
+    "courseName": "Hệ quản trị cơ sở dữ liệu",
+    "oldBloom": "Đánh giá",
+    "newBloom": "Hiểu",
+    "oldText": "Đánh giá rủi ro khóa chết (Deadlock) và đề xuất phương án quản trị CSDL doanh nghiệp.",
+    "newText": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và nghiên cứu vào việc củng cố kiến thức, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên.",
+    "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+  },
+  {
+    "cloId": "71ISBC30103.CLO2",
+    "courseCode": "71ISBC30103",
+    "courseName": "Nhập môn hệ thống thông tin",
+    "oldBloom": "Hiểu",
+    "newBloom": "Hiểu",
+    "oldText": "Phân loại các hệ thống thông tin doanh nghiệp (TPS, MIS, DSS, ERP, CRM) và vai trò chiến lược trong tổ chức.",
+    "newText": "Giải thích vai trò then chốt của việc quản lý và khai thác giá trị của dữ liệu để hỗ trợ việc ra quyết định",
+    "sourceFile": "241_DCCT_71ISBC30103_Nhập môn HTTT.pdf"
+  },
+  {
+    "cloId": "71ISBC30103.CLO3",
+    "courseCode": "71ISBC30103",
+    "courseName": "Nhập môn hệ thống thông tin",
+    "oldBloom": "Hiểu",
+    "newBloom": "Vận dụng",
+    "oldText": "Giải thích vai trò của hạ tầng điện toán đám mây, dữ liệu lớn và chuyển đổi số trong doanh nghiệp hiện đại.",
+    "newText": "Sử dụng thành thạo một hệ thống thông tin ở mức cơ bản để hiểu rõ quá trình xử lý và truyền tải dữ liệu và thông tin.",
+    "sourceFile": "241_DCCT_71ISBC30103_Nhập môn HTTT.pdf"
+  },
+  {
+    "cloId": "71ISBC30103.CLO4",
+    "courseCode": "71ISBC30103",
+    "courseName": "Nhập môn hệ thống thông tin",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Phân tích",
+    "oldText": "Nhận diện các nguy cơ an toàn thông tin và biện pháp kiểm soát rủi ro trong vận hành hệ thống.",
+    "newText": "Phân tích mối liên hệ giữa các modules trong một hệ thống thông tin để giải quyết bài toán đặt ra.",
+    "sourceFile": "241_DCCT_71ISBC30103_Nhập môn HTTT.pdf"
+  },
+  {
+    "cloId": "71ISBC30103.CLO5",
+    "courseCode": "71ISBC30103",
+    "courseName": "Nhập môn hệ thống thông tin",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Thuyết trình phân tích tình huống ứng dụng hệ thống thông tin tại một doanh nghiệp thực tế theo nhóm.",
+    "newText": "Chủ động học hỏi và nâng cao năng lực bản thân",
+    "sourceFile": "241_DCCT_71ISBC30103_Nhập môn HTTT.pdf"
+  },
+  {
+    "cloId": "71ITSE41103.CLO1",
+    "courseCode": "71ITSE41103",
+    "courseName": "Kỹ thuật lấy yêu cầu",
+    "oldBloom": "Hiểu",
+    "newBloom": "Vận dụng",
+    "oldText": "Phân biệt yêu cầu nghiệp vụ, yêu cầu người dùng, yêu cầu chức năng và yêu cầu phi chức năng trong dự án phần mềm.",
+    "newText": "Đề xuất danh sách các yêu cầu của sản phẩm CNTT để đáp ứng đúng nhu cầu của các bên liên quan, đặc biệt là khách hàng và người sử dụng.",
+    "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+  },
+  {
+    "cloId": "71ITSE41103.CLO2",
+    "courseCode": "71ITSE41103",
+    "courseName": "Kỹ thuật lấy yêu cầu",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Áp dụng các kỹ thuật khơi gợi yêu cầu (phỏng vấn, khảo sát, workshop, quan sát) với các bên liên quan.",
+    "newText": "Đặc tả danh sách các yêu cầu của sản phẩm CNTT theo độ ưu tiên từ cao tới thấp trong các tài liệu liên quan để đáp ứng nhu cầu của các bên liên quan, đặc biệt là khách hàng và người sử dụng.",
+    "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+  },
+  {
+    "cloId": "71ITSE41103.CLO3",
+    "courseCode": "71ITSE41103",
+    "courseName": "Kỹ thuật lấy yêu cầu",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Soạn thảo tài liệu đặc tả yêu cầu phần mềm chuẩn (SRS/BRD), User Stories và tiêu chí chấp nhận (Acceptance Criteria).",
+    "newText": "Sử dụng thành thạo công cụ để mô hình hóa các yêu cầu và mô phỏng (Prototyping) sản phẩm CNTT trong giai đoạn lấy yêu cầu.",
+    "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+  },
+  {
+    "cloId": "71ITSE41103.CLO4",
+    "courseCode": "71ITSE41103",
+    "courseName": "Kỹ thuật lấy yêu cầu",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Hiểu",
+    "oldText": "Thiết kế bản mẫu giao diện (Wireframe/Prototype trên Figma) nhằm xác nhận yêu cầu trực quan với khách hàng.",
+    "newText": "Diễn đạt nội dung các yêu cầu của sản phẩm CNTT chính xác, rõ ràng để các bên liên quan hiểu rõ và xác nhận.",
+    "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+  },
+  {
+    "cloId": "71ITSE41103.CLO5",
+    "courseCode": "71ITSE41103",
+    "courseName": "Kỹ thuật lấy yêu cầu",
+    "oldBloom": "Đánh giá",
+    "newBloom": "Hiểu",
+    "oldText": "Thẩm định, quản lý thay đổi yêu cầu và giải quyết xung đột ưu tiên sản phẩm cùng nhóm dự án.",
+    "newText": "Thể hiện tinh thần chủ động cập nhật các kiến thức liên quan để xây dựng các yêu cầu của sản phẩm CNTT đáp ứng đúng nhu cầu của các bên liên quan.",
+    "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+  },
+  {
+    "cloId": "71ISDT40203.CLO1",
+    "courseCode": "71ISDT40203",
+    "courseName": "Quản lý quy trình nghiệp vụ",
+    "oldBloom": "Hiểu",
+    "newBloom": "Phân tích",
+    "oldText": "Giải thích vòng đời quản trị quy trình nghiệp vụ (BPM) và mối liên hệ với chiến lược chuyển đổi số.",
+    "newText": "Phân tích các quy trình nghiệp vụ để hiểu rõ hiện trạng vận hành của tổ chức, phục vụ cho việc đánh giá quy trình nghiệp vụ và đề xuất các giải pháp CNTT tương ứng.",
+    "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40203.CLO2",
+    "courseCode": "71ISDT40203",
+    "courseName": "Quản lý quy trình nghiệp vụ",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Mô hình hóa quy trình nghiệp vụ thực tế (As-Is) chuẩn xác bằng ký pháp quốc tế BPMN 2.0.",
+    "newText": "Vận dụng kiến thức quản lý quy trình nghiệp vụ vào việc khảo sát, phân tích, đánh giá việc quản lý các nghiệp vụ để đưa ra các đề xuất phù hợp cho tổ chức.",
+    "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40203.CLO3",
+    "courseCode": "71ISDT40203",
+    "courseName": "Quản lý quy trình nghiệp vụ",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Phân tích điểm nghẽn, thời gian chu kỳ và rủi ro vận hành trong quy trình doanh nghiệp.",
+    "newText": "Phối hợp thành thạo các kỹ năng tra cứu, thu thập, phân tích và xử lý thông tin trong việc khai phá, đặc tả các quy trình nghiệp vụ hỗ trợ quy trình ra quyết định trong tổ chức.",
+    "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40203.CLO4",
+    "courseCode": "71ISDT40203",
+    "courseName": "Quản lý quy trình nghiệp vụ",
+    "oldBloom": "Sáng tạo",
+    "newBloom": "Vận dụng",
+    "oldText": "Tái thiết kế quy trình mục tiêu (To-Be) gắn với tự động hóa luồng công việc và đo lường KPI.",
+    "newText": "Sử dụng thành thạo các công cụ mô hình hóa quy trình nghiệp vụ để biểu thị thông tin chính xác, hiệu quả.",
+    "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40203.CLO5",
+    "courseCode": "71ISDT40203",
+    "courseName": "Quản lý quy trình nghiệp vụ",
+    "oldBloom": "Đánh giá",
+    "newBloom": "Hiểu",
+    "oldText": "Trình bày đề xuất cải tiến quy trình trước hội đồng phản biện bằng lập luận định lượng thuyết phục.",
+    "newText": "Thể hiện thái độ học tập tích cực, chủ động, sẵn sàng học hỏi và chia sẻ để cùng tiến bộ.",
+    "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40703.CLO1",
+    "courseCode": "71ISDT40703",
+    "courseName": "Phân tích dữ liệu",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Nhớ",
+    "oldText": "Thực hiện thu thập, làm sạch, xử lý giá trị thiếu và tiền xử lý tập dữ liệu thực tế bằng Python (Pandas/NumPy).",
+    "newText": "Xác định rõ nguồn dữ liệu, và danh sách dữ liệu cần thu thập để phân tích.",
+    "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40703.CLO2",
+    "courseCode": "71ISDT40703",
+    "courseName": "Phân tích dữ liệu",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Tiến hành phân tích dữ liệu khám phá (EDA), tính toán thống kê mô tả và kiểm định giả thuyết.",
+    "newText": "Vận dụng các kỹ thuật và phương pháp để phân tích và biểu thị trực quan dữ liệu hiệu quả",
+    "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40703.CLO3",
+    "courseCode": "71ISDT40703",
+    "courseName": "Phân tích dữ liệu",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Xây dựng mô hình trực quan hóa dữ liệu và Dashboard kinh doanh thông minh trên Power BI / Tableau.",
+    "newText": "Sử dụng thành thạo các thư viện phân tích dữ liệu như Numpy, Pandas, matplotlib",
+    "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40703.CLO4",
+    "courseCode": "71ISDT40703",
+    "courseName": "Phân tích dữ liệu",
+    "oldBloom": "Phân tích",
+    "newBloom": "Phân tích",
+    "oldText": "Ứng dụng các thuật toán khai phá dữ liệu cơ bản (hồi quy, phân cụm, phân loại) để dự báo xu hướng kinh doanh.",
+    "newText": "Xác định được vấn đề và nguyên nhân cốt lõi của vấn đề dựa trên nền tảng dữ liệu",
+    "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ISDT40703.CLO5",
+    "courseCode": "71ISDT40703",
+    "courseName": "Phân tích dữ liệu",
+    "oldBloom": "Đánh giá",
+    "newBloom": "Hiểu",
+    "oldText": "Diễn giải kết quả phân tích dữ liệu thành khuyến nghị hành động (Data Storytelling) cho lãnh đạo.",
+    "newText": "Hình thành được đức tính cẩn thận, trung thực, kiên trì, trách nhiệm trong công việc, và đạo đức nghề nghiệp.",
+    "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+  },
+  {
+    "cloId": "71ITMA10104.CLO1",
+    "courseCode": "71ITMA10104",
+    "courseName": "Toán cao cấp và ứng dụng",
+    "oldBloom": "Hiểu",
+    "newBloom": "Hiểu",
+    "oldText": "Nắm vững khái niệm giới hạn, đạo hàm, vi phân và tích phân hàm một biến và nhiều biến.",
+    "newText": "PI 2.3: Hiểu biết vững vàng kiến thức đạo hàm, cực trị, tích phân xác định, tích phân kép, tích phân đường, tích phân mặt, các phương trình vi phân cấp 1 và cấp 2",
+    "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+  },
+  {
+    "cloId": "71ITMA10104.CLO2",
+    "courseCode": "71ITMA10104",
+    "courseName": "Toán cao cấp và ứng dụng",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Giải quyết các bài toán cực trị, tối ưu hóa có ràng buộc ứng dụng trong kỹ thuật và kinh tế.",
+    "newText": "PI 3.3: Vận dụng và thực hành đạo hàm, cực trị, tích phân xác định, tích phân kép, tích phân đường, tích phân mặt",
+    "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+  },
+  {
+    "cloId": "71ITMA10104.CLO3",
+    "courseCode": "71ITMA10104",
+    "courseName": "Toán cao cấp và ứng dụng",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Đánh giá",
+    "oldText": "Vận dụng xác suất cơ bản và phân phối thống kê để mô hình hóa các biến ngẫu nhiên.",
+    "newText": "PI 5.1: Đánh giá và vận dụng thực hiện mô phỏng tính toán giải tích: đạo hàm, vi phân, tích phân và chuỗi số.",
+    "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+  },
+  {
+    "cloId": "71ITMA10104.CLO4",
+    "courseCode": "71ITMA10104",
+    "courseName": "Toán cao cấp và ứng dụng",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Mô hình hóa bài toán thực tế thành biểu thức toán học và kiểm chứng tính hợp lý của nghiệm.",
+    "newText": "PI 7.1: Khả năng vận dụng, giải quyết một số vấn đề tính toán đạo hàm, tích phân",
+    "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+  },
+  {
+    "cloId": "71ITMA10104.CLO5",
+    "courseCode": "71ITMA10104",
+    "courseName": "Toán cao cấp và ứng dụng",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Nhớ",
+    "oldText": "Sử dụng tư duy logic suy diễn chính xác trong trình bày lời giải toán ứng dụng CNTT.",
+    "newText": "PI 10.2: Thể hiện thái độ và tinh thần luôn học hỏi, nâng cao năng lực chuyên môn và cải tiến sáng tạo kỹ năng tính toán khoa học",
+    "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+  },
+  {
+    "cloId": "71MATL10053.CLO1",
+    "courseCode": "71MATL10053",
+    "courseName": "Đại số tuyến tính và ứng dụng",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Thực hiện thành thạo các phép toán ma trận, định thức và giải hệ phương trình tuyến tính.",
+    "newText": "Áp dụng kiến thức về ma trận và định thức để giải và biện luận hệ phương trình tuyến tính.",
+    "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+  },
+  {
+    "cloId": "71MATL10053.CLO2",
+    "courseCode": "71MATL10053",
+    "courseName": "Đại số tuyến tính và ứng dụng",
+    "oldBloom": "Hiểu",
+    "newBloom": "Vận dụng",
+    "oldText": "Hiểu không gian vector, cơ sở trực chuẩn, tích vô hướng và ứng dụng đo độ tương đồng trong AI.",
+    "newText": "Áp dụng kiến thức về ma trận và không gian vector để giải các bài toán về ánh xạ tuyến tính, ma trận chéo hóa được và dấu của dạng toàn phương",
+    "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+  },
+  {
+    "cloId": "71MATL10053.CLO3",
+    "courseCode": "71MATL10053",
+    "courseName": "Đại số tuyến tính và ứng dụng",
+    "oldBloom": "Phân tích",
+    "newBloom": "Vận dụng",
+    "oldText": "Tính toán trị riêng, vector riêng và phân rã ma trận ứng dụng trong giảm chiều dữ liệu (PCA).",
+    "newText": "Có khả năng giải quyết một số vấn đề thực tế",
+    "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+  },
+  {
+    "cloId": "71MATL10053.CLO4",
+    "courseCode": "71MATL10053",
+    "courseName": "Đại số tuyến tính và ứng dụng",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Vận dụng",
+    "oldText": "Chuyển đổi bài toán xử lý dữ liệu đa chiều sang mô hình ma trận tính toán bằng máy tính.",
+    "newText": "Có khả năng giải quyết một số vấn đề thực tế",
+    "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+  },
+  {
+    "cloId": "71MATL10053.CLO5",
+    "courseCode": "71MATL10053",
+    "courseName": "Đại số tuyến tính và ứng dụng",
+    "oldBloom": "Vận dụng",
+    "newBloom": "Hiểu",
+    "oldText": "Rèn luyện tư duy phản biện và khả năng tự học tài liệu toán tin học bằng tiếng Anh.",
+    "newText": "Rèn luyện ý thức tự học",
+    "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+  }
+]

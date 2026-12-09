@@ -1,0 +1,3232 @@
+{
+  "generatedAt": "2026-12-09T06:20:45.513Z",
+  "summary": {
+    "totalClosInDb": 119,
+    "cloTextReplacedCount": 49,
+    "fromDatnAiCount": 60,
+    "fromCloMapperCount": 122,
+    "totalNewMappings": 182,
+    "deprecatedOldMappingsCount": 131
+  },
+  "coursesUpdated": [
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITSE30503",
+      "name": "Lập trình ứng dụng Web",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ITSE30503.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng các kiến thức cơ bản về HTML, CSS, JS và các kỹ thuật thiết kế website nhằm phát triển Web theo nhu cầu thị trường."
+        },
+        {
+          "id": "71ITSE30503.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng các mô hình website, kiến trúc và các nguyên tắc hoạt động truyền và nhận dữ liệu vào quá trình xây dựng website."
+        },
+        {
+          "id": "71ITSE30503.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo các ngôn ngữ lập trình PHP và kết nối Cơ sở dữ liệu MySQL để phát triển Website."
+        },
+        {
+          "id": "71ITSE30503.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện đầy đủ vai trò và trách nhiệm của cá nhân để đạt mục tiêu chung."
+        },
+        {
+          "id": "71ITSE30503.CLO5",
+          "bloom": "Hiểu",
+          "text": "Thể hiện ý thức sẵn sàng trao đổi, chia sẻ và học tập từ người khác trong mọi tình huống."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITDS30103",
+      "name": "Các nền tảng phát triển phần mềm",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Cơ sở ngành",
+      "clos": [
+        {
+          "id": "71ITDS30103.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Đề xuất các kiến thức về các mô hình dịch vụ của điện toán đám mây"
+        },
+        {
+          "id": "71ITDS30103.CLO2",
+          "bloom": "Sáng tạo",
+          "text": "Xây dựng giải pháp phát triển phần mềm ứng dụng công nghệ mới của mô hình dịch vụ điện toán đám mây."
+        },
+        {
+          "id": "71ITDS30103.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thiết lập các yêu cầu về các công nghệ mới trên nền tảng điện toán đám mây để hỗ trợ sinh viên định hướng cho các môn học của chuyên ngành sau này."
+        },
+        {
+          "id": "71ITDS30103.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng môi trường ảo để thực hành cài đặt và làm việc với các phần mềm ứng dụng về code, database, mạng máy tính, IoT, trí tuệ nhân tạo và machine learning trên nền tảng điện toán đám mây."
+        },
+        {
+          "id": "71ITDS30103.CLO5",
+          "bloom": "Hiểu",
+          "text": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và chủ động nghiên cứu để củng cố kiến thức, nâng cao năng lực bản thân, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITIS30103",
+      "name": "Cơ sở dữ liệu",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Cơ sở ngành",
+      "clos": [
+        {
+          "id": "71ITIS30103.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Phát triển cơ sở dữ liệu vào việc xây dựng phần mềm theo đúng yêu cầu của doanh nghiệp"
+        },
+        {
+          "id": "71ITIS30103.CLO2",
+          "bloom": "Đánh giá",
+          "text": "Đề xuất các quy tắc chuẩn hóa hóa dữ liệu vào việc đánh giá thiết kế Cơ sở dữ liệu phù hợp cho việc xây dựng phần mềm"
+        },
+        {
+          "id": "71ITIS30103.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện trách nhiệm cá nhân vào việc thực hiện đồ án nhóm và giải quyết các vấn đề liên quan đến nhóm."
+        },
+        {
+          "id": "71ITIS30103.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo phần mềm Microsoft SQL Server Express 2014 trở lên vào việc thiết kế, lập trình, truy vấn Cơ sở dữ liệu."
+        },
+        {
+          "id": "71ITIS30103.CLO5",
+          "bloom": "Hiểu",
+          "text": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và nghiên cứu vào việc củng cố kiến thức, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITIS30203",
+      "name": "Hệ quản trị cơ sở dữ liệu",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ITIS30203.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Phát triển cơ sở dữ liệu vào việc phân tích và thiết kế cơ sở dữ liệu dựa trên các vấn đề về phụ thuộc hàm như cách xác định phụ thuộc hàm, các hệ luật dẫn, tìm bao đóng, tìm khóa, tìm phủ tối thiểu, tối ưu hóa câu truy vấn."
+        },
+        {
+          "id": "71ITIS30203.CLO2",
+          "bloom": "Sáng tạo",
+          "text": "Đề xuất các giải pháp bảo mật vào việc quản trị cơ sở dữ liệu và đảm bảo tính an toàn dữ liệu."
+        },
+        {
+          "id": "71ITIS30203.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện trách nhiệm cá nhân vào việc thực hiện đồ án nhóm và giải quyết các vấn đề liên quan đến nhóm"
+        },
+        {
+          "id": "71ITIS30203.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo phần mềm Microsoft SQL Server Express 2014 trở lên vào việc lập trình, truy vấn Cơ sở dữ liệu nâng cao."
+        },
+        {
+          "id": "71ITIS30203.CLO5",
+          "bloom": "Hiểu",
+          "text": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và nghiên cứu vào việc củng cố kiến thức, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISBC30103",
+      "name": "Nhập môn hệ thống thông tin",
+      "credits": 3,
+      "semester": "HK2",
+      "group": "Cơ sở ngành",
+      "clos": [
+        {
+          "id": "71ISBC30103.CLO1",
+          "bloom": "Nhớ",
+          "text": "Trình bày các thành phần của hệ thống thông tin và cách thức mà các thành phần làm việc với nhau để tạo thành hệ thống thông tin."
+        },
+        {
+          "id": "71ISBC30103.CLO2",
+          "bloom": "Hiểu",
+          "text": "Giải thích vai trò then chốt của việc quản lý và khai thác giá trị của dữ liệu để hỗ trợ việc ra quyết định"
+        },
+        {
+          "id": "71ISBC30103.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo một hệ thống thông tin ở mức cơ bản để hiểu rõ quá trình xử lý và truyền tải dữ liệu và thông tin."
+        },
+        {
+          "id": "71ISBC30103.CLO4",
+          "bloom": "Phân tích",
+          "text": "Phân tích mối liên hệ giữa các modules trong một hệ thống thông tin để giải quyết bài toán đặt ra."
+        },
+        {
+          "id": "71ISBC30103.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Chủ động học hỏi và nâng cao năng lực bản thân"
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITSE41103",
+      "name": "Kỹ thuật lấy yêu cầu",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ITSE41103.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Đề xuất danh sách các yêu cầu của sản phẩm CNTT để đáp ứng đúng nhu cầu của các bên liên quan, đặc biệt là khách hàng và người sử dụng."
+        },
+        {
+          "id": "71ITSE41103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Đặc tả danh sách các yêu cầu của sản phẩm CNTT theo độ ưu tiên từ cao tới thấp trong các tài liệu liên quan để đáp ứng nhu cầu của các bên liên quan, đặc biệt là khách hàng và người sử dụng."
+        },
+        {
+          "id": "71ITSE41103.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo công cụ để mô hình hóa các yêu cầu và mô phỏng (Prototyping) sản phẩm CNTT trong giai đoạn lấy yêu cầu."
+        },
+        {
+          "id": "71ITSE41103.CLO4",
+          "bloom": "Hiểu",
+          "text": "Diễn đạt nội dung các yêu cầu của sản phẩm CNTT chính xác, rõ ràng để các bên liên quan hiểu rõ và xác nhận."
+        },
+        {
+          "id": "71ITSE41103.CLO5",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tinh thần chủ động cập nhật các kiến thức liên quan để xây dựng các yêu cầu của sản phẩm CNTT đáp ứng đúng nhu cầu của các bên liên quan."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40203",
+      "name": "Quản lý quy trình nghiệp vụ",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40203.CLO1",
+          "bloom": "Phân tích",
+          "text": "Phân tích các quy trình nghiệp vụ để hiểu rõ hiện trạng vận hành của tổ chức, phục vụ cho việc đánh giá quy trình nghiệp vụ và đề xuất các giải pháp CNTT tương ứng."
+        },
+        {
+          "id": "71ISDT40203.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Vận dụng kiến thức quản lý quy trình nghiệp vụ vào việc khảo sát, phân tích, đánh giá việc quản lý các nghiệp vụ để đưa ra các đề xuất phù hợp cho tổ chức."
+        },
+        {
+          "id": "71ISDT40203.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Phối hợp thành thạo các kỹ năng tra cứu, thu thập, phân tích và xử lý thông tin trong việc khai phá, đặc tả các quy trình nghiệp vụ hỗ trợ quy trình ra quyết định trong tổ chức."
+        },
+        {
+          "id": "71ISDT40203.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo các công cụ mô hình hóa quy trình nghiệp vụ để biểu thị thông tin chính xác, hiệu quả."
+        },
+        {
+          "id": "71ISDT40203.CLO5",
+          "bloom": "Hiểu",
+          "text": "Thể hiện thái độ học tập tích cực, chủ động, sẵn sàng học hỏi và chia sẻ để cùng tiến bộ."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40703",
+      "name": "Phân tích dữ liệu",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40703.CLO1",
+          "bloom": "Nhớ",
+          "text": "Xác định rõ nguồn dữ liệu, và danh sách dữ liệu cần thu thập để phân tích."
+        },
+        {
+          "id": "71ISDT40703.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Vận dụng các kỹ thuật và phương pháp để phân tích và biểu thị trực quan dữ liệu hiệu quả"
+        },
+        {
+          "id": "71ISDT40703.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo các thư viện phân tích dữ liệu như Numpy, Pandas, matplotlib"
+        },
+        {
+          "id": "71ISDT40703.CLO4",
+          "bloom": "Phân tích",
+          "text": "Xác định được vấn đề và nguyên nhân cốt lõi của vấn đề dựa trên nền tảng dữ liệu"
+        },
+        {
+          "id": "71ISDT40703.CLO5",
+          "bloom": "Hiểu",
+          "text": "Hình thành được đức tính cẩn thận, trung thực, kiên trì, trách nhiệm trong công việc, và đạo đức nghề nghiệp."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITMA10104",
+      "name": "Toán cao cấp và ứng dụng",
+      "credits": 4,
+      "semester": "HK1",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71ITMA10104.CLO1",
+          "bloom": "Hiểu",
+          "text": "PI 2.3: Hiểu biết vững vàng kiến thức đạo hàm, cực trị, tích phân xác định, tích phân kép, tích phân đường, tích phân mặt, các phương trình vi phân cấp 1 và cấp 2"
+        },
+        {
+          "id": "71ITMA10104.CLO2",
+          "bloom": "Vận dụng",
+          "text": "PI 3.3: Vận dụng và thực hành đạo hàm, cực trị, tích phân xác định, tích phân kép, tích phân đường, tích phân mặt"
+        },
+        {
+          "id": "71ITMA10104.CLO3",
+          "bloom": "Đánh giá",
+          "text": "PI 5.1: Đánh giá và vận dụng thực hiện mô phỏng tính toán giải tích: đạo hàm, vi phân, tích phân và chuỗi số."
+        },
+        {
+          "id": "71ITMA10104.CLO4",
+          "bloom": "Vận dụng",
+          "text": "PI 7.1: Khả năng vận dụng, giải quyết một số vấn đề tính toán đạo hàm, tích phân"
+        },
+        {
+          "id": "71ITMA10104.CLO5",
+          "bloom": "Nhớ",
+          "text": "PI 10.2: Thể hiện thái độ và tinh thần luôn học hỏi, nâng cao năng lực chuyên môn và cải tiến sáng tạo kỹ năng tính toán khoa học"
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71MATL10053",
+      "name": "Đại số tuyến tính và ứng dụng",
+      "credits": 3,
+      "semester": "HK1",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71MATL10053.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng kiến thức về ma trận và định thức để giải và biện luận hệ phương trình tuyến tính."
+        },
+        {
+          "id": "71MATL10053.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng kiến thức về ma trận và không gian vector để giải các bài toán về ánh xạ tuyến tính, ma trận chéo hóa được và dấu của dạng toàn phương"
+        },
+        {
+          "id": "71MATL10053.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Có khả năng giải quyết một số vấn đề thực tế"
+        },
+        {
+          "id": "71MATL10053.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Có khả năng giải quyết một số vấn đề thực tế"
+        },
+        {
+          "id": "71MATL10053.CLO5",
+          "bloom": "Hiểu",
+          "text": "Rèn luyện ý thức tự học"
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ITSE30803",
+      "name": "Phân tích và thiết kế hệ thống thông tin",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ITSE30803.CLO1",
+          "bloom": "Phân tích",
+          "text": "Khảo sát nghiệp vụ và vẽ sơ đồ luồng dữ liệu (DFD) từ mức ngữ cảnh đến mức chi tiết."
+        },
+        {
+          "id": "71ITSE30803.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Xây dựng bộ sơ đồ UML chuẩn (Use Case, Activity, Sequence, Class Diagram) đặc tả hành vi và cấu trúc hệ thống."
+        },
+        {
+          "id": "71ITSE30803.CLO3",
+          "bloom": "Phân tích",
+          "text": "Thiết kế kiến trúc phân tầng, giao diện người dùng và ánh xạ lớp đối tượng xuống lược đồ CSDL."
+        },
+        {
+          "id": "71ITSE30803.CLO4",
+          "bloom": "Đánh giá",
+          "text": "Đánh giá tính nhất quán giữa yêu cầu người dùng, kịch bản kiểm thử và thiết kế hệ thống."
+        },
+        {
+          "id": "71ITSE30803.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Phối hợp nhóm xây dựng hồ sơ phân tích thiết kế hoàn chỉnh cho một bài toán hệ thống thông tin."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40903",
+      "name": "Hệ thống thông tin quản lý và ERP",
+      "credits": 3,
+      "semester": "HK6",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40903.CLO1",
+          "bloom": "Hiểu",
+          "text": "Giải thích kiến trúc phân hệ cốt lõi của hệ thống ERP (Bán hàng, Mua hàng, Kho, Kế toán, Nhân sự)."
+        },
+        {
+          "id": "71ISDT40903.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Cấu hình và vận hành quy trình nghiệp vụ liên phòng ban trên nền tảng ERP thực tế (Odoo/SAP)."
+        },
+        {
+          "id": "71ISDT40903.CLO3",
+          "bloom": "Phân tích",
+          "text": "Phân tích dữ liệu vận hành từ hệ thống MIS/ERP để xây dựng báo cáo Kinh doanh thông minh (BI)."
+        },
+        {
+          "id": "71ISDT40903.CLO4",
+          "bloom": "Đánh giá",
+          "text": "Đánh giá mức độ phù hợp (Fit-Gap) giữa quy trình doanh nghiệp và giải pháp ERP khi triển khai chuyển đổi số."
+        },
+        {
+          "id": "71ISDT40903.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Trình bày phương án triển khai ERP, quản lý thay đổi và đào tạo người dùng cuối."
+        },
+        {
+          "id": "71ISDT40903.CLO6",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tinh thần làm việc tích cực và cầu tiến thông qua hoàn thành các công việc cá nhân và nhóm."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "code": "71MKTG30103",
+      "name": "Marketing căn bản và Chiến lược thương hiệu",
+      "credits": 3,
+      "semester": "HK2",
+      "group": "Cơ sở ngành",
+      "clos": [
+        {
+          "id": "71MKTG30103.CLO1",
+          "bloom": "Hiểu",
+          "text": "Phân tích mô hình Marketing Mix (4Ps/7Ps), phân khúc thị trường (STP) và định vị thương hiệu."
+        },
+        {
+          "id": "71MKTG30103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Xây dựng kế hoạch nội dung truyền thông thương hiệu tích hợp (IMC) cho sản phẩm thực tế."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "code": "71MKTG40203",
+      "name": "Digital Marketing và Quảng cáo trực tuyến",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71MKTG40203.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thiết lập và tối ưu chiến dịch SEO, Google Ads, Facebook/TikTok Ads theo ngân sách và KPI chuyển đổi."
+        },
+        {
+          "id": "71MKTG40203.CLO2",
+          "bloom": "Phân tích",
+          "text": "Đo lường hiệu quả chiến dịch số qua Google Analytics (GA4) và vận hành gian hàng Thương mại điện tử."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "code": "71MKTG30503",
+      "name": "Nghiên cứu thị trường và Hành vi khách hàng",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71MKTG30503.CLO1",
+          "bloom": "Phân tích",
+          "text": "Thiết kế bảng hỏi khảo sát, xử lý dữ liệu nghiên cứu thị trường và giải mã insight người tiêu dùng."
+        },
+        {
+          "id": "71MKTG30503.CLO2",
+          "bloom": "Đánh giá",
+          "text": "Thuyết trình báo cáo phân tích thị trường và đề xuất chiến lược kinh doanh trước hội đồng."
+        }
+      ]
+    },
+    {
+      "majorId": "qtkd_mkt",
+      "code": "71BUSI30403",
+      "name": "Quản trị bán hàng, Đàm phán và CRM",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71BUSI30403.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thực hành kỹ năng đàm phán thương mại B2B/B2C, xây dựng kịch bản bán hàng và quản lý phễu khách hàng CRM."
+        },
+        {
+          "id": "71BUSI30403.CLO2",
+          "bloom": "Phân tích",
+          "text": "Lập kế hoạch kinh doanh, dự báo doanh số và phối hợp nhóm triển khai dự án thương mại."
+        }
+      ]
+    },
+    {
+      "majorId": "tc_kt",
+      "code": "71ACCT30103",
+      "name": "Kế toán tài chính doanh nghiệp 1 & 2",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ACCT30103.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Định khoản chuẩn xác các nghiệp vụ kế toán doanh nghiệp và lập bộ Báo cáo tài chính theo chuẩn VAS/IFRS."
+        },
+        {
+          "id": "71ACCT30103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Thực hành sổ sách và kết chuyển số liệu trên phần mềm kế toán MISA / Excel tài chính."
+        }
+      ]
+    },
+    {
+      "majorId": "tc_kt",
+      "code": "71ACCT40303",
+      "name": "Thuế và Kế toán thuế thực hành",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ACCT40303.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Lập tờ khai và quyết toán thuế GTGT, TNDN, TNCN cùng quản lý hóa đơn điện tử đúng quy định pháp luật."
+        },
+        {
+          "id": "71ACCT40303.CLO2",
+          "bloom": "Đánh giá",
+          "text": "Nhận diện sai sót chứng từ kế toán và kiểm soát rủi ro tuân thủ thuế cho doanh nghiệp."
+        }
+      ]
+    },
+    {
+      "majorId": "tc_kt",
+      "code": "71FINA40103",
+      "name": "Phân tích Tài chính Doanh nghiệp và Đầu tư",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71FINA40103.CLO1",
+          "bloom": "Phân tích",
+          "text": "Phân tích chuyên sâu báo cáo tài chính, dòng tiền (Cashflow) và thẩm định hiệu quả dự án đầu tư NPV/IRR."
+        },
+        {
+          "id": "71FINA40103.CLO2",
+          "bloom": "Đánh giá",
+          "text": "Đánh giá rủi ro tín dụng, kiểm soát nội bộ và trình bày khuyến nghị tài chính."
+        }
+      ]
+    },
+    {
+      "majorId": "dl_tt",
+      "code": "71TOUR30203",
+      "name": "Thiết kế và Điều hành Chương trình Du lịch",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71TOUR30203.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thiết kế lịch trình tour, chiết tính giá thành tour và điều hành dịch vụ lữ hành thực tế."
+        },
+        {
+          "id": "71TOUR30203.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Giao tiếp tiếng Anh du lịch và xử lý tình huống phát sinh phục vụ đoàn khách quốc tế."
+        }
+      ]
+    },
+    {
+      "majorId": "dl_tt",
+      "code": "71HOSP30503",
+      "name": "Quản trị Tiền sảnh Khách sạn và Dịch vụ Lưu trú",
+      "credits": 3,
+      "semester": "HK4",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71HOSP30503.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Thực hành quy trình đón tiếp khách sạn, vận hành hệ thống quản lý PMS/Opera và kênh OTA."
+        }
+      ]
+    },
+    {
+      "majorId": "dl_tt",
+      "code": "71PRCO40103",
+      "name": "Quan hệ Công chúng (PR) và Tổ chức Sự kiện",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71PRCO40103.CLO1",
+          "bloom": "Sáng tạo",
+          "text": "Soạn thảo thông cáo báo chí, lập kế hoạch truyền thông PR và kịch bản xử lý khủng hoảng."
+        },
+        {
+          "id": "71PRCO40103.CLO2",
+          "bloom": "Sáng tạo",
+          "text": "Lập đề án, dự toán và trực tiếp điều phối sản xuất một sự kiện truyền thông / MICE hoàn chỉnh."
+        }
+      ]
+    },
+    {
+      "majorId": "tk_nt",
+      "code": "71DESI30103",
+      "name": "Thiết kế Nhận diện Thương hiệu và Nghệ thuật Chữ",
+      "credits": 3,
+      "semester": "HK3",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71DESI30103.CLO1",
+          "bloom": "Sáng tạo",
+          "text": "Thiết kế hoàn chỉnh hệ thống nhận diện thương hiệu (Logo, Typography, Brand Guidelines, Bao bì)."
+        },
+        {
+          "id": "71DESI30103.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo Adobe Illustrator, Photoshop và InDesign chuẩn kỹ thuật in ấn và kỹ thuật số."
+        }
+      ]
+    },
+    {
+      "majorId": "tk_nt",
+      "code": "71DESI40403",
+      "name": "Thiết kế Giao diện UI/UX và Đồ họa Động (Motion)",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71DESI40403.CLO1",
+          "bloom": "Sáng tạo",
+          "text": "Thiết kế Wireframe, Design System và Prototype tương tác sản phẩm số trên Figma."
+        },
+        {
+          "id": "71DESI40403.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Sản xuất video truyền thông và đồ họa chuyển động Motion Graphics bằng Premiere & After Effects."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ENG210023",
+      "name": "Anh văn 2 (AV2)",
+      "credits": 3,
+      "semester": "HK5",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71ENG210023.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng thành thạo phần lớn các từ và cụm từ đã học (chủ yếu ở cấp độ A2-) với các chủ đề quen thuộc và các cấu trúc ngữ pháp ở cấp độ A2- để phân tích các bài tập nghe, đọc và thực hiện các bài tập nói, viết."
+        },
+        {
+          "id": "71ENG210023.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện các bài tập đọc – hiểu theo hình thức luyện thi với các văn bản ngắn, đơn giản (khoảng 300 đến 400 từ) chứa các từ vựng thường gặp nhất."
+        },
+        {
+          "id": "71ENG210023.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện các bài tập nghe theo hình thức luyện thi, nhận biết các từ và cụm từ về các chủ đề quen thuộc với các bài nghe có tốc độ chậm và được phát âm rõ ràng."
+        },
+        {
+          "id": "71ENG210023.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Sử dụng các cụm từ và câu ngắn để giới thiệu bản thân, phát biểu dài và trả lời câu hỏi về các chủ đề đơn giản có liên quan đến bản thân trong tối thiểu 3.5 phút."
+        },
+        {
+          "id": "71ENG210023.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện viết các đoạn văn (tối thiểu 80 từ) thuộc các thể loại quen thuộc như mô tả hoặc nghị luận, sử dụng các cụm từ và câu đơn giản được liên kết bởi các từ nối đơn giản."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40103",
+      "name": "Nhập môn chuyển đổi số",
+      "credits": 3,
+      "semester": "HK6",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40103.CLO1",
+          "bloom": "Hiểu",
+          "text": "Hiểu được khái niệm và vai trò của chuyển đổi số trong doanh nghiệp và xã hội."
+        },
+        {
+          "id": "71ISDT40103.CLO2",
+          "bloom": "Phân tích",
+          "text": "Phân tích và mô tả được các xu hướng công nghệ then chốt thúc đẩy quá trình chuyển đổi số"
+        },
+        {
+          "id": "71ISDT40103.CLO3",
+          "bloom": "Phân tích",
+          "text": "Phân tích mức độ sẵn sàng về mặt công nghệ, nhân lực và quy trình của một tổ chức để thực hiện chuyển đổi số."
+        },
+        {
+          "id": "71ISDT40103.CLO4",
+          "bloom": "Hiểu",
+          "text": "Thể hiện khả năng làm việc nhóm hiệu quả trong bối cảnh chuyển đổi số"
+        },
+        {
+          "id": "71ISDT40103.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Chủ động học hỏi và nâng cao năng lực bản thân trong thời đại số"
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISDT40303",
+      "name": "Hệ quản trị CSDL nâng cao",
+      "credits": 3,
+      "semester": "HK8",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISDT40303.CLO1",
+          "bloom": "Phân tích",
+          "text": "Phân tích các nguyên tắc hoạt động, kiến trúc phân tán và các thành phần cốt lõi của một hệ quản trị cơ sở dữ liệu phân tán so với hệ quản trị cơ sở dữ liệu tập trung."
+        },
+        {
+          "id": "71ISDT40303.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng các phương pháp như phân tán dữ liệu, tối ưu hóa truy vấn và xử lý giao dịch trong hệ thống cơ sở dữ liệu phân tán, đảm bảo tính nhất quán và sẵn sàng cao của dữ liệu."
+        },
+        {
+          "id": "71ISDT40303.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thành thạo công cụ, phần mềm hệ quản trị cơ sở dữ liệu để thực hiện phân tán dữ liệu, truy vấn phức tạp trong môi trường cơ sở dữ liệu phân tán và tối ưu hóa hiệu suất hệ thống."
+        },
+        {
+          "id": "71ISDT40303.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Giao tiếp và làm việc nhóm hiệu quả để đạt mục tiêu chung."
+        },
+        {
+          "id": "71ISDT40303.CLO5",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tinh thần học hỏi suốt đời và trách nhiệm nghề nghiệp."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71POLE10022",
+      "name": "Kinh tế chính trị Mác-Lênin",
+      "credits": 2,
+      "semester": "HK3",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71POLE10022.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng những kiến thức cơ bản của Chủ nghĩa Mác – Lênin về giá trị, giá trị thặng dư và độc quyền trong nền kinh tế thị trường tư bản chủ nghĩa"
+        },
+        {
+          "id": "71POLE10022.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng những vấn đề về công nghiệp hóa, hiện đại hóa và hội nhập kinh tế quốc tế trong quá trình phát triển kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam"
+        },
+        {
+          "id": "71POLE10022.CLO3",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tư duy độc lập trong nghiên cứu và thực hiện các hoạt động nhóm trong học tập"
+        },
+        {
+          "id": "71POLE10022.CLO4",
+          "bloom": "Hiểu",
+          "text": "Tuân thủ đường lối phát triển kinh tế của Đảng và Nhà nước"
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71POLP10013",
+      "name": "Triết học Mác-Lênin",
+      "credits": 3,
+      "semester": "HK2",
+      "group": "Đại cương",
+      "clos": [
+        {
+          "id": "71POLP10013.CLO1",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng những nội dung cơ bản về vai trò của triết học, triết học Mác Lênin vào phạm vi ngành nghề."
+        },
+        {
+          "id": "71POLP10013.CLO2",
+          "bloom": "Vận dụng",
+          "text": "Áp dụng những nội dung cơ bản về chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử giải quyết các vấn đề thực tiễn."
+        },
+        {
+          "id": "71POLP10013.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện kỹ năng làm việc nhóm."
+        },
+        {
+          "id": "71POLP10013.CLO4",
+          "bloom": "Hiểu",
+          "text": "Thể hiện tư duy biện chứng trong xử lý và đánh giá thông tin, lập luận và đưa ra kết luận."
+        },
+        {
+          "id": "71POLP10013.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Chủ động giải quyết công việc."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71ISGR40303",
+      "name": "Chuyên đề Hệ thống thông tin Y tế",
+      "credits": 3,
+      "semester": "HK8",
+      "group": "Chuyên ngành",
+      "clos": [
+        {
+          "id": "71ISGR40303.CLO1",
+          "bloom": "Hiểu",
+          "text": "Giải thích được hệ sinh thái y tế, các quy trình nghiệp vụ cốt lõi và vai trò của hệ thống thông tin y tế trong vận hành và quản trị bệnh viện."
+        },
+        {
+          "id": "71ISGR40303.CLO2",
+          "bloom": "Phân tích",
+          "text": "Phân tích các phương pháp thu thập yêu cầu nghiệp vụ, và các kỹ thuật mô hình hóa phục vụ thiết kế kiến trúc dữ liệu và quy trình cho phần mềm y tế."
+        },
+        {
+          "id": "71ISGR40303.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thiết kế kiến trúc dữ liệu và quy trình cho hệ thống thông tin y tế."
+        },
+        {
+          "id": "71ISGR40303.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Phát triển các mô-đun cốt lõi của hệ thống thông tin y tế."
+        },
+        {
+          "id": "71ISGR40303.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Chủ động nâng cao năng lực chuyên môn và cập nhật kiến thức mới trong lĩnh vực hệ thống thông tin y tế."
+        }
+      ]
+    },
+    {
+      "majorId": "cntt_httt",
+      "code": "71PESW10042",
+      "name": "Bơi lội (*)",
+      "credits": 2,
+      "semester": "HK4",
+      "group": "Điều kiện (*)",
+      "clos": [
+        {
+          "id": "71PESW10042.CLO1",
+          "bloom": "Hiểu",
+          "text": "Trình bày được vị trí, ý nghĩa, lợi ích tác dụng của môn học Giáo dục thể chất nói chung và môn Bơi lội nói riêng đối với sinh viên."
+        },
+        {
+          "id": "71PESW10042.CLO2",
+          "bloom": "Hiểu",
+          "text": "Phân biệt được những kiến thức cơ bản và phương pháp tập luyện của môn Bơi lội"
+        },
+        {
+          "id": "71PESW10042.CLO3",
+          "bloom": "Vận dụng",
+          "text": "Thực hiện được những kỹ thuật cơ bản của môn Bơi lội theo quy định trong chương trình."
+        },
+        {
+          "id": "71PESW10042.CLO4",
+          "bloom": "Vận dụng",
+          "text": "Biết cách tổ chức thi đấu một giải bơi lội của lớp của khoa và trường."
+        },
+        {
+          "id": "71PESW10042.CLO5",
+          "bloom": "Vận dụng",
+          "text": "Vận dụng kiến thức, kỹ năng môn Bơi lội đã học để tự tập luyện nhằm tăng cường bảo vệ sức khỏe, phát triển tố chất thể lực chung."
+        },
+        {
+          "id": "71PESW10042.CLO6",
+          "bloom": "Hiểu",
+          "text": "Có thói quen vận động, tự giác, tích cực tập luyện thể dục thể thao, rèn luyện sức khỏe. Đồng thời, biết vận động người khác cùng tham gia vào phong trào thể dục thể thao của trường và địa phương."
+        }
+      ]
+    }
+  ],
+  "cloThayNoiDung": [
+    {
+      "cloId": "71ITSE30503.CLO1",
+      "courseCode": "71ITSE30503",
+      "courseName": "Lập trình ứng dụng Web",
+      "oldBloom": "Hiểu",
+      "newBloom": "Vận dụng",
+      "oldText": "Trình bày kiến trúc Client-Server, giao thức HTTP và cấu trúc ứng dụng Web hiện đại.",
+      "newText": "Sử dụng các kiến thức cơ bản về HTML, CSS, JS và các kỹ thuật thiết kế website nhằm phát triển Web theo nhu cầu thị trường.",
+      "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+    },
+    {
+      "cloId": "71ITSE30503.CLO2",
+      "courseCode": "71ITSE30503",
+      "courseName": "Lập trình ứng dụng Web",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Xây dựng giao diện Web tương tác chuẩn HTML5, CSS3, JavaScript và thiết kế đáp ứng đa thiết bị.",
+      "newText": "Áp dụng các mô hình website, kiến trúc và các nguyên tắc hoạt động truyền và nhận dữ liệu vào quá trình xây dựng website.",
+      "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+    },
+    {
+      "cloId": "71ITSE30503.CLO3",
+      "courseCode": "71ITSE30503",
+      "courseName": "Lập trình ứng dụng Web",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Sử dụng thành thạo ngôn ngữ lập trình PHP và kết nối Cơ sở dữ liệu MySQL để phát triển Website động.",
+      "newText": "Sử dụng thành thạo các ngôn ngữ lập trình PHP và kết nối Cơ sở dữ liệu MySQL để phát triển Website.",
+      "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+    },
+    {
+      "cloId": "71ITSE30503.CLO4",
+      "courseCode": "71ITSE30503",
+      "courseName": "Lập trình ứng dụng Web",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Thiết kế xác thực phiên làm việc, phân quyền người dùng và phòng chống các lỗ hổng bảo mật Web phổ biến (SQL Injection, XSS).",
+      "newText": "Thực hiện đầy đủ vai trò và trách nhiệm của cá nhân để đạt mục tiêu chung.",
+      "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+    },
+    {
+      "cloId": "71ITSE30503.CLO5",
+      "courseCode": "71ITSE30503",
+      "courseName": "Lập trình ứng dụng Web",
+      "oldBloom": "Sáng tạo",
+      "newBloom": "Hiểu",
+      "oldText": "Làm việc nhóm phát triển và triển khai hoàn chỉnh một ứng dụng Web thực tế có quản lý mã nguồn bằng Git.",
+      "newText": "Thể hiện ý thức sẵn sàng trao đổi, chia sẻ và học tập từ người khác trong mọi tình huống.",
+      "sourceFile": "242_DCCT_Lap trinh ung dugn Web_2024_12_20_v2.docx"
+    },
+    {
+      "cloId": "71ITDS30103.CLO1",
+      "courseCode": "71ITDS30103",
+      "courseName": "Các nền tảng phát triển phần mềm",
+      "oldBloom": "Hiểu",
+      "newBloom": "Vận dụng",
+      "oldText": "Giải thích kiến trúc nền tảng .NET/JVM và vòng đời xây dựng phần mềm doanh nghiệp.",
+      "newText": "Đề xuất các kiến thức về các mô hình dịch vụ của điện toán đám mây",
+      "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+    },
+    {
+      "cloId": "71ITDS30103.CLO2",
+      "courseCode": "71ITDS30103",
+      "courseName": "Các nền tảng phát triển phần mềm",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Sáng tạo",
+      "oldText": "Áp dụng lập trình hướng đối tượng (OOP), Design Patterns và nguyên lý SOLID với C# / .NET.",
+      "newText": "Xây dựng giải pháp phát triển phần mềm ứng dụng công nghệ mới của mô hình dịch vụ điện toán đám mây.",
+      "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+    },
+    {
+      "cloId": "71ITDS30103.CLO3",
+      "courseCode": "71ITDS30103",
+      "courseName": "Các nền tảng phát triển phần mềm",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Xây dựng và tiêu thụ các dịch vụ RESTful API trao đổi dữ liệu định dạng JSON.",
+      "newText": "Thiết lập các yêu cầu về các công nghệ mới trên nền tảng điện toán đám mây để hỗ trợ sinh viên định hướng cho các môn học của chuyên ngành sau này.",
+      "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+    },
+    {
+      "cloId": "71ITDS30103.CLO4",
+      "courseCode": "71ITDS30103",
+      "courseName": "Các nền tảng phát triển phần mềm",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Thực hiện kiểm thử đơn vị (Unit Test), gỡ lỗi và kiểm soát chất lượng mã nguồn trên Git.",
+      "newText": "Sử dụng môi trường ảo để thực hành cài đặt và làm việc với các phần mềm ứng dụng về code, database, mạng máy tính, IoT, trí tuệ nhân tạo và machine learning trên nền tảng điện toán đám mây.",
+      "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+    },
+    {
+      "cloId": "71ITDS30103.CLO5",
+      "courseCode": "71ITDS30103",
+      "courseName": "Các nền tảng phát triển phần mềm",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Hiểu",
+      "oldText": "Vận dụng quy trình phát triển phần mềm Agile/Scrum khi cộng tác xây dựng ứng dụng theo nhóm.",
+      "newText": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và chủ động nghiên cứu để củng cố kiến thức, nâng cao năng lực bản thân, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên.",
+      "sourceFile": "DCCT_CacNenTangPhatTrienPhanMem_K29IT_trankimmyvan.pdf"
+    },
+    {
+      "cloId": "71ITIS30103.CLO1",
+      "courseCode": "71ITIS30103",
+      "courseName": "Cơ sở dữ liệu",
+      "oldBloom": "Hiểu",
+      "newBloom": "Vận dụng",
+      "oldText": "Trình bày các khái niệm cốt lõi của hệ cơ sở dữ liệu quan hệ, đại số quan hệ và ràng buộc toàn vẹn.",
+      "newText": "Phát triển cơ sở dữ liệu vào việc xây dựng phần mềm theo đúng yêu cầu của doanh nghiệp",
+      "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+    },
+    {
+      "cloId": "71ITIS30103.CLO2",
+      "courseCode": "71ITIS30103",
+      "courseName": "Cơ sở dữ liệu",
+      "oldBloom": "Phân tích",
+      "newBloom": "Đánh giá",
+      "oldText": "Phân tích bài toán thực tế để thiết kế mô hình thực thể – mối kết hợp (ERD) và chuyển đổi sang mô hình quan hệ.",
+      "newText": "Đề xuất các quy tắc chuẩn hóa hóa dữ liệu vào việc đánh giá thiết kế Cơ sở dữ liệu phù hợp cho việc xây dựng phần mềm",
+      "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+    },
+    {
+      "cloId": "71ITIS30103.CLO3",
+      "courseCode": "71ITIS30103",
+      "courseName": "Cơ sở dữ liệu",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Chuẩn hóa lược đồ cơ sở dữ liệu đến dạng chuẩn 3NF/BCNF nhằm loại bỏ dư thừa và dị thường dữ liệu.",
+      "newText": "Thực hiện trách nhiệm cá nhân vào việc thực hiện đồ án nhóm và giải quyết các vấn đề liên quan đến nhóm.",
+      "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+    },
+    {
+      "cloId": "71ITIS30103.CLO4",
+      "courseCode": "71ITIS30103",
+      "courseName": "Cơ sở dữ liệu",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Viết thành thạo các câu lệnh SQL (DDL, DML, Join, Subquery, Group By) truy vấn dữ liệu từ nhiều bảng.",
+      "newText": "Sử dụng thành thạo phần mềm Microsoft SQL Server Express 2014 trở lên vào việc thiết kế, lập trình, truy vấn Cơ sở dữ liệu.",
+      "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+    },
+    {
+      "cloId": "71ITIS30103.CLO5",
+      "courseCode": "71ITIS30103",
+      "courseName": "Cơ sở dữ liệu",
+      "oldBloom": "Đánh giá",
+      "newBloom": "Hiểu",
+      "oldText": "Kiểm chứng tính toàn vẹn dữ liệu và trình bày báo cáo thiết kế CSDL cho một hệ thống quản lý thực tế.",
+      "newText": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và nghiên cứu vào việc củng cố kiến thức, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên.",
+      "sourceFile": "DCCT_CoSoDuLieu_K29IT_ChauLy.pdf"
+    },
+    {
+      "cloId": "71ITIS30203.CLO1",
+      "courseCode": "71ITIS30203",
+      "courseName": "Hệ quản trị cơ sở dữ liệu",
+      "oldBloom": "Hiểu",
+      "newBloom": "Vận dụng",
+      "oldText": "Giải thích kiến trúc lưu trữ, cơ chế giao dịch (ACID) và quản lý đồng thời trong hệ quản trị CSDL SQL Server.",
+      "newText": "Phát triển cơ sở dữ liệu vào việc phân tích và thiết kế cơ sở dữ liệu dựa trên các vấn đề về phụ thuộc hàm như cách xác định phụ thuộc hàm, các hệ luật dẫn, tìm bao đóng, tìm khóa, tìm phủ tối thiểu, tối ưu hóa câu truy vấn.",
+      "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+    },
+    {
+      "cloId": "71ITIS30203.CLO2",
+      "courseCode": "71ITIS30203",
+      "courseName": "Hệ quản trị cơ sở dữ liệu",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Sáng tạo",
+      "oldText": "Lập trình Stored Procedure, Function, View và Trigger để thực thi nghiệp vụ dữ liệu phía máy chủ.",
+      "newText": "Đề xuất các giải pháp bảo mật vào việc quản trị cơ sở dữ liệu và đảm bảo tính an toàn dữ liệu.",
+      "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+    },
+    {
+      "cloId": "71ITIS30203.CLO3",
+      "courseCode": "71ITIS30203",
+      "courseName": "Hệ quản trị cơ sở dữ liệu",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Phân tích kế hoạch thực thi và sử dụng chỉ mục (Index) để tối ưu hiệu năng truy vấn SQL.",
+      "newText": "Thực hiện trách nhiệm cá nhân vào việc thực hiện đồ án nhóm và giải quyết các vấn đề liên quan đến nhóm",
+      "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+    },
+    {
+      "cloId": "71ITIS30203.CLO4",
+      "courseCode": "71ITIS30203",
+      "courseName": "Hệ quản trị cơ sở dữ liệu",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Thiết lập chính sách phân quyền truy cập, sao lưu (Backup) và phục hồi (Restore) đảm bảo an toàn dữ liệu.",
+      "newText": "Sử dụng thành thạo phần mềm Microsoft SQL Server Express 2014 trở lên vào việc lập trình, truy vấn Cơ sở dữ liệu nâng cao.",
+      "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+    },
+    {
+      "cloId": "71ITIS30203.CLO5",
+      "courseCode": "71ITIS30203",
+      "courseName": "Hệ quản trị cơ sở dữ liệu",
+      "oldBloom": "Đánh giá",
+      "newBloom": "Hiểu",
+      "oldText": "Đánh giá rủi ro khóa chết (Deadlock) và đề xuất phương án quản trị CSDL doanh nghiệp.",
+      "newText": "Thể hiện ý thức tự rèn luyện học tập thường xuyên và nghiên cứu vào việc củng cố kiến thức, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên.",
+      "sourceFile": "DCCT_HeQuanTriCSDL_K28IT_HK242.pdf"
+    },
+    {
+      "cloId": "71ISBC30103.CLO2",
+      "courseCode": "71ISBC30103",
+      "courseName": "Nhập môn hệ thống thông tin",
+      "oldBloom": "Hiểu",
+      "newBloom": "Hiểu",
+      "oldText": "Phân loại các hệ thống thông tin doanh nghiệp (TPS, MIS, DSS, ERP, CRM) và vai trò chiến lược trong tổ chức.",
+      "newText": "Giải thích vai trò then chốt của việc quản lý và khai thác giá trị của dữ liệu để hỗ trợ việc ra quyết định",
+      "sourceFile": "241_DCCT_71ISBC30103_Nhập môn HTTT.pdf"
+    },
+    {
+      "cloId": "71ISBC30103.CLO3",
+      "courseCode": "71ISBC30103",
+      "courseName": "Nhập môn hệ thống thông tin",
+      "oldBloom": "Hiểu",
+      "newBloom": "Vận dụng",
+      "oldText": "Giải thích vai trò của hạ tầng điện toán đám mây, dữ liệu lớn và chuyển đổi số trong doanh nghiệp hiện đại.",
+      "newText": "Sử dụng thành thạo một hệ thống thông tin ở mức cơ bản để hiểu rõ quá trình xử lý và truyền tải dữ liệu và thông tin.",
+      "sourceFile": "241_DCCT_71ISBC30103_Nhập môn HTTT.pdf"
+    },
+    {
+      "cloId": "71ISBC30103.CLO4",
+      "courseCode": "71ISBC30103",
+      "courseName": "Nhập môn hệ thống thông tin",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Phân tích",
+      "oldText": "Nhận diện các nguy cơ an toàn thông tin và biện pháp kiểm soát rủi ro trong vận hành hệ thống.",
+      "newText": "Phân tích mối liên hệ giữa các modules trong một hệ thống thông tin để giải quyết bài toán đặt ra.",
+      "sourceFile": "241_DCCT_71ISBC30103_Nhập môn HTTT.pdf"
+    },
+    {
+      "cloId": "71ISBC30103.CLO5",
+      "courseCode": "71ISBC30103",
+      "courseName": "Nhập môn hệ thống thông tin",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Thuyết trình phân tích tình huống ứng dụng hệ thống thông tin tại một doanh nghiệp thực tế theo nhóm.",
+      "newText": "Chủ động học hỏi và nâng cao năng lực bản thân",
+      "sourceFile": "241_DCCT_71ISBC30103_Nhập môn HTTT.pdf"
+    },
+    {
+      "cloId": "71ITSE41103.CLO1",
+      "courseCode": "71ITSE41103",
+      "courseName": "Kỹ thuật lấy yêu cầu",
+      "oldBloom": "Hiểu",
+      "newBloom": "Vận dụng",
+      "oldText": "Phân biệt yêu cầu nghiệp vụ, yêu cầu người dùng, yêu cầu chức năng và yêu cầu phi chức năng trong dự án phần mềm.",
+      "newText": "Đề xuất danh sách các yêu cầu của sản phẩm CNTT để đáp ứng đúng nhu cầu của các bên liên quan, đặc biệt là khách hàng và người sử dụng.",
+      "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+    },
+    {
+      "cloId": "71ITSE41103.CLO2",
+      "courseCode": "71ITSE41103",
+      "courseName": "Kỹ thuật lấy yêu cầu",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Áp dụng các kỹ thuật khơi gợi yêu cầu (phỏng vấn, khảo sát, workshop, quan sát) với các bên liên quan.",
+      "newText": "Đặc tả danh sách các yêu cầu của sản phẩm CNTT theo độ ưu tiên từ cao tới thấp trong các tài liệu liên quan để đáp ứng nhu cầu của các bên liên quan, đặc biệt là khách hàng và người sử dụng.",
+      "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+    },
+    {
+      "cloId": "71ITSE41103.CLO3",
+      "courseCode": "71ITSE41103",
+      "courseName": "Kỹ thuật lấy yêu cầu",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Soạn thảo tài liệu đặc tả yêu cầu phần mềm chuẩn (SRS/BRD), User Stories và tiêu chí chấp nhận (Acceptance Criteria).",
+      "newText": "Sử dụng thành thạo công cụ để mô hình hóa các yêu cầu và mô phỏng (Prototyping) sản phẩm CNTT trong giai đoạn lấy yêu cầu.",
+      "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+    },
+    {
+      "cloId": "71ITSE41103.CLO4",
+      "courseCode": "71ITSE41103",
+      "courseName": "Kỹ thuật lấy yêu cầu",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Hiểu",
+      "oldText": "Thiết kế bản mẫu giao diện (Wireframe/Prototype trên Figma) nhằm xác nhận yêu cầu trực quan với khách hàng.",
+      "newText": "Diễn đạt nội dung các yêu cầu của sản phẩm CNTT chính xác, rõ ràng để các bên liên quan hiểu rõ và xác nhận.",
+      "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+    },
+    {
+      "cloId": "71ITSE41103.CLO5",
+      "courseCode": "71ITSE41103",
+      "courseName": "Kỹ thuật lấy yêu cầu",
+      "oldBloom": "Đánh giá",
+      "newBloom": "Hiểu",
+      "oldText": "Thẩm định, quản lý thay đổi yêu cầu và giải quyết xung đột ưu tiên sản phẩm cùng nhóm dự án.",
+      "newText": "Thể hiện tinh thần chủ động cập nhật các kiến thức liên quan để xây dựng các yêu cầu của sản phẩm CNTT đáp ứng đúng nhu cầu của các bên liên quan.",
+      "sourceFile": "DCCT_KyThuatLayYeuCau_HK242.pdf"
+    },
+    {
+      "cloId": "71ISDT40203.CLO1",
+      "courseCode": "71ISDT40203",
+      "courseName": "Quản lý quy trình nghiệp vụ",
+      "oldBloom": "Hiểu",
+      "newBloom": "Phân tích",
+      "oldText": "Giải thích vòng đời quản trị quy trình nghiệp vụ (BPM) và mối liên hệ với chiến lược chuyển đổi số.",
+      "newText": "Phân tích các quy trình nghiệp vụ để hiểu rõ hiện trạng vận hành của tổ chức, phục vụ cho việc đánh giá quy trình nghiệp vụ và đề xuất các giải pháp CNTT tương ứng.",
+      "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40203.CLO2",
+      "courseCode": "71ISDT40203",
+      "courseName": "Quản lý quy trình nghiệp vụ",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Mô hình hóa quy trình nghiệp vụ thực tế (As-Is) chuẩn xác bằng ký pháp quốc tế BPMN 2.0.",
+      "newText": "Vận dụng kiến thức quản lý quy trình nghiệp vụ vào việc khảo sát, phân tích, đánh giá việc quản lý các nghiệp vụ để đưa ra các đề xuất phù hợp cho tổ chức.",
+      "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40203.CLO3",
+      "courseCode": "71ISDT40203",
+      "courseName": "Quản lý quy trình nghiệp vụ",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Phân tích điểm nghẽn, thời gian chu kỳ và rủi ro vận hành trong quy trình doanh nghiệp.",
+      "newText": "Phối hợp thành thạo các kỹ năng tra cứu, thu thập, phân tích và xử lý thông tin trong việc khai phá, đặc tả các quy trình nghiệp vụ hỗ trợ quy trình ra quyết định trong tổ chức.",
+      "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40203.CLO4",
+      "courseCode": "71ISDT40203",
+      "courseName": "Quản lý quy trình nghiệp vụ",
+      "oldBloom": "Sáng tạo",
+      "newBloom": "Vận dụng",
+      "oldText": "Tái thiết kế quy trình mục tiêu (To-Be) gắn với tự động hóa luồng công việc và đo lường KPI.",
+      "newText": "Sử dụng thành thạo các công cụ mô hình hóa quy trình nghiệp vụ để biểu thị thông tin chính xác, hiệu quả.",
+      "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40203.CLO5",
+      "courseCode": "71ISDT40203",
+      "courseName": "Quản lý quy trình nghiệp vụ",
+      "oldBloom": "Đánh giá",
+      "newBloom": "Hiểu",
+      "oldText": "Trình bày đề xuất cải tiến quy trình trước hội đồng phản biện bằng lập luận định lượng thuyết phục.",
+      "newText": "Thể hiện thái độ học tập tích cực, chủ động, sẵn sàng học hỏi và chia sẻ để cùng tiến bộ.",
+      "sourceFile": "251_71ISDT40203_QuanLyQuyTrinhNghiepVu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40703.CLO1",
+      "courseCode": "71ISDT40703",
+      "courseName": "Phân tích dữ liệu",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Nhớ",
+      "oldText": "Thực hiện thu thập, làm sạch, xử lý giá trị thiếu và tiền xử lý tập dữ liệu thực tế bằng Python (Pandas/NumPy).",
+      "newText": "Xác định rõ nguồn dữ liệu, và danh sách dữ liệu cần thu thập để phân tích.",
+      "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40703.CLO2",
+      "courseCode": "71ISDT40703",
+      "courseName": "Phân tích dữ liệu",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Tiến hành phân tích dữ liệu khám phá (EDA), tính toán thống kê mô tả và kiểm định giả thuyết.",
+      "newText": "Vận dụng các kỹ thuật và phương pháp để phân tích và biểu thị trực quan dữ liệu hiệu quả",
+      "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40703.CLO3",
+      "courseCode": "71ISDT40703",
+      "courseName": "Phân tích dữ liệu",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Xây dựng mô hình trực quan hóa dữ liệu và Dashboard kinh doanh thông minh trên Power BI / Tableau.",
+      "newText": "Sử dụng thành thạo các thư viện phân tích dữ liệu như Numpy, Pandas, matplotlib",
+      "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40703.CLO4",
+      "courseCode": "71ISDT40703",
+      "courseName": "Phân tích dữ liệu",
+      "oldBloom": "Phân tích",
+      "newBloom": "Phân tích",
+      "oldText": "Ứng dụng các thuật toán khai phá dữ liệu cơ bản (hồi quy, phân cụm, phân loại) để dự báo xu hướng kinh doanh.",
+      "newText": "Xác định được vấn đề và nguyên nhân cốt lõi của vấn đề dựa trên nền tảng dữ liệu",
+      "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ISDT40703.CLO5",
+      "courseCode": "71ISDT40703",
+      "courseName": "Phân tích dữ liệu",
+      "oldBloom": "Đánh giá",
+      "newBloom": "Hiểu",
+      "oldText": "Diễn giải kết quả phân tích dữ liệu thành khuyến nghị hành động (Data Storytelling) cho lãnh đạo.",
+      "newText": "Hình thành được đức tính cẩn thận, trung thực, kiên trì, trách nhiệm trong công việc, và đạo đức nghề nghiệp.",
+      "sourceFile": "241_71ISDT40703_Phan Tich Du Lieu_DCCT.pdf"
+    },
+    {
+      "cloId": "71ITMA10104.CLO1",
+      "courseCode": "71ITMA10104",
+      "courseName": "Toán cao cấp và ứng dụng",
+      "oldBloom": "Hiểu",
+      "newBloom": "Hiểu",
+      "oldText": "Nắm vững khái niệm giới hạn, đạo hàm, vi phân và tích phân hàm một biến và nhiều biến.",
+      "newText": "PI 2.3: Hiểu biết vững vàng kiến thức đạo hàm, cực trị, tích phân xác định, tích phân kép, tích phân đường, tích phân mặt, các phương trình vi phân cấp 1 và cấp 2",
+      "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+    },
+    {
+      "cloId": "71ITMA10104.CLO2",
+      "courseCode": "71ITMA10104",
+      "courseName": "Toán cao cấp và ứng dụng",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Giải quyết các bài toán cực trị, tối ưu hóa có ràng buộc ứng dụng trong kỹ thuật và kinh tế.",
+      "newText": "PI 3.3: Vận dụng và thực hành đạo hàm, cực trị, tích phân xác định, tích phân kép, tích phân đường, tích phân mặt",
+      "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+    },
+    {
+      "cloId": "71ITMA10104.CLO3",
+      "courseCode": "71ITMA10104",
+      "courseName": "Toán cao cấp và ứng dụng",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Đánh giá",
+      "oldText": "Vận dụng xác suất cơ bản và phân phối thống kê để mô hình hóa các biến ngẫu nhiên.",
+      "newText": "PI 5.1: Đánh giá và vận dụng thực hiện mô phỏng tính toán giải tích: đạo hàm, vi phân, tích phân và chuỗi số.",
+      "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+    },
+    {
+      "cloId": "71ITMA10104.CLO4",
+      "courseCode": "71ITMA10104",
+      "courseName": "Toán cao cấp và ứng dụng",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Mô hình hóa bài toán thực tế thành biểu thức toán học và kiểm chứng tính hợp lý của nghiệm.",
+      "newText": "PI 7.1: Khả năng vận dụng, giải quyết một số vấn đề tính toán đạo hàm, tích phân",
+      "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+    },
+    {
+      "cloId": "71ITMA10104.CLO5",
+      "courseCode": "71ITMA10104",
+      "courseName": "Toán cao cấp và ứng dụng",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Nhớ",
+      "oldText": "Sử dụng tư duy logic suy diễn chính xác trong trình bày lời giải toán ứng dụng CNTT.",
+      "newText": "PI 10.2: Thể hiện thái độ và tinh thần luôn học hỏi, nâng cao năng lực chuyên môn và cải tiến sáng tạo kỹ năng tính toán khoa học",
+      "sourceFile": "Đề cương - TCC UD K28  - Accept (lan 02).docx"
+    },
+    {
+      "cloId": "71MATL10053.CLO1",
+      "courseCode": "71MATL10053",
+      "courseName": "Đại số tuyến tính và ứng dụng",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Thực hiện thành thạo các phép toán ma trận, định thức và giải hệ phương trình tuyến tính.",
+      "newText": "Áp dụng kiến thức về ma trận và định thức để giải và biện luận hệ phương trình tuyến tính.",
+      "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+    },
+    {
+      "cloId": "71MATL10053.CLO2",
+      "courseCode": "71MATL10053",
+      "courseName": "Đại số tuyến tính và ứng dụng",
+      "oldBloom": "Hiểu",
+      "newBloom": "Vận dụng",
+      "oldText": "Hiểu không gian vector, cơ sở trực chuẩn, tích vô hướng và ứng dụng đo độ tương đồng trong AI.",
+      "newText": "Áp dụng kiến thức về ma trận và không gian vector để giải các bài toán về ánh xạ tuyến tính, ma trận chéo hóa được và dấu của dạng toàn phương",
+      "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+    },
+    {
+      "cloId": "71MATL10053.CLO3",
+      "courseCode": "71MATL10053",
+      "courseName": "Đại số tuyến tính và ứng dụng",
+      "oldBloom": "Phân tích",
+      "newBloom": "Vận dụng",
+      "oldText": "Tính toán trị riêng, vector riêng và phân rã ma trận ứng dụng trong giảm chiều dữ liệu (PCA).",
+      "newText": "Có khả năng giải quyết một số vấn đề thực tế",
+      "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+    },
+    {
+      "cloId": "71MATL10053.CLO4",
+      "courseCode": "71MATL10053",
+      "courseName": "Đại số tuyến tính và ứng dụng",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Vận dụng",
+      "oldText": "Chuyển đổi bài toán xử lý dữ liệu đa chiều sang mô hình ma trận tính toán bằng máy tính.",
+      "newText": "Có khả năng giải quyết một số vấn đề thực tế",
+      "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+    },
+    {
+      "cloId": "71MATL10053.CLO5",
+      "courseCode": "71MATL10053",
+      "courseName": "Đại số tuyến tính và ứng dụng",
+      "oldBloom": "Vận dụng",
+      "newBloom": "Hiểu",
+      "oldText": "Rèn luyện tư duy phản biện và khả năng tự học tài liệu toán tin học bằng tiếng Anh.",
+      "newText": "Rèn luyện ý thức tự học",
+      "sourceFile": "233_71MATL10053_DaiSoTuyenTinhvaUngDung_DCCT_Lê Văn Vĩnh.docx"
+    }
+  ],
+  "newMappings": [
+    {
+      "id": "MREAL_DATN_001",
+      "cloId": "71MATL10053.CLO1",
+      "skillId": "ONET_2.A.1.e",
+      "level": 2,
+      "confidence": 0.85,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng kiến thức toán học về ma trận và định thức để giải quyết bài toán hệ phương trình tuyến tính."
+    },
+    {
+      "id": "MREAL_DATN_002",
+      "cloId": "71MATL10053.CLO2",
+      "skillId": "ONET_2.C.4.a",
+      "level": 2,
+      "confidence": 0.82,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên áp dụng kiến thức đại số về ma trận và không gian vectơ để giải các bài toán chuyên môn."
+    },
+    {
+      "id": "MREAL_DATN_003",
+      "cloId": "71MATL10053.CLO3",
+      "skillId": "ONET_2.B.2.i",
+      "level": 2,
+      "confidence": 0.852,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng kiến thức để nhận diện và giải quyết các vấn đề thực tế phức tạp."
+    },
+    {
+      "id": "MREAL_DATN_004",
+      "cloId": "71MATL10053.CLO4",
+      "skillId": "ONET_2.B.2.i",
+      "level": 2,
+      "confidence": 0.852,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên áp dụng kỹ năng giải quyết vấn đề để xử lý các tình huống thực tế được đặt ra."
+    },
+    {
+      "id": "MREAL_DATN_005",
+      "cloId": "71MATL10053.CLO5",
+      "skillId": "IS2020_DISP_SelfDirected",
+      "level": 2,
+      "confidence": 0.873,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO hướng tới việc rèn luyện thái độ tự học và chủ động nâng cao năng lực cá nhân."
+    },
+    {
+      "id": "MREAL_DATN_006",
+      "cloId": "71ISDT40703.CLO1",
+      "skillId": "ESCO_79e29b8b",
+      "level": 1,
+      "confidence": 0.84,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên nhận biết và xác định các nguồn dữ liệu cần thu thập cho quá trình phân tích."
+    },
+    {
+      "id": "MREAL_DATN_007",
+      "cloId": "71ISDT40703.CLO2",
+      "skillId": "ESCO_2b92a5b2",
+      "level": 2,
+      "confidence": 0.833,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng các phương pháp để phân tích và trực quan hóa dữ liệu hiệu quả."
+    },
+    {
+      "id": "MREAL_DATN_008",
+      "cloId": "71ISDT40703.CLO3",
+      "skillId": "ESCO_ccd0a1d9",
+      "level": 3,
+      "confidence": 0.812,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên sử dụng thành thạo các thư viện lập trình Python phục vụ phân tích dữ liệu."
+    },
+    {
+      "id": "MREAL_DATN_009",
+      "cloId": "71ISDT40703.CLO4",
+      "skillId": "ONET_2.B.2.i",
+      "level": 3,
+      "confidence": 0.833,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên phân tích dữ liệu để xác định vấn đề và tìm ra nguyên nhân cốt lõi."
+    },
+    {
+      "id": "MREAL_DATN_010",
+      "cloId": "71ISDT40703.CLO5",
+      "skillId": "IS2020_DISP_Professional",
+      "level": 2,
+      "confidence": 0.895,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO hình thành phẩm chất đạo đức nghề nghiệp và sự cẩn thận, trung thực trong công việc."
+    },
+    {
+      "id": "MREAL_DATN_011",
+      "cloId": "71ISBC30103.CLO1",
+      "skillId": "ESCO_a47d194d",
+      "level": 1,
+      "confidence": 0.818,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên trình bày và nhận diện được các thành phần cấu trúc của hệ thống thông tin."
+    },
+    {
+      "id": "MREAL_DATN_012",
+      "cloId": "71ISBC30103.CLO2",
+      "skillId": "ESCO_143769cb",
+      "level": 2,
+      "confidence": 0.829,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên hiểu và giải thích được vai trò của quản lý dữ liệu trong việc hỗ trợ ra quyết định kinh doanh."
+    },
+    {
+      "id": "MREAL_DATN_013",
+      "cloId": "71ISBC30103.CLO3",
+      "skillId": "ESCO_be48353d",
+      "level": 2,
+      "confidence": 0.817,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng hệ thống thông tin cơ bản để nắm bắt quá trình xử lý và truyền tải dữ liệu."
+    },
+    {
+      "id": "MREAL_DATN_014",
+      "cloId": "71ISBC30103.CLO4",
+      "skillId": "ONET_2.B.4.g",
+      "level": 3,
+      "confidence": 0.818,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên phân tích mối quan hệ giữa các modules để hiểu cách hệ thống thông tin vận hành."
+    },
+    {
+      "id": "MREAL_DATN_015",
+      "cloId": "71ISBC30103.CLO5",
+      "skillId": "IS2020_DISP_Proactive",
+      "level": 2,
+      "confidence": 0.861,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO tập trung phát triển thái độ chủ động học hỏi và tự nâng cao năng lực bản thân."
+    },
+    {
+      "id": "MREAL_DATN_016",
+      "cloId": "71ITSE30503.CLO1",
+      "skillId": "IS2020_WD_5",
+      "level": 2,
+      "confidence": 0.835,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng các kiến thức cơ bản về HTML, CSS, JS để xây dựng và phát triển giao diện phía client."
+    },
+    {
+      "id": "MREAL_DATN_017",
+      "cloId": "71ITSE30503.CLO2",
+      "skillId": "ONET_2.B.3.b",
+      "level": 2,
+      "confidence": 0.814,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên áp dụng các mô hình và nguyên tắc truyền nhận dữ liệu để thiết kế công nghệ phục vụ người dùng."
+    },
+    {
+      "id": "MREAL_DATN_018",
+      "cloId": "71ITSE30503.CLO3",
+      "skillId": "ESCO_4350c38d",
+      "level": 3,
+      "confidence": 0.831,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên sử dụng thành thạo ngôn ngữ PHP và cơ sở dữ liệu MySQL để lập trình phát triển website."
+    },
+    {
+      "id": "MREAL_DATN_019",
+      "cloId": "71ITSE30503.CLO4",
+      "skillId": "IS2020_DISP_Collaborative",
+      "level": 3,
+      "confidence": 0.873,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO nhấn mạnh thái độ hợp tác và làm việc nhóm để hoàn thành các mục tiêu chung của cá nhân và tập thể."
+    },
+    {
+      "id": "MREAL_DATN_020",
+      "cloId": "71ITSE30503.CLO5",
+      "skillId": "IS2020_DISP_Adaptable",
+      "level": 1,
+      "confidence": 0.872,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO thể hiện thái độ sẵn sàng trao đổi và linh hoạt học hỏi từ những người xung quanh."
+    },
+    {
+      "id": "MREAL_DATN_021",
+      "cloId": "71ISDT40203.CLO1",
+      "skillId": "ESCO_56042303",
+      "level": 2,
+      "confidence": 0.828,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên phân tích các quy trình nghiệp vụ hiện tại để đánh giá hiệu quả hoạt động của tổ chức."
+    },
+    {
+      "id": "MREAL_DATN_022",
+      "cloId": "71ISDT40203.CLO2",
+      "skillId": "ESCO_03b9b491",
+      "level": 2,
+      "confidence": 0.806,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng kiến thức quản lý quy trình để khảo sát, đánh giá và đưa ra các giải pháp giải quyết vấn đề."
+    },
+    {
+      "id": "MREAL_DATN_023",
+      "cloId": "71ISDT40203.CLO3",
+      "skillId": "ESCO_2b92a5b2",
+      "level": 2,
+      "confidence": 0.827,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên phối hợp các kỹ năng thu thập và phân tích thông tin nhằm hỗ trợ quá trình ra quyết định."
+    },
+    {
+      "id": "MREAL_DATN_024",
+      "cloId": "71ISDT40203.CLO4",
+      "skillId": "ESCO_6a7792a9",
+      "level": 3,
+      "confidence": 0.828,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên sử dụng thành thạo các công cụ để mô hình hóa quy trình nghiệp vụ một cách chính xác."
+    },
+    {
+      "id": "MREAL_DATN_025",
+      "cloId": "71ISDT40203.CLO5",
+      "skillId": "IS2020_DISP_Proactive",
+      "level": 1,
+      "confidence": 0.878,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO thể hiện tinh thần chủ động, sẵn sàng học hỏi và chia sẻ kiến thức trong học tập."
+    },
+    {
+      "id": "MREAL_DATN_026",
+      "cloId": "71ISGR40303.CLO1",
+      "skillId": "ESCO_7adb8473",
+      "level": 1,
+      "confidence": 0.783,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên giải thích và phân tích hệ thống thông tin y tế nhằm hiểu rõ cấu trúc vận hành."
+    },
+    {
+      "id": "MREAL_DATN_027",
+      "cloId": "71ISGR40303.CLO2",
+      "skillId": "ESCO_fbafa41f",
+      "level": 2,
+      "confidence": 0.813,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên phân tích yêu cầu để tạo ra các mô hình dữ liệu phục vụ thiết kế phần mềm y tế."
+    },
+    {
+      "id": "MREAL_DATN_028",
+      "cloId": "71ISGR40303.CLO3",
+      "skillId": "ESCO_3bddfd7c",
+      "level": 2,
+      "confidence": 0.805,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng kiến thức để thiết kế kiến trúc dữ liệu và quy trình cho hệ thống thông tin y tế."
+    },
+    {
+      "id": "MREAL_DATN_029",
+      "cloId": "71ISGR40303.CLO4",
+      "skillId": "IS2020_ADP_12",
+      "level": 2,
+      "confidence": 0.807,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên phát triển mã nguồn nhằm hiện thực hóa kiến trúc và thiết kế của hệ thống y tế."
+    },
+    {
+      "id": "MREAL_DATN_030",
+      "cloId": "71ISGR40303.CLO5",
+      "skillId": "ONET_2.A.2.b",
+      "level": 2,
+      "confidence": 0.799,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên chủ động học tập tích cực để cập nhật các kiến thức mới trong lĩnh vực chuyên môn."
+    },
+    {
+      "id": "MREAL_DATN_031",
+      "cloId": "71ITDS30103.CLO1",
+      "skillId": "ESCO_bd14968e",
+      "level": 2,
+      "confidence": 0.794,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng có hướng dẫn các kiến thức về công nghệ điện toán đám mây và mô hình dịch vụ."
+    },
+    {
+      "id": "MREAL_DATN_032",
+      "cloId": "71ITDS30103.CLO2",
+      "skillId": "ESCO_3bddfd7c",
+      "level": 3,
+      "confidence": 0.815,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên thiết kế và xây dựng giải pháp phần mềm độc lập dựa trên các yêu cầu công nghệ đám mây."
+    },
+    {
+      "id": "MREAL_DATN_033",
+      "cloId": "71ITDS30103.CLO3",
+      "skillId": "ESCO_be48353d",
+      "level": 2,
+      "confidence": 0.804,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng có hướng dẫn việc phân tích và áp dụng các điều kiện kỹ thuật của công nghệ mới."
+    },
+    {
+      "id": "MREAL_DATN_034",
+      "cloId": "71ITDS30103.CLO4",
+      "skillId": "ONET_2.B.3.e",
+      "level": 2,
+      "confidence": 0.824,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng có hướng dẫn các kỹ năng lập trình trên môi trường ảo hóa đám mây."
+    },
+    {
+      "id": "MREAL_DATN_035",
+      "cloId": "71ITDS30103.CLO5",
+      "skillId": "IS2020_DISP_SelfDirected",
+      "level": 1,
+      "confidence": 0.853,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Thể hiện nhận thức và tinh thần tự học, tự chủ trong việc rèn luyện và chuẩn bị bài học."
+    },
+    {
+      "id": "MREAL_DATN_036",
+      "cloId": "71ITIS30103.CLO1",
+      "skillId": "ESCO_29fb0fb5",
+      "level": 2,
+      "confidence": 0.82,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng có hướng dẫn các mô hình thiết kế và hệ quản trị cơ sở dữ liệu vào phần mềm."
+    },
+    {
+      "id": "MREAL_DATN_037",
+      "cloId": "71ITIS30103.CLO2",
+      "skillId": "IS2020_DIM_2",
+      "level": 3,
+      "confidence": 0.835,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên đánh giá và thiết kế cơ sở dữ liệu quan hệ dựa trên các quy tắc chuẩn hóa dữ liệu."
+    },
+    {
+      "id": "MREAL_DATN_038",
+      "cloId": "71ITIS30103.CLO3",
+      "skillId": "IS2020_WD_4",
+      "level": 2,
+      "confidence": 0.814,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng có hướng dẫn các kỹ năng làm việc nhóm và phân chia trách nhiệm trong đồ án."
+    },
+    {
+      "id": "MREAL_DATN_039",
+      "cloId": "71ITIS30103.CLO4",
+      "skillId": "ESCO_c062bab3",
+      "level": 3,
+      "confidence": 0.831,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên sử dụng thành thạo và độc lập hệ quản trị cơ sở dữ liệu SQL Server."
+    },
+    {
+      "id": "MREAL_DATN_040",
+      "cloId": "71ITIS30103.CLO5",
+      "skillId": "IS2020_DISP_SelfDirected",
+      "level": 1,
+      "confidence": 0.852,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Thể hiện ý thức tự học và chủ động nghiên cứu tài liệu để củng cố kiến thức."
+    },
+    {
+      "id": "MREAL_DATN_041",
+      "cloId": "71ITIS30203.CLO1",
+      "skillId": "IS2020_DIM_2",
+      "level": 2,
+      "confidence": 0.825,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng có hướng dẫn các phụ thuộc hàm và chuẩn hóa vào thiết kế cơ sở dữ liệu."
+    },
+    {
+      "id": "MREAL_DATN_042",
+      "cloId": "71ITIS30203.CLO2",
+      "skillId": "IS2020_DIM_4",
+      "level": 3,
+      "confidence": 0.838,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên đề xuất và áp dụng độc lập các giải pháp bảo mật và kiểm soát truy cập cơ sở dữ liệu."
+    },
+    {
+      "id": "MREAL_DATN_043",
+      "cloId": "71ITIS30203.CLO3",
+      "skillId": "IS2020_MD_4",
+      "level": 2,
+      "confidence": 0.815,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên vận dụng có hướng dẫn kỹ năng làm việc nhóm để giải quyết các vấn đề trong đồ án."
+    },
+    {
+      "id": "MREAL_DATN_044",
+      "cloId": "71ITIS30203.CLO4",
+      "skillId": "IS2020_DIM_3",
+      "level": 3,
+      "confidence": 0.816,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Sinh viên sử dụng độc lập ngôn ngữ lập trình SQL nâng cao để viết hàm, thủ tục và trigger."
+    },
+    {
+      "id": "MREAL_DATN_045",
+      "cloId": "71ITIS30203.CLO5",
+      "skillId": "IS2020_DISP_SelfDirected",
+      "level": 1,
+      "confidence": 0.852,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "Thể hiện ý thức tự rèn luyện, chủ động nghiên cứu và chuẩn bị bài học đầy đủ."
+    },
+    {
+      "id": "MREAL_DATN_046",
+      "cloId": "71ITSE41103.CLO1",
+      "skillId": "ESCO_0e0c9c11",
+      "level": 2,
+      "confidence": 0.841,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO yêu cầu đề xuất danh sách yêu cầu, phù hợp với kỹ năng xác định yêu cầu khách hàng."
+    },
+    {
+      "id": "MREAL_DATN_047",
+      "cloId": "71ITSE41103.CLO2",
+      "skillId": "ESCO_0ee94c0a",
+      "level": 2,
+      "confidence": 0.821,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO tập trung đặc tả yêu cầu, sát với kỹ thuật phân tích yêu cầu nghiệp vụ."
+    },
+    {
+      "id": "MREAL_DATN_048",
+      "cloId": "71ITSE41103.CLO3",
+      "skillId": "IS2020_ET_7",
+      "level": 2,
+      "confidence": 0.818,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO yêu cầu mô hình hóa và mô phỏng, tương ứng với kỹ năng thiết kế công nghệ và prototyping."
+    },
+    {
+      "id": "MREAL_DATN_049",
+      "cloId": "71ITSE41103.CLO4",
+      "skillId": "ESCO_c32ad607",
+      "level": 2,
+      "confidence": 0.841,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO diễn đạt yêu cầu cho các bên liên quan, phù hợp với kỹ năng giao tiếp kỹ thuật."
+    },
+    {
+      "id": "MREAL_DATN_050",
+      "cloId": "71ITSE41103.CLO5",
+      "skillId": "IS2020_DISP_Adaptable",
+      "level": 1,
+      "confidence": 0.853,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO thể hiện tinh thần chủ động thích nghi và cập nhật kiến thức mới."
+    },
+    {
+      "id": "MREAL_DATN_051",
+      "cloId": "71ISDT40103.CLO1",
+      "skillId": "IS2020_DI_2",
+      "level": 1,
+      "confidence": 0.807,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO hướng tới việc hiểu khái niệm và vai trò công nghệ số."
+    },
+    {
+      "id": "MREAL_DATN_052",
+      "cloId": "71ISDT40103.CLO2",
+      "skillId": "IS2020_DI_1",
+      "level": 2,
+      "confidence": 0.8,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO phân tích xu hướng công nghệ mới, khớp với kỹ năng phản ánh về công nghệ mới nổi."
+    },
+    {
+      "id": "MREAL_DATN_053",
+      "cloId": "71ISDT40103.CLO3",
+      "skillId": "IS2020_DI_6",
+      "level": 2,
+      "confidence": 0.804,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO phân tích mức độ sẵn sàng về tài nguyên và quy trình tổ chức."
+    },
+    {
+      "id": "MREAL_DATN_054",
+      "cloId": "71ISDT40103.CLO4",
+      "skillId": "IS2020_SAD_4",
+      "level": 2,
+      "confidence": 0.814,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO rèn luyện khả năng làm việc nhóm hiệu quả."
+    },
+    {
+      "id": "MREAL_DATN_055",
+      "cloId": "71ISDT40103.CLO5",
+      "skillId": "ONET_2.A.2.b",
+      "level": 2,
+      "confidence": 0.815,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO nhấn mạnh việc chủ động học hỏi và nâng cao năng lực."
+    },
+    {
+      "id": "MREAL_DATN_056",
+      "cloId": "71ITMA10104.CLO1",
+      "skillId": "ONET_2.C.4.a",
+      "level": 1,
+      "confidence": 0.839,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO yêu cầu hiểu biết vững vàng về kiến thức toán học cao cấp."
+    },
+    {
+      "id": "MREAL_DATN_057",
+      "cloId": "71ITMA10104.CLO2",
+      "skillId": "ESCO_31c69100",
+      "level": 2,
+      "confidence": 0.817,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO thực hành và vận dụng các phép tính toán học phân tích."
+    },
+    {
+      "id": "MREAL_DATN_058",
+      "cloId": "71ITMA10104.CLO3",
+      "skillId": "ONET_1.A.1.c.1",
+      "level": 3,
+      "confidence": 0.815,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO đánh giá và thực hiện mô phỏng tính toán dựa trên tư duy toán học."
+    },
+    {
+      "id": "MREAL_DATN_059",
+      "cloId": "71ITMA10104.CLO4",
+      "skillId": "ONET_2.A.1.e",
+      "level": 2,
+      "confidence": 0.845,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO vận dụng toán học để giải quyết các vấn đề tính toán."
+    },
+    {
+      "id": "MREAL_DATN_060",
+      "cloId": "71ITMA10104.CLO5",
+      "skillId": "IS2020_DISP_Inventive",
+      "level": 1,
+      "confidence": 0.857,
+      "model": "e5+gemini (datn-ai)",
+      "status": "pending",
+      "reason": "CLO thể hiện tinh thần cải tiến sáng tạo trong kỹ năng tính toán."
+    },
+    {
+      "id": "ME5_245499_1",
+      "cloId": "71ITSE30803.CLO1",
+      "skillId": "ESCO_901105f8",
+      "level": 3,
+      "confidence": 0.8906,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích và vẽ sơ đồ luồng dữ liệu (DFD) từ ngữ cảnh đến chi tiết."
+    },
+    {
+      "id": "ME5_245499_2",
+      "cloId": "71ITSE30803.CLO1",
+      "skillId": "ESCO_84f58e3d",
+      "level": 3,
+      "confidence": 0.8796,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thiết kế sơ đồ cơ sở dữ liệu dựa trên kết quả khảo sát nghiệp vụ."
+    },
+    {
+      "id": "ME5_245499_3",
+      "cloId": "71ITSE30803.CLO2",
+      "skillId": "IS2020_IP_8",
+      "level": 2,
+      "confidence": 0.8872,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng UML trong đặc tả hành vi và cấu trúc hệ thống."
+    },
+    {
+      "id": "ME5_245499_4",
+      "cloId": "71ITSE30803.CLO2",
+      "skillId": "ESCO_3bddfd7c",
+      "level": 2,
+      "confidence": 0.878,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Xây dựng thiết kế phần mềm bằng các sơ đồ UML chuẩn."
+    },
+    {
+      "id": "ME5_245499_5",
+      "cloId": "71ITSE30803.CLO3",
+      "skillId": "ESCO_fd33c66c",
+      "level": 3,
+      "confidence": 0.8759,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thiết kế giao diện người dùng cho hệ thống thông tin."
+    },
+    {
+      "id": "ME5_245499_6",
+      "cloId": "71ITSE30803.CLO3",
+      "skillId": "ESCO_3bddfd7c",
+      "level": 3,
+      "confidence": 0.8755,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thiết kế kiến trúc phân tầng và ánh xạ lớp đối tượng."
+    },
+    {
+      "id": "ME5_245499_7",
+      "cloId": "71ITSE30803.CLO4",
+      "skillId": "ESCO_0e0c9c11",
+      "level": 3,
+      "confidence": 0.879,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Đánh giá tính nhất quán thông qua việc xác định yêu cầu khách hàng."
+    },
+    {
+      "id": "ME5_245499_8",
+      "cloId": "71ITSE30803.CLO4",
+      "skillId": "IS2020_ADP_8",
+      "level": 3,
+      "confidence": 0.8762,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện phân tích yêu cầu hệ thống để kiểm tra thiết kế."
+    },
+    {
+      "id": "ME5_245499_9",
+      "cloId": "71ITSE30803.CLO5",
+      "skillId": "IS2020_FIS_8",
+      "level": 2,
+      "confidence": 0.9001,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Giải quyết bài toán thiết kế hệ thống thông tin qua làm việc nhóm."
+    },
+    {
+      "id": "ME5_245499_10",
+      "cloId": "71ITSE30803.CLO5",
+      "skillId": "ESCO_a47d194d",
+      "level": 2,
+      "confidence": 0.8777,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phối hợp xây dựng hồ sơ thiết kế hệ thống thông tin hoàn chỉnh."
+    },
+    {
+      "id": "ME5_245499_11",
+      "cloId": "71ISDT40903.CLO1",
+      "skillId": "IS2020_FIS_1",
+      "level": 1,
+      "confidence": 0.8679,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hiểu và phân loại các thành phần kiến trúc của hệ thống ERP."
+    },
+    {
+      "id": "ME5_245499_12",
+      "cloId": "71ISDT40903.CLO1",
+      "skillId": "ESCO_1bba98a7",
+      "level": 1,
+      "confidence": 0.8657,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Nhận biết kiến trúc thông tin trong các phân hệ cốt lõi của ERP."
+    },
+    {
+      "id": "ME5_245499_13",
+      "cloId": "71ISDT40903.CLO2",
+      "skillId": "IS2020_BPM_2",
+      "level": 2,
+      "confidence": 0.8758,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng công cụ BPM để thiết kế và cấu hình quy trình nghiệp vụ trên nền tảng ERP."
+    },
+    {
+      "id": "ME5_245499_14",
+      "cloId": "71ISDT40903.CLO2",
+      "skillId": "ESCO_bb99af26",
+      "level": 2,
+      "confidence": 0.8606,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hành cấu hình và vận hành các quy trình nghiệp vụ trên hệ thống SAP R3 thực tế."
+    },
+    {
+      "id": "ME5_245499_15",
+      "cloId": "71ISDT40903.CLO3",
+      "skillId": "ESCO_143769cb",
+      "level": 3,
+      "confidence": 0.8801,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích dữ liệu vận hành từ hệ thống để xây dựng các báo cáo trí tuệ kinh doanh (BI)."
+    },
+    {
+      "id": "ME5_245499_16",
+      "cloId": "71ISDT40903.CLO3",
+      "skillId": "ESCO_25f0ea33",
+      "level": 3,
+      "confidence": 0.8715,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Ứng dụng kỹ thuật khai phá dữ liệu nhằm phục vụ cho phân tích thông tin quản trị."
+    },
+    {
+      "id": "ME5_245499_17",
+      "cloId": "71ISDT40903.CLO4",
+      "skillId": "IS2020_FIS_6",
+      "level": 3,
+      "confidence": 0.8674,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Đánh giá và đề xuất giải pháp hệ thống doanh nghiệp phù hợp với quy trình kinh doanh."
+    },
+    {
+      "id": "ME5_245499_18",
+      "cloId": "71ISDT40903.CLO4",
+      "skillId": "IS2020_FIS_5",
+      "level": 3,
+      "confidence": 0.8712,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích trường hợp và đánh giá giải pháp hệ thống thông tin cho các vấn đề doanh nghiệp."
+    },
+    {
+      "id": "ME5_245499_19",
+      "cloId": "71ISDT40903.CLO5",
+      "skillId": "IS2020_IMS_1",
+      "level": 2,
+      "confidence": 0.8706,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Áp dụng kỹ năng quản lý chuyên nghiệp để lập kế hoạch và trình bày phương án triển khai hệ thống."
+    },
+    {
+      "id": "ME5_245499_20",
+      "cloId": "71ISDT40903.CLO6",
+      "skillId": "IS2020_SAD_4",
+      "level": 1,
+      "confidence": 0.8745,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện tinh thần làm việc nhóm hiệu quả trong quá trình học tập và hoàn thành nhiệm vụ."
+    },
+    {
+      "id": "ME5_245499_21",
+      "cloId": "71ISDT40903.CLO6",
+      "skillId": "IS2020_DISP_Collaborative",
+      "level": 1,
+      "confidence": 0.868,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện tốt tinh thần hợp tác và chia sẻ công việc cùng các thành viên trong nhóm."
+    },
+    {
+      "id": "ME5_245499_22",
+      "cloId": "71MKTG30103.CLO1",
+      "skillId": "ESCO_78482aac",
+      "level": 1,
+      "confidence": 0.8702,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hiểu và vận dụng các mô hình lý thuyết marketing như phân khúc thị trường và định vị."
+    },
+    {
+      "id": "ME5_245499_23",
+      "cloId": "71MKTG30103.CLO1",
+      "skillId": "ESCO_b011c8b4",
+      "level": 1,
+      "confidence": 0.8739,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hiểu các phương pháp phân tích thị trường trong nội dung chiến lược thương hiệu."
+    },
+    {
+      "id": "ME5_245499_24",
+      "cloId": "71MKTG30103.CLO2",
+      "skillId": "ESCO_9c6e951f",
+      "level": 2,
+      "confidence": 0.8815,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng lập kế hoạch chiến dịch marketing cho sản phẩm thực tế."
+    },
+    {
+      "id": "ME5_245499_25",
+      "cloId": "71MKTG30103.CLO2",
+      "skillId": "ESCO_b0560439",
+      "level": 2,
+      "confidence": 0.8766,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng chiến lược content marketing vào kế hoạch truyền thông thương hiệu."
+    },
+    {
+      "id": "ME5_245499_26",
+      "cloId": "71MKTG30103.CLO2",
+      "skillId": "ESCO_67f21527",
+      "level": 2,
+      "confidence": 0.8726,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng lập kế hoạch truyền thông tích hợp (IMC)."
+    },
+    {
+      "id": "ME5_245499_27",
+      "cloId": "71MKTG40203.CLO1",
+      "skillId": "ESCO_736ef286",
+      "level": 2,
+      "confidence": 0.888,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng lập kế hoạch digital marketing và các chiến dịch quảng cáo."
+    },
+    {
+      "id": "ME5_245499_28",
+      "cloId": "71MKTG40203.CLO1",
+      "skillId": "ESCO_a0bf9b9d",
+      "level": 2,
+      "confidence": 0.8825,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện thiết lập và tối ưu hóa SEO."
+    },
+    {
+      "id": "ME5_245499_29",
+      "cloId": "71MKTG40203.CLO1",
+      "skillId": "ESCO_aba1f05b",
+      "level": 2,
+      "confidence": 0.8692,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng các kỹ thuật quảng cáo trực tuyến theo ngân sách."
+    },
+    {
+      "id": "ME5_245499_30",
+      "cloId": "71MKTG40203.CLO2",
+      "skillId": "ESCO_b1272de4",
+      "level": 3,
+      "confidence": 0.8796,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích và vận hành hệ thống thương mại điện tử."
+    },
+    {
+      "id": "ME5_245499_31",
+      "cloId": "71MKTG40203.CLO2",
+      "skillId": "ESCO_d04ee340",
+      "level": 3,
+      "confidence": 0.8703,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích và quản trị website trong chiến dịch số."
+    },
+    {
+      "id": "ME5_245499_32",
+      "cloId": "71MKTG40203.CLO2",
+      "skillId": "ESCO_5e14de3d",
+      "level": 3,
+      "confidence": 0.8653,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích và nghiên cứu người dùng website qua công cụ đo lường."
+    },
+    {
+      "id": "ME5_245499_33",
+      "cloId": "71MKTG30503.CLO1",
+      "skillId": "ESCO_f73ed9e8",
+      "level": 3,
+      "confidence": 0.8833,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thiết kế bảng câu hỏi khảo sát phục vụ nghiên cứu thị trường."
+    },
+    {
+      "id": "ME5_245499_34",
+      "cloId": "71MKTG30503.CLO1",
+      "skillId": "ESCO_d63f49de",
+      "level": 3,
+      "confidence": 0.8927,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích dữ liệu khách hàng để giải mã insight."
+    },
+    {
+      "id": "ME5_245499_35",
+      "cloId": "71MKTG30503.CLO1",
+      "skillId": "ESCO_fe39d4db",
+      "level": 3,
+      "confidence": 0.8975,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện nghiên cứu thị trường và xử lý dữ liệu."
+    },
+    {
+      "id": "ME5_245499_36",
+      "cloId": "71MKTG30503.CLO2",
+      "skillId": "ESCO_b011c8b4",
+      "level": 3,
+      "confidence": 0.9076,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Đánh giá kết quả phân tích thị trường để đề xuất chiến lược."
+    },
+    {
+      "id": "ME5_245499_37",
+      "cloId": "71MKTG30503.CLO2",
+      "skillId": "ESCO_31c83903",
+      "level": 3,
+      "confidence": 0.8703,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Đánh giá nhu cầu khách hàng qua báo cáo phân tích."
+    },
+    {
+      "id": "ME5_245499_38",
+      "cloId": "71MKTG30503.CLO2",
+      "skillId": "ONET_2.B.3.a",
+      "level": 3,
+      "confidence": 0.8718,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích vận hành và bảo vệ đề xuất chiến lược trước hội đồng."
+    },
+    {
+      "id": "ME5_245499_39",
+      "cloId": "71BUSI30403.CLO1",
+      "skillId": "ESCO_71152876",
+      "level": 2,
+      "confidence": 0.891,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hành kỹ năng đàm phán hợp đồng thương mại."
+    },
+    {
+      "id": "ME5_245499_40",
+      "cloId": "71BUSI30403.CLO1",
+      "skillId": "ONET_2.B.1.d",
+      "level": 2,
+      "confidence": 0.8843,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng đàm phán trong giao dịch B2B/B2C."
+    },
+    {
+      "id": "ME5_245499_41",
+      "cloId": "71BUSI30403.CLO1",
+      "skillId": "ESCO_91306a20",
+      "level": 2,
+      "confidence": 0.8704,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng quản lý phễu khách hàng thông qua hệ thống CRM."
+    },
+    {
+      "id": "ME5_245499_42",
+      "cloId": "71BUSI30403.CLO2",
+      "skillId": "ESCO_ead58f22",
+      "level": 3,
+      "confidence": 0.8761,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển kỹ năng xây dựng kế hoạch kinh doanh theo yêu cầu CLO."
+    },
+    {
+      "id": "ME5_245499_43",
+      "cloId": "71BUSI30403.CLO2",
+      "skillId": "ESCO_146eccdc",
+      "level": 3,
+      "confidence": 0.8696,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển kỹ năng dự báo doanh số theo giai đoạn."
+    },
+    {
+      "id": "ME5_245499_44",
+      "cloId": "71ACCT30103.CLO1",
+      "skillId": "ESCO_ecc18804",
+      "level": 2,
+      "confidence": 0.9085,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng các nguyên tắc kế toán để định khoản và lập báo cáo tài chính."
+    },
+    {
+      "id": "ME5_245499_45",
+      "cloId": "71ACCT30103.CLO1",
+      "skillId": "ESCO_dd7c9dfd",
+      "level": 2,
+      "confidence": 0.8701,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng lập bộ báo cáo tài chính doanh nghiệp."
+    },
+    {
+      "id": "ME5_245499_46",
+      "cloId": "71ACCT30103.CLO2",
+      "skillId": "ESCO_a0d79341",
+      "level": 2,
+      "confidence": 0.8535,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hành sử dụng hệ thống phần mềm kế toán."
+    },
+    {
+      "id": "ME5_245499_47",
+      "cloId": "71ACCT30103.CLO2",
+      "skillId": "ESCO_2ff405ec",
+      "level": 2,
+      "confidence": 0.8649,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng các quy định về ghi sổ kế toán thực tế."
+    },
+    {
+      "id": "ME5_245499_48",
+      "cloId": "71ACCT40303.CLO1",
+      "skillId": "ESCO_22a173f5",
+      "level": 2,
+      "confidence": 0.8632,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng chuẩn bị các tờ khai và quyết toán thuế."
+    },
+    {
+      "id": "ME5_245499_49",
+      "cloId": "71ACCT40303.CLO1",
+      "skillId": "ESCO_2ecf90f1",
+      "level": 2,
+      "confidence": 0.8661,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng tính toán các loại thuế GTGT, TNDN, TNCN."
+    },
+    {
+      "id": "ME5_245499_50",
+      "cloId": "71ACCT40303.CLO2",
+      "skillId": "ESCO_8a326ee1",
+      "level": 3,
+      "confidence": 0.8929,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Đánh giá và nhận diện các sai sót chứng từ kế toán."
+    },
+    {
+      "id": "ME5_245499_51",
+      "cloId": "71ACCT40303.CLO2",
+      "skillId": "ESCO_5f1ebff6",
+      "level": 3,
+      "confidence": 0.8654,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Kiểm tra và kiểm soát rủi ro hồ sơ kế toán thuế."
+    },
+    {
+      "id": "ME5_245499_52",
+      "cloId": "71FINA40103.CLO1",
+      "skillId": "ESCO_8a43795b",
+      "level": 3,
+      "confidence": 0.8859,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích chuyên sâu hiệu quả tài chính doanh nghiệp."
+    },
+    {
+      "id": "ME5_245499_53",
+      "cloId": "71FINA40103.CLO1",
+      "skillId": "ESCO_e95058a6",
+      "level": 3,
+      "confidence": 0.8656,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Đánh giá khả năng tài chính và thẩm định dự án đầu tư."
+    },
+    {
+      "id": "ME5_245499_54",
+      "cloId": "71FINA40103.CLO2",
+      "skillId": "ESCO_eb8babfb",
+      "level": 3,
+      "confidence": 0.8836,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phù hợp với năng lực đánh giá rủi ro tài chính ở mức độ cao."
+    },
+    {
+      "id": "ME5_245499_55",
+      "cloId": "71FINA40103.CLO2",
+      "skillId": "ESCO_89ff28d6",
+      "level": 3,
+      "confidence": 0.8709,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện kỹ năng kiểm soát nội bộ và kiểm toán tài chính."
+    },
+    {
+      "id": "ME5_245499_56",
+      "cloId": "71TOUR30203.CLO1",
+      "skillId": "ESCO_35b8ed9a",
+      "level": 2,
+      "confidence": 0.9004,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kiến thức để thiết kế lịch trình và gói chương trình du lịch."
+    },
+    {
+      "id": "ME5_245499_57",
+      "cloId": "71TOUR30203.CLO1",
+      "skillId": "ESCO_15b7d066",
+      "level": 2,
+      "confidence": 0.88,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện điều hành dịch vụ lữ hành và giám sát chuyến đi."
+    },
+    {
+      "id": "ME5_245499_58",
+      "cloId": "71TOUR30203.CLO2",
+      "skillId": "ESCO_ce04b5bc",
+      "level": 2,
+      "confidence": 0.8894,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng ngoại ngữ trong giao tiếp và phục vụ khách quốc tế."
+    },
+    {
+      "id": "ME5_245499_59",
+      "cloId": "71TOUR30203.CLO2",
+      "skillId": "ESCO_9763c3d0",
+      "level": 2,
+      "confidence": 0.8873,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Xử lý các tình huống phát sinh và đàm phán trong dịch vụ du lịch."
+    },
+    {
+      "id": "ME5_245499_60",
+      "cloId": "71HOSP30503.CLO1",
+      "skillId": "ESCO_345486f3",
+      "level": 2,
+      "confidence": 0.8548,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hành quy trình đặt chỗ và đón tiếp khách sạn."
+    },
+    {
+      "id": "ME5_245499_61",
+      "cloId": "71HOSP30503.CLO1",
+      "skillId": "ONET_2.B.3.h",
+      "level": 2,
+      "confidence": 0.8716,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận hành hệ thống quản lý PMS/Opera và các kênh OTA."
+    },
+    {
+      "id": "ME5_245499_62",
+      "cloId": "71PRCO40103.CLO1",
+      "skillId": "ESCO_7800332c",
+      "level": 3,
+      "confidence": 0.8837,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thiết kế và soạn thảo thông cáo báo chí chuyên nghiệp."
+    },
+    {
+      "id": "ME5_245499_63",
+      "cloId": "71PRCO40103.CLO1",
+      "skillId": "ESCO_c606cb12",
+      "level": 3,
+      "confidence": 0.8821,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Lập kế hoạch truyền thông PR và chiến lược xử lý khủng hoảng."
+    },
+    {
+      "id": "ME5_245499_64",
+      "cloId": "71PRCO40103.CLO2",
+      "skillId": "ESCO_a4b7f1be",
+      "level": 3,
+      "confidence": 0.8954,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Lập đề án và thiết kế kế hoạch sự kiện hoàn chỉnh."
+    },
+    {
+      "id": "ME5_245499_65",
+      "cloId": "71PRCO40103.CLO2",
+      "skillId": "ESCO_2111dff8",
+      "level": 3,
+      "confidence": 0.8903,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Trực tiếp điều phối và quản lý sản xuất sự kiện MICE."
+    },
+    {
+      "id": "ME5_245499_66",
+      "cloId": "71DESI30103.CLO1",
+      "skillId": "ESCO_7fb699d9",
+      "level": 3,
+      "confidence": 0.9151,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển năng lực thiết kế đồ họa toàn diện cho hệ thống nhận diện thương hiệu."
+    },
+    {
+      "id": "ME5_245499_67",
+      "cloId": "71DESI30103.CLO1",
+      "skillId": "ONET_2.C.3.c",
+      "level": 3,
+      "confidence": 0.8763,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng thiết kế sáng tạo các ấn phẩm và hướng dẫn thương hiệu."
+    },
+    {
+      "id": "ME5_245499_68",
+      "cloId": "71DESI30103.CLO1",
+      "skillId": "ESCO_3c1af34b",
+      "level": 3,
+      "confidence": 0.8624,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sử dụng phần mềm chuyên dụng để hiện thực hóa các sản phẩm thiết kế."
+    },
+    {
+      "id": "ME5_245499_69",
+      "cloId": "71DESI30103.CLO2",
+      "skillId": "ESCO_1bc718b6",
+      "level": 2,
+      "confidence": 0.8856,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sử dụng thành thạo các phần mềm sáng tạo thuộc Adobe Suite."
+    },
+    {
+      "id": "ME5_245499_70",
+      "cloId": "71DESI30103.CLO2",
+      "skillId": "ESCO_5f782745",
+      "level": 2,
+      "confidence": 0.8793,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Tạo ra các hình ảnh kỹ thuật số chuẩn kỹ thuật in ấn và kỹ thuật số."
+    },
+    {
+      "id": "ME5_245499_71",
+      "cloId": "71DESI30103.CLO2",
+      "skillId": "ESCO_4b244020",
+      "level": 2,
+      "confidence": 0.8862,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Áp dụng kỹ thuật chế bản điện tử trong quá trình thiết kế ấn phẩm."
+    },
+    {
+      "id": "ME5_245499_72",
+      "cloId": "71DESI40403.CLO1",
+      "skillId": "ONET_2.B.3.b",
+      "level": 3,
+      "confidence": 0.8782,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thiết kế công nghệ giao diện số và hệ thống thiết kế trên nền tảng số."
+    },
+    {
+      "id": "ME5_245499_73",
+      "cloId": "71DESI40403.CLO1",
+      "skillId": "ESCO_7fb699d9",
+      "level": 3,
+      "confidence": 0.9085,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Ứng dụng thiết kế đồ họa vào việc xây dựng wireframe và prototype."
+    },
+    {
+      "id": "ME5_245499_74",
+      "cloId": "71DESI40403.CLO1",
+      "skillId": "ESCO_3c1af34b",
+      "level": 3,
+      "confidence": 0.8735,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sử dụng thành thạo phần mềm thiết kế chuyên dụng Figma để tạo sản phẩm tương tác."
+    },
+    {
+      "id": "ME5_245499_75",
+      "cloId": "71DESI40403.CLO2",
+      "skillId": "ESCO_8afe68ff",
+      "level": 2,
+      "confidence": 0.9195,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sản xuất đồ họa chuyển động (Motion Graphics) đáp ứng yêu cầu truyền thông."
+    },
+    {
+      "id": "ME5_245499_76",
+      "cloId": "71DESI40403.CLO2",
+      "skillId": "ESCO_9ce52938",
+      "level": 2,
+      "confidence": 0.8875,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Chỉnh sửa hình ảnh và video chuyển động kỹ thuật số bằng Premiere và After Effects."
+    },
+    {
+      "id": "ME5_245499_77",
+      "cloId": "71DESI40403.CLO2",
+      "skillId": "ESCO_e8dd9cc1",
+      "level": 2,
+      "confidence": 0.9106,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Tạo ra các hình ảnh chuyển động phục vụ cho các sản phẩm video."
+    },
+    {
+      "id": "ME5_245499_78",
+      "cloId": "71ENG210023.CLO1",
+      "skillId": "ONET_2.C.7.a",
+      "level": 2,
+      "confidence": 0.8737,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kiến thức tiếng Anh để phân tích và thực hiện các bài tập ngôn ngữ."
+    },
+    {
+      "id": "ME5_245499_79",
+      "cloId": "71ENG210023.CLO1",
+      "skillId": "ONET_2.A.1.d",
+      "level": 2,
+      "confidence": 0.8903,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hành kỹ năng nói trong các chủ đề quen thuộc ở cấp độ A2-."
+    },
+    {
+      "id": "ME5_245499_80",
+      "cloId": "71ENG210023.CLO1",
+      "skillId": "ONET_2.A.1.c",
+      "level": 2,
+      "confidence": 0.8782,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hành kỹ năng viết sử dụng từ vựng và ngữ pháp cấp độ A2-."
+    },
+    {
+      "id": "ME5_245499_81",
+      "cloId": "71ENG210023.CLO2",
+      "skillId": "ONET_2.A.1.a",
+      "level": 2,
+      "confidence": 0.9,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện các bài tập đọc hiểu văn bản ngắn với từ vựng thường gặp."
+    },
+    {
+      "id": "ME5_245499_82",
+      "cloId": "71ENG210023.CLO2",
+      "skillId": "ONET_1.A.1.a.2",
+      "level": 2,
+      "confidence": 0.8893,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển khả năng hiểu văn bản viết ở cấp độ cơ bản."
+    },
+    {
+      "id": "ME5_245499_83",
+      "cloId": "71ENG210023.CLO2",
+      "skillId": "ONET_2.C.7.a",
+      "level": 2,
+      "confidence": 0.8676,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Ứng dụng ngôn ngữ tiếng Anh vào việc xử lý các văn bản đọc hiểu luyện thi."
+    },
+    {
+      "id": "ME5_245499_84",
+      "cloId": "71ENG210023.CLO3",
+      "skillId": "ONET_2.A.1.b",
+      "level": 2,
+      "confidence": 0.873,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển kỹ năng lắng nghe chủ động để nhận diện từ và cụm từ khi nghe."
+    },
+    {
+      "id": "ME5_245499_85",
+      "cloId": "71ENG210023.CLO3",
+      "skillId": "ONET_1.A.4.b.4",
+      "level": 2,
+      "confidence": 0.894,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng khả năng nhận diện lời nói qua các bài tập luyện nghe."
+    },
+    {
+      "id": "ME5_245499_86",
+      "cloId": "71ENG210023.CLO4",
+      "skillId": "ONET_2.A.1.d",
+      "level": 2,
+      "confidence": 0.899,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng nói để giới thiệu bản thân và trả lời câu hỏi."
+    },
+    {
+      "id": "ME5_245499_87",
+      "cloId": "71ENG210023.CLO4",
+      "skillId": "ONET_1.A.1.a.3",
+      "level": 2,
+      "confidence": 0.8754,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển khả năng diễn đạt bằng lời nói trong các chủ đề đơn giản."
+    },
+    {
+      "id": "ME5_245499_88",
+      "cloId": "71ENG210023.CLO5",
+      "skillId": "ONET_2.A.1.c",
+      "level": 2,
+      "confidence": 0.8961,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng viết để hoàn thành các đoạn văn ngắn theo yêu cầu."
+    },
+    {
+      "id": "ME5_245499_89",
+      "cloId": "71ENG210023.CLO5",
+      "skillId": "ONET_1.A.1.a.4",
+      "level": 2,
+      "confidence": 0.8866,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển khả năng diễn đạt bằng văn bản qua việc tạo đoạn văn."
+    },
+    {
+      "id": "ME5_245499_90",
+      "cloId": "71ISDT40303.CLO1",
+      "skillId": "ESCO_ab1e97ed",
+      "level": 3,
+      "confidence": 0.885,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích các nguyên tắc và kiến trúc của hệ quản trị cơ sở dữ liệu."
+    },
+    {
+      "id": "ME5_245499_91",
+      "cloId": "71ISDT40303.CLO1",
+      "skillId": "ESCO_43ae58b9",
+      "level": 3,
+      "confidence": 0.8658,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phân tích sâu về cơ sở dữ liệu phân tán và tập trung."
+    },
+    {
+      "id": "ME5_245499_92",
+      "cloId": "71ISDT40303.CLO2",
+      "skillId": "ESCO_ab1e97ed",
+      "level": 2,
+      "confidence": 0.887,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Áp dụng các phương pháp quản trị hệ thống cơ sở dữ liệu phân tán."
+    },
+    {
+      "id": "ME5_245499_93",
+      "cloId": "71ISDT40303.CLO2",
+      "skillId": "ESCO_29fb0fb5",
+      "level": 2,
+      "confidence": 0.8808,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện tối ưu hóa truy vấn và xử lý giao dịch dữ liệu."
+    },
+    {
+      "id": "ME5_245499_94",
+      "cloId": "71ISDT40303.CLO3",
+      "skillId": "ESCO_ab1e97ed",
+      "level": 2,
+      "confidence": 0.9013,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sử dụng thành thạo phần mềm hệ quản trị cơ sở dữ liệu."
+    },
+    {
+      "id": "ME5_245499_95",
+      "cloId": "71ISDT40303.CLO3",
+      "skillId": "ESCO_9ef0f3a0",
+      "level": 2,
+      "confidence": 0.8718,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng công cụ phát triển cơ sở dữ liệu để tối ưu hiệu suất."
+    },
+    {
+      "id": "ME5_245499_96",
+      "cloId": "71ISDT40303.CLO4",
+      "skillId": "IS2020_SAD_4",
+      "level": 2,
+      "confidence": 0.8853,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển kỹ năng làm việc nhóm hiệu quả theo nội dung CLO."
+    },
+    {
+      "id": "ME5_245499_97",
+      "cloId": "71ISDT40303.CLO4",
+      "skillId": "ONET_2.B.1.b",
+      "level": 2,
+      "confidence": 0.8852,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện khả năng phối hợp trong các hoạt động nhóm."
+    },
+    {
+      "id": "ME5_245499_98",
+      "cloId": "71ISDT40303.CLO5",
+      "skillId": "IS2020_FIS_3",
+      "level": 1,
+      "confidence": 0.8675,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hiểu rõ vai trò và trách nhiệm nghề nghiệp của chuyên gia."
+    },
+    {
+      "id": "ME5_245499_99",
+      "cloId": "71POLE10022.CLO1",
+      "skillId": "ONET_2.C.1.c",
+      "level": 2,
+      "confidence": 0.8666,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kiến thức kinh tế và kế toán trong học phần."
+    },
+    {
+      "id": "ME5_245499_100",
+      "cloId": "71POLE10022.CLO2",
+      "skillId": "ONET_2.C.1.c",
+      "level": 2,
+      "confidence": 0.8497,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng các vấn đề kinh tế vào thực tiễn phát triển."
+    },
+    {
+      "id": "ME5_245499_101",
+      "cloId": "71POLE10022.CLO3",
+      "skillId": "ONET_2.A.2.b",
+      "level": 1,
+      "confidence": 0.8698,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện tư duy độc lập và học tập chủ động."
+    },
+    {
+      "id": "ME5_245499_102",
+      "cloId": "71POLE10022.CLO4",
+      "skillId": "ONET_2.C.1.c",
+      "level": 1,
+      "confidence": 0.8551,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hiểu biết về kinh tế học liên quan đến đường lối phát triển."
+    },
+    {
+      "id": "ME5_245499_103",
+      "cloId": "71POLP10013.CLO1",
+      "skillId": "ONET_2.C.6",
+      "level": 2,
+      "confidence": 0.8497,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phù hợp với nội dung vận dụng kiến thức giáo dục triết học vào chuyên ngành."
+    },
+    {
+      "id": "ME5_245499_104",
+      "cloId": "71POLP10013.CLO2",
+      "skillId": "ONET_1.A.1.b.4",
+      "level": 2,
+      "confidence": 0.8707,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sử dụng lý luận và tư duy logic để giải quyết các vấn đề thực tiễn."
+    },
+    {
+      "id": "ME5_245499_105",
+      "cloId": "71POLP10013.CLO2",
+      "skillId": "ONET_2.A.2.a",
+      "level": 2,
+      "confidence": 0.8468,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Áp dụng tư duy phản biện để phân tích và giải quyết vấn đề."
+    },
+    {
+      "id": "ME5_245499_106",
+      "cloId": "71POLP10013.CLO3",
+      "skillId": "ONET_2.B.1.b",
+      "level": 2,
+      "confidence": 0.89,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thực hiện kỹ năng phối hợp và làm việc nhóm hiệu quả."
+    },
+    {
+      "id": "ME5_245499_107",
+      "cloId": "71POLP10013.CLO3",
+      "skillId": "IS2020_SAD_4",
+      "level": 2,
+      "confidence": 0.872,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Làm việc hiệu quả trong môi trường đội ngũ."
+    },
+    {
+      "id": "ME5_245499_108",
+      "cloId": "71POLP10013.CLO4",
+      "skillId": "ONET_2.A.2.a",
+      "level": 1,
+      "confidence": 0.8701,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện tư duy phản biện trong đánh giá và xử lý thông tin."
+    },
+    {
+      "id": "ME5_245499_109",
+      "cloId": "71POLP10013.CLO4",
+      "skillId": "ONET_1.A.1.b.4",
+      "level": 1,
+      "confidence": 0.8781,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hiểu và áp dụng lý luận diễn dịch để lập luận."
+    },
+    {
+      "id": "ME5_245499_110",
+      "cloId": "71POLP10013.CLO5",
+      "skillId": "IS2020_DISP_Proactive",
+      "level": 2,
+      "confidence": 0.8718,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Thể hiện tính chủ động trong công việc."
+    },
+    {
+      "id": "ME5_245499_111",
+      "cloId": "71POLP10013.CLO5",
+      "skillId": "ONET_2.B.5.a",
+      "level": 2,
+      "confidence": 0.8758,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Quản lý thời gian tốt để giải quyết công việc chủ động."
+    },
+    {
+      "id": "ME5_245499_112",
+      "cloId": "71PESW10042.CLO1",
+      "skillId": "ONET_2.C.6",
+      "level": 1,
+      "confidence": 0.853,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Trình bày được ý nghĩa và vai trò của giáo dục thể chất."
+    },
+    {
+      "id": "ME5_245499_113",
+      "cloId": "71PESW10042.CLO2",
+      "skillId": "ONET_2.C.6",
+      "level": 1,
+      "confidence": 0.8523,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phù hợp với việc tiếp thu kiến thức và phương pháp tập luyện môn bơi lội."
+    },
+    {
+      "id": "ME5_245499_114",
+      "cloId": "71PESW10042.CLO2",
+      "skillId": "ONET_1.A.1.d.1",
+      "level": 1,
+      "confidence": 0.8402,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Hỗ trợ ghi nhớ các kiến thức cơ bản về môn bơi lội."
+    },
+    {
+      "id": "ME5_245499_115",
+      "cloId": "71PESW10042.CLO3",
+      "skillId": "ONET_2.B.1.b",
+      "level": 2,
+      "confidence": 0.8441,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng kỹ năng phối hợp vận động để thực hiện các kỹ thuật bơi lội cơ bản."
+    },
+    {
+      "id": "ME5_245499_116",
+      "cloId": "71PESW10042.CLO3",
+      "skillId": "ONET_1.A.2.c.3",
+      "level": 2,
+      "confidence": 0.8595,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Yêu cầu tốc độ chuyển động chi khi thực hành kỹ thuật bơi."
+    },
+    {
+      "id": "ME5_245499_117",
+      "cloId": "71PESW10042.CLO4",
+      "skillId": "ONET_2.B.1.b",
+      "level": 2,
+      "confidence": 0.8439,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phối hợp các hoạt động để tổ chức giải đấu thể thao."
+    },
+    {
+      "id": "ME5_245499_118",
+      "cloId": "71PESW10042.CLO4",
+      "skillId": "ONET_2.A.1.d",
+      "level": 2,
+      "confidence": 0.8523,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Sử dụng kỹ năng nói trong việc điều hành và tổ chức giải bơi lội."
+    },
+    {
+      "id": "ME5_245499_119",
+      "cloId": "71PESW10042.CLO5",
+      "skillId": "ONET_1.A.3.b.1",
+      "level": 2,
+      "confidence": 0.8456,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Phát triển sức bền thông qua việc tự tập luyện thể thao bảo vệ sức khỏe."
+    },
+    {
+      "id": "ME5_245499_120",
+      "cloId": "71PESW10042.CLO5",
+      "skillId": "ONET_2.B.1.b",
+      "level": 2,
+      "confidence": 0.8475,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận dụng sự phối hợp cơ thể để rèn luyện thể lực chung."
+    },
+    {
+      "id": "ME5_245499_121",
+      "cloId": "71PESW10042.CLO6",
+      "skillId": "ONET_2.A.1.d",
+      "level": 1,
+      "confidence": 0.8545,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Vận động, thuyết phục người khác tham gia phong trào thể dục thể thao."
+    },
+    {
+      "id": "ME5_245499_122",
+      "cloId": "71PESW10042.CLO6",
+      "skillId": "ONET_2.B.1.f",
+      "level": 1,
+      "confidence": 0.8404,
+      "model": "e5+gemini",
+      "status": "pending",
+      "reason": "Định hướng dịch vụ và cộng đồng trong việc lan tỏa phong trào rèn luyện sức khỏe."
+    }
+  ]
+}
