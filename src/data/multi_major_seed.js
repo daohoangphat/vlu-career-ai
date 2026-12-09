@@ -400,151 +400,70 @@ export const EXTRA_JOB_ROLES = [
     majorId: 'qtkd_mkt',
     title: 'Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử',
     shortTitle: 'Digital Marketing Specialist',
-    jdCount: 68,
-    sources: { escoOnet: 2, topdev: 8, vietjobs: 58 },
+    jdCount: 0,
+    requirementSource: 'khung_chuan_chua_co_JD',
+    sources: { escoOnet: 6, topdev: 0, vietjobs: 0 },
     levelTags: ['Intern', 'Fresher', 'Junior'],
     salaryRange: '10 – 20 triệu VNĐ',
     description: 'Lập kế hoạch và triển khai chiến dịch quảng cáo số (Facebook, TikTok, Google), sáng tạo nội dung thương hiệu, vận hành sàn TMĐT và tối ưu tỷ lệ chuyển đổi.',
-    requiredSkills: [
-      { skillId: 'ESCO_mkt101', requiredLevel: 2.4, prevalence: 94, essential: true },
-      { skillId: 'ESCO_mkt103', requiredLevel: 2.3, prevalence: 89, essential: true },
-      { skillId: 'ESCO_ecom01', requiredLevel: 2.0, prevalence: 76, essential: true },
-      { skillId: 'ESCO_mkt102', requiredLevel: 2.0, prevalence: 72, essential: true },
-      { skillId: 'ESCO_da303', requiredLevel: 1.8, prevalence: 54, essential: false },
-      { skillId: 'ONET_2A1B', requiredLevel: 2.2, prevalence: 82, essential: false },
-      { skillId: 'ONET_eng01', requiredLevel: 1.8, prevalence: 61, essential: false }
-    ],
-    sampleJDs: [
-      {
-        id: 'JD:VNWORKS_401',
-        source: 'VietnamWorks',
-        title: 'Digital Marketing Executive (Performance & Social Content)',
-        company: 'Công ty Cổ phần Truyền thông & Bán lẻ NovaBrand (TP.HCM)',
-        level: 'Fresher',
-        salary: '11 – 17 triệu',
-        evidence: 'Lên kế hoạch IMC, chạy quảng cáo Facebook/TikTok/Google Ads, sáng tạo nội dung fanpage, đọc báo cáo Google Analytics 4 và phối hợp vận hành Shopee Mall.'
-      }
-    ]
+    requiredSkills: [],
+    sampleJDs: []
   },
   {
     id: 'biz_dev_sales',
     majorId: 'qtkd_mkt',
     title: 'Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account)',
     shortTitle: 'Phát triển Kinh doanh (BD)',
-    jdCount: 52,
-    sources: { escoOnet: 2, topdev: 4, vietjobs: 46 },
+    jdCount: 0,
+    requirementSource: 'khung_chuan_chua_co_JD',
+    sources: { escoOnet: 5, topdev: 0, vietjobs: 0 },
     levelTags: ['Intern', 'Fresher', 'Junior'],
     salaryRange: '11 – 24 triệu VNĐ (+ Hoa hồng)',
     description: 'Mở rộng đối tác khách hàng doanh nghiệp, tư vấn giải pháp thương mại, đàm phán hợp đồng, quản lý hệ thống CRM và phối hợp triển khai dự án.',
-    requiredSkills: [
-      { skillId: 'ONET_bus201', requiredLevel: 2.5, prevalence: 96, essential: true },
-      { skillId: 'ONET_strat01', requiredLevel: 2.2, prevalence: 84, essential: true },
-      { skillId: 'ESCO_mkt102', requiredLevel: 2.0, prevalence: 75, essential: true },
-      { skillId: 'ONET_2A1B', requiredLevel: 2.4, prevalence: 92, essential: true },
-      { skillId: 'ONET_eng01', requiredLevel: 2.0, prevalence: 68, essential: false },
-      { skillId: 'ONET_2B2C', requiredLevel: 2.0, prevalence: 78, essential: false }
-    ],
-    sampleJDs: [
-      {
-        id: 'JD:TOPCV_512',
-        source: 'TopCV',
-        title: 'Junior Business Development / Account Executive',
-        company: 'Tập đoàn Giải pháp Thương mại Á Châu',
-        level: 'Fresher',
-        salary: '12 – 22 triệu',
-        evidence: 'Khảo sát nhu cầu thị trường, tìm kiếm và đàm phán khách hàng B2B, quản trị dữ liệu CRM, giao tiếp thuyết trình tốt và tiếng Anh giao tiếp công việc.'
-      }
-    ]
+    requiredSkills: [],
+    sampleJDs: []
   },
   {
     id: 'fin_accountant',
     majorId: 'tc_kt',
     title: 'Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán',
     shortTitle: 'Kế toán & Phân tích Tài chính',
-    jdCount: 61,
-    sources: { escoOnet: 2, topdev: 0, vietjobs: 59 },
+    jdCount: 0,
+    requirementSource: 'khung_chuan_chua_co_JD',
+    sources: { escoOnet: 5, topdev: 0, vietjobs: 0 },
     levelTags: ['Intern', 'Fresher', 'Junior'],
     salaryRange: '10 – 21 triệu VNĐ',
     description: 'Hạch toán nghiệp vụ kế toán, lập báo cáo tài chính VAS/IFRS, kê khai quyết toán thuế, phân tích dòng tiền doanh nghiệp và kiểm soát chứng từ trên MISA/SAP.',
-    requiredSkills: [
-      { skillId: 'ESCO_acc101', requiredLevel: 2.5, prevalence: 97, essential: true },
-      { skillId: 'ESCO_tax102', requiredLevel: 2.3, prevalence: 88, essential: true },
-      { skillId: 'ESCO_accsoft01', requiredLevel: 2.3, prevalence: 91, essential: true },
-      { skillId: 'ESCO_fin201', requiredLevel: 2.1, prevalence: 79, essential: true },
-      { skillId: 'ONET_audit01', requiredLevel: 2.0, prevalence: 67, essential: false },
-      { skillId: 'ONET_2B1A', requiredLevel: 2.0, prevalence: 74, essential: false }
-    ],
-    sampleJDs: [
-      {
-        id: 'JD:VNWORKS_608',
-        source: 'VietnamWorks',
-        title: 'Fresher / Junior General Accountant & Financial Analyst',
-        company: 'Công ty TNHH Kiểm toán & Tư vấn Tài chính Thái Bình Dương',
-        level: 'Fresher',
-        salary: '11 – 18 triệu',
-        evidence: 'Nắm vững chuẩn mực kế toán VAS, lập báo cáo tài chính, kê khai thuế GTGT/TNDN/TNCN, sử dụng thành thạo phần mềm MISA/SAP và Excel phân tích dòng tiền.'
-      }
-    ]
+    requiredSkills: [],
+    sampleJDs: []
   },
   {
     id: 'tour_pr_event',
     majorId: 'dl_tt',
     title: 'Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện',
     shortTitle: 'Du lịch, Khách sạn & PR-Event',
-    jdCount: 49,
-    sources: { escoOnet: 2, topdev: 0, vietjobs: 47 },
+    jdCount: 0,
+    requirementSource: 'khung_chuan_chua_co_JD',
+    sources: { escoOnet: 7, topdev: 0, vietjobs: 0 },
     levelTags: ['Intern', 'Fresher', 'Junior'],
     salaryRange: '9 – 19 triệu VNĐ (+ Service Charge)',
     description: 'Thiết kế và điều hành tour lữ hành, quản trị tiền sảnh khách sạn quốc tế (PMS/OTA), hoặc phụ trách truyền thông PR báo chí và sản xuất sự kiện MICE.',
-    requiredSkills: [
-      { skillId: 'ESCO_tour101', requiredLevel: 2.2, prevalence: 82, essential: true },
-      { skillId: 'ESCO_hosp102', requiredLevel: 2.2, prevalence: 78, essential: true },
-      { skillId: 'ESCO_pr201', requiredLevel: 2.2, prevalence: 80, essential: true },
-      { skillId: 'ESCO_event01', requiredLevel: 2.1, prevalence: 76, essential: true },
-      { skillId: 'ONET_eng01', requiredLevel: 2.4, prevalence: 92, essential: true },
-      { skillId: 'ONET_2A1B', requiredLevel: 2.2, prevalence: 88, essential: false }
-    ],
-    sampleJDs: [
-      {
-        id: 'JD:HOTELJOB_702',
-        source: 'HotelJob / TopCV',
-        title: 'Chuyên viên Điều hành MICE Tour & Truyền thông Sự kiện',
-        company: 'Saigon Heritage Travel & Hospitality Group',
-        level: 'Fresher',
-        salary: '10 – 18 triệu',
-        evidence: 'Thiết kế tour MICE, điều phối dịch vụ lưu trú khách sạn/OTA, viết thông cáo PR sự kiện, điều phối chương trình thực tế và giao tiếp tiếng Anh lưu loát (IELTS 6.0+/TOEIC 650+).'
-      }
-    ]
+    requiredSkills: [],
+    sampleJDs: []
   },
   {
     id: 'graphic_multimedia',
     majorId: 'tk_nt',
     title: 'Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)',
     shortTitle: 'Thiết kế Đồ họa & Multimedia',
-    jdCount: 57,
-    sources: { escoOnet: 2, topdev: 6, vietjobs: 49 },
+    jdCount: 0,
+    requirementSource: 'khung_chuan_chua_co_JD',
+    sources: { escoOnet: 5, topdev: 0, vietjobs: 0 },
     levelTags: ['Intern', 'Fresher', 'Junior'],
     salaryRange: '10 – 22 triệu VNĐ',
     description: 'Sáng tạo bộ nhận diện thương hiệu, ấn phẩm truyền thông chiến dịch, thiết kế giao diện UI/UX trên Figma và sản xuất video/motion graphics.',
-    requiredSkills: [
-      { skillId: 'ESCO_des101', requiredLevel: 2.5, prevalence: 95, essential: true },
-      { skillId: 'ESCO_des102', requiredLevel: 2.5, prevalence: 96, essential: true },
-      { skillId: 'ESCO_ux01', requiredLevel: 2.1, prevalence: 74, essential: true },
-      { skillId: 'ESCO_motion01', requiredLevel: 2.0, prevalence: 68, essential: true },
-      { skillId: 'ESCO_mkt103', requiredLevel: 1.8, prevalence: 52, essential: false },
-      { skillId: 'ONET_2A1B', requiredLevel: 2.0, prevalence: 70, essential: false }
-    ],
-    sampleJDs: [
-      {
-        id: 'JD:TOPCV_815',
-        source: 'TopCV',
-        title: 'Graphic & Multimedia Designer (Branding / Social / Motion)',
-        company: 'Creative Hub Agency Vietnam (Quận 1, TP.HCM)',
-        level: 'Fresher',
-        salary: '12 – 20 triệu',
-        evidence: 'Thành thạo Illustrator, Photoshop, Figma; tư duy bố cục & màu sắc tốt để thiết kế Key Visual, Brand Identity và dựng Motion ngắn trên Premiere/After Effects.'
-      }
-    ]
+    requiredSkills: [],
+    sampleJDs: []
   }
 ];
 

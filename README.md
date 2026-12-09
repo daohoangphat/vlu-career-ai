@@ -37,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File server.ps1 -Port 8080
 - **Quản trị viên (Admin)**: `admin.cntt@vlu.edu.vn`
 
 ## Đầy đủ 5 Mục tiêu Đề tài (MT1 – MT5)
-- **MT1 (Ánh xạ CLO & JD sang khung chuẩn ESCO / IS2020 / O*NET)**: Đề cương học phần thật ngành HTTT (kèm mức Bloom) & đa ngành, kho tin tuyển dụng VietJobs & TopDev; nút **AI đề xuất cho CLO chưa có ánh xạ** dùng e5 top-8 (+ Gemini chọn tối đa 3 kỹ năng) đưa vào quy trình kiểm duyệt Human-in-the-loop (Chấp nhận / Sửa / Từ chối / Thêm mới).
+- **MT1 (Ánh xạ CLO & JD sang khung chuẩn ESCO / IS2020 / O*NET 31.0)**: Khung năng lực thật theo mã gốc quốc tế (ESCO, O*NET 31.0, IS2020) và đề cương học phần ngành HTTT + đa ngành; **397 tin tuyển dụng thật** (chỉ ngành HTTT, nguồn TopDev & VietJobs; các ngành khác lấy yêu cầu từ khung chuẩn ESCO/O*NET do chưa có dữ liệu JD); quy trình kiểm duyệt Human-in-the-loop (Chấp nhận / Sửa / Từ chối / Thêm mới).
 - **MT2 (Hồ sơ năng lực truy vết từ bảng điểm)**: Hỗ trợ kéo thả bảng điểm PDF (đọc text layer, PDF stream, Gemini Vision OCR hoặc Tesseract.js cục bộ), ẩn danh PII, chỉnh sửa xác nhận và truy vết ngược từng kỹ năng tới học phần & mã CLO.
 - **MT3 (Điểm mạnh, Khoảng trống & Lộ trình học)**: Đối chiếu thanh năng lực với vạch yêu cầu nghề, lập lộ trình theo học kỳ (kèm học phần tự chọn VLU & tài nguyên giảng viên duyệt), cập nhật trạng thái học để thấy độ phù hợp tăng trực tiếp.
 - **MT4 (Gợi ý việc làm bằng Công thức Trọng số Xác định)**: Điểm phù hợp do `src/engine/scoring.js` tính 100% xác định (AI không tự chấm điểm), quản trị viên có thể tùy chỉnh trọng số Essential/Optional/Bloom và ngưỡng cosine `e5Threshold`.
