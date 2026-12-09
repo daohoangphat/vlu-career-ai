@@ -11,9 +11,10 @@ import { escapeHtml, svgIcon } from '../components/layout.js';
 export function renderExpertOverview(ctx) {
   const { state } = ctx;
   const majorById = Object.fromEntries((state.majors || []).map(m => [m.id, m]));
-  const cloApproved = state.cloMappings.filter(m => m.status === 'approved').length;
-  const cloPending = state.cloMappings.filter(m => m.status === 'pending').length;
-  const cloRejected = state.cloMappings.filter(m => m.status === 'rejected').length;
+  const activeClosMap = (state.cloMappings || []).filter(m => m.status !== 'deprecated');
+  const cloApproved = activeClosMap.filter(m => m.status === 'approved').length;
+  const cloPending = activeClosMap.filter(m => m.status === 'pending').length;
+  const cloRejected = activeClosMap.filter(m => m.status === 'rejected').length;
   const totalReviewed = cloApproved + cloRejected;
   const precisionPct = totalReviewed > 0 ? Math.round((cloApproved / totalReviewed) * 100) : 100;
   const jdPending = state.jdMappings.filter(m => m.status === 'pending').length;
@@ -139,14 +140,18 @@ export function renderExpertCloReview(ctx) {
   let unmappedClosCount = 0;
   for (const c of state.courses) {
     for (const clo of c.clos) {
-      const mappings = state.cloMappings.filter(m => m.cloId === clo.id);
-      if (mappings.length === 0) unmappedClosCount++;
+      const allMaps = state.cloMappings.filter(m => m.cloId === clo.id);
+      const activeMaps = allMaps.filter(m => m.status !== 'deprecated');
+      const mappings = statusFilter === 'deprecated' ? allMaps.filter(m => m.status === 'deprecated') : activeMaps;
+      if (activeMaps.length === 0) unmappedClosCount++;
       if (courseFilter !== 'ALL' && c.code !== courseFilter) continue;
       const matchesStatus = statusFilter === 'ALL'
-        ? true
+        ? activeMaps.length > 0
         : statusFilter === 'unmapped'
-          ? mappings.length === 0
-          : mappings.some(m => m.status === statusFilter);
+          ? activeMaps.length === 0
+          : statusFilter === 'deprecated'
+            ? mappings.length > 0
+            : activeMaps.some(m => m.status === statusFilter);
       const matchesConf = !lowConfOnly || mappings.some(m => m.confidence < 0.82);
       if (matchesStatus && matchesConf) {
         allClos.push({ ...clo, courseCode: c.code, courseName: c.name, mappings });
@@ -190,6 +195,7 @@ export function renderExpertCloReview(ctx) {
           <option value="ALL" ${statusFilter === 'ALL' ? 'selected' : ''}>Tất cả trạng thái</option>
           <option value="approved" ${statusFilter === 'approved' ? 'selected' : ''}>Đã duyệt</option>
           <option value="rejected" ${statusFilter === 'rejected' ? 'selected' : ''}>Đã từ chối</option>
+          <option value="deprecated" ${statusFilter === 'deprecated' ? 'selected' : ''}>Mã cũ (deprecated)</option>
         </select>
 
         <label class="flex-center text-sm text-secondary" style="cursor:pointer;">
@@ -253,19 +259,22 @@ export function renderExpertCloReview(ctx) {
           </div>
 
           ${currentClo.mappings.map(m => {
-            const skill = skillsById[m.skillId];
+            const skill = skillsById[m.skillId] || (state.skillGroups || []).find(g => g.id === m.skillId);
             const statusBadge = m.status === 'approved'
               ? `<span class="badge badge-emerald">Đã duyệt</span>`
               : m.status === 'rejected'
                 ? `<span class="badge badge-crimson">Đã từ chối</span>`
-                : `<span class="badge badge-amber">Chờ duyệt</span>`;
+                : m.status === 'deprecated'
+                  ? `<span class="badge badge-slate">Đã lỗi thời (mã cũ)</span>`
+                  : `<span class="badge badge-amber">Chờ duyệt</span>`;
             return `
-              <div class="card" style="border-color:${m.status === 'approved' ? 'var(--emerald-border)' : m.status === 'rejected' ? 'var(--vlu-red-border)' : 'var(--amber-border)'};">
+              <div class="card" style="border-color:${m.status === 'approved' ? 'var(--emerald-border)' : m.status === 'rejected' ? 'var(--vlu-red-border)' : m.status === 'deprecated' ? 'var(--border)' : 'var(--amber-border)'};">
                 <div class="flex-between mb-1">
                   <div>
-                    <strong style="font-size:15px;color:var(--heading);">${escapeHtml(skill?.nameVi || m.skillId)}</strong>
+                    <strong style="font-size:15px;color:var(--heading);">${escapeHtml(skill?.nameVi || skill?.nameEn || m.skillId)}</strong>
                     <div class="text-xs text-muted mt-1">
-                      ${escapeHtml(skill?.nameEn || '')} · <strong>${escapeHtml(skill?.framework || '')}</strong> · Mức <strong>${m.level}/3</strong> · ${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'}: <strong class="tabular-nums">${m.confidence}</strong>
+                      ${escapeHtml(skill?.nameEn || '')} · <strong>${escapeHtml(skill?.framework === 'ONET' ? 'O*NET' : (skill?.framework || ''))}</strong> · <span class="mono">${escapeHtml(m.skillId)}</span> · Mức <strong>${m.level}/3</strong> · ${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'}: <strong class="tabular-nums">${m.confidence}</strong>
+                      ${skill?.uri ? ` · <a href="${escapeHtml(skill.uri)}" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">URI ↗</a>` : ''}
                     </div>
                   </div>
                   ${statusBadge}

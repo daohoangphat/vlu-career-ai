@@ -61,6 +61,8 @@ export function buildEvidenceRegistry(courses, cloMappings, jobRoles, studentRow
         type: ch.collection,
         title: ch.title,
         subtitle: ch.subtitle,
+        uri: ch.uri || '',
+        url: ch.url || '',
         content: ch.fullParentContent || ch.rawContent,
         searchText: normBody
       };

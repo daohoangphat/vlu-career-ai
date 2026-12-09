@@ -40,7 +40,8 @@ function parseGeminiJsonArray(rawText) {
  * Liệt kê tất cả các CLO chưa có ánh xạ nào trong cloMappings
  */
 export function findUnmappedClos(courses = [], cloMappings = []) {
-  const mappedIds = new Set((cloMappings || []).map(m => m.cloId));
+  // Bỏ qua ánh xạ đã lỗi thời (status === 'deprecated', mã kỹ năng cũ) khi xác định CLO chưa có ánh xạ
+  const mappedIds = new Set((cloMappings || []).filter(m => m.status !== 'deprecated').map(m => m.cloId));
   const out = [];
   for (const c of (courses || [])) {
     for (const clo of (c.clos || [])) {

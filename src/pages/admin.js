@@ -162,7 +162,37 @@ export function renderAdminAnalytics(ctx) {
   const majors = state.majors || [];
   const majorFilter = uiState.adminMajorFilter || 'ALL';
   const currentMajor = majors.find(m => m.id === majorFilter);
-  const dynamicGaps = analytics.lowCoverageGaps.slice(0, 6);
+  const skillGroups = Array.isArray(state.skillGroups) && state.skillGroups.length > 0 ? state.skillGroups : null;
+
+  // Nếu có state.skillGroups -> gom thống kê theo nhóm hiển thị (nhu cầu nhóm = TB top-3 kỹ năng thật trong nhóm)
+  let groupedCoverageRows = null;
+  if (skillGroups) {
+    const groupById = Object.fromEntries(skillGroups.map(g => [g.id, g]));
+    const bucket = new Map();
+    for (const r of analytics.skillCoverageRows) {
+      const gid = r.skill.groupId;
+      if (!gid || !groupById[gid]) continue;
+      if (!bucket.has(gid)) bucket.set(gid, []);
+      bucket.get(gid).push(r);
+    }
+    groupedCoverageRows = Array.from(bucket.entries()).map(([gid, items]) => {
+      const sorted = [...items].sort((a, b) => b.jdPct - a.jdPct || b.courseCount - a.courseCount);
+      const top3 = sorted.slice(0, Math.min(3, sorted.length));
+      const avgJdPct = top3.length ? Math.round(top3.reduce((s, x) => s + x.jdPct, 0) / top3.length) : 0;
+      const allCourseCodes = [...new Set(items.flatMap(x => x.courseCodes || []))];
+      return {
+        group: groupById[gid],
+        jdPct: avgJdPct,
+        courseCount: allCourseCodes.length,
+        courseCodes: allCourseCodes,
+        members: sorted
+      };
+    }).sort((a, b) => b.jdPct - a.jdPct || a.courseCount - b.courseCount);
+  }
+
+  const dynamicGaps = groupedCoverageRows
+    ? groupedCoverageRows.filter(g => g.jdPct >= 25 && g.courseCount <= 1).slice(0, 6)
+    : analytics.lowCoverageGaps.slice(0, 6);
 
   return `
     <div class="page-header">
@@ -225,23 +255,55 @@ export function renderAdminAnalytics(ctx) {
               </tr>
             </thead>
             <tbody>
-              ${analytics.skillCoverageRows.slice(0, 14).map(r => `
-                <tr>
-                  <td>
-                    <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(r.skill.nameVi)}</div>
-                    <div class="text-xs text-muted">${r.skill.framework} · ${r.courseCodes.length ? r.courseCodes.join(', ') : 'Chưa có học phần rèn'}</div>
-                  </td>
-                  <td>
-                    <div class="bar-track" style="height:6px;margin-bottom:4px;">
-                      <div class="bar-fill ${r.courseCount === 0 ? 'crimson' : ''}" style="width:${r.jdPct}%;"></div>
-                    </div>
-                    <span class="text-xs font-bold tabular-nums">${r.jdPct}%</span>
-                  </td>
-                  <td>
-                    <span class="badge ${r.courseCount === 0 ? 'badge-amber' : 'badge-emerald'}">${r.courseCount} HP</span>
-                  </td>
-                </tr>
-              `).join('')}
+              ${groupedCoverageRows
+                ? groupedCoverageRows.slice(0, 14).map(r => `
+                  <tr>
+                    <td>
+                      <details>
+                        <summary style="cursor:pointer;list-style:none;">
+                          <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(r.group.nameVi)} <span class="badge badge-slate" style="font-size:10px;">${r.members.length} KN thật</span></div>
+                          <div class="text-xs text-muted">${r.courseCodes.length ? r.courseCodes.slice(0, 5).join(', ') : 'Chưa có học phần rèn'} · <em>Bấm xem kỹ năng thật</em></div>
+                        </summary>
+                        <div class="mt-2 stack-sm" style="gap:4px;padding-left:8px;border-left:2px solid var(--border);">
+                          ${r.members.slice(0, 10).map(m => `
+                            <div class="text-xs">
+                              <span class="mono font-bold">${escapeHtml(m.skill.id)}</span>
+                              <span class="badge badge-slate" style="font-size:9px;">${escapeHtml(m.skill.framework === 'ONET' ? 'O*NET' : m.skill.framework)}</span>
+                              ${escapeHtml(m.skill.nameVi || m.skill.nameEn)}
+                              ${m.skill.uri ? `<a href="${escapeHtml(m.skill.uri)}" target="_blank" rel="noopener noreferrer" class="text-blue">URI ↗</a>` : ''}
+                            </div>
+                          `).join('')}
+                        </div>
+                      </details>
+                    </td>
+                    <td>
+                      <div class="bar-track" style="height:6px;margin-bottom:4px;">
+                        <div class="bar-fill ${r.courseCount === 0 ? 'crimson' : ''}" style="width:${Math.min(100, r.jdPct)}%;"></div>
+                      </div>
+                      <span class="text-xs font-bold tabular-nums">${r.jdPct}%</span>
+                    </td>
+                    <td>
+                      <span class="badge ${r.courseCount === 0 ? 'badge-amber' : 'badge-emerald'}">${r.courseCount} HP</span>
+                    </td>
+                  </tr>
+                `).join('')
+                : analytics.skillCoverageRows.slice(0, 14).map(r => `
+                  <tr>
+                    <td>
+                      <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(r.skill.nameVi || r.skill.nameEn)}</div>
+                      <div class="text-xs text-muted">${r.skill.framework} · ${r.courseCodes.length ? r.courseCodes.join(', ') : 'Chưa có học phần rèn'}</div>
+                    </td>
+                    <td>
+                      <div class="bar-track" style="height:6px;margin-bottom:4px;">
+                        <div class="bar-fill ${r.courseCount === 0 ? 'crimson' : ''}" style="width:${r.jdPct}%;"></div>
+                      </div>
+                      <span class="text-xs font-bold tabular-nums">${r.jdPct}%</span>
+                    </td>
+                    <td>
+                      <span class="badge ${r.courseCount === 0 ? 'badge-amber' : 'badge-emerald'}">${r.courseCount} HP</span>
+                    </td>
+                  </tr>
+                `).join('')}
             </tbody>
           </table>
         </div>
@@ -257,7 +319,7 @@ export function renderAdminAnalytics(ctx) {
           ` : dynamicGaps.map(g => `
             <div class="card card-compact card-soft" style="border-left:3.5px solid ${g.courseCount === 0 ? 'var(--vlu-red)' : 'var(--amber)'};">
               <div class="flex-between">
-                <strong class="text-sm text-crimson">${escapeHtml(g.skill.nameVi)}</strong>
+                <strong class="text-sm text-crimson">${escapeHtml(g.group ? g.group.nameVi : (g.skill.nameVi || g.skill.nameEn))}</strong>
                 <span class="badge ${g.courseCount === 0 ? 'badge-crimson' : 'badge-amber'}">${g.courseCount} HP</span>
               </div>
               <div class="text-xs font-bold text-secondary mt-1 tabular-nums">${g.jdPct}% tin tuyển dụng trong nhóm ngành đòi hỏi</div>
@@ -305,7 +367,7 @@ export function renderAdminData(ctx) {
           <button class="tab-btn ${tab === 'jobs' ? 'active' : ''}" data-admin-datatab="jobs">${svgIcon('briefcase', 13)} Vị trí &amp; JD (${filteredJobs.length})</button>
           <button class="tab-btn ${tab === 'majors' ? 'active' : ''}" data-admin-datatab="majors">${svgIcon('building', 13)} Khoa &amp; Ngành (${majors.length})</button>
           <button class="tab-btn ${tab === 'courses' ? 'active' : ''}" data-admin-datatab="courses">${svgIcon('book', 13)} Học phần &amp; CLO (${filteredCourses.length})</button>
-          <button class="tab-btn ${tab === 'skills' ? 'active' : ''}" data-admin-datatab="skills">${svgIcon('layers', 13)} Kỹ năng (${filteredSkills.length})</button>
+          <button class="tab-btn ${tab === 'skills' ? 'active' : ''}" data-admin-datatab="skills">${svgIcon('layers', 13)} Khung năng lực (${filteredSkills.length})</button>
           <button class="tab-btn ${tab === 'database' ? 'active' : ''}" data-admin-datatab="database">${svgIcon('database', 13)} CSDL (JSON/CSV)</button>
         </div>
         ${tab !== 'majors' && tab !== 'database' ? `
@@ -375,32 +437,75 @@ export function renderAdminData(ctx) {
           </table>
         </div>
       </div>
-    ` : tab === 'skills' ? `
+    ` : tab === 'skills' ? (() => {
+      const fwFilter = uiState.adminSkillFwFilter || 'ALL';
+      const skSearch = (uiState.adminSkillSearch || '').trim().toLowerCase();
+      const groupById = Object.fromEntries((state.skillGroups || []).map(g => [g.id, g]));
+      let shownSkills = filteredSkills.filter(s => {
+        if (fwFilter === 'ALL') return true;
+        if (fwFilter === 'ONET') return s.framework === 'ONET' || s.framework === 'O*NET';
+        return s.framework === fwFilter;
+      });
+      if (skSearch) {
+        shownSkills = shownSkills.filter(s =>
+          (s.id || '').toLowerCase().includes(skSearch) ||
+          (s.nameEn || '').toLowerCase().includes(skSearch) ||
+          (s.nameVi || '').toLowerCase().includes(skSearch)
+        );
+      }
+      const cap = 200;
+      return `
       <div class="card">
+        <div class="flex-between flex-wrap mb-2" style="gap:10px;">
+          <div class="toolbar">
+            <select class="select select-sm" id="admin-skill-fw-filter" style="min-width:170px;">
+              <option value="ALL" ${fwFilter === 'ALL' ? 'selected' : ''}>Tất cả khung (${filteredSkills.length})</option>
+              <option value="ESCO" ${fwFilter === 'ESCO' ? 'selected' : ''}>ESCO</option>
+              <option value="ONET" ${fwFilter === 'ONET' ? 'selected' : ''}>O*NET 31.0</option>
+              <option value="IS2020" ${fwFilter === 'IS2020' ? 'selected' : ''}>IS2020</option>
+            </select>
+            <input class="input input-sm" id="admin-skill-search" style="width:240px;" placeholder="Tìm mã gốc, tên EN hoặc tên VI..." value="${escapeHtml(uiState.adminSkillSearch || '')}" />
+          </div>
+          <span class="text-xs text-muted tabular-nums">Hiển thị ${Math.min(cap, shownSkills.length)} / ${shownSkills.length} kỹ năng thật</span>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Mã chuẩn</th>
-                <th>Khung</th>
-                <th>Khối ngành</th>
-                <th>Tên kỹ năng (Việt / Anh)</th>
-                <th>Nhu cầu JD</th>
+                <th>Mã gốc</th>
+                <th>Khung / Loại</th>
+                <th>Ngành</th>
+                <th>Tên EN (gốc)</th>
+                <th>Tên VI (dịch)</th>
+                <th>Link URI</th>
               </tr>
             </thead>
             <tbody>
-              ${filteredSkills.map(s => {
+              ${shownSkills.slice(0, cap).map(s => {
                 const mj = majorById[s.majorId];
+                const grp = s.groupId ? groupById[s.groupId] : null;
+                const fwText = s.framework === 'ONET' ? 'O*NET' : s.framework;
                 return `
                   <tr>
                     <td class="mono text-xs">${escapeHtml(s.id)}</td>
-                    <td><span class="badge ${s.framework === 'ESCO' ? 'badge-blue' : s.framework === 'IS2020' ? 'badge-crimson' : 'badge-emerald'}">${escapeHtml(s.framework)}</span></td>
-                    <td><span class="badge badge-slate">${escapeHtml(s.majorId === 'ALL' ? 'Liên ngành' : (mj ? mj.shortName : 'Chuyên ngành'))}</span></td>
                     <td>
-                      <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(s.nameVi)}</div>
-                      <div class="text-xs text-muted">${escapeHtml(s.nameEn)}</div>
+                      <span class="badge ${s.framework === 'ESCO' ? 'badge-blue' : s.framework === 'IS2020' ? 'badge-crimson' : 'badge-emerald'}">${escapeHtml(fwText)}</span>
+                      ${s.type ? `<span class="badge badge-slate" style="font-size:10px;">${escapeHtml(s.type)}</span>` : ''}
                     </td>
-                    <td class="font-bold">${s.marketDemandPct}%</td>
+                    <td><span class="badge badge-slate">${escapeHtml(s.majorId === 'ALL' ? 'Liên ngành' : (mj ? mj.shortName : s.majorId))}</span></td>
+                    <td>
+                      <div class="text-sm font-bold" style="color:var(--heading);">${escapeHtml(s.nameEn || 'chưa có')}</div>
+                      ${grp ? `<div class="text-xs text-muted">Nhóm: ${escapeHtml(grp.nameVi)}</div>` : ''}
+                    </td>
+                    <td>
+                      <div class="text-sm">${s.nameVi ? escapeHtml(s.nameVi) : '<span class="text-muted">chưa có</span>'}</div>
+                      ${s.nameViSource ? `<div class="text-xs text-muted">${escapeHtml(s.nameViSource)}</div>` : ''}
+                    </td>
+                    <td class="text-xs">
+                      ${s.uri
+                        ? `<a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Mở URI ↗</a>`
+                        : '<span class="text-muted">chưa có</span>'}
+                    </td>
                   </tr>
                 `;
               }).join('')}
@@ -408,7 +513,8 @@ export function renderAdminData(ctx) {
           </table>
         </div>
       </div>
-    ` : tab === 'jobs' ? `
+    `;
+    })() : tab === 'jobs' ? `
       <div class="card">
         <div class="table-wrap">
           <table class="data-table">
@@ -429,7 +535,11 @@ export function renderAdminData(ctx) {
                   <tr>
                     <td class="font-bold" style="color:var(--heading);">${escapeHtml(r.title)}</td>
                     <td><span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Liên ngành')}</span></td>
-                    <td><span class="badge badge-blue">${r.jdCount} JD</span></td>
+                    <td>
+                      ${r.jdCount > 0
+                        ? `<span class="badge badge-blue">${r.jdCount} JD thật</span>`
+                        : `<span class="badge badge-amber" title="Chưa có dữ liệu JD, yêu cầu lấy theo khung chuẩn ESCO/O*NET">Chưa có JD (ESCO/O*NET)</span>`}
+                    </td>
                     <td>${r.requiredSkills.length} kỹ năng</td>
                     <td class="text-xs font-bold">${escapeHtml(r.salaryRange)}</td>
                     <td>

@@ -100,6 +100,8 @@ const uiState = {
   adminMajorFilter: 'ALL',
   adminDataMajorFilter: 'ALL',
   adminDataTab: 'jobs',
+  adminSkillFwFilter: 'ALL',
+  adminSkillSearch: '',
   adminDbTable: 'users',
   lastJdMappingReport: null,
   aiTesting: false,
@@ -140,9 +142,11 @@ function buildContext() {
   const state = store.state;
   const user = store.getCurrentUser();
   const allSkills = state.skills || [];
+  // Lọc bỏ ánh xạ lỗi thời (status === 'deprecated', trỏ tới 53 mã tự đặt cũ) trước khi tính điểm — KHÔNG sửa công thức scoring.js
+  const activeCloMappings = (state.cloMappings || []).filter(m => m.status !== 'deprecated');
   const analytics = computeCurriculumAnalytics(
     state.courses,
-    state.cloMappings,
+    activeCloMappings,
     state.jobRoles,
     allSkills,
     uiState.adminMajorFilter || 'ALL'
@@ -161,7 +165,7 @@ function buildContext() {
   const competency = computeCompetencyProfile(
     confirmedRows,
     state.courses,
-    state.cloMappings,
+    activeCloMappings,
     state.config,
     allSkills,
     activeStudent?.majorId
@@ -597,6 +601,19 @@ function bindPageListeners(ctx) {
   if (admDataMajor) {
     admDataMajor.addEventListener('change', (e) => { uiState.adminDataMajorFilter = e.target.value; render(); });
   }
+  const admSkillFw = document.getElementById('admin-skill-fw-filter');
+  if (admSkillFw) {
+    admSkillFw.addEventListener('change', (e) => { uiState.adminSkillFwFilter = e.target.value; render(); });
+  }
+  const admSkillSearch = document.getElementById('admin-skill-search');
+  if (admSkillSearch) {
+    admSkillSearch.addEventListener('input', (e) => {
+      uiState.adminSkillSearch = e.target.value;
+      render();
+      const inp = document.getElementById('admin-skill-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
 
   // === EXPERT FILTERS ===
   const expCourse = document.getElementById('exp-course-filter');
@@ -1007,7 +1024,8 @@ document.addEventListener('click', async (e) => {
     });
 
     // Tính ngay nghề phù hợp nhất theo đúng chuyên ngành & bộ kỹ năng đa ngành của hệ thống
-    const freshComp = computeCompetencyProfile(cleanRows, state.courses, state.cloMappings, state.config, state.skills, user.majorId);
+    const activeCloMappings = (state.cloMappings || []).filter(m => m.status !== 'deprecated');
+    const freshComp = computeCompetencyProfile(cleanRows, state.courses, activeCloMappings, state.config, state.skills, user.majorId);
     const freshRecs = computeJobRecommendations(freshComp.profileMap, state.jobRoles, state.config, state.skills, user.majorId);
     const sameMajorRecs = freshRecs.filter(r => r.isSameMajor);
     const topRec = sameMajorRecs[0] || freshRecs[0];

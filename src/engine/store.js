@@ -53,7 +53,13 @@ function ensureMultiMajorState(stateObj) {
   stateObj.courses = mergeByKey(stateObj.courses, EXTRA_MAJOR_COURSES, 'code');
 
   const seedSkills = buildDefaultSkills();
-  stateObj.skills = mergeByKey(stateObj.skills || [], seedSkills, 'id');
+  // Nếu CSDL đã chuyển sang khung năng lực thật (có state.skillGroups), KHÔNG gộp 53 kỹ năng mã tự đặt vào skills nữa
+  if (Array.isArray(stateObj.skillGroups) && stateObj.skillGroups.length > 0) {
+    stateObj.skills = Array.isArray(stateObj.skills) ? stateObj.skills : [];
+  } else {
+    stateObj.skillGroups = Array.isArray(stateObj.skillGroups) ? stateObj.skillGroups : [];
+    stateObj.skills = mergeByKey(stateObj.skills || [], seedSkills, 'id');
+  }
 
   stateObj.cloMappings = mergeByKey(stateObj.cloMappings || [], EXTRA_CLO_MAPPINGS, 'id');
 
@@ -78,6 +84,7 @@ export function createInitialState() {
     currentUserId: null, // null -> màn hình đăng nhập
     majors: clone(INITIAL_MAJORS),
     skills: buildDefaultSkills(),
+    skillGroups: [],
     users: clone(INITIAL_USERS),
     courses: clone(COURSES),
     cloMappings: clone(INITIAL_CLO_MAPPINGS),

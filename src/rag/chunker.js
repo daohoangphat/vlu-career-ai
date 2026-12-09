@@ -228,8 +228,11 @@ export function chunkSkillTaxonomy(allSkills = [], profileMap = {}) {
     const citationTag = `KSA:${skill.id}`;
     const p = profileMap?.[skill.id];
     const kwStr = (skill.keywords || []).join(', ');
-    const contextHeader = `Kỹ năng ${skill.framework} (${skill.id}) - ${skill.nameVi} | ${skill.nameEn}`;
-    const contextualizedText = `[${contextHeader}] ${skill.description}${kwStr ? ` Từ khóa chuyên môn: ${kwStr}.` : ''}`;
+    const displayName = skill.nameVi || skill.nameEn || skill.id;
+    const fwLabel = skill.framework === 'ONET' ? 'O*NET' : (skill.framework || '');
+    const contextHeader = `Kỹ năng ${fwLabel} (${skill.id}) - ${displayName}${skill.nameEn && skill.nameEn !== displayName ? ` | ${skill.nameEn}` : ''}`;
+    const desc = skill.description || '';
+    const contextualizedText = `[${contextHeader}] ${desc}${kwStr ? ` Từ khóa chuyên môn: ${kwStr}.` : ''}`;
 
     return {
       chunkId: `${citationTag}#C0`,
@@ -240,12 +243,13 @@ export function chunkSkillTaxonomy(allSkills = [], profileMap = {}) {
       chunkIndex: 0,
       totalChunksInDoc: 1,
       strategy: 'taxonomy_entity_profile',
-      title: `${skill.nameVi} (${skill.framework})`,
-      subtitle: `${skill.nameEn} · Mã chuẩn: ${skill.id}${p ? ` · Năng lực SV: ${p.score}/3.0 (P=${p.normalized})` : ''}`,
+      title: `${displayName} (${fwLabel})`,
+      subtitle: `${skill.nameEn || ''} · Mã chuẩn: ${skill.id}${p ? ` · Năng lực SV: ${p.score}/3.0 (P=${p.normalized})` : ''}`,
+      uri: skill.uri || '',
       contextHeader,
-      rawContent: skill.description,
+      rawContent: desc,
       contextualizedText,
-      charLength: skill.description.length,
+      charLength: desc.length,
       tokenCount: estimateTokenCount(contextualizedText)
     };
   });
@@ -280,7 +284,8 @@ export function chunkJobDescriptions(jobRoles = [], jdMappings = [], chunkOption
           totalChunksInDoc: total,
           strategy: total > 1 ? 'recursive_sliding_window' : 'single_window_jd',
           title: jd.title,
-          subtitle: `Nguồn: ${jd.source} · ${jd.company} · Cấp bậc: ${jd.level} · Lương: ${jd.salary}`,
+          subtitle: `Nguồn: ${jd.source} · ${jd.company}${jd.level ? ` · Cấp bậc: ${jd.level}` : ''}${jd.salary ? ` · Lương: ${jd.salary}` : ''}`,
+          url: jd.url || '',
           contextHeader,
           rawContent: sliceText,
           fullParentContent: jd.evidence,
