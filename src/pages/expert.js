@@ -30,6 +30,10 @@ export function renderExpertOverview(ctx) {
         <p class="page-subtitle">Thẩm định ánh xạ CLO → Kỹ năng và kiểm định chất lượng trích xuất JD đa ngành. Mọi quyết định duyệt cập nhật tức thì vào hồ sơ năng lực sinh viên.</p>
       </div>
       <div class="toolbar">
+        <button class="btn btn-sm" data-nav="expert/equivalences">
+          ${svgIcon('layers', 14)}
+          <span>Kỹ năng tương đương (${(state.skillEquivalences || []).filter(x => x.status !== 'rejected').length})</span>
+        </button>
         <button class="btn btn-sm" data-nav="expert/jd">
           ${svgIcon('filter', 14)}
           <span>Duyệt JD (${jdPending} chờ)</span>
@@ -368,6 +372,139 @@ export function renderExpertJdReview(ctx) {
         `;
       }).join('')}
     </div>
+  `;
+}
+
+// === 3B. XEM / LOẠI BỎ CẶP KỸ NĂNG TƯƠNG ĐƯƠNG (S -> T) ===
+export function renderExpertEquivalences(ctx) {
+  const { state, uiState } = ctx;
+  const allEq = state.skillEquivalences || [];
+  const skillsById = Object.fromEntries((state.skills || []).map(s => [s.id, s]));
+  const statusFilter = uiState.expEqStatusFilter || 'ALL';
+  const roleFilter = uiState.expEqRoleFilter || 'ALL';
+  const search = (uiState.expEqSearch || '').trim().toLowerCase();
+
+  let roleTargetIds = null;
+  if (roleFilter !== 'ALL') {
+    const role = (state.jobRoles || []).find(r => r.id === roleFilter);
+    roleTargetIds = new Set((role?.requiredSkills || []).map(rq => rq.skillId));
+  }
+
+  const activeCount = allEq.filter(x => x.status !== 'rejected').length;
+  const rejectedCount = allEq.filter(x => x.status === 'rejected').length;
+
+  let filtered = allEq.filter(x => {
+    const isRej = x.status === 'rejected';
+    if (statusFilter === 'active' && isRej) return false;
+    if (statusFilter === 'rejected' && !isRej) return false;
+    if (roleTargetIds && !roleTargetIds.has(x.targetId)) return false;
+    if (search) {
+      const hay = `${x.sourceId} ${x.sourceName} ${x.targetId} ${x.targetName} ${x.ly_do || ''} ${skillsById[x.sourceId]?.nameEn || ''} ${skillsById[x.targetId]?.nameEn || ''}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  const cap = 200;
+
+  return `
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">${svgIcon('layers', 14)}<span>Thẩm định HITL · Bảng Kỹ năng Tương đương (e5 + Gemini)</span></div>
+        <h1 class="page-title">Kiểm duyệt Cặp Kỹ năng Tương đương</h1>
+        <p class="page-subtitle">Xem các cặp quy đổi một bước (S → T) dùng để nối hồ sơ CLO với yêu cầu nghề nghiệp. Khi loại bỏ (<code>rejected</code>), hệ thống ngừng sử dụng cặp đó ngay lập tức.</p>
+      </div>
+      <div class="toolbar">
+        <span class="badge badge-emerald tabular-nums">${activeCount} cặp đang dùng</span>
+        <span class="badge badge-crimson tabular-nums">${rejectedCount} cặp đã loại</span>
+      </div>
+    </div>
+
+    <div class="card card-compact mb-3">
+      <div class="toolbar">
+        <select class="select select-sm" id="exp-eq-status-filter" style="width:185px;">
+          <option value="ALL" ${statusFilter === 'ALL' ? 'selected' : ''}>Tất cả (${allEq.length} cặp)</option>
+          <option value="active" ${statusFilter === 'active' ? 'selected' : ''}>Đang dùng (${activeCount})</option>
+          <option value="rejected" ${statusFilter === 'rejected' ? 'selected' : ''}>Đã loại bỏ (${rejectedCount})</option>
+        </select>
+
+        <select class="select select-sm" id="exp-eq-role-filter" style="width:240px;">
+          <option value="ALL" ${roleFilter === 'ALL' ? 'selected' : ''}>Tất cả 13 nhóm nghề</option>
+          ${(state.jobRoles || []).map(r => `<option value="${r.id}" ${roleFilter === r.id ? 'selected' : ''}>${escapeHtml(r.shortTitle || r.title)}</option>`).join('')}
+        </select>
+
+        <input class="input input-sm" id="exp-eq-search" style="width:250px;" placeholder="Tìm mã hoặc tên kỹ năng S, T..." value="${escapeHtml(uiState.expEqSearch || '')}" />
+
+        <span class="badge badge-slate tabular-nums" style="margin-left:auto;">Hiển thị ${Math.min(cap, filtered.length)} / ${filtered.length} cặp</span>
+      </div>
+    </div>
+
+    ${filtered.length === 0 ? `
+      <div class="card" style="text-align:center;padding:42px 24px;">
+        <h3 style="margin:0 0 6px;color:var(--heading);">Không có cặp kỹ năng tương đương nào khớp bộ lọc</h3>
+        <p class="text-muted text-sm" style="margin:0;">Hãy điều chỉnh bộ lọc hoặc cập nhật bảng tương đương từ trang Quản trị.</p>
+      </div>
+    ` : `
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kỹ năng nguồn S (SV có)</th>
+                <th>Kỹ năng đích T (Nghề yêu cầu)</th>
+                <th style="width:92px;">Cos / Factor</th>
+                <th>Kiểm tra &amp; Lý do</th>
+                <th style="width:105px;">Trạng thái</th>
+                <th style="width:110px;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.slice(0, cap).map(eq => {
+                const isRej = eq.status === 'rejected';
+                const sEn = skillsById[eq.sourceId]?.nameEn || '';
+                const tEn = skillsById[eq.targetId]?.nameEn || '';
+                return `
+                  <tr style="${isRej ? 'opacity:0.65;background:var(--vlu-red-soft);' : ''}">
+                    <td>
+                      <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(eq.sourceName || eq.sourceId)}</div>
+                      <div class="text-xs text-muted"><span class="mono">${escapeHtml(eq.sourceId)}</span>${sEn ? ` · ${escapeHtml(sEn)}` : ''}</div>
+                    </td>
+                    <td>
+                      <div class="font-bold text-sm text-blue">${escapeHtml(eq.targetName || eq.targetId)}</div>
+                      <div class="text-xs text-muted"><span class="mono">${escapeHtml(eq.targetId)}</span>${tEn ? ` · ${escapeHtml(tEn)}` : ''}</div>
+                    </td>
+                    <td class="mono text-xs tabular-nums">
+                      <div>cos: <strong>${Number(eq.cos).toFixed(3)}</strong></div>
+                      <div class="text-muted">f: ${Number(eq.factor).toFixed(2)}</div>
+                    </td>
+                    <td class="text-xs">
+                      <span class="badge ${eq.nguon_kiem_tra === 'e5+gemini' ? 'badge-blue' : 'badge-amber'}" style="font-size:10px;">${escapeHtml(eq.nguon_kiem_tra || 'e5')}</span>
+                      <div class="text-secondary mt-1">${escapeHtml(eq.ly_do || '')}</div>
+                    </td>
+                    <td>
+                      ${isRej
+                        ? `<span class="badge badge-crimson">Đã loại bỏ</span>`
+                        : `<span class="badge badge-emerald">Đang dùng</span>`}
+                    </td>
+                    <td>
+                      ${isRej ? `
+                        <button type="button" class="btn btn-xs btn-emerald" data-eq-restore-src="${escapeHtml(eq.sourceId)}" data-eq-restore-tgt="${escapeHtml(eq.targetId)}">
+                          ${svgIcon('check', 12)} Khôi phục
+                        </button>
+                      ` : `
+                        <button type="button" class="btn btn-xs btn-danger-outline" data-eq-reject-src="${escapeHtml(eq.sourceId)}" data-eq-reject-tgt="${escapeHtml(eq.targetId)}">
+                          ${svgIcon('x', 12)} Loại bỏ
+                        </button>
+                      `}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `}
   `;
 }
 

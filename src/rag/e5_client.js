@@ -8,6 +8,7 @@ const HEALTH_TIMEOUT_MS = 1_500;      // Timeout kiểm tra /health: 1,5 giây
 const SEARCH_TIMEOUT_MS = 8_000;      // Timeout tìm kiếm vector (đủ cho CPU encode 1 truy vấn)
 const SUGGEST_TIMEOUT_MS = 30_000;    // Timeout gợi ý kỹ năng theo lô
 const REINDEX_TIMEOUT_MS = 180_000;   // Timeout reindex toàn bộ kho RAG
+const REBUILD_EQ_TIMEOUT_MS = 300_000; // Timeout tính lại bảng tương đương (e5 + Gemini cache)
 
 let _healthCache = {
   checkedAt: 0,
@@ -166,6 +167,34 @@ export async function e5SuggestCloSkills(cloText, courseName = '', topK = 8, maj
   } catch {
     invalidateE5HealthCache();
     return null;
+  }
+}
+
+/**
+ * Yêu cầu service e5 tính lại bảng kỹ năng tương đương (POST /rebuild_equivalences)
+ * Nếu service tắt -> trả lỗi rõ ràng để giao diện giữ nguyên bảng cũ.
+ */
+export async function e5RebuildEquivalences(useGemini = true) {
+  try {
+    const res = await fetchWithTimeout(`${E5_BASE_URL}/rebuild_equivalences`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ use_gemini: Boolean(useGemini) })
+    }, REBUILD_EQ_TIMEOUT_MS);
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) {
+      return { ok: false, error: data.detail || data.error || `HTTP ${res.status}` };
+    }
+    return { ok: true, ...data };
+  } catch (e) {
+    invalidateE5HealthCache();
+    return {
+      ok: false,
+      error: e?.name === 'AbortError'
+        ? 'Hết thời gian chờ cập nhật bảng tương đương (timeout). Đã giữ nguyên bảng cũ.'
+        : 'Service e5 (cổng 8090) đang tắt hoặc chưa sẵn sàng. Đã giữ nguyên bảng kỹ năng tương đương cũ.'
+    };
   }
 }
 

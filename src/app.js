@@ -10,6 +10,10 @@ import {
   computeCurriculumAnalytics
 } from './engine/scoring.js';
 import {
+  applyEquivalences,
+  syncCompetencyAfterEquivalences
+} from './engine/equivalence.js';
+import {
   buildEvidenceRegistry,
   generateJobExplanation,
   askCareerChatbot,
@@ -17,6 +21,7 @@ import {
   hasLiveAIConfigured,
   getE5Health,
   e5Reindex,
+  e5RebuildEquivalences,
   suggestMappingsForUnmappedClos
 } from './engine/rag.js';
 import {
@@ -50,6 +55,7 @@ import {
   renderExpertOverview,
   renderExpertCloReview,
   renderExpertJdReview,
+  renderExpertEquivalences,
   renderExpertResources,
   renderExpertFeedback
 } from './pages/expert.js';
@@ -97,6 +103,9 @@ const uiState = {
   expCloIndex: 0,
   expAiSuggesting: false,
   expAiSuggestProgress: '',
+  expEqStatusFilter: 'ALL',
+  expEqRoleFilter: 'ALL',
+  expEqSearch: '',
   adminMajorFilter: 'ALL',
   adminDataMajorFilter: 'ALL',
   adminDataTab: 'jobs',
@@ -109,7 +118,9 @@ const uiState = {
   e5Health: null,
   e5Checking: false,
   e5Reindexing: false,
-  e5ReindexResult: null
+  e5ReindexResult: null,
+  e5RebuildingEq: false,
+  e5RebuildEqResult: null
 };
 
 let latestEvidenceRegistry = {};
@@ -170,6 +181,10 @@ function buildContext() {
     allSkills,
     activeStudent?.majorId
   );
+  // Bước chuẩn bị trước khi chấm nghề (không sửa scoring.js): quy đổi một bước S -> T theo bảng kỹ năng tương đương
+  applyEquivalences(competency.profileMap, state.skillEquivalences || [], state.jobRoles);
+  syncCompetencyAfterEquivalences(competency);
+
   const jobRecs = computeJobRecommendations(
     competency.profileMap,
     state.jobRoles,
@@ -249,6 +264,7 @@ function render() {
   const badges = {
     pendingClo: state.cloMappings.filter(m => m.status === 'pending').length,
     pendingJd: state.jdMappings.filter(m => m.status === 'pending').length,
+    activeEquivalences: (state.skillEquivalences || []).filter(x => x.status !== 'rejected').length,
     needsTranscript: user?.role === 'student' && !ctx.hasConfirmedTranscript,
     aiLive: hasLiveAIConfigured(state.config)
   };
@@ -279,6 +295,8 @@ function render() {
     bodyHtml = renderExpertCloReview(ctx);
   } else if (uiState.route === 'expert/jd') {
     bodyHtml = renderExpertJdReview(ctx);
+  } else if (uiState.route === 'expert/equivalences') {
+    bodyHtml = renderExpertEquivalences(ctx);
   } else if (uiState.route === 'expert/resources') {
     bodyHtml = renderExpertResources(ctx);
   } else if (uiState.route === 'expert/feedback') {
@@ -622,6 +640,19 @@ function bindPageListeners(ctx) {
   if (expStatus) expStatus.addEventListener('change', (e) => { uiState.expStatusFilter = e.target.value; uiState.expCloIndex = 0; render(); });
   const expLowConf = document.getElementById('exp-lowconf-toggle');
   if (expLowConf) expLowConf.addEventListener('change', (e) => { uiState.expLowConfOnly = e.target.checked; uiState.expCloIndex = 0; render(); });
+  const expEqStatus = document.getElementById('exp-eq-status-filter');
+  if (expEqStatus) expEqStatus.addEventListener('change', (e) => { uiState.expEqStatusFilter = e.target.value; render(); });
+  const expEqRole = document.getElementById('exp-eq-role-filter');
+  if (expEqRole) expEqRole.addEventListener('change', (e) => { uiState.expEqRoleFilter = e.target.value; render(); });
+  const expEqSearch = document.getElementById('exp-eq-search');
+  if (expEqSearch) {
+    expEqSearch.addEventListener('input', (e) => {
+      uiState.expEqSearch = e.target.value;
+      render();
+      const inp = document.getElementById('exp-eq-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
 
   // === ADMIN DATABASE INSPECTOR & IMPORT ===
   const dbSelect = document.getElementById('admin-db-table-select');
@@ -909,6 +940,18 @@ document.addEventListener('click', async (e) => {
     showToast('Đã loại bỏ cặp JD ghép nhiễu khỏi kho dữ liệu chuẩn!', 'warning');
     return;
   }
+  if (btn.dataset.eqRejectSrc && btn.dataset.eqRejectTgt) {
+    store.updateSkillEquivalence(btn.dataset.eqRejectSrc, btn.dataset.eqRejectTgt, { status: 'rejected' });
+    uiState.jobExplanations = {};
+    showToast('Đã loại bỏ cặp tương đương — hệ thống ngừng sử dụng ngay khi tính điểm!', 'warning');
+    return;
+  }
+  if (btn.dataset.eqRestoreSrc && btn.dataset.eqRestoreTgt) {
+    store.updateSkillEquivalence(btn.dataset.eqRestoreSrc, btn.dataset.eqRestoreTgt, { status: 'approved' });
+    uiState.jobExplanations = {};
+    showToast('Đã khôi phục cặp kỹ năng tương đương!', 'success');
+    return;
+  }
   if (btn.dataset.deleteResource) {
     store.deleteResource(btn.dataset.deleteResource);
     showToast('Đã xóa tài nguyên học tập.', 'info');
@@ -1026,6 +1069,7 @@ document.addEventListener('click', async (e) => {
     // Tính ngay nghề phù hợp nhất theo đúng chuyên ngành & bộ kỹ năng đa ngành của hệ thống
     const activeCloMappings = (state.cloMappings || []).filter(m => m.status !== 'deprecated');
     const freshComp = computeCompetencyProfile(cleanRows, state.courses, activeCloMappings, state.config, state.skills, user.majorId);
+    applyEquivalences(freshComp.profileMap, state.skillEquivalences || [], state.jobRoles);
     const freshRecs = computeJobRecommendations(freshComp.profileMap, state.jobRoles, state.config, state.skills, user.majorId);
     const sameMajorRecs = freshRecs.filter(r => r.isSameMajor);
     const topRec = sameMajorRecs[0] || freshRecs[0];
@@ -1154,6 +1198,27 @@ document.addEventListener('click', async (e) => {
     } else {
       showToast(res.error || 'Không thể index lại kho RAG.', 'error');
     }
+  } else if (action === 'rebuild-equivalences') {
+    if (user?.role !== 'admin') {
+      showToast('Chỉ Quản trị viên (Admin) mới có quyền cập nhật bảng kỹ năng tương đương!', 'error');
+      return;
+    }
+    uiState.e5RebuildingEq = true;
+    uiState.e5RebuildEqResult = null;
+    render();
+    const res = await e5RebuildEquivalences(true);
+    uiState.e5RebuildingEq = false;
+    if (res.ok && Array.isArray(res.equivalences)) {
+      const saved = store.replaceSkillEquivalences(res.equivalences);
+      uiState.jobExplanations = {};
+      uiState.e5RebuildEqResult = { ok: true, count: saved.count, stats: res.stats || {} };
+      showToast(`Đã cập nhật bảng tương đương (${saved.count} cặp; giữ nguyên ${saved.preservedRejected} cặp chuyên gia đã loại)!`, 'success');
+    } else {
+      // Nếu e5 tắt hoặc lỗi -> giữ nguyên bảng cũ, báo lỗi rõ ràng
+      uiState.e5RebuildEqResult = { ok: false, error: res.error || 'Service e5 đang tắt — đã giữ nguyên bảng cũ.' };
+      showToast(uiState.e5RebuildEqResult.error, 'error');
+    }
+    render();
   } else if (action === 'close-jd-report') {
     uiState.lastJdMappingReport = null;
     render();

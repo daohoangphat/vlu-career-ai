@@ -21,6 +21,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -28,14 +29,21 @@ import traceback
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import List, Optional
+import urllib.request
+import urllib.error
 
 # ---------------------------------------------------------------- đường dẫn & cấu hình
 AI_DIR = Path(__file__).resolve().parent
 ROOT = AI_DIR.parent
 CSV_DIR = ROOT / "src" / "data" / "csv"
+DB_PATH = ROOT / "database" / "vlu_career_db.json"
+SECRET_PATH = ROOT / "database" / "secret.local.json"
 CACHE_DIR = AI_DIR / "cache"
 CHUNK_CACHE = CACHE_DIR / "chunk_vectors.npz"
 SKILL_CACHE = CACHE_DIR / "skill_vectors.npz"
+EQ_CACHE_PATH = AI_DIR / "khung" / "cache" / "kiem_tra_tuong_duong.json"
+EQ_OUT_JSON = AI_DIR / "khung" / "out" / "skill_tuong_duong.json"
+EQ_OUT_CSV = AI_DIR / "khung" / "out" / "skill_tuong_duong.csv"
 
 with open(AI_DIR / "config.json", encoding="utf-8") as _f:
     CFG = json.load(_f)
@@ -44,6 +52,7 @@ MODEL_NAME = CFG.get("model", "intfloat/multilingual-e5-large-instruct")
 PORT = int(CFG.get("port", 8090))
 BATCH_SIZE = int(CFG.get("batch_size", 16))
 CHI_DAN = CFG.get("chi_dan_e5", {})
+EQ_CFG = CFG.get("tuong_duong", {})
 IS_INSTRUCT = "instruct" in MODEL_NAME.lower()
 
 # HF_HOME phải được đặt TRƯỚC khi import sentence_transformers.
@@ -355,6 +364,10 @@ class SuggestBatchReq(BaseModel):
     items: List[SuggestReq]
 
 
+class RebuildEquivReq(BaseModel):
+    use_gemini: bool = True
+
+
 @app.get("/health")
 def health():
     ready = _status["phase"] == "ready" and _model is not None
@@ -452,6 +465,308 @@ def suggest_clo_skills_batch(req: SuggestBatchReq):
     """Bản theo lô (encode một lần cho nhiều CLO) - dùng ở trang Chuyên gia khi đề xuất hàng loạt."""
     require_ready()
     return {"results": _suggest(req.items) if req.items else []}
+
+
+# ---------------------------------------------------------------- cập nhật bảng kỹ năng tương đương (Bước 4)
+def _tinh_factor_eq(cos_val: float) -> float:
+    cos_min = float(EQ_CFG.get("cos_min", 0.84))
+    cos_full = float(EQ_CFG.get("cos_full", 0.92))
+    f_min = float(EQ_CFG.get("factor_min", 0.6))
+    f_span = float(EQ_CFG.get("factor_span", 0.4))
+    if cos_val >= cos_full:
+        return 1.0
+    if cos_val < cos_min:
+        return 0.0
+    val = f_min + f_span * (cos_val - cos_min) / max(1e-6, (cos_full - cos_min))
+    return round(min(1.0, max(f_min, val)), 4)
+
+
+def _parse_json_array_str(raw_text: str):
+    txt = str(raw_text or "").strip()
+    if not txt:
+        return None
+    cleaned = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.I)
+    cleaned = re.sub(r"\s*```$", "", cleaned).strip()
+    try:
+        arr = json.loads(cleaned)
+        if isinstance(arr, list):
+            return arr
+    except Exception:  # noqa: BLE001
+        pass
+    s, e = cleaned.find("["), cleaned.rfind("]")
+    if s != -1 and e > s:
+        try:
+            arr = json.loads(cleaned[s:e + 1])
+            if isinstance(arr, list):
+                return arr
+        except Exception:  # noqa: BLE001
+            pass
+    return None
+
+
+def _verify_eq_batch_gemini(batch_items, api_key: str, exhausted: set):
+    """Gọi Gemini kiểm định một lô cặp (S -> T) theo tiêu chí nghiêm khắc (không ghi/in API key)."""
+    if not api_key:
+        return None
+    lines = []
+    for idx, it in enumerate(batch_items, 1):
+        lines.append(
+            f"{idx}. key=\"{it['key']}\" | S (SV có): [{it['sourceId']}] {it['sourceEn']} ({it['sourceVi']}) "
+            f"--> T (Nghề yêu cầu): [{it['targetId']}] {it['targetEn']} ({it['targetVi']})"
+        )
+    prompt = (
+        "Bạn là chuyên gia khung năng lực nghề nghiệp (ESCO, O*NET, IS2020).\n"
+        "Với mỗi cặp (S -> T) dưới đây, hãy trả lời thật nghiêm khắc theo ĐÚNG tiêu chí sau:\n"
+        "\"Một sinh viên đã chứng minh được S thì có thể coi là đã có T ở mức tương đương không? "
+        "Chỉ trả lời 'co' khi S là cùng kỹ năng, hoặc là một phần cốt lõi trực tiếp của T. "
+        "Liên quan chung chung hay cùng lĩnh vực thì trả lời 'khong'.\"\n"
+        "- \"ly_do\": tiếng Việt ngắn gọn (<= 18 từ).\n"
+        "Trả về DUY NHẤT một JSON array thuần theo mẫu:\n"
+        "[{\"key\":\"S->T\",\"ket_luan\":\"co\",\"ly_do\":\"...\"}]\n\n"
+        "DANH SÁCH CẶP CẦN KIỂM TRA:\n" + "\n".join(lines)
+    )
+    payload = json.dumps({
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.0,
+            "maxOutputTokens": 8192,
+            "responseMimeType": "application/json",
+        },
+    }).encode("utf-8")
+
+    models = [m for m in EQ_CFG.get("gemini_models", ["gemini-3.5-flash-lite", "gemini-3-flash-preview"]) if m not in exhausted]
+    timeout_sec = int(EQ_CFG.get("gemini_timeout_sec", 60))
+    for model in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        req_obj = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(req_obj, timeout=timeout_sec) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            arr = _parse_json_array_str("".join(p.get("text", "") for p in parts))
+            if arr is not None:
+                out = {}
+                for item in arr:
+                    k = str(item.get("key") or "").strip()
+                    kl = str(item.get("ket_luan") or "").strip().lower()
+                    out[k] = {
+                        "ok": kl in ("co", "có", "yes", "true", "1"),
+                        "ly_do": str(item.get("ly_do") or "").strip(),
+                        "model": model,
+                    }
+                return out
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 404):
+                exhausted.add(model)
+            continue
+        except Exception:  # noqa: BLE001
+            continue
+    return None
+
+
+@app.post("/rebuild_equivalences")
+def rebuild_equivalences(req: Optional[RebuildEquivReq] = None):
+    """Chạy lại Bước 1 (tính bảng kỹ năng tương đương S -> T bằng e5 + cache/Gemini) từ dữ liệu hiện tại."""
+    require_ready()
+    t0 = time.time()
+    use_gemini = True if req is None else bool(req.use_gemini)
+
+    # Đảm bảo chỉ mục kỹ năng khớp CSV mới nhất
+    if not skill_index.items:
+        run_reindex()
+
+    # Đọc tập đích T (từ jobRoles trong DB hoặc job_role_requirements.csv) và metadata kỹ năng
+    skills_by_id = {
+        it["skill_id"]: {"id": it["skill_id"], "nameVi": it["name_vi"], "nameEn": it["name_en"]}
+        for it in skill_index.items
+    }
+    target_set = set()
+    if DB_PATH.exists():
+        try:
+            db = json.loads(DB_PATH.read_text(encoding="utf-8"))
+            for sk in db.get("skills", []):
+                if sk.get("id"):
+                    skills_by_id[sk["id"]] = {
+                        "id": sk["id"],
+                        "nameVi": sk.get("nameVi") or sk.get("nameEn") or sk["id"],
+                        "nameEn": sk.get("nameEn") or "",
+                    }
+            for role in db.get("jobRoles", []):
+                for rq in role.get("requiredSkills", []):
+                    if rq.get("skillId"):
+                        target_set.add(rq["skillId"])
+        except Exception as e:  # noqa: BLE001
+            log(f"rebuild_equivalences: không đọc được DB ({e}), chuyển sang CSV")
+
+    if not target_set:
+        for r in doc_csv(CSV_DIR / "job_role_requirements.csv"):
+            if r.get("skill_id", "").strip():
+                target_set.add(r["skill_id"].strip())
+
+    target_ids = sorted(tid for tid in target_set if tid in skills_by_id)
+    if not target_ids or skill_index.matrix.shape[0] == 0:
+        return {"ok": False, "error": "Không có dữ liệu kỹ năng hoặc yêu cầu nghề để tính bảng tương đương."}
+
+    source_ids = [it["skill_id"] for it in skill_index.items]
+    s_mat = skill_index.matrix
+
+    q_task = EQ_CFG.get(
+        "query_task",
+        "Given a job skill requirement, retrieve skills, knowledge or competences that mean the same thing or directly demonstrate it",
+    )
+    q_texts = []
+    for tid in target_ids:
+        sk = skills_by_id[tid]
+        en, vi = (sk.get("nameEn") or "").strip(), (sk.get("nameVi") or "").strip()
+        q_texts.append(f"{en} – {vi}" if (en and vi) else (en or vi or tid))
+
+    t_mat = encode_queries(q_texts, q_task)
+    sim = t_mat @ s_mat.T
+
+    cos_min = float(EQ_CFG.get("cos_min", 0.84))
+    cos_fallback = float(EQ_CFG.get("cos_unverified_fallback", 0.90))
+    max_src = int(EQ_CFG.get("max_sources_per_target", 5))
+
+    raw_pairs = []
+    for ti, tid in enumerate(target_ids):
+        row = sim[ti]
+        idx_cand = [si for si in np.where(row >= cos_min)[0].tolist() if source_ids[si] != tid]
+        idx_cand.sort(key=lambda si: float(row[si]), reverse=True)
+        for si in idx_cand[:max_src]:
+            sid = source_ids[si]
+            cos_val = float(row[si])
+            raw_pairs.append({
+                "targetId": tid,
+                "targetName": skills_by_id[tid].get("nameVi") or skills_by_id[tid].get("nameEn") or tid,
+                "targetEn": skills_by_id[tid].get("nameEn") or "",
+                "sourceId": sid,
+                "sourceName": skills_by_id[sid].get("nameVi") or skills_by_id[sid].get("nameEn") or sid,
+                "sourceEn": skills_by_id[sid].get("nameEn") or "",
+                "cos": round(cos_val, 4),
+                "factor": _tinh_factor_eq(cos_val),
+            })
+
+    # Tái sử dụng cache kiểm định Gemini; chỉ gọi Gemini cho các cặp mới chưa có trong cache
+    EQ_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    cache = {}
+    if EQ_CACHE_PATH.exists():
+        try:
+            cache = json.loads(EQ_CACHE_PATH.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            cache = {}
+
+    need_verify = []
+    cache_reused = 0
+    for p in raw_pairs:
+        k = f"{p['sourceId']}->{p['targetId']}"
+        if k in cache:
+            cache_reused += 1
+        else:
+            need_verify.append({
+                "key": k,
+                "sourceId": p["sourceId"],
+                "sourceEn": p["sourceEn"],
+                "sourceVi": p["sourceName"],
+                "targetId": p["targetId"],
+                "targetEn": p["targetEn"],
+                "targetVi": p["targetName"],
+                "cos": p["cos"],
+            })
+
+    gemini_newly = 0
+    if use_gemini and need_verify:
+        api_key = ""
+        if SECRET_PATH.exists():
+            try:
+                api_key = str(json.loads(SECRET_PATH.read_text(encoding="utf-8")).get("geminiApiKey") or "").strip()
+            except Exception:  # noqa: BLE001
+                api_key = ""
+        if api_key:
+            need_verify.sort(key=lambda x: x["cos"], reverse=True)
+            bs = int(EQ_CFG.get("gemini_batch_size", 45))
+            exhausted = set()
+            for bi in range(0, len(need_verify), bs):
+                batch = need_verify[bi:bi + bs]
+                res = _verify_eq_batch_gemini(batch, api_key, exhausted)
+                if res is None:
+                    break
+                for it in batch:
+                    if it["key"] in res:
+                        cache[it["key"]] = res[it["key"]]
+                        gemini_newly += 1
+                EQ_CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    final_rows = []
+    kept_gemini = 0
+    rejected_gemini = 0
+    unverified_kept = 0
+    unverified_dropped = 0
+    for p in raw_pairs:
+        k = f"{p['sourceId']}->{p['targetId']}"
+        ver = cache.get(k)
+        if ver is not None:
+            if ver.get("ok"):
+                kept_gemini += 1
+                final_rows.append({
+                    "targetId": p["targetId"],
+                    "targetName": p["targetName"],
+                    "sourceId": p["sourceId"],
+                    "sourceName": p["sourceName"],
+                    "cos": p["cos"],
+                    "factor": p["factor"],
+                    "nguon_kiem_tra": "e5+gemini",
+                    "ly_do": ver.get("ly_do") or "Gemini xác nhận S cùng kỹ năng hoặc là phần cốt lõi trực tiếp của T.",
+                    "status": "approved",
+                })
+            else:
+                rejected_gemini += 1
+        else:
+            if p["cos"] >= cos_fallback:
+                unverified_kept += 1
+                final_rows.append({
+                    "targetId": p["targetId"],
+                    "targetName": p["targetName"],
+                    "sourceId": p["sourceId"],
+                    "sourceName": p["sourceName"],
+                    "cos": p["cos"],
+                    "factor": p["factor"],
+                    "nguon_kiem_tra": "chua_kiem_tra",
+                    "ly_do": f"Chưa kiểm tra do không gọi được Gemini (tạm giữ vì cos = {p['cos']:.4f} ≥ {cos_fallback}).",
+                    "status": "approved",
+                })
+            else:
+                unverified_dropped += 1
+
+    final_rows.sort(key=lambda x: (x["targetId"], -x["cos"], x["sourceId"]))
+
+    # Ghi bản xuất trung gian để đồng bộ với báo cáo
+    try:
+        EQ_OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+        EQ_OUT_JSON.write_text(json.dumps(final_rows, ensure_ascii=False, indent=2), encoding="utf-8")
+        csv_cols = ["targetId", "targetName", "sourceId", "sourceName", "cos", "factor", "nguon_kiem_tra", "ly_do"]
+        with open(EQ_OUT_CSV, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=csv_cols)
+            w.writeheader()
+            for r in final_rows:
+                w.writerow({c: r.get(c, "") for c in csv_cols})
+    except Exception:  # noqa: BLE001
+        pass
+
+    stats = {
+        "targets_total": len(target_ids),
+        "targets_with_source": len({r["targetId"] for r in final_rows}),
+        "candidates": len(raw_pairs),
+        "cache_reused": cache_reused,
+        "gemini_newly_verified": gemini_newly,
+        "kept": len(final_rows),
+        "kept_gemini": kept_gemini,
+        "rejected": rejected_gemini,
+        "unverified_kept": unverified_kept,
+        "unverified_dropped": unverified_dropped,
+        "seconds": round(time.time() - t0, 2),
+    }
+    log(f"rebuild_equivalences: xong {stats}")
+    return {"ok": True, "equivalences": final_rows, "stats": stats}
 
 
 if __name__ == "__main__":

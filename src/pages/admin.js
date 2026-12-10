@@ -642,6 +642,7 @@ function renderAdminDatabaseTab(state, uiState) {
     { id: 'courses', label: `Đề cương học phần & CLO (${state.courses.length})`, data: state.courses },
     { id: 'skills', label: `Khung kỹ năng đa ngành (${(state.skills || []).length})`, data: state.skills },
     { id: 'cloMappings', label: `Ánh xạ CLO → Kỹ năng (${state.cloMappings.length})`, data: state.cloMappings },
+    { id: 'skillEquivalences', label: `Bảng Kỹ năng Tương đương (${(state.skillEquivalences || []).length})`, data: state.skillEquivalences || [] },
     { id: 'jobRoles', label: `Nhóm nghề & Tin tuyển dụng (${state.jobRoles.length})`, data: state.jobRoles },
     { id: 'jdMappings', label: `Ánh xạ JD → Kỹ năng (${state.jdMappings.length})`, data: state.jdMappings },
     { id: 'resources', label: `Tài nguyên Lộ trình (${state.resources.length})`, data: state.resources },
@@ -762,6 +763,10 @@ export function renderAdminConfig(ctx) {
           const e5Checking = !!ctx.uiState.e5Checking;
           const e5Reindexing = !!ctx.uiState.e5Reindexing;
           const e5ReindexRes = ctx.uiState.e5ReindexResult;
+          const e5RebuildingEq = !!ctx.uiState.e5RebuildingEq;
+          const e5RebuildEqRes = ctx.uiState.e5RebuildEqResult;
+          const eqAll = state.skillEquivalences || [];
+          const eqActive = eqAll.filter(x => x.status !== 'rejected').length;
           const isRunning = Boolean(e5 && e5.ok);
           const isLoading = Boolean(e5 && !e5.ok && (e5.phase === 'loading_model' || e5.phase === 'indexing' || e5.phase === 'starting'));
           const badgeCls = isRunning ? 'badge-emerald' : (isLoading ? 'badge-amber' : 'badge-slate');
@@ -783,6 +788,7 @@ export function renderAdminConfig(ctx) {
             <div class="card card-compact card-soft mb-2 text-xs" style="line-height:1.7;">
               <div><strong>Trạng thái:</strong> ${isRunning ? 'Đang hoạt động (Hybrid BM25 + e5)' : isLoading ? 'Đang khởi tạo mô hình / chỉ mục...' : 'Chưa bật (đang dùng BM25 dự phòng)'}</div>
               <div><strong>Số mảnh đã index:</strong> <strong class="tabular-nums">${e5?.chunks ?? 0}</strong> mảnh RAG${e5?.skills ? ` · <strong class="tabular-nums">${e5.skills}</strong> kỹ năng` : ''}</div>
+              <div><strong>Bảng kỹ năng tương đương:</strong> <strong class="tabular-nums">${eqActive}</strong> cặp đang dùng / ${eqAll.length} tổng</div>
               ${isRunning ? `<div><strong>Mô hình:</strong> <code class="mono">${escapeHtml(e5.model || '')}</code> (${e5.dim || 1024} chiều)</div>` : ''}
               ${!isRunning && !isLoading ? `<div class="text-muted">Mở <code class="mono">ai_service\\chay_e5.bat</code> (hoặc <code class="mono">start.bat</code>) để bật e5.</div>` : ''}
             </div>
@@ -795,6 +801,15 @@ export function renderAdminConfig(ctx) {
                 </strong>
               </div>
             ` : ''}
+            ${e5RebuildEqRes ? `
+              <div class="card card-compact mb-2 text-xs" style="border-color:${e5RebuildEqRes.ok ? 'var(--emerald-border)' : 'var(--vlu-red-border)'};background:${e5RebuildEqRes.ok ? 'var(--emerald-soft)' : 'var(--vlu-red-soft)'};">
+                <strong style="color:${e5RebuildEqRes.ok ? 'var(--emerald)' : 'var(--vlu-red)'};">
+                  ${e5RebuildEqRes.ok
+                    ? `Đã cập nhật bảng tương đương: ${e5RebuildEqRes.count ?? 0} cặp (đích T: ${e5RebuildEqRes.stats?.targets_with_source ?? 0}/${e5RebuildEqRes.stats?.targets_total ?? 0}, ${e5RebuildEqRes.stats?.seconds ?? 0}s).`
+                    : `Không thể cập nhật bảng tương đương: ${escapeHtml(e5RebuildEqRes.error || 'Service e5 đang tắt — đã giữ bảng cũ.')}`}
+                </strong>
+              </div>
+            ` : ''}
             <div class="flex-between flex-wrap" style="gap:8px;">
               <button type="button" class="btn btn-sm" data-action="refresh-e5-health" ${e5Checking ? 'disabled' : ''}>
                 ${svgIcon('refresh', 14)}
@@ -803,6 +818,10 @@ export function renderAdminConfig(ctx) {
               <button type="button" class="btn btn-primary btn-sm" data-action="reindex-e5" ${e5Reindexing || !isRunning ? 'disabled' : ''}>
                 ${svgIcon('database', 14)}
                 <span>${e5Reindexing ? 'Đang index kho RAG...' : 'Index lại kho RAG'}</span>
+              </button>
+              <button type="button" class="btn btn-sm" data-action="rebuild-equivalences" ${e5RebuildingEq ? 'disabled' : ''}>
+                ${svgIcon('layers', 14)}
+                <span>${e5RebuildingEq ? 'Đang tính lại tương đương...' : 'Cập nhật bảng kỹ năng tương đương'}</span>
               </button>
             </div>
           `;

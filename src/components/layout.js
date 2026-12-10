@@ -98,6 +98,7 @@ const ROUTE_TITLES = {
   'expert/overview': 'Bảng điều khiển Giảng viên',
   'expert/clo': 'Thẩm định CLO → Kỹ năng',
   'expert/jd': 'Thẩm định JD → Kỹ năng',
+  'expert/equivalences': 'Duyệt Kỹ năng Tương đương',
   'expert/resources': 'Tài nguyên & Học phần gợi ý',
   'expert/feedback': 'Phản hồi sinh viên & XAI',
   'admin/overview': 'Tổng quan vận hành hệ thống',
@@ -184,7 +185,8 @@ export function renderAppSidebar(user, currentRoute, badges = {}) {
         title: 'Thẩm định HITL',
         items: [
           { id: 'expert/clo', label: 'Duyệt CLO → Kỹ năng', icon: 'checkSquare', badge: badges.pendingClo || 0, badgeCls: 'amber' },
-          { id: 'expert/jd', label: 'Duyệt JD → Kỹ năng', icon: 'filter', badge: badges.pendingJd || 0, badgeCls: 'amber' }
+          { id: 'expert/jd', label: 'Duyệt JD → Kỹ năng', icon: 'filter', badge: badges.pendingJd || 0, badgeCls: 'amber' },
+          { id: 'expert/equivalences', label: 'Kỹ năng tương đương', icon: 'layers', badge: badges.activeEquivalences || 0, badgeCls: 'blue' }
         ]
       },
       {

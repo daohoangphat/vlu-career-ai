@@ -37,6 +37,7 @@ export {
   invalidateE5HealthCache,
   e5Search,
   e5Reindex,
+  e5RebuildEquivalences,
   e5SuggestCloSkills,
   e5SuggestCloSkillsBatch
 } from '../rag/e5_client.js';

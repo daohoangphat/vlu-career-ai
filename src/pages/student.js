@@ -678,9 +678,10 @@ export function renderStudentProfile(ctx) {
                     <div class="mt-2 stack-sm" style="gap:4px;">
                       ${m.sources.slice(0, 3).map(src => `
                         <div class="text-xs text-secondary">
-                          • <strong>${escapeHtml(src.courseCode)}</strong> (${src.grade}/10)
-                          <button class="cite-chip cite-clo" data-cite="CLO:${escapeHtml(src.cloId)}">[CLO:${escapeHtml(src.cloId)}]</button>
+                          • <strong>${escapeHtml(src.courseCode)}</strong>${src.grade != null ? ` (${src.grade}/10)` : ''}
+                          ${src.cloId ? `<button class="cite-chip cite-clo" data-cite="CLO:${escapeHtml(src.cloId)}">[CLO:${escapeHtml(src.cloId)}]</button>` : ''}
                           <span class="mono text-muted">Bloom: ${escapeHtml(src.bloom)} · đóng góp ${src.contribution}</span>
+                          ${src.viaEquivalent ? `<div style="color:var(--blue);margin-left:10px;">Đạt nhờ kỹ năng tương đương: <strong>${escapeHtml(src.viaEquivalent.fromName)}</strong> (độ giống ${Number(src.viaEquivalent.cos).toFixed(2).replace('.', ',')})</div>` : ''}
                         </div>
                       `).join('')}
                     </div>
@@ -1192,16 +1193,25 @@ export function renderStudentJobDetail(ctx, roleId) {
                 </tr>
               </thead>
               <tbody>
-                ${rec.skillComparisons.map(sc => `
+                ${rec.skillComparisons.map(sc => {
+                  const eqSource = (sc.sources || []).find(s => s.viaEquivalent);
+                  const eqMeta = eqSource?.viaEquivalent || null;
+                  const cosText = eqMeta ? Number(eqMeta.cos).toFixed(2).replace('.', ',') : '';
+                  return `
                   <tr>
                     <td>
                       <div class="flex-center flex-wrap" style="gap:5px;">
                         <strong class="text-sm">${escapeHtml(sc.skill.nameVi || sc.skill.nameEn || sc.skillId)}</strong>
                         ${sc.essential ? `<span class="badge badge-crimson" style="font-size:10px;">Cốt lõi</span>` : `<span class="badge badge-slate" style="font-size:10px;">Bổ trợ</span>`}
                       </div>
+                      ${eqMeta ? `
+                        <div class="text-xs mt-1" style="color:var(--blue);">
+                          Đạt nhờ kỹ năng tương đương: <strong>${escapeHtml(eqMeta.fromName)}</strong> (độ giống ${cosText})
+                        </div>
+                      ` : ''}
                       <div class="text-xs text-muted mt-1">
                         <button class="cite-chip cite-ksa" data-cite="KSA:${sc.skillId}">[KSA:${sc.skillId}]</button>
-                        ${sc.sources[0] ? `<button class="cite-chip cite-clo" data-cite="CLO:${sc.sources[0].cloId}">[CLO:${sc.sources[0].cloId}]</button>` : '<span class="text-xs text-crimson">Chưa có HP rèn</span>'}
+                        ${sc.sources[0]?.cloId ? `<button class="cite-chip cite-clo" data-cite="CLO:${sc.sources[0].cloId}">[CLO:${sc.sources[0].cloId}]</button>` : (eqMeta ? `<button class="cite-chip cite-ksa" data-cite="KSA:${escapeHtml(eqMeta.fromSkillId)}">[KSA:${escapeHtml(eqMeta.fromSkillId)}]</button>` : '<span class="text-xs text-crimson">Chưa có HP rèn</span>')}
                       </div>
                     </td>
                     <td class="font-bold text-sm">${sc.prevalence}%</td>
@@ -1221,7 +1231,8 @@ export function renderStudentJobDetail(ctx, roleId) {
                       </div>
                     </td>
                   </tr>
-                `).join('')}
+                `;
+                }).join('')}
               </tbody>
             </table>
           </div>
