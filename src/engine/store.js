@@ -19,6 +19,23 @@ import { DEFAULT_CONFIG } from './scoring.js';
 import { loadDatasetsFromCSV, serializeToCSV } from '../data/csv_loader.js';
 
 const STORAGE_KEY = 'vlu_career_ai_state_v1';
+const SESSION_USER_KEY = 'vlu_career_ai_session_user_v1';
+
+function readSessionUserId() {
+  try {
+    const val = localStorage.getItem(SESSION_USER_KEY);
+    return val ? String(val) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionUserId(userId) {
+  try {
+    if (userId) localStorage.setItem(SESSION_USER_KEY, String(userId));
+    else localStorage.removeItem(SESSION_USER_KEY);
+  } catch {}
+}
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -140,17 +157,25 @@ class Store {
   }
 
   load() {
+    const savedSessionId = readSessionUserId();
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         parsed.config = normalizeConfig(parsed.config);
-        return ensureMultiMajorState(parsed);
+        const hydrated = ensureMultiMajorState(parsed);
+        const candidateId = savedSessionId || hydrated.currentUserId || null;
+        hydrated.currentUserId = candidateId && hydrated.users.some(u => u.id === candidateId) ? candidateId : null;
+        return hydrated;
       }
     } catch (e) {
       console.warn('Could not load saved state, using fresh defaults:', e);
     }
-    return createInitialState();
+    const fresh = createInitialState();
+    if (savedSessionId && fresh.users.some(u => u.id === savedSessionId)) {
+      fresh.currentUserId = savedSessionId;
+    }
+    return fresh;
   }
 
   async syncFromServer() {
@@ -182,13 +207,14 @@ class Store {
         ensureMultiMajorState(data);
         const serverTs = Number(data._updatedAtTs || 0);
         const localTs = Number(this.state._updatedAtTs || 0);
+        const activeSessionId = readSessionUserId() || this.state.currentUserId;
         if (!hasLocal || serverTs > localTs) {
-          if (this.state.currentUserId && data.users.some(u => u.id === this.state.currentUserId)) {
-            data.currentUserId = this.state.currentUserId;
-          }
+          data.currentUserId = (activeSessionId && data.users.some(u => u.id === activeSessionId))
+            ? activeSessionId
+            : null;
           this.state = data;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
-        } else {
+        } else if (localTs > serverTs) {
           this.state.config = normalizeConfig(this.state.config);
           ensureMultiMajorState(this.state);
           await this.syncToServer();
@@ -204,10 +230,12 @@ class Store {
 
   async syncToServer() {
     try {
+      // Không lưu phiên đăng nhập cá nhân (currentUserId) vào file CSDL chung trên Git
+      const serverPayload = { ...this.state, currentUserId: null };
       const res = await fetch('/api/state', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(this.state, null, 2)
+        body: JSON.stringify(serverPayload, null, 2)
       });
       if (res.ok) {
         this.serverSyncStatus = 'synced';
@@ -217,7 +245,18 @@ class Store {
     }
   }
 
+  saveSessionOnly() {
+    writeSessionUserId(this.state.currentUserId);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+    } catch (e) {
+      console.warn('Could not persist session:', e);
+    }
+    this.notify();
+  }
+
   save() {
+    writeSessionUserId(this.state.currentUserId);
     try {
       this.state._updatedAtTs = Date.now();
       this.state.lastUpdatedAt = new Date().toLocaleString('vi-VN');
@@ -240,6 +279,7 @@ class Store {
 
   resetAll() {
     this.state = createInitialState();
+    writeSessionUserId(null);
     localStorage.removeItem(STORAGE_KEY);
     fetch('/api/state', { method: 'DELETE' }).catch(() => {});
     this.notify();
@@ -253,7 +293,7 @@ class Store {
     const user = this.state.users.find(u => u.id === userId && u.status !== 'locked');
     if (!user) return { ok: false, error: 'Tài khoản không tồn tại hoặc đang bị khóa.' };
     this.state.currentUserId = user.id;
-    this.save();
+    this.saveSessionOnly();
     return { ok: true, user };
   }
 
@@ -264,7 +304,7 @@ class Store {
     if (!user) return { ok: false, error: 'Email hoặc mật khẩu không chính xác.' };
     if (user.status === 'locked') return { ok: false, error: 'Tài khoản này đã bị quản trị viên tạm khóa.' };
     this.state.currentUserId = user.id;
-    this.save();
+    this.saveSessionOnly();
     return { ok: true, user };
   }
 
@@ -330,7 +370,7 @@ class Store {
 
   logout() {
     this.state.currentUserId = null;
-    this.save();
+    this.saveSessionOnly();
   }
 
   // === STUDENT ACTIONS ===

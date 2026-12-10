@@ -1,4 +1,4 @@
-﻿param(
+param(
   [int]$Port = 8080,
   [string]$Root = $PSScriptRoot,
   [switch]$OpenBrowser
@@ -98,6 +98,11 @@ function Split-GeminiSecret([string]$jsonStr) {
     }
   } catch {}
   return [regex]::Replace($jsonStr, $geminiKeyPattern, '"geminiApiKey": ""')
+}
+
+function Strip-SessionUserId([string]$jsonStr) {
+  # Không lưu currentUserId của từng phiên đăng nhập trình duyệt vào file CSDL chung trên Git
+  return [regex]::Replace($jsonStr, '"currentUserId"\s*:\s*(?:"(?:[^"\\]|\\.)*"|null)', '"currentUserId": null')
 }
 
 function Join-GeminiSecret([string]$jsonStr) {
@@ -354,6 +359,7 @@ try {
             New-Item -ItemType Directory -Path $dbDir -Force | Out-Null
           }
           $body = Split-GeminiSecret $body
+          $body = Strip-SessionUserId $body
           [System.IO.File]::WriteAllText($dbFile, $body, $utf8NoBom)
           Sync-CsvDatasetsFromJson $body
           $okBytes = $utf8NoBom.GetBytes('{"ok":true,"file":"database/vlu_career_db.json","csvSynced":true}')
