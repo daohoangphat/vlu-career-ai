@@ -1,196 +1,196 @@
 ﻿job_role_id,major_id,job_role_title,jd_count,salary_range,skill_id,required_level,prevalence_pct,is_essential
 web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_c4b1f326,2.2,55.4,True
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_2522a6ce,2.0,53.4,True
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_2522a6ce,2,53.4,True
 web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,IS2020_WD_7,2.3,50.7,True
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ONET_2.B.3.e,2.3,50.0,False
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_04dfd9fb,2.0,46.1,True
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ONET_2.A.1.d,2.0,43.8,False
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_9d2e926f,2.0,43.7,False
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ONET_2.B.3.e,2.3,50,False
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_04dfd9fb,2,46.1,True
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ONET_2.A.1.d,2,43.8,False
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_9d2e926f,2,43.7,False
 web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,IS2020_ADP_12,2.4,43.4,True
 web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ONET_2.C.3.a,1.8,43.1,False
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_71746a0b,2.0,42.0,False
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_71746a0b,2,42,False
 web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_797a4416,1.3,41.2,False
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_925463a7,2.0,41.2,False
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_8b94aa1e,2.0,41.2,False
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_925463a7,2,41.2,False
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_8b94aa1e,2,41.2,False
 web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,IS2020_WD_6,2.3,40.9,True
-web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_8696aff0,3.0,40.8,False
+web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),148,10 – 22 triệu VNĐ,ESCO_8696aff0,3,40.8,False
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_0ee94c0a,2.1,71.4,True
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_a8797f21,2.1,68.6,True
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_f14ff4b7,1.8,58.6,True
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ONET_2.A.1.d,2.2,57.7,True
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_b04f377b,2.2,51.4,True
-it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_56042303,2.1,50.0,True
-it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_8bc75dce,2.0,45.7,False
+it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_56042303,2.1,50,True
+it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_8bc75dce,2,45.7,False
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,IS2020_BPM_7,2.2,45.7,True
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ONET_2.B.3.a,2.5,45.4,True
-it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_385479b7,2.0,45.4,True
+it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_385479b7,2,45.4,True
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_27ed854c,2.5,44.3,False
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_6a7792a9,2.5,44.3,False
-it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_2d6d4784,2.0,42.9,False
+it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ESCO_2d6d4784,2,42.9,False
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ONET_2.B.2.i,2.3,42.4,False
 it_ba,cntt_httt,Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst),42,11 – 24 triệu VNĐ,ONET_1.A.1.a.4,2.2,42.4,False
 data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_4216e465,2.1,90.9,True
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_713fb616,2.0,62.2,True
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_713fb616,2,62.2,True
 data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ONET_2.A.1.d,2.1,59.7,True
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_382c11ed,2.0,59.6,True
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_fecf8a0d,2.1,53.0,True
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_382c11ed,2,59.6,True
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_fecf8a0d,2.1,53,True
 data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_143769cb,2.2,49.1,True
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_46ec0033,2.0,46.5,True
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_7ee4c2ea,1.0,43.9,False
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_46ec0033,2,46.5,True
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_7ee4c2ea,1,43.9,False
 data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_31c69100,2.5,42.6,False
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_9ff9db9d,2.0,41.3,False
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_696e3b5b,2.0,41.3,False
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_9cf681c7,1.0,41.3,False
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ONET_1.A.1.a.4,2.0,41.1,False
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ONET_2.A.2.a,2.0,40.2,False
-data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_1e77e42a,1.5,40.0,False
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_9ff9db9d,2,41.3,False
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_696e3b5b,2,41.3,False
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_9cf681c7,1,41.3,False
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ONET_1.A.1.a.4,2,41.1,False
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ONET_2.A.2.a,2,40.2,False
+data_analyst,cntt_httt,Chuyên viên Phân tích Dữ liệu (Data Analyst / BI),46,11 – 23 triệu VNĐ,ESCO_1e77e42a,1.5,40,False
 software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ONET_2.B.3.e,2.4,58.6,True
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_f28617ad,2.0,53.3,True
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_be48353d,2.0,53.3,True
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_f28617ad,2,53.3,True
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_be48353d,2,53.3,True
 software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_2522a6ce,2.2,53.3,True
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_04dfd9fb,2.0,48.9,True
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_04dfd9fb,2,48.9,True
 software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,IS2020_ADP_12,2.3,48.9,True
 software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ONET_2.C.3.a,1.7,44.7,False
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_9d2e926f,2.0,44.4,False
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_6014921e,3.0,44.4,False
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_797a4416,2.0,42.2,False
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_925463a7,2.0,42.2,False
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_6a899482,2.0,42.2,False
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_9d2e926f,2,44.4,False
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_6014921e,3,44.4,False
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_797a4416,2,42.2,False
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_925463a7,2,42.2,False
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_6a899482,2,42.2,False
 software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,IS2020_WD_6,2.4,42.2,True
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ONET_2.B.2.i,2.0,40.4,False
-software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_172020d1,1.5,40.0,False
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_5d74614d,2.0,91.1,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_7253d98c,2.0,84.8,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_eb3aa8c1,2.0,68.7,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_ea412de3,2.0,52.7,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ONET_2.B.3.k,2.0,52.6,True
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ONET_2.B.2.i,2,40.4,False
+software_eng,cntt_httt,Kỹ sư Phần mềm (Software Engineer),27,13 – 26 triệu VNĐ,ESCO_172020d1,1.5,40,False
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_5d74614d,2,91.1,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_7253d98c,2,84.8,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_eb3aa8c1,2,68.7,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_ea412de3,2,52.7,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ONET_2.B.3.k,2,52.6,True
 qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_85f46538,2.1,51.6,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_561c2525,2.0,51.6,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_2522a6ce,2.0,50.9,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_78a74fd1,2.0,50.7,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_7557f0f4,2.0,49.1,True
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ONET_2.A.1.d,2.1,49.0,False
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_561c2525,2,51.6,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_2522a6ce,2,50.9,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_78a74fd1,2,50.7,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_7557f0f4,2,49.1,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ONET_2.A.1.d,2.1,49,False
 qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_f4a85869,2.5,44.5,False
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ONET_2.B.3.m,2.0,44.1,False
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ONET_2.B.3.m,2,44.1,False
 qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ESCO_7961413f,1.6,43.6,False
-qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ONET_2.A.1.a,2.0,43.6,False
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_713fb616,2.1,95.0,True
+qa_tester,cntt_httt,Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester),67,9 – 19 triệu VNĐ,ONET_2.A.1.a,2,43.6,False
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_713fb616,2.1,95,True
 data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_9d0d89be,2.4,93.3,True
 data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_ab1e97ed,2.3,88.3,True
 data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_fecf8a0d,2.2,83.3,True
 data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_f9670490,2.2,76.7,True
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_fbafa41f,2.0,75.0,True
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_a80fb090,2.0,75.0,True
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_cb5cccc9,2.0,75.0,True
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_3bddfd7c,2.0,75.0,True
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_0b0335f3,2.0,73.3,True
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_86d2e2ea,2.0,73.3,True
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_84f58e3d,2.0,73.3,True
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_9cf681c7,3.0,71.7,False
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_fbafa41f,2,75,True
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_a80fb090,2,75,True
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_cb5cccc9,2,75,True
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_3bddfd7c,2,75,True
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_0b0335f3,2,73.3,True
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_86d2e2ea,2,73.3,True
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_84f58e3d,2,73.3,True
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_9cf681c7,3,71.7,False
 data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ONET_2.C.3.a,1.8,70.2,False
-data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_99207709,1.5,70.0,False
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,IS2020_MD_6,2.3,53.0,True
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_2522a6ce,2.0,47.0,True
+data_eng,cntt_httt,Kỹ sư Dữ liệu (Data Engineer),18,14 – 28 triệu VNĐ,ESCO_99207709,1.5,70,False
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,IS2020_MD_6,2.3,53,True
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_2522a6ce,2,47,True
 mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_976455eb,1.8,45.6,False
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_71746a0b,2.0,45.6,False
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_71746a0b,2,45.6,False
 mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_797a4416,1.7,44.2,False
 mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ONET_2.B.3.e,2.3,43.2,False
 mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_172020d1,2.5,42.8,False
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_8b94aa1e,2.0,42.8,False
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_0e0c9c11,2.0,42.8,False
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_925463a7,3.0,41.4,False
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_04dfd9fb,2.0,41.4,False
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ONET_2.C.3.a,2.0,40.8,False
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_8b94aa1e,2,42.8,False
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_0e0c9c11,2,42.8,False
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_925463a7,3,41.4,False
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_04dfd9fb,2,41.4,False
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ONET_2.C.3.a,2,40.8,False
 mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,IS2020_UID_3,2.1,40.4,True
 mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,IS2020_ADP_12,2.2,40.4,True
-mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_0b0335f3,1.5,40.0,False
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_d15ba5cb,2.1,95.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_d6d3fee7,2.1,95.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_fe39d4db,2.2,85.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_09f2f811,2.0,80.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ONET_2.A.1.d,2.2,76.0,False
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_21fecc8a,3.0,75.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_56042303,2.0,75.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_21c5790c,2.0,75.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_48b68726,2.0,75.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_7a17d7ce,2.0,75.0,True
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_d0c6d77e,1.5,70.0,False
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_a47d194d,1.5,70.0,False
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_f28617ad,1.5,70.0,False
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_861313ba,1.5,70.0,False
-sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_a8797f21,1.5,70.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_fe39d4db,1.5,100.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_736ef286,2.0,100.0,True
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_b0560439,2.0,100.0,True
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_64e09849,1.5,100.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_6c870993,1.5,100.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_415abd43,1.5,100.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_9c6e951f,2.0,100.0,True
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_b1272de4,2.0,100.0,True
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_b679ef35,2.0,100.0,True
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_90398aca,2.0,100.0,True
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_9242ad54,1.5,100.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_eb2ae1c7,1.5,100.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_b99aa3b8,1.5,100.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_aa7eac5f,1.5,100.0,False
-digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_062320e5,1.5,100.0,False
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_171eee55,1.5,100.0,False
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_e7219848,1.5,100.0,False
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_b0565bd9,1.5,100.0,False
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_9242ad54,1.5,100.0,False
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_2dd6ecdf,1.5,100.0,False
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_9889b795,2.0,100.0,True
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_d207a30b,2.0,100.0,True
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_dc72ad0a,2.0,100.0,True
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_f14ff4b7,2.0,100.0,True
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_9f10e94b,2.0,100.0,True
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_a9c205ef,2.0,100.0,True
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_c753a3b5,2.0,100.0,True
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_13e93abd,1.5,100.0,False
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_b679ef35,1.5,100.0,False
-biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_fe39d4db,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_880c54f9,2.0,100.0,True
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_8a326ee1,2.0,100.0,True
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_e9030465,2.0,100.0,True
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_08371fe9,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_2ff405ec,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_5f1d1319,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_eaa9727c,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_0839eea4,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_83e97138,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_99b163e8,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_d669af41,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_7ee4c2ea,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_64be6a06,1.5,100.0,False
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_8a43795b,2.0,100.0,True
-fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_faf8943c,2.0,100.0,True
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_acd11c45,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_75dfe1ee,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_0ff99f51,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_89ba58e8,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_6a8e9cfe,2.0,100.0,True
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_15b7d066,2.0,100.0,True
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_5f3025b4,2.0,100.0,True
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_35b8ed9a,2.0,100.0,True
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_c97ba966,2.0,100.0,True
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_2111dff8,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_08cdec3b,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_3c834f6e,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_d8f5acd1,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_7edc05fe,1.5,100.0,False
-tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_720a8d7e,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_7fb699d9,2.0,100.0,True
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_7378b8c3,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_25f4c955,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_7d092d81,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_8afe68ff,2.0,100.0,True
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_90e3b759,2.0,100.0,True
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_eee58e6d,2.0,100.0,True
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_2d6d4784,2.0,100.0,True
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_8c4c49d4,2.0,100.0,True
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_1bc718b6,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_b2f9eb81,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_c46cf6f9,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_bacbfc27,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_9ce670ec,1.5,100.0,False
-graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_8bbf9c69,1.5,100.0,False
+mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android / Flutter),43,11 – 23 triệu VNĐ,ESCO_0b0335f3,1.5,40,False
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_d15ba5cb,2.1,95,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_d6d3fee7,2.1,95,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_fe39d4db,2.2,85,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_09f2f811,2,80,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ONET_2.A.1.d,2.2,76,False
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_21fecc8a,3,75,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_56042303,2,75,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_21c5790c,2,75,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_48b68726,2,75,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_7a17d7ce,2,75,True
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_d0c6d77e,1.5,70,False
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_a47d194d,1.5,70,False
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_f28617ad,1.5,70,False
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_861313ba,1.5,70,False
+sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),6,13 – 25 triệu VNĐ,ESCO_a8797f21,1.5,70,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_fe39d4db,1.5,100,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_736ef286,2,100,True
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_b0560439,2,100,True
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_64e09849,1.5,100,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_6c870993,1.5,100,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_415abd43,1.5,100,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_9c6e951f,2,100,True
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_b1272de4,2,100,True
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_b679ef35,2,100,True
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_90398aca,2,100,True
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_9242ad54,1.5,100,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_eb2ae1c7,1.5,100,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_b99aa3b8,1.5,100,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_aa7eac5f,1.5,100,False
+digital_marketing,qtkd_mkt,Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử,0,10 – 20 triệu VNĐ,ESCO_062320e5,1.5,100,False
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_171eee55,1.5,100,False
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_e7219848,1.5,100,False
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_b0565bd9,1.5,100,False
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_9242ad54,1.5,100,False
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_2dd6ecdf,1.5,100,False
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_9889b795,2,100,True
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_d207a30b,2,100,True
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_dc72ad0a,2,100,True
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_f14ff4b7,2,100,True
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_9f10e94b,2,100,True
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_a9c205ef,2,100,True
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_c753a3b5,2,100,True
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_13e93abd,1.5,100,False
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_b679ef35,1.5,100,False
+biz_dev_sales,qtkd_mkt,Chuyên viên Phát triển Kinh doanh & Quản trị Khách hàng (BD / Account),0,11 – 24 triệu VNĐ (+ Hoa hồng),ESCO_fe39d4db,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_880c54f9,2,100,True
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_8a326ee1,2,100,True
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_e9030465,2,100,True
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_08371fe9,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_2ff405ec,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_5f1d1319,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_eaa9727c,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_0839eea4,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_83e97138,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_99b163e8,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_d669af41,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_7ee4c2ea,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_64be6a06,1.5,100,False
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_8a43795b,2,100,True
+fin_accountant,tc_kt,Kế toán Tổng hợp / Chuyên viên Phân tích Tài chính – Kiểm toán,0,10 – 21 triệu VNĐ,ESCO_faf8943c,2,100,True
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_acd11c45,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_75dfe1ee,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_0ff99f51,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_89ba58e8,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_6a8e9cfe,2,100,True
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_15b7d066,2,100,True
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_5f3025b4,2,100,True
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_35b8ed9a,2,100,True
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_c97ba966,2,100,True
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_2111dff8,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_08cdec3b,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_3c834f6e,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_d8f5acd1,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_7edc05fe,1.5,100,False
+tour_pr_event,dl_tt,Chuyên viên Điều hành Du lịch – Khách sạn / PR & Tổ chức Sự kiện,0,9 – 19 triệu VNĐ (+ Service Charge),ESCO_720a8d7e,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_7fb699d9,2,100,True
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_7378b8c3,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_25f4c955,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_7d092d81,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_8afe68ff,2,100,True
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_90e3b759,2,100,True
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_eee58e6d,2,100,True
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_2d6d4784,2,100,True
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_8c4c49d4,2,100,True
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_1bc718b6,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_b2f9eb81,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_c46cf6f9,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_bacbfc27,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_9ce670ec,1.5,100,False
+graphic_multimedia,tk_nt,"Chuyên viên Thiết kế Đồ họa, Thương hiệu & Đa phương tiện (Graphic / UI / Motion)",0,10 – 22 triệu VNĐ,ESCO_8bbf9c69,1.5,100,False
