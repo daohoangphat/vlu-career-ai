@@ -504,20 +504,204 @@ export function renderStudentTranscript(ctx) {
 
 // === 3. HỒ SƠ NĂNG LỰC + TRUY VẾT CLO ===
 export function renderStudentProfile(ctx) {
-  const { user, hasConfirmedTranscript, competency, uiState, jobRecs } = ctx;
+  const { user, state, hasConfirmedTranscript, competency, uiState, jobRecs } = ctx;
   if (!hasConfirmedTranscript) {
     return renderPdfRequiredGate(user, 'Hồ sơ năng lực học tập & Truy vết CLO');
   }
 
   const fwFilter = uiState.profileFramework || 'ALL';
   const search = (uiState.profileSearch || '').toLowerCase();
+  const fwMatch = (fw) => {
+    if (fwFilter === 'ALL') return true;
+    if (fwFilter === 'O*NET' || fwFilter === 'ONET') return fw === 'ONET' || fw === 'O*NET';
+    return fw === fwFilter;
+  };
+  const fwLabel = (fw) => (fw === 'ONET' ? 'O*NET' : (fw || ''));
+  const skillTitle = (sk) => sk?.nameVi || sk?.nameEn || sk?.id || '';
+
+  const skillGroups = Array.isArray(state.skillGroups) && state.skillGroups.length > 0 ? state.skillGroups : null;
+
+  // Chế độ khung năng lực THẬT: hiển thị theo nhóm hiển thị (điểm nhóm = trung bình top-3 kỹ năng thật trong nhóm)
+  if (skillGroups) {
+    const userMajor = user.majorId || 'cntt_httt';
+    const membersByGroup = new Map();
+    for (const entry of competency.profileList) {
+      const gid = entry.skill.groupId;
+      if (!gid) continue;
+      if (!membersByGroup.has(gid)) membersByGroup.set(gid, []);
+      membersByGroup.get(gid).push(entry);
+    }
+
+    let groupList = skillGroups
+      .filter(g => !g.majorId || g.majorId === userMajor || g.majorId === 'ALL')
+      .map(g => {
+        const allMembers = (membersByGroup.get(g.id) || [])
+          .filter(m => !m.skill.majorId || m.skill.majorId === userMajor || m.skill.majorId === 'ALL');
+        const filteredMembers = allMembers.filter(m => fwMatch(m.skill.framework));
+        // Điểm nhóm = trung bình top-3 kỹ năng thật trong nhóm
+        const sorted = [...filteredMembers].sort((a, b) => b.score - a.score || skillTitle(a.skill).localeCompare(skillTitle(b.skill)));
+        const top3 = sorted.slice(0, Math.min(3, sorted.length));
+        const groupScore = top3.length
+          ? +(top3.reduce((acc, x) => acc + x.score, 0) / top3.length).toFixed(2)
+          : 0;
+        const acquiredCount = sorted.filter(m => m.score > 0).length;
+        const frameworks = [...new Set(sorted.map(m => fwLabel(m.skill.framework)).filter(Boolean))];
+        return {
+          group: g,
+          groupId: g.id,
+          score: groupScore,
+          levelLabel: groupScore >= 2.3 ? 'Thành thạo' : groupScore >= 1.4 ? 'Vận dụng' : groupScore > 0 ? 'Nhận biết' : 'Chưa tích lũy',
+          members: sorted,
+          acquiredCount,
+          frameworks
+        };
+      })
+      .filter(item => item.members.length > 0)
+      .filter(item => item.score > 0 || uiState.showZeroSkills);
+
+    if (search) {
+      groupList = groupList.filter(item =>
+        (item.group.nameVi || '').toLowerCase().includes(search) ||
+        (item.group.nameEn || '').toLowerCase().includes(search) ||
+        item.members.some(m =>
+          (m.skill.nameVi || '').toLowerCase().includes(search) ||
+          (m.skill.nameEn || '').toLowerCase().includes(search) ||
+          m.skillId.toLowerCase().includes(search)
+        )
+      );
+    }
+
+    groupList.sort((a, b) => b.score - a.score || b.acquiredCount - a.acquiredCount || (a.group.nameVi || '').localeCompare(b.group.nameVi || ''));
+
+    const selectedId = uiState.selectedSkillId || groupList[0]?.groupId;
+    const selectedGroup = groupList.find(g => g.groupId === selectedId) || groupList[0] || null;
+    const activeGroupCount = groupList.filter(g => g.score > 0).length;
+
+    return `
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow">${svgIcon('award', 14)}<span>Chuẩn năng lực thật ESCO · IS2020 · O*NET (${(state.skills || []).length} kỹ năng)</span></div>
+          <h1 class="page-title">Hồ sơ năng lực học tập (theo nhóm hiển thị)</h1>
+          <p class="page-subtitle">Điểm mỗi nhóm = <strong>trung bình top-3 kỹ năng thật</strong> trong nhóm (thang 0.0 – 3.0). Bấm vào một nhóm để xem danh sách kỹ năng thật kèm mã gốc, khung chuẩn, link URI và truy vết CLO.</p>
+        </div>
+        <div class="toolbar no-print">
+          <button class="btn btn-sm" data-action="print-portfolio">
+            ${svgIcon('printer', 15)}
+            <span>In / Xuất PDF Hồ sơ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card card-compact mb-3">
+        <div class="flex-between flex-wrap" style="gap:12px;">
+          <div class="tabs">
+            ${[
+              { id: 'ALL', label: `Tất cả (${activeGroupCount} nhóm đạt điểm)` },
+              { id: 'ESCO', label: 'ESCO' },
+              { id: 'IS2020', label: 'IS2020' },
+              { id: 'O*NET', label: 'O*NET' }
+            ].map(t => `<button class="tab-btn ${fwFilter === t.id ? 'active' : ''}" data-profile-fw="${t.id}">${t.label}</button>`).join('')}
+          </div>
+          <div class="toolbar">
+            <input class="input input-sm" style="width:230px;" placeholder="Tìm nhóm, kỹ năng thật hoặc mã..." value="${escapeHtml(uiState.profileSearch || '')}" id="profile-search-input" />
+            <label class="flex-center text-xs text-secondary" style="cursor:pointer;">
+              <input type="checkbox" id="toggle-zero-skills" ${uiState.showZeroSkills ? 'checked' : ''} />
+              Hiện cả nhóm chưa có điểm (0/3)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-split-equal">
+        <!-- Cột trái: Danh sách nhóm hiển thị -->
+        <div class="card" style="padding:14px;">
+          <div class="flex-between mb-2" style="padding:0 8px;">
+            <span class="text-xs font-bold text-muted" style="text-transform:uppercase;letter-spacing:0.05em;">Nhóm năng lực (${groupList.length})</span>
+            <span class="text-xs text-muted">TB Top-3 (0.0 → 3.0)</span>
+          </div>
+          <div class="stack-sm" style="gap:4px;max-height:660px;overflow-y:auto;">
+            ${groupList.length === 0 ? `<div class="text-muted text-sm" style="padding:24px;text-align:center;">Không tìm thấy nhóm năng lực phù hợp bộ lọc.</div>` : groupList.map(item => `
+              <div class="skill-row ${selectedGroup?.groupId === item.groupId ? 'selected' : ''}" data-select-skill="${escapeHtml(item.groupId)}">
+                <div class="flex-between mb-1">
+                  <div class="flex-center flex-wrap" style="min-width:0;gap:5px;">
+                    <span class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(item.group.nameVi)}</span>
+                    <span class="badge badge-slate" style="font-size:10px;">${item.acquiredCount}/${item.members.length} KN</span>
+                  </div>
+                  <span class="mono font-bold ${item.score >= 2.2 ? 'text-emerald' : item.score > 0 ? 'text-blue' : 'text-muted'}">${item.score.toFixed(2)}/3</span>
+                </div>
+                <div class="bar-track" style="height:6px;">
+                  <div class="bar-fill ${item.score >= 2.2 ? 'emerald' : ''}" style="width:${(item.score / 3) * 100}%;"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Cột phải: Danh sách kỹ năng thật trong nhóm kèm mã, khung, link URI & truy vết CLO -->
+        <div class="card" style="position:sticky;top:76px;max-height:740px;overflow-y:auto;">
+          ${selectedGroup ? `
+            <div class="flex-between mb-2">
+              <div>
+                <div class="flex-center flex-wrap mb-1" style="gap:5px;">
+                  ${selectedGroup.frameworks.map(fw => `<span class="badge badge-blue">${escapeHtml(fw)}</span>`).join('')}
+                  <span class="text-xs text-muted">${selectedGroup.members.length} kỹ năng thật (${selectedGroup.acquiredCount} có điểm)</span>
+                </div>
+                <h2 style="margin:0;font-size:18px;font-weight:800;color:var(--heading);">${escapeHtml(selectedGroup.group.nameVi)}</h2>
+                <div class="text-xs text-muted mt-1">${escapeHtml(selectedGroup.group.nameEn || '')}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="tabular-nums" style="font-size:26px;font-weight:800;color:var(--blue);line-height:1;">${selectedGroup.score.toFixed(2)}<span style="font-size:13px;color:var(--text-muted);">/3.0</span></div>
+                <span class="badge ${selectedGroup.score >= 2.3 ? 'badge-emerald' : selectedGroup.score >= 1.4 ? 'badge-blue' : 'badge-slate'} mt-1">${selectedGroup.levelLabel}</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <h3 class="section-title" style="font-size:13.5px;">Kỹ năng thật thuộc nhóm này (${selectedGroup.members.length})</h3>
+            <div class="stack-sm">
+              ${selectedGroup.members.slice(0, 40).map(m => `
+                <div class="card card-compact card-soft">
+                  <div class="flex-between flex-wrap mb-1" style="gap:6px;">
+                    <div class="flex-center flex-wrap" style="gap:5px;">
+                      <strong class="text-sm" style="color:var(--heading);">${escapeHtml(skillTitle(m.skill))}</strong>
+                      <span class="badge ${m.skill.framework === 'ESCO' ? 'badge-blue' : m.skill.framework === 'IS2020' ? 'badge-crimson' : 'badge-emerald'}" style="font-size:10px;">${escapeHtml(fwLabel(m.skill.framework))}</span>
+                    </div>
+                    <span class="mono font-bold text-sm ${m.score >= 2.2 ? 'text-emerald' : m.score > 0 ? 'text-blue' : 'text-muted'}">${m.score.toFixed(2)}/3.0</span>
+                  </div>
+                  ${m.skill.nameEn ? `<div class="text-xs text-muted">${escapeHtml(m.skill.nameEn)}</div>` : ''}
+                  <div class="flex-center flex-wrap mt-1" style="gap:6px;">
+                    <button class="cite-chip cite-ksa" data-cite="KSA:${escapeHtml(m.skillId)}">[KSA:${escapeHtml(m.skillId)}]</button>
+                    ${m.skill.uri
+                      ? `<a href="${escapeHtml(m.skill.uri)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue">URI chuẩn gốc ↗</a>`
+                      : `<span class="text-xs text-muted">URI: chưa có</span>`}
+                  </div>
+                  ${m.sources.length > 0 ? `
+                    <div class="mt-2 stack-sm" style="gap:4px;">
+                      ${m.sources.slice(0, 3).map(src => `
+                        <div class="text-xs text-secondary">
+                          • <strong>${escapeHtml(src.courseCode)}</strong>${src.grade != null ? ` (${src.grade}/10)` : ''}
+                          ${src.cloId ? `<button class="cite-chip cite-clo" data-cite="CLO:${escapeHtml(src.cloId)}">[CLO:${escapeHtml(src.cloId)}]</button>` : ''}
+                          <span class="mono text-muted">Bloom: ${escapeHtml(src.bloom)} · đóng góp ${src.contribution}</span>
+                          ${src.viaEquivalent ? `<div style="color:var(--blue);margin-left:10px;">Đạt nhờ kỹ năng tương đương: <strong>${escapeHtml(src.viaEquivalent.fromName)}</strong> (độ giống ${Number(src.viaEquivalent.cos).toFixed(2).replace('.', ',')})</div>` : ''}
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+              ${selectedGroup.members.length > 40 ? `<div class="text-xs text-muted" style="text-align:center;">Đang hiển thị 40/${selectedGroup.members.length} kỹ năng có điểm cao nhất trong nhóm. Dùng ô tìm kiếm để lọc nhanh.</div>` : ''}
+            </div>
+          ` : `<div class="text-muted text-sm">Chọn một nhóm năng lực ở cột bên trái để xem danh sách kỹ năng thật.</div>`}
+        </div>
+      </div>
+    `;
+  }
 
   let list = competency.profileList.filter(p => p.score > 0 || uiState.showZeroSkills);
-  if (fwFilter !== 'ALL') list = list.filter(p => p.skill.framework === fwFilter);
+  if (fwFilter !== 'ALL') list = list.filter(p => fwMatch(p.skill.framework));
   if (search) {
     list = list.filter(p =>
-      p.skill.nameVi.toLowerCase().includes(search) ||
-      p.skill.nameEn.toLowerCase().includes(search) ||
+      (p.skill.nameVi || '').toLowerCase().includes(search) ||
+      (p.skill.nameEn || '').toLowerCase().includes(search) ||
       p.skillId.toLowerCase().includes(search)
     );
   }
@@ -785,10 +969,11 @@ export function renderStudentJobs(ctx) {
         ${filtered.map(rec => {
           const topPro = rec.suitabilityReasons?.[0];
           const topCon = rec.nonSuitabilityReasons?.[0];
+          const isNoJd = rec.role.requirementSource === 'khung_chuan_chua_co_JD' || !rec.role.jdCount;
           return `
             <div class="job-card" style="border-top:3px solid ${rec.verdict.accent};">
               <div class="flex-between">
-                <span class="text-xs font-bold text-muted tabular-nums">#${rec.rank} · ${rec.role.jdCount} JD</span>
+                <span class="text-xs font-bold text-muted tabular-nums">#${rec.rank} · ${isNoJd ? 'Khung chuẩn ESCO/O*NET' : `${rec.role.jdCount} JD thật`}</span>
                 <span class="badge ${rec.verdict.cls}">${rec.verdict.shortLabel}</span>
               </div>
 
@@ -800,6 +985,7 @@ export function renderStudentJobs(ctx) {
               <div class="text-xs text-muted">
                 Cốt lõi: <strong>${rec.essentialMetCount}/${rec.essentialTotal}</strong> (${rec.essentialCoveragePct}%) · <strong>${escapeHtml(rec.role.salaryRange)}</strong>
               </div>
+              ${isNoJd ? `<div class="text-xs text-amber font-bold" style="margin-top:-2px;">Chưa có dữ liệu JD, yêu cầu lấy theo khung chuẩn ESCO/O*NET</div>` : ''}
 
               <div class="text-xs stack-sm" style="gap:7px;line-height:1.5;">
                 <div class="card card-compact" style="padding:8px 10px;background:var(--emerald-soft);border-color:var(--emerald-border);">
@@ -980,9 +1166,9 @@ export function renderStudentJobDetail(ctx, roleId) {
           </p>
         </div>
         <div class="card card-compact">
-          <div class="text-xs font-bold text-emerald mb-1">3. CÔNG THỨC XÁC ĐỊNH &amp; ${rec.role.jdCount} JD</div>
+          <div class="text-xs font-bold text-emerald mb-1">3. CÔNG THỨC XÁC ĐỊNH &amp; ${rec.role.jdCount > 0 ? `${rec.role.jdCount} JD THẬT` : 'KHUNG CHUẨN ESCO/O*NET'}</div>
           <p class="text-xs text-secondary" style="margin:0;">
-            <code class="mono">Fit = 100 × Σ(w_k × min(1, P_k/R_k)) / Σw_k</code> với trọng số cốt lõi <strong>×${state.config.essentialWeight}</strong>, bổ trợ <strong>×${state.config.optionalWeight}</strong>.
+            <code class="mono">Fit = 100 × Σ(w_k × min(1, P_k/R_k)) / Σw_k</code> với trọng số cốt lõi <strong>×${state.config.essentialWeight}</strong>, bổ trợ <strong>×${state.config.optionalWeight}</strong>.${rec.role.jdCount === 0 ? ' <strong>Chưa có dữ liệu JD, yêu cầu lấy theo khung chuẩn ESCO/O*NET.</strong>' : ''}
           </p>
         </div>
       </div>
@@ -1007,16 +1193,25 @@ export function renderStudentJobDetail(ctx, roleId) {
                 </tr>
               </thead>
               <tbody>
-                ${rec.skillComparisons.map(sc => `
+                ${rec.skillComparisons.map(sc => {
+                  const eqSource = (sc.sources || []).find(s => s.viaEquivalent);
+                  const eqMeta = eqSource?.viaEquivalent || null;
+                  const cosText = eqMeta ? Number(eqMeta.cos).toFixed(2).replace('.', ',') : '';
+                  return `
                   <tr>
                     <td>
                       <div class="flex-center flex-wrap" style="gap:5px;">
-                        <strong class="text-sm">${escapeHtml(sc.skill.nameVi)}</strong>
+                        <strong class="text-sm">${escapeHtml(sc.skill.nameVi || sc.skill.nameEn || sc.skillId)}</strong>
                         ${sc.essential ? `<span class="badge badge-crimson" style="font-size:10px;">Cốt lõi</span>` : `<span class="badge badge-slate" style="font-size:10px;">Bổ trợ</span>`}
                       </div>
+                      ${eqMeta ? `
+                        <div class="text-xs mt-1" style="color:var(--blue);">
+                          Đạt nhờ kỹ năng tương đương: <strong>${escapeHtml(eqMeta.fromName)}</strong> (độ giống ${cosText})
+                        </div>
+                      ` : ''}
                       <div class="text-xs text-muted mt-1">
                         <button class="cite-chip cite-ksa" data-cite="KSA:${sc.skillId}">[KSA:${sc.skillId}]</button>
-                        ${sc.sources[0] ? `<button class="cite-chip cite-clo" data-cite="CLO:${sc.sources[0].cloId}">[CLO:${sc.sources[0].cloId}]</button>` : '<span class="text-xs text-crimson">Chưa có HP rèn</span>'}
+                        ${sc.sources[0]?.cloId ? `<button class="cite-chip cite-clo" data-cite="CLO:${sc.sources[0].cloId}">[CLO:${sc.sources[0].cloId}]</button>` : (eqMeta ? `<button class="cite-chip cite-ksa" data-cite="KSA:${escapeHtml(eqMeta.fromSkillId)}">[KSA:${escapeHtml(eqMeta.fromSkillId)}]</button>` : '<span class="text-xs text-crimson">Chưa có HP rèn</span>')}
                       </div>
                     </td>
                     <td class="font-bold text-sm">${sc.prevalence}%</td>
@@ -1036,7 +1231,8 @@ export function renderStudentJobDetail(ctx, roleId) {
                       </div>
                     </td>
                   </tr>
-                `).join('')}
+                `;
+                }).join('')}
               </tbody>
             </table>
           </div>
@@ -1045,13 +1241,20 @@ export function renderStudentJobDetail(ctx, roleId) {
         <div class="card">
           <h3 class="section-title">Tin tuyển dụng tham chiếu</h3>
           <div class="stack-sm">
-            ${(rec.role.sampleJDs || []).map(jd => `
+            ${(rec.role.sampleJDs || []).length === 0 ? `
+              <div class="card card-compact card-soft text-sm text-secondary" style="border-left:3.5px solid var(--amber);">
+                <strong>Chưa có dữ liệu JD, yêu cầu lấy theo khung chuẩn ESCO/O*NET.</strong>
+              </div>
+            ` : (rec.role.sampleJDs || []).map(jd => `
               <div class="card card-compact card-soft">
-                <div class="flex-between mb-1">
+                <div class="flex-between mb-1" style="gap:6px;">
                   <strong>${escapeHtml(jd.title)}</strong>
                   <button class="cite-chip cite-jd" data-cite="${escapeHtml(jd.id)}">[${escapeHtml(jd.id)}]</button>
                 </div>
-                <div class="text-xs text-muted mb-1">${escapeHtml(jd.company)} · ${escapeHtml(jd.level)} · <strong>${escapeHtml(jd.salary)}</strong></div>
+                <div class="text-xs text-muted mb-1">
+                  ${escapeHtml(jd.company || jd.source)}${jd.level ? ` · ${escapeHtml(jd.level)}` : ''}${jd.salary ? ` · <strong>${escapeHtml(jd.salary)}</strong>` : ''}
+                  ${jd.url ? ` · <a href="${escapeHtml(jd.url)}" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Tin gốc ↗</a>` : ''}
+                </div>
                 <p class="text-sm text-secondary" style="margin:0;">"${escapeHtml(jd.evidence)}"</p>
               </div>
             `).join('')}
@@ -1285,6 +1488,11 @@ export function renderStudentChatbot(ctx) {
                 <div class="chat-meta">
                   <span>Nguồn: <strong>${escapeHtml(m.provider || 'RAG Engine')}</strong> · ${m.retrievedCount || 0} bằng chứng đối chiếu</span>
                   <span class="tabular-nums">${escapeHtml(m.time || '')}</span>
+                </div>
+                <div class="text-xs text-muted" style="margin-top:3px;opacity:0.85;">
+                  ${m.retrievalMode === 'hybrid'
+                    ? `Truy xuất: Hybrid BM25 + e5 (${m.retrievedCount || 0} mảnh)`
+                    : `Truy xuất: BM25 (e5 chưa bật)`}
                 </div>
               ` : ''}
             </div>

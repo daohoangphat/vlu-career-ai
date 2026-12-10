@@ -1,300 +1,432 @@
-// 8 Nhóm nghề IT tại thị trường Việt Nam tổng hợp từ 397 tin tuyển dụng thực tế (VietJobs: 350, TopDev: 47)
-// Kèm chuẩn hồ sơ nghề O*NET / ESCO và tập mẫu JD thực tế đã chuẩn hóa bằng chứng cho hệ thống RAG & Chuyên gia duyệt
+// 8 Nhóm nghề IT ngành Hệ thống Thông tin (mô tả nghề & 3 JD mẫu thật lấy từ jd_HTTT.jsonl; tổng 397 JD thật, chỉ ngành HTTT).
+// Lưu ý: requiredSkills và jdCount KHÔNG gõ tay ở đây mà được tính từ dữ liệu thật (ai_service/khung/tinh_yeu_cau_nghe.py)
+// và lưu trong database/vlu_career_db.json.
 
 export const MARKET_STATS = {
   totalJDs: 397,
-  vietjobsCount: 350,
-  topdevCount: 47,
-  totalJDSkillPairs: 2190,
-  standardProfilePairs: 806,
-  aiExtractedPairs: 1384,
   jobGroupCount: 8,
-  unmatchedMarketSkillsCount: 15
+  note: '397 tin tuyển dụng thật (chỉ ngành HTTT, nguồn TopDev & VietJobs); các ngành khác lấy yêu cầu theo khung chuẩn ESCO/O*NET.'
 };
 
 export const JOB_ROLES = [
   {
-    id: 'web_dev',
-    title: 'Lập trình viên Web (Backend / Frontend / Fullstack)',
-    shortTitle: 'Lập trình viên Web',
-    jdCount: 149,
-    sources: { escoOnet: 2, topdev: 18, vietjobs: 129 },
-    levelTags: ['Intern', 'Fresher', 'Junior'],
-    salaryRange: '10 – 22 triệu VNĐ',
-    description: 'Phát triển, bảo trì và tối ưu hệ thống ứng dụng Web (Frontend, Backend, API, CSDL) phục vụ sản phẩm thương mại điện tử, cổng thông tin và SaaS.',
-    requiredSkills: [
-      { skillId: 'ESCO_92f1a104', requiredLevel: 2.2, prevalence: 92, essential: true },
-      { skillId: 'ESCO_71c8b210', requiredLevel: 2.2, prevalence: 84, essential: true },
-      { skillId: 'ESCO_4350c38d', requiredLevel: 2.3, prevalence: 76, essential: true },
-      { skillId: 'ESCO_sql202', requiredLevel: 2.0, prevalence: 78, essential: true },
-      { skillId: 'ESCO_api02', requiredLevel: 2.0, prevalence: 72, essential: true },
-      { skillId: 'ESCO_git001', requiredLevel: 2.0, prevalence: 81, essential: true },
-      { skillId: 'ESCO_db101', requiredLevel: 2.0, prevalence: 64, essential: false },
-      { skillId: 'IS2020_SEC01', requiredLevel: 1.8, prevalence: 42, essential: false },
-      { skillId: 'IS2020_DEV01', requiredLevel: 1.8, prevalence: 48, essential: false },
-      { skillId: 'ESCO_cld01', requiredLevel: 1.8, prevalence: 38, essential: false },
-      { skillId: 'ONET_2B2C', requiredLevel: 2.0, prevalence: 68, essential: false }
+    "id": "web_dev",
+    "majorId": "cntt_httt",
+    "title": "Lập trình viên Web (Backend / Frontend / Fullstack)",
+    "shortTitle": "Lập trình viên Web",
+    "jdCount": 0,
+    "requirementSource": "jd_that_HTTT",
+    "sources": {
+      "escoOnet": 2,
+      "topdev": 10,
+      "vietjobs": 138
+    },
+    "levelTags": [
+      "Intern",
+      "Fresher",
+      "Junior"
     ],
-    sampleJDs: [
+    "salaryRange": "10 – 22 triệu VNĐ",
+    "description": "Phát triển, bảo trì và tối ưu hệ thống ứng dụng Web (Frontend, Backend, API, CSDL) phục vụ sản phẩm thương mại điện tử, cổng thông tin và SaaS.",
+    "requiredSkills": [],
+    "sampleJDs": [
       {
-        id: 'JD:TOPDEV_012',
-        source: 'TopDev',
-        title: 'Fresher Fullstack Web Developer (PHP/React/MySQL)',
-        company: 'Công ty TNHH Giải pháp Số Nam Việt (TP.HCM)',
-        level: 'Fresher',
-        salary: '12 – 18 triệu',
-        evidence: 'Thành thạo PHP/Laravel hoặc Node.js, HTML5/CSS3/JS/React, thiết kế RESTful API, truy vấn MySQL/SQL Server tối ưu và sử dụng thành thạo Git trong môi trường Agile.'
+        "id": "JD:topdev_2145454",
+        "source": "TopDev",
+        "title": "Hybrid - Full stack– Junior/Mid- English",
+        "company": "CAZOODLE",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/hybrid-full-stack-junior-mid-english-cazoodle-2145454",
+        "evidence": "- From 2+ years of experience in fullstack or frontend development (junior–mid level). - Good communication skills in English. - Deep knowledge of modern frontend development. - Proficiency in JavaScript/TypeScript and a modern framework (React/Vite/Next.js or similar). - Solid understanding of HTML/CSS, responsive design, component-based architecture, and state management. - Ability to structure and refactor a…"
       },
       {
-        id: 'JD:VIETJOBS_104',
-        source: 'VietJobs',
-        title: 'Junior Web Backend Developer (API & SQL)',
-        company: 'Tập đoàn Thương mại Điện tử Sài Gòn Tech',
-        level: 'Junior',
-        salary: '15 – 22 triệu',
-        evidence: 'Xây dựng hệ thống Backend web bảo mật (phòng chống SQL Injection/XSS), làm việc với cơ sở dữ liệu quan hệ, phân quyền RBAC và triển khai trên Cloud.'
-      }
-    ]
-  },
-  {
-    id: 'it_ba',
-    title: 'Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst)',
-    shortTitle: 'IT Business Analyst',
-    jdCount: 54,
-    sources: { escoOnet: 2, topdev: 11, vietjobs: 41 },
-    levelTags: ['Intern', 'Fresher', 'Junior'],
-    salaryRange: '11 – 24 triệu VNĐ',
-    description: 'Cầu nối giữa khách hàng/đơn vị nghiệp vụ và đội ngũ kỹ thuật: khảo sát yêu cầu, vẽ quy trình BPMN/UML, viết SRS/User Story, thiết kế prototype Figma và nghiệm thu UAT.',
-    requiredSkills: [
-      { skillId: 'IS2020_BA01', requiredLevel: 2.4, prevalence: 96, essential: true },
-      { skillId: 'ESCO_bpm01', requiredLevel: 2.2, prevalence: 85, essential: true },
-      { skillId: 'IS2020_SA02', requiredLevel: 2.2, prevalence: 82, essential: true },
-      { skillId: 'ESCO_ux01', requiredLevel: 2.0, prevalence: 74, essential: true },
-      { skillId: 'ONET_2A1B', requiredLevel: 2.4, prevalence: 91, essential: true },
-      { skillId: 'ONET_2B1A', requiredLevel: 2.2, prevalence: 88, essential: true },
-      { skillId: 'ESCO_sql202', requiredLevel: 1.8, prevalence: 61, essential: false },
-      { skillId: 'IS2020_ERP03', requiredLevel: 1.8, prevalence: 46, essential: false },
-      { skillId: 'IS2020_PM04', requiredLevel: 2.0, prevalence: 68, essential: false },
-      { skillId: 'ONET_2B2C', requiredLevel: 2.0, prevalence: 79, essential: false }
-    ],
-    sampleJDs: [
-      {
-        id: 'JD:TOPDEV_031',
-        source: 'TopDev',
-        title: 'Fresher / Junior IT Business Analyst (Fintech & ERP)',
-        company: 'Ngân hàng Số Phương Nam (TP.HCM)',
-        level: 'Fresher',
-        salary: '13 – 20 triệu',
-        evidence: 'Strong logical thinking and problem-solving skills. Thu thập yêu cầu, viết SRS/User Stories, mô hình hóa BPMN 2.0, UML (Use Case, Sequence) và dựng Wireframe Figma.'
+        "id": "JD:vietjobs_17356",
+        "source": "VietJobs",
+        "title": "Kỹ sư Frontend cao cấp (React/NextJS)",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "WHAT WE ARE LOOKING FOR: Education: Bachelor’s degree in Information Technology, Computer Science, or related fields. Experience: 3-6 years of experience in frontend development with strong expertise in ReactJS, NextJS, and modern JavaScript. Proficient in state management tools like Redux, Recoil, or similar libraries. Hands-on experience in building responsive, cross-browser-compatible, and accessible web…"
       },
       {
-        id: 'JD:VIETJOBS_218',
-        source: 'VietJobs',
-        title: 'Business Analyst – Hệ thống Chuyển đổi số Doanh nghiệp',
-        company: 'Công ty Cổ phần Phần mềm Vạn Xuân',
-        level: 'Junior',
-        salary: '15 – 24 triệu',
-        evidence: 'Phân tích Fit-Gap quy trình ERP/CRM, giao tiếp thuyết trình tốt với các bên liên quan, có kiến thức cơ bản về SQL để kiểm tra dữ liệu.'
+        "id": "JD:topdev_2140149",
+        "source": "TopDev",
+        "title": "[Vũng Tàu] AI Full Stack Engineer (Agentic AI Platform)",
+        "company": "CÔNG TY CỔ PHẦN ĐẦU TƯ PHÁT TRIỂN CÔNG NGHỆ 360",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/vung-tau-ai-full-stack-engineer-agentic-ai-platform-cong-ty-co-phan-dau-tu-phat-trien-cong-nghe-360-2140149",
+        "evidence": "Yêu Cầu Chuyên Môn & Kỹ Năng Lập Trình Backend & Database - Backend: Node.js, Python, Golang. - Database: PostgreSQL, MSSQL, MySQL, MongoDB, Redis và các hệ NoSQL. Frontend & UX - Frontend: React.js, Vue.js, TypeScript / JavaScript, HTML5, CSS3. - Có tư duy sản phẩm và cảm quan UI/UX tốt là một lợi thế lớn. DevOps & Cloud - Docker, Kubernetes, CI/CD (GitLab CI / GitHub Actions), Linux, Nginx, Reverse Proxy, Cloud…"
       }
     ]
   },
   {
-    id: 'data_analyst',
-    title: 'Chuyên viên Phân tích Dữ liệu (Data Analyst / BI)',
-    shortTitle: 'Phân tích Dữ liệu (DA/BI)',
-    jdCount: 43,
-    sources: { escoOnet: 2, topdev: 6, vietjobs: 35 },
-    levelTags: ['Intern', 'Fresher', 'Junior'],
-    salaryRange: '11 – 23 triệu VNĐ',
-    description: 'Khai thác, làm sạch, phân tích thống kê dữ liệu kinh doanh bằng SQL & Python, xây dựng Dashboard Power BI/Tableau và đề xuất quyết định dựa trên dữ liệu.',
-    requiredSkills: [
-      { skillId: 'ESCO_da303', requiredLevel: 2.4, prevalence: 95, essential: true },
-      { skillId: 'ESCO_sql202', requiredLevel: 2.4, prevalence: 93, essential: true },
-      { skillId: 'ESCO_58e0c442', requiredLevel: 2.2, prevalence: 81, essential: true },
-      { skillId: 'ESCO_stat02', requiredLevel: 2.2, prevalence: 79, essential: true },
-      { skillId: 'ESCO_bi404', requiredLevel: 2.0, prevalence: 72, essential: true },
-      { skillId: 'ESCO_dm606', requiredLevel: 1.8, prevalence: 49, essential: false },
-      { skillId: 'ESCO_mth01', requiredLevel: 1.8, prevalence: 53, essential: false },
-      { skillId: 'ONET_2B1A', requiredLevel: 2.2, prevalence: 84, essential: false },
-      { skillId: 'ONET_2A1B', requiredLevel: 2.0, prevalence: 70, essential: false }
+    "id": "it_ba",
+    "majorId": "cntt_httt",
+    "title": "Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst)",
+    "shortTitle": "IT Business Analyst",
+    "jdCount": 0,
+    "requirementSource": "jd_that_HTTT",
+    "sources": {
+      "escoOnet": 4,
+      "topdev": 11,
+      "vietjobs": 31
+    },
+    "levelTags": [
+      "Intern",
+      "Fresher",
+      "Junior"
     ],
-    sampleJDs: [
+    "salaryRange": "11 – 24 triệu VNĐ",
+    "description": "Cầu nối giữa khách hàng/đơn vị nghiệp vụ và đội ngũ kỹ thuật: khảo sát yêu cầu, vẽ quy trình BPMN/UML, viết SRS/User Story, thiết kế prototype Figma và nghiệm thu UAT.",
+    "requiredSkills": [],
+    "sampleJDs": [
       {
-        id: 'JD:VIETJOBS_089',
-        source: 'VietJobs',
-        title: 'Fresher Data Analyst (SQL, Python, Power BI)',
-        company: 'Tập đoàn Bán lẻ Minh Long Retail',
-        level: 'Fresher',
-        salary: '12 – 18 triệu',
-        evidence: 'Thành thạo truy vấn SQL phức tạp, xử lý dữ liệu bằng Python (Pandas), xây dựng báo cáo KPI tự động trên Power BI và phân tích thống kê tìm insight kinh doanh.'
+        "id": "JD:topdev_2141050",
+        "source": "TopDev",
+        "title": "IT Business Analyst / QA Specialist (Biết tiếng Hàn)",
+        "company": "DaouKiwoom Innovation",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/it-business-analyst-qa-specialist-biet-tieng-han-daoukiwoom-innovation-2141050",
+        "evidence": "- Bachelor Degree in any field - At least 2 years of experience in IT business analysis, software QA, or a related field - TOPIK 5 + certification or equivalent Korean proficiency - Understanding of software development processes and web-based systems - Experience analyzing business requirements and preparing relevant documentation - Experience creating test cases and performing software testing - Ability to…"
       },
       {
-        id: 'JD:TOPDEV_044',
-        source: 'TopDev',
-        title: 'Business Intelligence Analyst',
-        company: 'VinaPay Digital Finance',
-        level: 'Junior',
-        salary: '16 – 23 triệu',
-        evidence: 'Thiết kế mô hình Data Warehouse, trực quan hóa dữ liệu trên Tableau/Power BI và trình bày Data Storytelling trước Ban Giám đốc.'
+        "id": "JD:vietjobs_17453",
+        "source": "VietJobs",
+        "title": "[Model App] - CVC Phân Tích Nghiệp Vụ",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "- Yêu cầu trình độ: Tài chính, kinh tế, ngân hàng, toán. Ưu tiên ứng viên tốt nghiệp ngành: toán tài chính, toán kinh tế, kinh tế lượng, toán tin; Ưu tiên các ứng viên tốt nghiệp tại nước ngoài hoặc có bằng Thạc sỹ; - Có hiểu biết về tin học văn phòng (MS Word, MS Excel, Outlook, Power Point ...), ưu tiên ứng viên có khả năng sử dụng SQL,VBA, Python, R, SAS,...); - Kinh nghiệm: Xây dựng và triển khai vận hành mô…"
+      },
+      {
+        "id": "JD:topdev_2142428",
+        "source": "TopDev",
+        "title": "Business Analyst",
+        "company": "FPT IS",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/business-analyst-fpt-is-2142428",
+        "evidence": "- Tốt nghiệp Đại học chuyên ngành CNTT, Hệ thống thông tin hoặc các ngành liên quan. - Có từ 2+ năm kinh nghiệm ở vị trí Business Analyst hoặc các vị trí phân tích nghiệp vụ tương đương. - Có kinh nghiệm BA trong các dự án ERP, CRM, Banking, Insurance, Healthcare, Government, Loyalty/Digital Solutions hoặc các hệ thống doanh nghiệp quy mô lớn. - Có khả năng sử dụng các công cụ hỗ trợ phân tích và quản lý yêu cầu như…"
       }
     ]
   },
   {
-    id: 'software_eng',
-    title: 'Kỹ sư Phần mềm (Software Engineer)',
-    shortTitle: 'Kỹ sư Phần mềm',
-    jdCount: 38,
-    sources: { escoOnet: 2, topdev: 7, vietjobs: 29 },
-    levelTags: ['Fresher', 'Junior'],
-    salaryRange: '13 – 26 triệu VNĐ',
-    description: 'Thiết kế kiến trúc, phát triển và tối ưu hệ thống phần mềm quy mô doanh nghiệp (.NET, Java, Microservices, API, CSDL và quy trình CI/CD).',
-    requiredSkills: [
-      { skillId: 'ESCO_24a9d801', requiredLevel: 2.4, prevalence: 92, essential: true },
-      { skillId: 'ESCO_66d2e119', requiredLevel: 2.3, prevalence: 84, essential: true },
-      { skillId: 'ESCO_api02', requiredLevel: 2.2, prevalence: 87, essential: true },
-      { skillId: 'ESCO_git001', requiredLevel: 2.2, prevalence: 89, essential: true },
-      { skillId: 'ESCO_sql202', requiredLevel: 2.0, prevalence: 76, essential: true },
-      { skillId: 'IS2020_ALG01', requiredLevel: 2.2, prevalence: 71, essential: true },
-      { skillId: 'IS2020_DEV01', requiredLevel: 2.0, prevalence: 68, essential: false },
-      { skillId: 'ESCO_qa001', requiredLevel: 1.8, prevalence: 55, essential: false },
-      { skillId: 'ESCO_cld01', requiredLevel: 2.0, prevalence: 61, essential: false },
-      { skillId: 'ONET_2B1A', requiredLevel: 2.0, prevalence: 74, essential: false }
+    "id": "data_analyst",
+    "majorId": "cntt_httt",
+    "title": "Chuyên viên Phân tích Dữ liệu (Data Analyst / BI)",
+    "shortTitle": "Phân tích Dữ liệu (DA/BI)",
+    "jdCount": 0,
+    "requirementSource": "jd_that_HTTT",
+    "sources": {
+      "escoOnet": 2,
+      "topdev": 6,
+      "vietjobs": 40
+    },
+    "levelTags": [
+      "Intern",
+      "Fresher",
+      "Junior"
     ],
-    sampleJDs: [
+    "salaryRange": "11 – 23 triệu VNĐ",
+    "description": "Khai thác, làm sạch, phân tích thống kê dữ liệu kinh doanh bằng SQL & Python, xây dựng Dashboard Power BI/Tableau và đề xuất quyết định dựa trên dữ liệu.",
+    "requiredSkills": [],
+    "sampleJDs": [
       {
-        id: 'JD:TOPDEV_019',
-        source: 'TopDev',
-        title: 'Junior Software Engineer (.NET / C# / SQL Server)',
-        company: 'FPT Software HCM (Khối Enterprise)',
-        level: 'Junior',
-        salary: '14 – 24 triệu',
-        evidence: 'Nắm vững OOP, SOLID, Design Patterns trên C#/.NET, phát triển RESTful API, tối ưu SQL Server, viết Unit Test và làm việc theo mô hình Agile/Scrum.'
+        "id": "JD:topdev_2144964",
+        "source": "TopDev",
+        "title": "Chuyên Gia Phân tích dữ liệu và xây dựng mô hình phát hiện gian lận - Khối Quản trị rủi ro (2026TD453499)",
+        "company": "MBBANK",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/chuyen-gia-phan-tich-du-lieu-va-xay-dung-mo-hinh-phat-hien-gian-lan-khoi-quan-tri-rui-ro-2026td453499-mbbank-2144964",
+        "evidence": "- Tốt nghiệp đại học các chuyên ngành Kinh tế, Quản trị kinh doanh, Tài chính Ngân hàng, Khoa học dữ liệu, Toán Kinh tế, Toán Tài chính,.... - Có nền tảng kiến thức về Tài chính, Thống kê, Data Mining, Machine Learning; - Có khả năng sử dụng các ngôn ngữ lập trình dùng phân tích dữ nhiệu như Python/SQL/R…; - Có kinh nghiệm làm việc với các hệ thống tài chính kinh doanh của các tổ chức tài chính/tín dụng là một điểm…"
+      },
+      {
+        "id": "JD:vietjobs_1602",
+        "source": "VietJobs",
+        "title": "Nhân Viên Phân Tích Dữ Liệu AI",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "Trình độ học vấn: Tốt nghiệp đại học chuyên ngành: Khoa học dữ liệu, Công nghệ thông tin, Toán – Tin, Thống kê, Kỹ thuật phần mềm hoặc tương đương. Kinh nghiệm: Ít nhất 1–2 năm kinh nghiệm làm việc trong lĩnh vực phân tích dữ liệu hoặc tương tự. Ưu tiên đã từng làm trong startup, công ty công nghệ, fintech, AI... Kỹ năng chuyên môn: Thành thạo Excel nâng cao, Google Sheets. Biết sử dụng SQL để truy xuất dữ liệu từ…"
+      },
+      {
+        "id": "JD:topdev_2144812",
+        "source": "TopDev",
+        "title": "[PHENIKAA UNI] Giảng viên ngành Phân tích dữ liệu - Khoa công nghệ số liên ngành",
+        "company": "TRƯỜNG ĐẠI HỌC PHENIKAA",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/phenikaa-uni-giang-vien-nganh-phan-tich-du-lieu-khoa-cong-nghe-so-lien-nganh-truong-dai-hoc-phenikaa-2144812",
+        "evidence": "Về trình độ đào tạo, ngoại ngữ: - Trình độ: Tiến sĩ - Tốt nghiệp đại học loại khá trở lên; - Ngành/khối ngành đào tạo tiến sĩ thuộc các ngành: Quản trị Kinh doanh, Marketing, Bất động sản, Kinh doanh Quốc tế, Kinh doanh thương mại, Thương mại điện tử, Kinh doanh thời trang và dệt may ... - Ngoại ngữ: Tiếng Anh B2 trở lên hoặc tương đương. Ưu tiên: - Ứng viên tốt nghiệp tại các Trường đại học nước ngoài có uy tín; -…"
       }
     ]
   },
   {
-    id: 'qa_tester',
-    title: 'Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester)',
-    shortTitle: 'Kiểm thử Phần mềm (QA/QC)',
-    jdCount: 29,
-    sources: { escoOnet: 1, topdev: 2, vietjobs: 26 },
-    levelTags: ['Intern', 'Fresher', 'Junior'],
-    salaryRange: '9 – 19 triệu VNĐ',
-    description: 'Đảm bảo chất lượng phần mềm thông qua phân tích SRS, thiết kế kịch bản kiểm thử (Test Plan/Test Case), kiểm thử API/SQL và xây dựng script kiểm thử tự động.',
-    requiredSkills: [
-      { skillId: 'ESCO_qa001', requiredLevel: 2.5, prevalence: 97, essential: true },
-      { skillId: 'IS2020_BA01', requiredLevel: 2.0, prevalence: 76, essential: true },
-      { skillId: 'ESCO_sql202', requiredLevel: 1.8, prevalence: 69, essential: true },
-      { skillId: 'ESCO_api02', requiredLevel: 1.8, prevalence: 65, essential: true },
-      { skillId: 'IS2020_DEV01', requiredLevel: 1.8, prevalence: 72, essential: false },
-      { skillId: 'IS2020_SEC01', requiredLevel: 1.6, prevalence: 38, essential: false },
-      { skillId: 'ONET_2B1A', requiredLevel: 2.0, prevalence: 83, essential: false },
-      { skillId: 'ONET_2B2C', requiredLevel: 2.0, prevalence: 79, essential: false }
+    "id": "software_eng",
+    "majorId": "cntt_httt",
+    "title": "Kỹ sư Phần mềm (Software Engineer)",
+    "shortTitle": "Kỹ sư Phần mềm",
+    "jdCount": 0,
+    "requirementSource": "jd_that_HTTT",
+    "sources": {
+      "escoOnet": 2,
+      "topdev": 3,
+      "vietjobs": 24
+    },
+    "levelTags": [
+      "Fresher",
+      "Junior"
     ],
-    sampleJDs: [
+    "salaryRange": "13 – 26 triệu VNĐ",
+    "description": "Thiết kế kiến trúc, phát triển và tối ưu hệ thống phần mềm quy mô doanh nghiệp (.NET, Java, Microservices, API, CSDL và quy trình CI/CD).",
+    "requiredSkills": [],
+    "sampleJDs": [
       {
-        id: 'JD:VIETJOBS_302',
-        source: 'VietJobs',
-        title: 'Fresher Manual & Automation QA Engineer',
-        company: 'KMS Technology Vietnam',
-        level: 'Fresher',
-        salary: '10 – 16 triệu',
-        evidence: 'Đọc hiểu tài liệu SRS/User Stories, viết Test Case chi tiết, kiểm thử API qua Postman, truy vấn SQL kiểm tra dữ liệu và làm quen Selenium/Playwright.'
+        "id": "JD:topdev_2138248",
+        "source": "TopDev",
+        "title": "C/C++ Software Developer – Telecom (All Levels)",
+        "company": "RemotePeople",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/c-c-software-developer-telecom-all-levels-remotepeople-2138248",
+        "evidence": "- Strong C/C++ skills - Embedded / Telecom software experience - Knowledge of 3GPP & LTE Exposure to 4G/5G projects - Experience with Linux, RTOS, DSP or multi-core platforms - Good English communication and global teamwork experience Education: - Degree: Bachelor - Major: Computer Science and Technology; Telecommunication; Electronic Engineering Required: Please submit your CV in English."
+      },
+      {
+        "id": "JD:vietjobs_17467",
+        "source": "VietJobs",
+        "title": "Kỹ sư phần mềm-phát triển IDE của họ cho RISC-V",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "Bachelor’s degree in Computer Science, Software Engineering, or a related field. Proficiency in TypeScript/JavaScript and experience with web-based development. Familiarity with Theia framework or other web-based IDEs is a plus. Knowledge of embedded systems and development (RISC-V or ARM) is a plus. Familiarity with C/C++ and debugging tools (GDB/LLDB) is a plus. Eagerness to learn and a proactive attitude. Focus…"
+      },
+      {
+        "id": "JD:vietjobs_17527",
+        "source": "VietJobs",
+        "title": "Kỹ sư phần mềm (Chuyên gia AI)",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "Must-have: Bachelor's Degree in Computer Science, Engineering, or a related field. 2 years of experience in backend development with Python; proven experience as a Python Developer, with a focus on Fast API, Flask, or Django. Proficiency in Python, OOP, Design Patterns, and RESTful API development. Knowledge of Machine Learning / AI and integration into backend systems. Experience working with SQL Server /…"
       }
     ]
   },
   {
-    id: 'data_eng',
-    title: 'Kỹ sư Dữ liệu (Data Engineer)',
-    shortTitle: 'Kỹ sư Dữ liệu (DE)',
-    jdCount: 23,
-    sources: { escoOnet: 1, topdev: 2, vietjobs: 20 },
-    levelTags: ['Fresher', 'Junior'],
-    salaryRange: '14 – 28 triệu VNĐ',
-    description: 'Xây dựng và vận hành đường ống dữ liệu (ETL/ELT), thiết kế Data Warehouse/Data Lake trên Cloud, đảm bảo chất lượng và bảo mật dữ liệu quy mô lớn.',
-    requiredSkills: [
-      { skillId: 'ESCO_etl505', requiredLevel: 2.4, prevalence: 91, essential: true },
-      { skillId: 'ESCO_sql202', requiredLevel: 2.5, prevalence: 96, essential: true },
-      { skillId: 'ESCO_58e0c442', requiredLevel: 2.4, prevalence: 91, essential: true },
-      { skillId: 'ESCO_db101', requiredLevel: 2.2, prevalence: 83, essential: true },
-      { skillId: 'ESCO_cld01', requiredLevel: 2.2, prevalence: 78, essential: true },
-      { skillId: 'ESCO_bi404', requiredLevel: 2.0, prevalence: 70, essential: false },
-      { skillId: 'IS2020_DM02', requiredLevel: 2.0, prevalence: 65, essential: false },
-      { skillId: 'ESCO_git001', requiredLevel: 1.8, prevalence: 61, essential: false }
+    "id": "qa_tester",
+    "majorId": "cntt_httt",
+    "title": "Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester)",
+    "shortTitle": "Kiểm thử Phần mềm (QA/QC)",
+    "jdCount": 0,
+    "requirementSource": "jd_that_HTTT",
+    "sources": {
+      "escoOnet": 4,
+      "topdev": 5,
+      "vietjobs": 62
+    },
+    "levelTags": [
+      "Intern",
+      "Fresher",
+      "Junior"
     ],
-    sampleJDs: [
+    "salaryRange": "9 – 19 triệu VNĐ",
+    "description": "Đảm bảo chất lượng phần mềm thông qua phân tích SRS, thiết kế kịch bản kiểm thử (Test Plan/Test Case), kiểm thử API/SQL và xây dựng script kiểm thử tự động.",
+    "requiredSkills": [],
+    "sampleJDs": [
       {
-        id: 'JD:TOPDEV_046',
-        source: 'TopDev',
-        title: 'Junior Data Engineer (Python, SQL, Airflow, Cloud)',
-        company: 'Công ty Công nghệ Dữ liệu Mekong AI',
-        level: 'Junior',
-        salary: '16 – 26 triệu',
-        evidence: 'Xây dựng pipeline ETL bằng Python/SQL/Airflow, tối ưu truy vấn Data Warehouse, triển khai lưu trữ trên AWS/GCP và tuân thủ quản trị bảo mật dữ liệu.'
+        "id": "JD:topdev_2136065",
+        "source": "TopDev",
+        "title": "Chuyên viên cao cấp Kiểm thử",
+        "company": "AEON Finance",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/chuyen-vien-cao-cap-kiem-thu-aeon-finance-2136065",
+        "evidence": "Bằng cấp: Tốt nghiệp Đại học trở lên chuyên ngành CNTT, Khoa học máy tính… Kinh nghiệm: - Từ 1 - 3 năm kinh nghiệm ở các vị trí tương đương - Ưu tiên: - - Ứng viên có kinh nghiệm làm việc trong các dự án triển khai Core-Banking, LOS, LMS, Debt Collection, Call Center, Tele Sale, Ví điện tử, Cổng thanh toán, hệ thống mobile (iOS, Android)... cho ngân hàng, công ty tài chính, fintech - Ứng viên có chứng chỉ nghề ở các…"
+      },
+      {
+        "id": "JD:vietjobs_17406",
+        "source": "VietJobs",
+        "title": "Software Test (Tester, QA, ERP)",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "- Tốt nghiệp Đại học trở lên ngành Khoa học máy tính, hệ thống thông tin hoặc các ngành liên quan - Có từ 2 năm kinh nghiệm ở vị trí kiểm thử phần mềm; - Ưu tiên ứng viên có kinh nghiệm làm việc tại các công ty về ngành FMCG; - Ưu tiên biết sử dụng các công cụ AI (Trí tuệ nhân tạo) để tăng hiệu suất công việc - Có kinh nghiệm Selenium hoặc platform tương tự là điểm cộng - Có kinh nghiệm tạo Test Plans, Test Cases…"
+      },
+      {
+        "id": "JD:vietjobs_17431",
+        "source": "VietJobs",
+        "title": "Người kiểm tra thủ công (QA/QC)",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "• Có ít nhất 3 năm kinh nghiệm trong lĩnh vực kiểm thử phần mềm, đặc biệt tập trung vào tự động hóa kiểm thử. • Có kinh nghiệm rộng rãi với các công cụ và khung tự động hóa kiểm thử. • Thành thạo các ngôn ngữ lập trình như Javascript, Typescript để viết các kịch bản kiểm thử tự động. • Có tư duy sản phẩm mạnh mẽ. • Kỹ năng giải quyết vấn đề xuất sắc và chú ý đến chi tiết. • Khả năng giao tiếp và làm việc nhóm tốt là…"
       }
     ]
   },
   {
-    id: 'mobile_dev',
-    title: 'Lập trình viên Mobile (iOS / Android / Flutter)',
-    shortTitle: 'Lập trình viên Mobile',
-    jdCount: 44,
-    sources: { escoOnet: 1, topdev: 1, vietjobs: 42 },
-    levelTags: ['Intern', 'Fresher', 'Junior'],
-    salaryRange: '11 – 23 triệu VNĐ',
-    description: 'Phát triển ứng dụng di động đa nền tảng (Flutter, React Native) hoặc native (Kotlin, Swift), tích hợp RESTful API và tối ưu hiệu năng trải nghiệm người dùng.',
-    requiredSkills: [
-      { skillId: 'ESCO_mob001', requiredLevel: 2.5, prevalence: 98, essential: true },
-      { skillId: 'ESCO_24a9d801', requiredLevel: 2.2, prevalence: 80, essential: true },
-      { skillId: 'ESCO_api02', requiredLevel: 2.0, prevalence: 84, essential: true },
-      { skillId: 'ESCO_ux01', requiredLevel: 2.0, prevalence: 66, essential: true },
-      { skillId: 'ESCO_git001', requiredLevel: 2.0, prevalence: 82, essential: true },
-      { skillId: 'ESCO_qa001', requiredLevel: 1.6, prevalence: 43, essential: false },
-      { skillId: 'IS2020_DEV01', requiredLevel: 1.8, prevalence: 52, essential: false },
-      { skillId: 'ONET_2C3D', requiredLevel: 2.0, prevalence: 68, essential: false }
+    "id": "data_eng",
+    "majorId": "cntt_httt",
+    "title": "Kỹ sư Dữ liệu (Data Engineer)",
+    "shortTitle": "Kỹ sư Dữ liệu (DE)",
+    "jdCount": 0,
+    "requirementSource": "jd_that_HTTT",
+    "sources": {
+      "escoOnet": 4,
+      "topdev": 6,
+      "vietjobs": 12
+    },
+    "levelTags": [
+      "Fresher",
+      "Junior"
     ],
-    sampleJDs: [
+    "salaryRange": "14 – 28 triệu VNĐ",
+    "description": "Xây dựng và vận hành đường ống dữ liệu (ETL/ELT), thiết kế Data Warehouse/Data Lake trên Cloud, đảm bảo chất lượng và bảo mật dữ liệu quy mô lớn.",
+    "requiredSkills": [],
+    "sampleJDs": [
       {
-        id: 'JD:VIETJOBS_155',
-        source: 'VietJobs',
-        title: 'Fresher Flutter / React Native Mobile Developer',
-        company: 'AppViet Studio TP.HCM',
-        level: 'Fresher',
-        salary: '11 – 18 triệu',
-        evidence: 'Xây dựng ứng dụng di động hoàn chỉnh đa nền tảng, nắm vững OOP, tích hợp RESTful API, cắt giao diện chuẩn từ Figma và quản lý mã nguồn Git.'
+        "id": "JD:topdev_2142369",
+        "source": "TopDev",
+        "title": "Data Engineer at DATATYK CO., LTD",
+        "company": "Saramin's Client",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/data-engineer-at-datatyk-co-ltd-saramin-s-client-2142369",
+        "evidence": "1. Experience - 1 – 2 years of experience in Data Engineering or related roles - Fresh graduates with strong academic projects or internships are welcome 2. Technical Foundation A solid technical foundation is essential for success in data engineering roles. Candidates should demonstrate the following core competencies: - Basic Knowledge - SQL : Familiarity with writing queries, performing joins, and understanding…"
+      },
+      {
+        "id": "JD:vietjobs_17577",
+        "source": "VietJobs",
+        "title": "Data Engineer",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "Tốt nghiệp chuyên ngành Công nghệ thông tin, Hệ thống thông tin, Khoa học máy tính hoặc tương đương. Tối thiểu 3 năm kinh nghiệm vững vàng trong phát triển giải pháp dữ liệu với Oracle/PLSQL và công cụ ETL. Thành thạo Oracle PL/SQL và có hiểu biết sâu về tối ưu hóa truy vấn, thiết kế logic xử lý dữ liệu. Có kinh nghiệm thực tế với ODI và/hoặc Apache Airflow trong việc thiết kế và quản lý pipeline dữ liệu. Có khả…"
+      },
+      {
+        "id": "JD:topdev_2144784",
+        "source": "TopDev",
+        "title": "Data Engineer/ Senior Data Engineer",
+        "company": "CÔNG TY TÀI CHÍNH TÍN DỤNG TIÊU DÙNG TRÁCH NHIỆM HỮU HẠN MỘT THÀNH VIÊN SFINANCE",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/data-engineer-senior-data-engineer-cong-ty-tai-chinh-tin-dung-tieu-dung-trach-nhiem-huu-han-mot-thanh-vien-sfinance-2144784",
+        "evidence": "A. Năng lực Kiến thức, Kinh nghiệm 1. Bằng cấp - Tốt nghiệp Cao đẳng trở lên (chuyên ngành CNTT, kỹ thuật máy tính, khoa học máy tính hoặc các chuyên ngành có liên quan) 2. Kinh nghiệm Có kinh nghiệp lập trình dữ liệu, sử dụng được các nền tảng phân tích và công cụ phân tích dữ liệu, am hiểu các hệ quản trị cơ sở dữ liệu - Đối với cấp kỹ sư: yêu cầu dưới 1 năm kinh nghiệm chuyên môn - Đối với cấp kỹ sư cao cấp: Yêu…"
       }
     ]
   },
   {
-    id: 'sys_product',
-    title: 'Phân tích Hệ thống / Product Owner (SA / PO)',
-    shortTitle: 'Phân tích Hệ thống / PO',
-    jdCount: 17,
-    sources: { escoOnet: 1, topdev: 0, vietjobs: 16 },
-    levelTags: ['Fresher', 'Junior'],
-    salaryRange: '13 – 25 triệu VNĐ',
-    description: 'Thiết kế kiến trúc hệ thống thông tin tổng thể, hoạch định lộ trình sản phẩm số (Product Backlog), tư vấn giải pháp ERP/Chuyển đổi số và điều phối liên phòng ban.',
-    requiredSkills: [
-      { skillId: 'IS2020_SA02', requiredLevel: 2.4, prevalence: 94, essential: true },
-      { skillId: 'IS2020_FND01', requiredLevel: 2.2, prevalence: 88, essential: true },
-      { skillId: 'IS2020_PM04', requiredLevel: 2.3, prevalence: 88, essential: true },
-      { skillId: 'IS2020_ERP03', requiredLevel: 2.2, prevalence: 76, essential: true },
-      { skillId: 'ESCO_bpm01', requiredLevel: 2.0, prevalence: 71, essential: true },
-      { skillId: 'IS2020_BA01', requiredLevel: 2.0, prevalence: 82, essential: false },
-      { skillId: 'ESCO_db101', requiredLevel: 2.0, prevalence: 65, essential: false },
-      { skillId: 'IS2020_SEC01', requiredLevel: 1.8, prevalence: 53, essential: false },
-      { skillId: 'ONET_2A1B', requiredLevel: 2.2, prevalence: 88, essential: false },
-      { skillId: 'ONET_2B2C', requiredLevel: 2.2, prevalence: 82, essential: false }
+    "id": "mobile_dev",
+    "majorId": "cntt_httt",
+    "title": "Lập trình viên Mobile (iOS / Android / Flutter)",
+    "shortTitle": "Lập trình viên Mobile",
+    "jdCount": 0,
+    "requirementSource": "jd_that_HTTT",
+    "sources": {
+      "escoOnet": 3,
+      "topdev": 1,
+      "vietjobs": 42
+    },
+    "levelTags": [
+      "Intern",
+      "Fresher",
+      "Junior"
     ],
-    sampleJDs: [
+    "salaryRange": "11 – 23 triệu VNĐ",
+    "description": "Phát triển ứng dụng di động đa nền tảng (Flutter, React Native) hoặc native (Kotlin, Swift), tích hợp RESTful API và tối ưu hiệu năng trải nghiệm người dùng.",
+    "requiredSkills": [],
+    "sampleJDs": [
       {
-        id: 'JD:VIETJOBS_368',
-        source: 'VietJobs',
-        title: 'System Analyst / Junior ERP Implementation Consultant',
-        company: 'Công ty Giải pháp Doanh nghiệp Đông Nam Á',
-        level: 'Junior',
-        salary: '14 – 24 triệu',
-        evidence: 'Phân tích thiết kế kiến trúc hệ thống thông tin (DFD, UML, ERD), tư vấn triển khai ERP/Odoo, quản lý Product Backlog và điều phối đội ngũ phát triển.'
+        "id": "JD:topdev_2141091",
+        "source": "TopDev",
+        "title": "Full stack Developer (Python + Flutter/ReactJS)",
+        "company": "CÔNG TY TNHH ARBIN INSTRUMENTS VIỆT NAM",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/full-stack-developer-python-flutter-reactjs-cong-ty-tnhh-arbin-instruments-viet-nam-2141091",
+        "evidence": "Must Have - 3+ years in backend development using Python (Flask / Fast API / Django). - 2+ years in frontend or mobile app development using Flutter or ReactJS. - Strong understanding of REST APIs, database design (MySQL/PostgreSQL/MongoDB), and authentication (JWT/OAuth2). - Experience with Git, Docker, and Agile workflows. - Passion for learning about AI/ML, even if you’re new to it — curiosity matters most!…"
+      },
+      {
+        "id": "JD:vietjobs_17388",
+        "source": "VietJobs",
+        "title": "Nhà phát triển Android cao cấp (Ứng dụng di động)",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "Kĩ năng chuyên môn: Nắm vững kiến thức nền tảng về Android (Activity/Fragment Lifecycle, ViewModel, LiveData, Coroutines, Jetpack Components). Có kiến thức và khả năng áp dụng hiệu quả các pattern kiến trúc như MVVM. Hiểu biết cơ bản về Clean Architecture, thể hiện được trong các dự án thực tế. Tư duy tốt modular hóa và tổ chức code rõ ràng, maintainable. Có kiến thức về JNI và có khả năng tích hợp native code…"
+      },
+      {
+        "id": "JD:vietjobs_17415",
+        "source": "VietJobs",
+        "title": "Lập Trình Viên Android/IOS",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "Có từ 2 năm kinh nghiệm phát triển ứng dụng mobile trên iOS (Swift, Objective-C) và/hoặc Android (Kotlin, Java). Có kinh nghiệm phát triển và tích hợp RESTful API, Web socket, GoogleMapSDK. Sử dụng thành thạo các thư viện của hệ thống, có kinh nghiệm sử dụng SDK/thư viện của bên thứ 3. Am hiểu các nguyên lý cơ bản của Clean code, Convention code, Clean Architecture (MVP, MVVM). Nắm vững kiến thức về cấu trúc dữ liệu…"
+      }
+    ]
+  },
+  {
+    "id": "sys_product",
+    "majorId": "cntt_httt",
+    "title": "Phân tích Hệ thống / Product Owner (SA / PO)",
+    "shortTitle": "Phân tích Hệ thống / PO",
+    "jdCount": 0,
+    "requirementSource": "jd_that_HTTT",
+    "sources": {
+      "escoOnet": 3,
+      "topdev": 5,
+      "vietjobs": 1
+    },
+    "levelTags": [
+      "Fresher",
+      "Junior"
+    ],
+    "salaryRange": "13 – 25 triệu VNĐ",
+    "description": "Thiết kế kiến trúc hệ thống thông tin tổng thể, hoạch định lộ trình sản phẩm số (Product Backlog), tư vấn giải pháp ERP/Chuyển đổi số và điều phối liên phòng ban.",
+    "requiredSkills": [],
+    "sampleJDs": [
+      {
+        "id": "JD:topdev_2143441",
+        "source": "TopDev",
+        "title": "Chuyên gia QLSP (Product owner - Corporate Card) - Hà Nội",
+        "company": "Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/chuyen-gia-qlsp-product-owner-corporate-card-ha-noi-ngan-hang-tmcp-viet-nam-thinh-vuong-vpbank-2143441",
+        "evidence": "- Trình độ Đại học trở lên, ưu tiên các chuyên ngành quản trị kinh doanh (quản trị doanh nghiệp, khoa học quản lý,...), các ngành kinh tế (kinh doanh quốc tế, tài chính,ngân hàng, kế toán, kiểm toán, bảo hiểm, chứng khoán, đầu tư, định giá tài sản, kinh doanh tiền tệ, luật kinh tế...), các ngành thương mại dịch vụ (marketing, quan hệ công chúng, du lịch, khách sạn,…) - Tối thiểu 3 năm kinh nghiệm trong lĩnh vực tài…"
+      },
+      {
+        "id": "JD:vietjobs_18089",
+        "source": "VietJobs",
+        "title": "Nhà phân tích hệ thống dữ liệu cao cấp",
+        "company": "",
+        "level": "",
+        "salary": "",
+        "url": "https://github.com/VinNLP/VietJobs",
+        "evidence": "Đại học hoặc cao hơn liên quan đến 1 trong các ngành kinh tế, tài chính, ngân hàng, hoặc công nghệ thông tin, khoa học máy tính, toán tin ứng dụng. Tối thiểu 5 năm trong lĩnh vực quản lý dữ liệu/báo cáo/phân tích/học máy trong ngành tài chính ngân hàng, bảo hiểm, chứng khoán với kinh nghiệm: Truy vấn, tổ chức, phân tích dữ liệu; Phân tích yêu cầu nghiệp vụ chi tiết, xây dựng từ điển thuật ngữ nghiệp vụ ngân hàng; Tư…"
+      },
+      {
+        "id": "JD:topdev_2144338",
+        "source": "TopDev",
+        "title": "SME_CG/CVCC Quản lý Sản phẩm (Digital Product Owner)",
+        "company": "Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+        "level": "",
+        "salary": "",
+        "url": "https://topdev.vn/detail-jobs/sme-cg-cvcc-quan-ly-san-pham-digital-product-owner-ngan-hang-tmcp-viet-nam-thinh-vuong-vpbank-2144338",
+        "evidence": "- Trình độ học vấn: Đại học trở lên, Tài chính, Ngân hàng, Kinh tế, QTKD, Hệ thống thông tin quản lý hoặc liên quan). - Kiến thức, Chuyên môn: Có hiểu biết sâu về sản phẩm tài chính ngân hàng, ngân hàng giao dịch, quản trị thanh khoản, dòng tiền, thanh toán & thu hộ, kênh số DN, API/H2H; am hiểu quy định NHNN liên quan KHDN, thanh toán, ngoại hối cơ bản. - Kinh nghiệm: Tối thiểu 10 năm kinh nghiệm product…"
       }
     ]
   }
@@ -312,7 +444,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ONET_2B1A',
     level: 3,
     confidence: 0.91,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'approved',
     reason: 'Câu gốc yêu cầu trực tiếp tư duy logic và giải quyết vấn đề phức tạp.'
   },
@@ -326,7 +458,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_4350c38d',
     level: 3,
     confidence: 0.94,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'approved',
     reason: 'Yêu cầu trực tiếp lập trình PHP Backend và kết nối cơ sở dữ liệu MySQL.'
   },
@@ -340,7 +472,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_mob001',
     level: 2,
     confidence: 0.69,
-    model: 'e5-auto',
+    model: 'seed',
     status: 'pending',
     reason: 'e5 tự động ghép do có từ khóa "di động" — CẦN CHUYÊN GIA KIỂM TRA (dễ gây nhiễu sang kỹ năng Mobile App).'
   },
@@ -354,7 +486,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_da303',
     level: 3,
     confidence: 0.93,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'approved',
     reason: 'Khớp trực tiếp kỹ năng phân tích dữ liệu và trực quan hóa trên Power BI.'
   },
@@ -368,7 +500,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_etl505',
     level: 3,
     confidence: 0.89,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'pending',
     reason: 'Apache Airflow kết hợp Python tương ứng trực tiếp xây dựng đường ống ETL.'
   },
@@ -382,7 +514,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_qa001',
     level: 3,
     confidence: 0.95,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'pending',
     reason: 'Yêu cầu cốt lõi về kiểm thử phần mềm và tự động hóa QA.'
   },
@@ -396,7 +528,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_bpm01',
     level: 3,
     confidence: 0.92,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'pending',
     reason: 'Khớp trực tiếp chuẩn mô hình hóa quy trình nghiệp vụ BPMN 2.0.'
   },
@@ -410,7 +542,7 @@ export const INITIAL_JD_MAPPINGS = [
     skillId: 'ESCO_24a9d801',
     level: 3,
     confidence: 0.90,
-    model: 'e5+gemini-flash',
+    model: 'seed',
     status: 'approved',
     reason: 'Clean Architecture, SOLID và Design Patterns thuộc nhóm thiết kế kiến trúc phần mềm OOP.'
   }

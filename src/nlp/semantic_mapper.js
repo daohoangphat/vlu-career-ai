@@ -8,6 +8,7 @@ import { buildJdSkillExtractionPrompt } from '../llm/prompts.js';
 import { VLU_DIRECT_SKILL_RULES, DOMAIN_GUESS_RULES } from '../data/vlu_transcript_dict.js';
 import { normalizeViText } from './transcript_parser.js';
 import { splitIntoSemanticUnits, recursiveSlidingWindowChunk } from '../rag/chunker.js';
+import { applyEquivalences } from '../engine/equivalence.js';
 
 function guessDomainFromText(text) {
   const norm = normalizeViText(text);
@@ -287,10 +288,12 @@ export function mapJdAgainstStudentProfiles(jobRoleObj, state, computeCompetency
     (u.transcriptHistory[0]?.rows?.length || 0) > 0
   );
 
+  const activeCloMappings = (state.cloMappings || []).filter(m => m.status !== 'deprecated');
   const evaluations = studentsWithTranscript.map(stu => {
     const rows = stu.transcriptHistory[0].rows;
-    const comp = computeCompetencyFn(rows, state.courses, state.cloMappings, state.config, state.skills, stu.majorId);
-    const [rec] = computeJobsFn(comp.profileMap, [jobRoleObj], state.config, state.skills);
+    const comp = computeCompetencyFn(rows, state.courses, activeCloMappings, state.config, state.skills, stu.majorId);
+    applyEquivalences(comp.profileMap, state.skillEquivalences || [], [jobRoleObj]);
+    const [rec] = computeJobsFn(comp.profileMap, [jobRoleObj], state.config, state.skills, stu.majorId);
     return {
       student: {
         id: stu.id,

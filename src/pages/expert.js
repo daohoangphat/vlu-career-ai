@@ -11,9 +11,10 @@ import { escapeHtml, svgIcon } from '../components/layout.js';
 export function renderExpertOverview(ctx) {
   const { state } = ctx;
   const majorById = Object.fromEntries((state.majors || []).map(m => [m.id, m]));
-  const cloApproved = state.cloMappings.filter(m => m.status === 'approved').length;
-  const cloPending = state.cloMappings.filter(m => m.status === 'pending').length;
-  const cloRejected = state.cloMappings.filter(m => m.status === 'rejected').length;
+  const activeClosMap = (state.cloMappings || []).filter(m => m.status !== 'deprecated');
+  const cloApproved = activeClosMap.filter(m => m.status === 'approved').length;
+  const cloPending = activeClosMap.filter(m => m.status === 'pending').length;
+  const cloRejected = activeClosMap.filter(m => m.status === 'rejected').length;
   const totalReviewed = cloApproved + cloRejected;
   const precisionPct = totalReviewed > 0 ? Math.round((cloApproved / totalReviewed) * 100) : 100;
   const jdPending = state.jdMappings.filter(m => m.status === 'pending').length;
@@ -29,6 +30,10 @@ export function renderExpertOverview(ctx) {
         <p class="page-subtitle">Thẩm định ánh xạ CLO → Kỹ năng và kiểm định chất lượng trích xuất JD đa ngành. Mọi quyết định duyệt cập nhật tức thì vào hồ sơ năng lực sinh viên.</p>
       </div>
       <div class="toolbar">
+        <button class="btn btn-sm" data-nav="expert/equivalences">
+          ${svgIcon('layers', 14)}
+          <span>Kỹ năng tương đương (${(state.skillEquivalences || []).filter(x => x.status !== 'rejected').length})</span>
+        </button>
         <button class="btn btn-sm" data-nav="expert/jd">
           ${svgIcon('filter', 14)}
           <span>Duyệt JD (${jdPending} chờ)</span>
@@ -136,11 +141,21 @@ export function renderExpertCloReview(ctx) {
   const lowConfOnly = !!uiState.expLowConfOnly;
 
   const allClos = [];
+  let unmappedClosCount = 0;
   for (const c of state.courses) {
-    if (courseFilter !== 'ALL' && c.code !== courseFilter) continue;
     for (const clo of c.clos) {
-      const mappings = state.cloMappings.filter(m => m.cloId === clo.id);
-      const matchesStatus = statusFilter === 'ALL' || mappings.some(m => m.status === statusFilter);
+      const allMaps = state.cloMappings.filter(m => m.cloId === clo.id);
+      const activeMaps = allMaps.filter(m => m.status !== 'deprecated');
+      const mappings = statusFilter === 'deprecated' ? allMaps.filter(m => m.status === 'deprecated') : activeMaps;
+      if (activeMaps.length === 0) unmappedClosCount++;
+      if (courseFilter !== 'ALL' && c.code !== courseFilter) continue;
+      const matchesStatus = statusFilter === 'ALL'
+        ? activeMaps.length > 0
+        : statusFilter === 'unmapped'
+          ? activeMaps.length === 0
+          : statusFilter === 'deprecated'
+            ? mappings.length > 0
+            : activeMaps.some(m => m.status === statusFilter);
       const matchesConf = !lowConfOnly || mappings.some(m => m.confidence < 0.82);
       if (matchesStatus && matchesConf) {
         allClos.push({ ...clo, courseCode: c.code, courseName: c.name, mappings });
@@ -152,6 +167,7 @@ export function renderExpertCloReview(ctx) {
   if (curIdx >= allClos.length) curIdx = 0;
   if (curIdx < 0) curIdx = Math.max(0, allClos.length - 1);
   const currentClo = allClos[curIdx] || null;
+  const aiBusy = !!uiState.expAiSuggesting;
 
   return `
     <div class="page-header">
@@ -160,7 +176,13 @@ export function renderExpertCloReview(ctx) {
         <h1 class="page-title">Thẩm định CLO → Kỹ năng chuẩn</h1>
         <p class="page-subtitle">Xem xét đề xuất kỹ năng từ AI cho từng chuẩn đầu ra học phần. Chấp nhận, hiệu chỉnh mức độ (1–3) hoặc từ chối đề xuất sai ngữ cảnh.</p>
       </div>
-      <span class="badge badge-emerald">${svgIcon('check', 12)} Đồng bộ tức thì vào hồ sơ sinh viên</span>
+      <div class="toolbar">
+        <button class="btn btn-primary btn-sm" data-action="ai-suggest-unmapped-clos" ${aiBusy ? 'disabled' : ''}>
+          ${svgIcon('sparkles', 14)}
+          <span id="exp-ai-suggest-btn-label">${aiBusy ? escapeHtml(uiState.expAiSuggestProgress || 'Đang chạy e5...') : `AI đề xuất cho CLO chưa có ánh xạ${unmappedClosCount > 0 ? ` (${unmappedClosCount})` : ''}`}</span>
+        </button>
+        <span class="badge badge-emerald">${svgIcon('check', 12)} Đồng bộ tức thì vào hồ sơ sinh viên</span>
+      </div>
     </div>
 
     <!-- Thanh bộ lọc -->
@@ -171,11 +193,13 @@ export function renderExpertCloReview(ctx) {
           ${state.courses.map(c => `<option value="${c.code}" ${courseFilter === c.code ? 'selected' : ''}>${escapeHtml(c.code)} · ${escapeHtml(c.name)}</option>`).join('')}
         </select>
 
-        <select class="select select-sm" style="width:170px;" id="exp-status-filter">
+        <select class="select select-sm" style="width:185px;" id="exp-status-filter">
           <option value="pending" ${statusFilter === 'pending' ? 'selected' : ''}>Chờ duyệt</option>
+          <option value="unmapped" ${statusFilter === 'unmapped' ? 'selected' : ''}>Chưa có ánh xạ (${unmappedClosCount})</option>
           <option value="ALL" ${statusFilter === 'ALL' ? 'selected' : ''}>Tất cả trạng thái</option>
           <option value="approved" ${statusFilter === 'approved' ? 'selected' : ''}>Đã duyệt</option>
           <option value="rejected" ${statusFilter === 'rejected' ? 'selected' : ''}>Đã từ chối</option>
+          <option value="deprecated" ${statusFilter === 'deprecated' ? 'selected' : ''}>Mã cũ (deprecated)</option>
         </select>
 
         <label class="flex-center text-sm text-secondary" style="cursor:pointer;">
@@ -239,19 +263,22 @@ export function renderExpertCloReview(ctx) {
           </div>
 
           ${currentClo.mappings.map(m => {
-            const skill = skillsById[m.skillId];
+            const skill = skillsById[m.skillId] || (state.skillGroups || []).find(g => g.id === m.skillId);
             const statusBadge = m.status === 'approved'
               ? `<span class="badge badge-emerald">Đã duyệt</span>`
               : m.status === 'rejected'
                 ? `<span class="badge badge-crimson">Đã từ chối</span>`
-                : `<span class="badge badge-amber">Chờ duyệt</span>`;
+                : m.status === 'deprecated'
+                  ? `<span class="badge badge-slate">Đã lỗi thời (mã cũ)</span>`
+                  : `<span class="badge badge-amber">Chờ duyệt</span>`;
             return `
-              <div class="card" style="border-color:${m.status === 'approved' ? 'var(--emerald-border)' : m.status === 'rejected' ? 'var(--vlu-red-border)' : 'var(--amber-border)'};">
+              <div class="card" style="border-color:${m.status === 'approved' ? 'var(--emerald-border)' : m.status === 'rejected' ? 'var(--vlu-red-border)' : m.status === 'deprecated' ? 'var(--border)' : 'var(--amber-border)'};">
                 <div class="flex-between mb-1">
                   <div>
-                    <strong style="font-size:15px;color:var(--heading);">${escapeHtml(skill?.nameVi || m.skillId)}</strong>
+                    <strong style="font-size:15px;color:var(--heading);">${escapeHtml(skill?.nameVi || skill?.nameEn || m.skillId)}</strong>
                     <div class="text-xs text-muted mt-1">
-                      ${escapeHtml(skill?.nameEn || '')} · <strong>${escapeHtml(skill?.framework || '')}</strong> · Mức <strong>${m.level}/3</strong> · e5: <strong class="tabular-nums">${m.confidence}</strong>
+                      ${escapeHtml(skill?.nameEn || '')} · <strong>${escapeHtml(skill?.framework === 'ONET' ? 'O*NET' : (skill?.framework || ''))}</strong> · <span class="mono">${escapeHtml(m.skillId)}</span> · Mức <strong>${m.level}/3</strong> · ${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'}: <strong class="tabular-nums">${m.confidence}</strong>
+                      ${skill?.uri ? ` · <a href="${escapeHtml(skill.uri)}" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">URI ↗</a>` : ''}
                     </div>
                   </div>
                   ${statusBadge}
@@ -315,8 +342,8 @@ export function renderExpertJdReview(ctx) {
                 <span class="mono font-bold text-xs">${escapeHtml(m.jdId)}</span>
                 <strong style="color:var(--heading);">${escapeHtml(m.jobTitle)}</strong>
                 ${isLow
-                  ? `<span class="badge badge-crimson">Cảnh báo nhiễu · e5 = ${m.confidence}</span>`
-                  : `<span class="badge badge-slate tabular-nums">e5 = ${m.confidence}</span>`}
+                  ? `<span class="badge badge-crimson">Cảnh báo nhiễu · ${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'} = ${m.confidence}</span>`
+                  : `<span class="badge badge-slate tabular-nums">${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'} = ${m.confidence}</span>`}
               </div>
               ${statusBadge}
             </div>
@@ -345,6 +372,139 @@ export function renderExpertJdReview(ctx) {
         `;
       }).join('')}
     </div>
+  `;
+}
+
+// === 3B. XEM / LOẠI BỎ CẶP KỸ NĂNG TƯƠNG ĐƯƠNG (S -> T) ===
+export function renderExpertEquivalences(ctx) {
+  const { state, uiState } = ctx;
+  const allEq = state.skillEquivalences || [];
+  const skillsById = Object.fromEntries((state.skills || []).map(s => [s.id, s]));
+  const statusFilter = uiState.expEqStatusFilter || 'ALL';
+  const roleFilter = uiState.expEqRoleFilter || 'ALL';
+  const search = (uiState.expEqSearch || '').trim().toLowerCase();
+
+  let roleTargetIds = null;
+  if (roleFilter !== 'ALL') {
+    const role = (state.jobRoles || []).find(r => r.id === roleFilter);
+    roleTargetIds = new Set((role?.requiredSkills || []).map(rq => rq.skillId));
+  }
+
+  const activeCount = allEq.filter(x => x.status !== 'rejected').length;
+  const rejectedCount = allEq.filter(x => x.status === 'rejected').length;
+
+  let filtered = allEq.filter(x => {
+    const isRej = x.status === 'rejected';
+    if (statusFilter === 'active' && isRej) return false;
+    if (statusFilter === 'rejected' && !isRej) return false;
+    if (roleTargetIds && !roleTargetIds.has(x.targetId)) return false;
+    if (search) {
+      const hay = `${x.sourceId} ${x.sourceName} ${x.targetId} ${x.targetName} ${x.ly_do || ''} ${skillsById[x.sourceId]?.nameEn || ''} ${skillsById[x.targetId]?.nameEn || ''}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  const cap = 200;
+
+  return `
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">${svgIcon('layers', 14)}<span>Thẩm định HITL · Bảng Kỹ năng Tương đương (e5 + Gemini)</span></div>
+        <h1 class="page-title">Kiểm duyệt Cặp Kỹ năng Tương đương</h1>
+        <p class="page-subtitle">Xem các cặp quy đổi một bước (S → T) dùng để nối hồ sơ CLO với yêu cầu nghề nghiệp. Khi loại bỏ (<code>rejected</code>), hệ thống ngừng sử dụng cặp đó ngay lập tức.</p>
+      </div>
+      <div class="toolbar">
+        <span class="badge badge-emerald tabular-nums">${activeCount} cặp đang dùng</span>
+        <span class="badge badge-crimson tabular-nums">${rejectedCount} cặp đã loại</span>
+      </div>
+    </div>
+
+    <div class="card card-compact mb-3">
+      <div class="toolbar">
+        <select class="select select-sm" id="exp-eq-status-filter" style="width:185px;">
+          <option value="ALL" ${statusFilter === 'ALL' ? 'selected' : ''}>Tất cả (${allEq.length} cặp)</option>
+          <option value="active" ${statusFilter === 'active' ? 'selected' : ''}>Đang dùng (${activeCount})</option>
+          <option value="rejected" ${statusFilter === 'rejected' ? 'selected' : ''}>Đã loại bỏ (${rejectedCount})</option>
+        </select>
+
+        <select class="select select-sm" id="exp-eq-role-filter" style="width:240px;">
+          <option value="ALL" ${roleFilter === 'ALL' ? 'selected' : ''}>Tất cả 13 nhóm nghề</option>
+          ${(state.jobRoles || []).map(r => `<option value="${r.id}" ${roleFilter === r.id ? 'selected' : ''}>${escapeHtml(r.shortTitle || r.title)}</option>`).join('')}
+        </select>
+
+        <input class="input input-sm" id="exp-eq-search" style="width:250px;" placeholder="Tìm mã hoặc tên kỹ năng S, T..." value="${escapeHtml(uiState.expEqSearch || '')}" />
+
+        <span class="badge badge-slate tabular-nums" style="margin-left:auto;">Hiển thị ${Math.min(cap, filtered.length)} / ${filtered.length} cặp</span>
+      </div>
+    </div>
+
+    ${filtered.length === 0 ? `
+      <div class="card" style="text-align:center;padding:42px 24px;">
+        <h3 style="margin:0 0 6px;color:var(--heading);">Không có cặp kỹ năng tương đương nào khớp bộ lọc</h3>
+        <p class="text-muted text-sm" style="margin:0;">Hãy điều chỉnh bộ lọc hoặc cập nhật bảng tương đương từ trang Quản trị.</p>
+      </div>
+    ` : `
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kỹ năng nguồn S (SV có)</th>
+                <th>Kỹ năng đích T (Nghề yêu cầu)</th>
+                <th style="width:92px;">Cos / Factor</th>
+                <th>Kiểm tra &amp; Lý do</th>
+                <th style="width:105px;">Trạng thái</th>
+                <th style="width:110px;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.slice(0, cap).map(eq => {
+                const isRej = eq.status === 'rejected';
+                const sEn = skillsById[eq.sourceId]?.nameEn || '';
+                const tEn = skillsById[eq.targetId]?.nameEn || '';
+                return `
+                  <tr style="${isRej ? 'opacity:0.65;background:var(--vlu-red-soft);' : ''}">
+                    <td>
+                      <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(eq.sourceName || eq.sourceId)}</div>
+                      <div class="text-xs text-muted"><span class="mono">${escapeHtml(eq.sourceId)}</span>${sEn ? ` · ${escapeHtml(sEn)}` : ''}</div>
+                    </td>
+                    <td>
+                      <div class="font-bold text-sm text-blue">${escapeHtml(eq.targetName || eq.targetId)}</div>
+                      <div class="text-xs text-muted"><span class="mono">${escapeHtml(eq.targetId)}</span>${tEn ? ` · ${escapeHtml(tEn)}` : ''}</div>
+                    </td>
+                    <td class="mono text-xs tabular-nums">
+                      <div>cos: <strong>${Number(eq.cos).toFixed(3)}</strong></div>
+                      <div class="text-muted">f: ${Number(eq.factor).toFixed(2)}</div>
+                    </td>
+                    <td class="text-xs">
+                      <span class="badge ${eq.nguon_kiem_tra === 'e5+gemini' ? 'badge-blue' : 'badge-amber'}" style="font-size:10px;">${escapeHtml(eq.nguon_kiem_tra || 'e5')}</span>
+                      <div class="text-secondary mt-1">${escapeHtml(eq.ly_do || '')}</div>
+                    </td>
+                    <td>
+                      ${isRej
+                        ? `<span class="badge badge-crimson">Đã loại bỏ</span>`
+                        : `<span class="badge badge-emerald">Đang dùng</span>`}
+                    </td>
+                    <td>
+                      ${isRej ? `
+                        <button type="button" class="btn btn-xs btn-emerald" data-eq-restore-src="${escapeHtml(eq.sourceId)}" data-eq-restore-tgt="${escapeHtml(eq.targetId)}">
+                          ${svgIcon('check', 12)} Khôi phục
+                        </button>
+                      ` : `
+                        <button type="button" class="btn btn-xs btn-danger-outline" data-eq-reject-src="${escapeHtml(eq.sourceId)}" data-eq-reject-tgt="${escapeHtml(eq.targetId)}">
+                          ${svgIcon('x', 12)} Loại bỏ
+                        </button>
+                      `}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `}
   `;
 }
 

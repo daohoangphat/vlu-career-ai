@@ -162,7 +162,37 @@ export function renderAdminAnalytics(ctx) {
   const majors = state.majors || [];
   const majorFilter = uiState.adminMajorFilter || 'ALL';
   const currentMajor = majors.find(m => m.id === majorFilter);
-  const dynamicGaps = analytics.lowCoverageGaps.slice(0, 6);
+  const skillGroups = Array.isArray(state.skillGroups) && state.skillGroups.length > 0 ? state.skillGroups : null;
+
+  // Nếu có state.skillGroups -> gom thống kê theo nhóm hiển thị (nhu cầu nhóm = TB top-3 kỹ năng thật trong nhóm)
+  let groupedCoverageRows = null;
+  if (skillGroups) {
+    const groupById = Object.fromEntries(skillGroups.map(g => [g.id, g]));
+    const bucket = new Map();
+    for (const r of analytics.skillCoverageRows) {
+      const gid = r.skill.groupId;
+      if (!gid || !groupById[gid]) continue;
+      if (!bucket.has(gid)) bucket.set(gid, []);
+      bucket.get(gid).push(r);
+    }
+    groupedCoverageRows = Array.from(bucket.entries()).map(([gid, items]) => {
+      const sorted = [...items].sort((a, b) => b.jdPct - a.jdPct || b.courseCount - a.courseCount);
+      const top3 = sorted.slice(0, Math.min(3, sorted.length));
+      const avgJdPct = top3.length ? Math.round(top3.reduce((s, x) => s + x.jdPct, 0) / top3.length) : 0;
+      const allCourseCodes = [...new Set(items.flatMap(x => x.courseCodes || []))];
+      return {
+        group: groupById[gid],
+        jdPct: avgJdPct,
+        courseCount: allCourseCodes.length,
+        courseCodes: allCourseCodes,
+        members: sorted
+      };
+    }).sort((a, b) => b.jdPct - a.jdPct || a.courseCount - b.courseCount);
+  }
+
+  const dynamicGaps = groupedCoverageRows
+    ? groupedCoverageRows.filter(g => g.jdPct >= 25 && g.courseCount <= 1).slice(0, 6)
+    : analytics.lowCoverageGaps.slice(0, 6);
 
   return `
     <div class="page-header">
@@ -225,23 +255,55 @@ export function renderAdminAnalytics(ctx) {
               </tr>
             </thead>
             <tbody>
-              ${analytics.skillCoverageRows.slice(0, 14).map(r => `
-                <tr>
-                  <td>
-                    <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(r.skill.nameVi)}</div>
-                    <div class="text-xs text-muted">${r.skill.framework} · ${r.courseCodes.length ? r.courseCodes.join(', ') : 'Chưa có học phần rèn'}</div>
-                  </td>
-                  <td>
-                    <div class="bar-track" style="height:6px;margin-bottom:4px;">
-                      <div class="bar-fill ${r.courseCount === 0 ? 'crimson' : ''}" style="width:${r.jdPct}%;"></div>
-                    </div>
-                    <span class="text-xs font-bold tabular-nums">${r.jdPct}%</span>
-                  </td>
-                  <td>
-                    <span class="badge ${r.courseCount === 0 ? 'badge-amber' : 'badge-emerald'}">${r.courseCount} HP</span>
-                  </td>
-                </tr>
-              `).join('')}
+              ${groupedCoverageRows
+                ? groupedCoverageRows.slice(0, 14).map(r => `
+                  <tr>
+                    <td>
+                      <details>
+                        <summary style="cursor:pointer;list-style:none;">
+                          <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(r.group.nameVi)} <span class="badge badge-slate" style="font-size:10px;">${r.members.length} KN thật</span></div>
+                          <div class="text-xs text-muted">${r.courseCodes.length ? r.courseCodes.slice(0, 5).join(', ') : 'Chưa có học phần rèn'} · <em>Bấm xem kỹ năng thật</em></div>
+                        </summary>
+                        <div class="mt-2 stack-sm" style="gap:4px;padding-left:8px;border-left:2px solid var(--border);">
+                          ${r.members.slice(0, 10).map(m => `
+                            <div class="text-xs">
+                              <span class="mono font-bold">${escapeHtml(m.skill.id)}</span>
+                              <span class="badge badge-slate" style="font-size:9px;">${escapeHtml(m.skill.framework === 'ONET' ? 'O*NET' : m.skill.framework)}</span>
+                              ${escapeHtml(m.skill.nameVi || m.skill.nameEn)}
+                              ${m.skill.uri ? `<a href="${escapeHtml(m.skill.uri)}" target="_blank" rel="noopener noreferrer" class="text-blue">URI ↗</a>` : ''}
+                            </div>
+                          `).join('')}
+                        </div>
+                      </details>
+                    </td>
+                    <td>
+                      <div class="bar-track" style="height:6px;margin-bottom:4px;">
+                        <div class="bar-fill ${r.courseCount === 0 ? 'crimson' : ''}" style="width:${Math.min(100, r.jdPct)}%;"></div>
+                      </div>
+                      <span class="text-xs font-bold tabular-nums">${r.jdPct}%</span>
+                    </td>
+                    <td>
+                      <span class="badge ${r.courseCount === 0 ? 'badge-amber' : 'badge-emerald'}">${r.courseCount} HP</span>
+                    </td>
+                  </tr>
+                `).join('')
+                : analytics.skillCoverageRows.slice(0, 14).map(r => `
+                  <tr>
+                    <td>
+                      <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(r.skill.nameVi || r.skill.nameEn)}</div>
+                      <div class="text-xs text-muted">${r.skill.framework} · ${r.courseCodes.length ? r.courseCodes.join(', ') : 'Chưa có học phần rèn'}</div>
+                    </td>
+                    <td>
+                      <div class="bar-track" style="height:6px;margin-bottom:4px;">
+                        <div class="bar-fill ${r.courseCount === 0 ? 'crimson' : ''}" style="width:${r.jdPct}%;"></div>
+                      </div>
+                      <span class="text-xs font-bold tabular-nums">${r.jdPct}%</span>
+                    </td>
+                    <td>
+                      <span class="badge ${r.courseCount === 0 ? 'badge-amber' : 'badge-emerald'}">${r.courseCount} HP</span>
+                    </td>
+                  </tr>
+                `).join('')}
             </tbody>
           </table>
         </div>
@@ -257,7 +319,7 @@ export function renderAdminAnalytics(ctx) {
           ` : dynamicGaps.map(g => `
             <div class="card card-compact card-soft" style="border-left:3.5px solid ${g.courseCount === 0 ? 'var(--vlu-red)' : 'var(--amber)'};">
               <div class="flex-between">
-                <strong class="text-sm text-crimson">${escapeHtml(g.skill.nameVi)}</strong>
+                <strong class="text-sm text-crimson">${escapeHtml(g.group ? g.group.nameVi : (g.skill.nameVi || g.skill.nameEn))}</strong>
                 <span class="badge ${g.courseCount === 0 ? 'badge-crimson' : 'badge-amber'}">${g.courseCount} HP</span>
               </div>
               <div class="text-xs font-bold text-secondary mt-1 tabular-nums">${g.jdPct}% tin tuyển dụng trong nhóm ngành đòi hỏi</div>
@@ -305,7 +367,7 @@ export function renderAdminData(ctx) {
           <button class="tab-btn ${tab === 'jobs' ? 'active' : ''}" data-admin-datatab="jobs">${svgIcon('briefcase', 13)} Vị trí &amp; JD (${filteredJobs.length})</button>
           <button class="tab-btn ${tab === 'majors' ? 'active' : ''}" data-admin-datatab="majors">${svgIcon('building', 13)} Khoa &amp; Ngành (${majors.length})</button>
           <button class="tab-btn ${tab === 'courses' ? 'active' : ''}" data-admin-datatab="courses">${svgIcon('book', 13)} Học phần &amp; CLO (${filteredCourses.length})</button>
-          <button class="tab-btn ${tab === 'skills' ? 'active' : ''}" data-admin-datatab="skills">${svgIcon('layers', 13)} Kỹ năng (${filteredSkills.length})</button>
+          <button class="tab-btn ${tab === 'skills' ? 'active' : ''}" data-admin-datatab="skills">${svgIcon('layers', 13)} Khung năng lực (${filteredSkills.length})</button>
           <button class="tab-btn ${tab === 'database' ? 'active' : ''}" data-admin-datatab="database">${svgIcon('database', 13)} CSDL (JSON/CSV)</button>
         </div>
         ${tab !== 'majors' && tab !== 'database' ? `
@@ -375,32 +437,75 @@ export function renderAdminData(ctx) {
           </table>
         </div>
       </div>
-    ` : tab === 'skills' ? `
+    ` : tab === 'skills' ? (() => {
+      const fwFilter = uiState.adminSkillFwFilter || 'ALL';
+      const skSearch = (uiState.adminSkillSearch || '').trim().toLowerCase();
+      const groupById = Object.fromEntries((state.skillGroups || []).map(g => [g.id, g]));
+      let shownSkills = filteredSkills.filter(s => {
+        if (fwFilter === 'ALL') return true;
+        if (fwFilter === 'ONET') return s.framework === 'ONET' || s.framework === 'O*NET';
+        return s.framework === fwFilter;
+      });
+      if (skSearch) {
+        shownSkills = shownSkills.filter(s =>
+          (s.id || '').toLowerCase().includes(skSearch) ||
+          (s.nameEn || '').toLowerCase().includes(skSearch) ||
+          (s.nameVi || '').toLowerCase().includes(skSearch)
+        );
+      }
+      const cap = 200;
+      return `
       <div class="card">
+        <div class="flex-between flex-wrap mb-2" style="gap:10px;">
+          <div class="toolbar">
+            <select class="select select-sm" id="admin-skill-fw-filter" style="min-width:170px;">
+              <option value="ALL" ${fwFilter === 'ALL' ? 'selected' : ''}>Tất cả khung (${filteredSkills.length})</option>
+              <option value="ESCO" ${fwFilter === 'ESCO' ? 'selected' : ''}>ESCO</option>
+              <option value="ONET" ${fwFilter === 'ONET' ? 'selected' : ''}>O*NET 31.0</option>
+              <option value="IS2020" ${fwFilter === 'IS2020' ? 'selected' : ''}>IS2020</option>
+            </select>
+            <input class="input input-sm" id="admin-skill-search" style="width:240px;" placeholder="Tìm mã gốc, tên EN hoặc tên VI..." value="${escapeHtml(uiState.adminSkillSearch || '')}" />
+          </div>
+          <span class="text-xs text-muted tabular-nums">Hiển thị ${Math.min(cap, shownSkills.length)} / ${shownSkills.length} kỹ năng thật</span>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Mã chuẩn</th>
-                <th>Khung</th>
-                <th>Khối ngành</th>
-                <th>Tên kỹ năng (Việt / Anh)</th>
-                <th>Nhu cầu JD</th>
+                <th>Mã gốc</th>
+                <th>Khung / Loại</th>
+                <th>Ngành</th>
+                <th>Tên EN (gốc)</th>
+                <th>Tên VI (dịch)</th>
+                <th>Link URI</th>
               </tr>
             </thead>
             <tbody>
-              ${filteredSkills.map(s => {
+              ${shownSkills.slice(0, cap).map(s => {
                 const mj = majorById[s.majorId];
+                const grp = s.groupId ? groupById[s.groupId] : null;
+                const fwText = s.framework === 'ONET' ? 'O*NET' : s.framework;
                 return `
                   <tr>
                     <td class="mono text-xs">${escapeHtml(s.id)}</td>
-                    <td><span class="badge ${s.framework === 'ESCO' ? 'badge-blue' : s.framework === 'IS2020' ? 'badge-crimson' : 'badge-emerald'}">${escapeHtml(s.framework)}</span></td>
-                    <td><span class="badge badge-slate">${escapeHtml(s.majorId === 'ALL' ? 'Liên ngành' : (mj ? mj.shortName : 'Chuyên ngành'))}</span></td>
                     <td>
-                      <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(s.nameVi)}</div>
-                      <div class="text-xs text-muted">${escapeHtml(s.nameEn)}</div>
+                      <span class="badge ${s.framework === 'ESCO' ? 'badge-blue' : s.framework === 'IS2020' ? 'badge-crimson' : 'badge-emerald'}">${escapeHtml(fwText)}</span>
+                      ${s.type ? `<span class="badge badge-slate" style="font-size:10px;">${escapeHtml(s.type)}</span>` : ''}
                     </td>
-                    <td class="font-bold">${s.marketDemandPct}%</td>
+                    <td><span class="badge badge-slate">${escapeHtml(s.majorId === 'ALL' ? 'Liên ngành' : (mj ? mj.shortName : s.majorId))}</span></td>
+                    <td>
+                      <div class="text-sm font-bold" style="color:var(--heading);">${escapeHtml(s.nameEn || 'chưa có')}</div>
+                      ${grp ? `<div class="text-xs text-muted">Nhóm: ${escapeHtml(grp.nameVi)}</div>` : ''}
+                    </td>
+                    <td>
+                      <div class="text-sm">${s.nameVi ? escapeHtml(s.nameVi) : '<span class="text-muted">chưa có</span>'}</div>
+                      ${s.nameViSource ? `<div class="text-xs text-muted">${escapeHtml(s.nameViSource)}</div>` : ''}
+                    </td>
+                    <td class="text-xs">
+                      ${s.uri
+                        ? `<a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Mở URI ↗</a>`
+                        : '<span class="text-muted">chưa có</span>'}
+                    </td>
                   </tr>
                 `;
               }).join('')}
@@ -408,7 +513,8 @@ export function renderAdminData(ctx) {
           </table>
         </div>
       </div>
-    ` : tab === 'jobs' ? `
+    `;
+    })() : tab === 'jobs' ? `
       <div class="card">
         <div class="table-wrap">
           <table class="data-table">
@@ -429,7 +535,11 @@ export function renderAdminData(ctx) {
                   <tr>
                     <td class="font-bold" style="color:var(--heading);">${escapeHtml(r.title)}</td>
                     <td><span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Liên ngành')}</span></td>
-                    <td><span class="badge badge-blue">${r.jdCount} JD</span></td>
+                    <td>
+                      ${r.jdCount > 0
+                        ? `<span class="badge badge-blue">${r.jdCount} JD thật</span>`
+                        : `<span class="badge badge-amber" title="Chưa có dữ liệu JD, yêu cầu lấy theo khung chuẩn ESCO/O*NET">Chưa có JD (ESCO/O*NET)</span>`}
+                    </td>
                     <td>${r.requiredSkills.length} kỹ năng</td>
                     <td class="text-xs font-bold">${escapeHtml(r.salaryRange)}</td>
                     <td>
@@ -532,6 +642,7 @@ function renderAdminDatabaseTab(state, uiState) {
     { id: 'courses', label: `Đề cương học phần & CLO (${state.courses.length})`, data: state.courses },
     { id: 'skills', label: `Khung kỹ năng đa ngành (${(state.skills || []).length})`, data: state.skills },
     { id: 'cloMappings', label: `Ánh xạ CLO → Kỹ năng (${state.cloMappings.length})`, data: state.cloMappings },
+    { id: 'skillEquivalences', label: `Bảng Kỹ năng Tương đương (${(state.skillEquivalences || []).length})`, data: state.skillEquivalences || [] },
     { id: 'jobRoles', label: `Nhóm nghề & Tin tuyển dụng (${state.jobRoles.length})`, data: state.jobRoles },
     { id: 'jdMappings', label: `Ánh xạ JD → Kỹ năng (${state.jdMappings.length})`, data: state.jdMappings },
     { id: 'resources', label: `Tài nguyên Lộ trình (${state.resources.length})`, data: state.resources },
@@ -610,7 +721,8 @@ export function renderAdminConfig(ctx) {
     </div>
 
     <form id="admin-config-form" class="grid-2">
-      <!-- Cột trái: Công thức xác định -->
+      <!-- Cột trái: Công thức xác định & Trạng thái Service e5 -->
+      <div class="stack-md">
       <div class="card">
         <h3 class="section-title">1. Tham số Chấm điểm Xác định</h3>
         <div class="field">
@@ -642,6 +754,79 @@ export function renderAdminConfig(ctx) {
           </label>
         </div>
         <button type="submit" class="btn btn-crimson">Lưu cấu hình &amp; Tính lại toàn hệ thống</button>
+      </div>
+
+      <!-- Trạng thái Service Embedding e5 & Nút Index lại kho RAG -->
+      <div class="card">
+        ${(() => {
+          const e5 = ctx.uiState.e5Health;
+          const e5Checking = !!ctx.uiState.e5Checking;
+          const e5Reindexing = !!ctx.uiState.e5Reindexing;
+          const e5ReindexRes = ctx.uiState.e5ReindexResult;
+          const e5RebuildingEq = !!ctx.uiState.e5RebuildingEq;
+          const e5RebuildEqRes = ctx.uiState.e5RebuildEqResult;
+          const eqAll = state.skillEquivalences || [];
+          const eqActive = eqAll.filter(x => x.status !== 'rejected').length;
+          const isRunning = Boolean(e5 && e5.ok);
+          const isLoading = Boolean(e5 && !e5.ok && (e5.phase === 'loading_model' || e5.phase === 'indexing' || e5.phase === 'starting'));
+          const badgeCls = isRunning ? 'badge-emerald' : (isLoading ? 'badge-amber' : 'badge-slate');
+          const statusLabel = e5Checking
+            ? 'Đang kiểm tra...'
+            : isRunning
+              ? 'Service e5: đang chạy'
+              : isLoading
+                ? 'Service e5: đang nạp mô hình...'
+                : 'Service e5: tắt';
+          return `
+            <div class="flex-between flex-wrap mb-1" style="gap:8px;">
+              <h3 class="section-title" style="margin:0;">3. Service Embedding e5 (RAG Hybrid)</h3>
+              <span class="badge ${badgeCls}">${statusLabel}</span>
+            </div>
+            <p class="text-xs text-muted" style="margin:6px 0 12px;">
+              Dịch vụ vector cục bộ (<code class="mono">localhost:8090</code>) kết hợp cùng BM25 bằng Reciprocal Rank Fusion. Khi tắt, hệ thống tự quay về BM25.
+            </p>
+            <div class="card card-compact card-soft mb-2 text-xs" style="line-height:1.7;">
+              <div><strong>Trạng thái:</strong> ${isRunning ? 'Đang hoạt động (Hybrid BM25 + e5)' : isLoading ? 'Đang khởi tạo mô hình / chỉ mục...' : 'Chưa bật (đang dùng BM25 dự phòng)'}</div>
+              <div><strong>Số mảnh đã index:</strong> <strong class="tabular-nums">${e5?.chunks ?? 0}</strong> mảnh RAG${e5?.skills ? ` · <strong class="tabular-nums">${e5.skills}</strong> kỹ năng` : ''}</div>
+              <div><strong>Bảng kỹ năng tương đương:</strong> <strong class="tabular-nums">${eqActive}</strong> cặp đang dùng / ${eqAll.length} tổng</div>
+              ${isRunning ? `<div><strong>Mô hình:</strong> <code class="mono">${escapeHtml(e5.model || '')}</code> (${e5.dim || 1024} chiều)</div>` : ''}
+              ${!isRunning && !isLoading ? `<div class="text-muted">Mở <code class="mono">ai_service\\chay_e5.bat</code> (hoặc <code class="mono">start.bat</code>) để bật e5.</div>` : ''}
+            </div>
+            ${e5ReindexRes ? `
+              <div class="card card-compact mb-2 text-xs" style="border-color:${e5ReindexRes.ok ? 'var(--emerald-border)' : 'var(--vlu-red-border)'};background:${e5ReindexRes.ok ? 'var(--emerald-soft)' : 'var(--vlu-red-soft)'};">
+                <strong style="color:${e5ReindexRes.ok ? 'var(--emerald)' : 'var(--vlu-red)'};">
+                  ${e5ReindexRes.ok
+                    ? `Index xong ${e5ReindexRes.chunks?.total ?? e5ReindexRes.chunks_total ?? 0} mảnh (mã hóa mới: ${e5ReindexRes.chunks?.encoded ?? 0}, dùng lại cache: ${e5ReindexRes.chunks?.reused ?? 0}, ${e5ReindexRes.chunks?.seconds ?? 0}s).`
+                    : `Lỗi index: ${escapeHtml(e5ReindexRes.error || 'Không kết nối được service e5')}`}
+                </strong>
+              </div>
+            ` : ''}
+            ${e5RebuildEqRes ? `
+              <div class="card card-compact mb-2 text-xs" style="border-color:${e5RebuildEqRes.ok ? 'var(--emerald-border)' : 'var(--vlu-red-border)'};background:${e5RebuildEqRes.ok ? 'var(--emerald-soft)' : 'var(--vlu-red-soft)'};">
+                <strong style="color:${e5RebuildEqRes.ok ? 'var(--emerald)' : 'var(--vlu-red)'};">
+                  ${e5RebuildEqRes.ok
+                    ? `Đã cập nhật bảng tương đương: ${e5RebuildEqRes.count ?? 0} cặp (đích T: ${e5RebuildEqRes.stats?.targets_with_source ?? 0}/${e5RebuildEqRes.stats?.targets_total ?? 0}, ${e5RebuildEqRes.stats?.seconds ?? 0}s).`
+                    : `Không thể cập nhật bảng tương đương: ${escapeHtml(e5RebuildEqRes.error || 'Service e5 đang tắt — đã giữ bảng cũ.')}`}
+                </strong>
+              </div>
+            ` : ''}
+            <div class="flex-between flex-wrap" style="gap:8px;">
+              <button type="button" class="btn btn-sm" data-action="refresh-e5-health" ${e5Checking ? 'disabled' : ''}>
+                ${svgIcon('refresh', 14)}
+                <span>${e5Checking ? 'Đang kiểm tra...' : 'Kiểm tra trạng thái'}</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="reindex-e5" ${e5Reindexing || !isRunning ? 'disabled' : ''}>
+                ${svgIcon('database', 14)}
+                <span>${e5Reindexing ? 'Đang index kho RAG...' : 'Index lại kho RAG'}</span>
+              </button>
+              <button type="button" class="btn btn-sm" data-action="rebuild-equivalences" ${e5RebuildingEq ? 'disabled' : ''}>
+                ${svgIcon('layers', 14)}
+                <span>${e5RebuildingEq ? 'Đang tính lại tương đương...' : 'Cập nhật bảng kỹ năng tương đương'}</span>
+              </button>
+            </div>
+          `;
+        })()}
+      </div>
       </div>
 
       <!-- Cột phải: Kết nối duy nhất Google Gemini API -->

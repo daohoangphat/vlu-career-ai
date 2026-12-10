@@ -1,0 +1,16 @@
+# === Bí mật: khóa Gemini tách riêng khỏi CSDL (server.ps1 tự đọc/ghi file này) ===
+database/secret.local.json
+# Bản sao lưu CSDL tạo ra khi nạp dữ liệu (Phần D)
+database/vlu_career_db.backup_*.json
+
+# === Service e5 (Python) ===
+# Môi trường ảo và cache mô hình HuggingFace (~1,1 GB) KHÔNG đẩy lên GitHub
+ai_service/.venv/
+ai_service/hf_cache/
+# File trung gian của các script
+ai_service/out/
+# Cache vector câu JD (~23 MB, tự sinh lại khi chạy anh_xa_jd_v2.py)
+ai_service/khung/cache/jd_sent_vectors.npz
+# Lưu ý: ĐƯỢC đẩy ai_service/cache/chunk_vectors.npz để máy khác không phải index lại từ đầu
+__pycache__/
+*.pyc

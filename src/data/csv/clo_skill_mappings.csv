@@ -1,89 +1,302 @@
 ﻿mapping_id,clo_id,skill_id,proficiency_level,confidence,ai_model,status,reason
-M001,71ITSE30503.CLO1,ESCO_92f1a104,2,0.85,e5+gemini-flash,approved,CLO trình bày kiến trúc Client-Server và cấu trúc Web hiện đại — nền tảng phát triển Web Full-stack.
-M002,71ITSE30503.CLO2,ESCO_71c8b210,3,0.91,e5+gemini-flash,approved,"Xây dựng trực tiếp giao diện HTML5, CSS3, JavaScript và responsive tương ứng kỹ năng Front-end."
-M003,71ITSE30503.CLO3,ESCO_4350c38d,3,0.93,e5+gemini-flash,approved,Sử dụng thành thạo PHP kết nối MySQL xây dựng Website động — khớp trực tiếp kỹ năng ESCO Lập trình PHP & Web Backend.
-M004,71ITSE30503.CLO3,ESCO_92f1a104,3,0.86,e5+gemini-flash,approved,Kết nối xử lý Backend với CSDL tạo hoàn chỉnh chức năng ứng dụng Web Full-stack.
-M005,71ITSE30503.CLO4,IS2020_SEC01,2,0.88,e5+gemini-flash,approved,"Phòng chống SQL Injection, XSS và thiết lập xác thực/phân quyền Web."
-M006,71ITSE30503.CLO5,ESCO_git001,2,0.84,e5+gemini-flash,approved,Thực hành quản lý mã nguồn nhóm bằng Git trong dự án Web thực tế.
-M007,71ITSE30503.CLO5,ONET_2B2C,2,0.81,e5+gemini-flash,pending,Phối hợp làm việc nhóm phát triển và triển khai sản phẩm Web hoàn chỉnh.
-M008,71ITDS30103.CLO1,ESCO_66d2e119,2,0.86,e5+gemini-flash,approved,Hiểu kiến trúc .NET/JVM làm nền tảng lập trình ứng dụng doanh nghiệp.
-M009,71ITDS30103.CLO2,ESCO_24a9d801,3,0.92,e5+gemini-flash,approved,"Vận dụng OOP, Design Patterns và SOLID vào kiến trúc phần mềm."
-M010,71ITDS30103.CLO2,ESCO_66d2e119,3,0.89,e5+gemini-flash,approved,Thực hành trực tiếp phát triển ứng dụng trên ngôn ngữ C# / .NET.
-M011,71ITDS30103.CLO3,ESCO_api02,3,0.9,e5+gemini-flash,approved,Xây dựng và tích hợp dịch vụ RESTful API trao đổi dữ liệu JSON.
-M012,71ITDS30103.CLO4,ESCO_qa001,2,0.79,e5+gemini-flash,pending,Thực hành Unit Test và gỡ lỗi kiểm soát chất lượng phần mềm.
-M013,71ITDS30103.CLO4,ESCO_git001,2,0.83,e5+gemini-flash,approved,Kiểm soát phiên bản mã nguồn trên Git.
-M014,71ITDS30103.CLO5,IS2020_DEV01,2,0.87,e5+gemini-flash,approved,Áp dụng quy trình Agile/Scrum trong thực hành phát triển phần mềm.
-M015,71ITIS30103.CLO1,ESCO_db101,2,0.88,e5+gemini-flash,approved,Nắm vững nền tảng mô hình quan hệ và toàn vẹn dữ liệu.
-M016,71ITIS30103.CLO2,ESCO_db101,3,0.93,e5+gemini-flash,approved,Thiết kế mô hình ERD và chuyển đổi sang lược đồ CSDL quan hệ.
-M017,71ITIS30103.CLO3,ESCO_db101,3,0.9,e5+gemini-flash,approved,Chuẩn hóa lược đồ CSDL 3NF/BCNF loại bỏ dị thường dữ liệu.
-M018,71ITIS30103.CLO4,ESCO_sql202,3,0.94,e5+gemini-flash,approved,"Viết thành thạo truy vấn SQL nhiều bảng (Join, Subquery, Group By)."
-M019,71ITIS30103.CLO5,ONET_2A1B,2,0.76,e5+gemini-flash,pending,Trình bày báo cáo thiết kế CSDL cho bài toán quản lý thực tế.
-M020,71ITIS30203.CLO1,ESCO_sql202,2,0.86,e5+gemini-flash,approved,Hiểu cơ chế ACID và kiến trúc hệ quản trị SQL Server.
-M021,71ITIS30203.CLO2,ESCO_sql202,3,0.92,e5+gemini-flash,approved,"Lập trình Stored Procedure, Function và Trigger xử lý nghiệp vụ trên DBMS."
-M022,71ITIS30203.CLO3,ESCO_sql202,3,0.89,e5+gemini-flash,approved,Tối ưu truy vấn SQL bằng Index và phân tích Execution Plan.
-M023,71ITIS30203.CLO4,IS2020_DM02,3,0.88,e5+gemini-flash,approved,"Thiết lập phân quyền truy cập, sao lưu và phục hồi bảo mật dữ liệu."
-M024,71ITIS30203.CLO5,ONET_2B1A,2,0.75,e5+gemini-flash,pending,Đánh giá rủi ro khóa chết và đề xuất giải pháp quản trị CSDL.
-M025,71ISBC30103.CLO1,IS2020_FND01,2,0.82,e5+gemini-flash,pending,Sinh viên trình bày và nhận diện được các thành phần cấu trúc của hệ thống thông tin.
-M026,71ISBC30103.CLO2,IS2020_ERP03,2,0.81,e5+gemini-flash,approved,"Phân loại các hệ thống thông tin doanh nghiệp MIS, DSS, ERP, CRM."
-M027,71ISBC30103.CLO3,ESCO_cld01,2,0.83,e5+gemini-flash,approved,Giải thích vai trò điện toán đám mây trong chuyển đổi số doanh nghiệp.
-M028,71ISBC30103.CLO4,IS2020_SEC01,2,0.84,e5+gemini-flash,approved,Nhận diện nguy cơ an toàn thông tin và kiểm soát rủi ro hệ thống.
-M029,71ISBC30103.CLO5,ONET_2A1B,2,0.8,e5+gemini-flash,approved,Thuyết trình phân tích tình huống ứng dụng HTTT theo nhóm.
-M030,71ITSE41103.CLO1,IS2020_BA01,2,0.89,e5+gemini-flash,approved,"Phân biệt chính xác các loại yêu cầu nghiệp vụ, chức năng và phi chức năng."
-M031,71ITSE41103.CLO2,IS2020_BA01,3,0.91,e5+gemini-flash,approved,"Áp dụng kỹ thuật phỏng vấn, workshop khơi gợi yêu cầu từ các bên liên quan."
-M032,71ITSE41103.CLO2,ONET_2A1B,3,0.86,e5+gemini-flash,approved,"Giao tiếp trực tiếp, phỏng vấn và tổng hợp thông tin với khách hàng/stakeholders."
-M033,71ITSE41103.CLO3,IS2020_BA01,3,0.95,e5+gemini-flash,approved,"Soạn thảo tài liệu SRS/BRD, User Stories và Acceptance Criteria."
-M034,71ITSE41103.CLO4,ESCO_ux01,3,0.9,e5+gemini-flash,approved,Thiết kế Wireframe và Prototype trực quan trên Figma.
-M035,71ITSE41103.CLO5,IS2020_PM04,3,0.85,e5+gemini-flash,approved,Thẩm định và quản lý độ ưu tiên sản phẩm cùng các bên liên quan.
-M036,71ISDT40203.CLO1,ESCO_bpm01,2,0.87,e5+gemini-flash,approved,Hiểu vòng đời quản trị quy trình nghiệp vụ (BPM).
-M037,71ISDT40203.CLO2,ESCO_bpm01,3,0.95,e5+gemini-flash,approved,Mô hình hóa trực tiếp quy trình nghiệp vụ chuẩn quốc tế BPMN 2.0.
-M038,71ISDT40203.CLO3,ONET_2B1A,3,0.84,e5+gemini-flash,approved,Phân tích điểm nghẽn và nguyên nhân gốc rễ trong quy trình vận hành.
-M039,71ISDT40203.CLO4,ESCO_bpm01,3,0.91,e5+gemini-flash,approved,Tái thiết kế quy trình To-Be và đo lường hiệu suất KPI.
-M040,71ISDT40203.CLO5,ONET_2A1B,3,0.83,e5+gemini-flash,pending,Thuyết trình bảo vệ phương án cải tiến quy trình trước hội đồng.
-M041,71ISDT40703.CLO1,ESCO_58e0c442,3,0.92,e5+gemini-flash,approved,Sử dụng Python (Pandas/NumPy) để thu thập và làm sạch tập dữ liệu thực tế.
-M042,71ISDT40703.CLO2,ESCO_stat02,3,0.9,e5+gemini-flash,approved,"Phân tích EDA, thống kê mô tả và kiểm định giả thuyết trên dữ liệu."
-M043,71ISDT40703.CLO3,ESCO_da303,3,0.94,e5+gemini-flash,approved,Xây dựng Dashboard trực quan hóa dữ liệu trên Power BI / Tableau.
-M044,71ISDT40703.CLO4,ESCO_dm606,2,0.86,e5+gemini-flash,approved,"Ứng dụng hồi quy, phân cụm và phân loại khai phá dữ liệu."
-M045,71ISDT40703.CLO5,ESCO_bi404,2,0.82,e5+gemini-flash,pending,Diễn giải insight dữ liệu thành khuyến nghị kinh doanh thông minh.
-M046,71ITMA10104.CLO1,ESCO_mth01,2,0.89,e5+gemini-flash,approved,Kiến thức nền tảng giải tích hàm một biến và nhiều biến.
-M047,71ITMA10104.CLO2,ESCO_mth01,3,0.87,e5+gemini-flash,approved,Giải bài toán tối ưu hóa ứng dụng trong kỹ thuật và kinh tế.
-M048,71ITMA10104.CLO3,ESCO_stat02,2,0.84,e5+gemini-flash,approved,Ứng dụng xác suất và phân phối thống kê mô hình hóa biến ngẫu nhiên.
-M049,71ITMA10104.CLO4,IS2020_ALG01,2,0.77,e5+gemini-flash,pending,Chuyển đổi bài toán thực tế thành mô hình toán học tính toán.
-M050,71ITMA10104.CLO5,ONET_2B1A,2,0.78,e5+gemini-flash,approved,Tư duy logic suy diễn chặt chẽ trong giải quyết vấn đề.
-M051,71MATL10053.CLO1,ESCO_mth01,2,0.88,e5+gemini-flash,approved,Thành thạo phép toán ma trận và hệ phương trình tuyến tính.
-M052,71MATL10053.CLO2,ESCO_mth01,3,0.85,e5+gemini-flash,approved,Hiểu không gian vector và tích vô hướng ứng dụng trong học máy/AI.
-M053,71MATL10053.CLO3,ESCO_dm606,2,0.74,e5+gemini-flash,pending,Ứng dụng phân rã ma trận và giảm chiều dữ liệu PCA.
-M054,71MATL10053.CLO4,IS2020_ALG01,2,0.8,e5+gemini-flash,approved,Mô hình hóa tính toán dữ liệu đa chiều bằng ma trận.
-M055,71MATL10053.CLO5,ONET_2C3D,2,0.81,e5+gemini-flash,approved,Tự học và đọc hiểu tài liệu chuyên ngành bằng tiếng Anh.
-M056,71ITSE30803.CLO1,IS2020_SA02,3,0.93,e5+gemini-flash,approved,Xây dựng sơ đồ luồng dữ liệu DFD nhiều mức mô tả hệ thống.
-M057,71ITSE30803.CLO2,IS2020_SA02,3,0.95,e5+gemini-flash,approved,"Thiết kế bộ sơ đồ UML chuẩn (Use Case, Sequence, Activity, Class)."
-M058,71ITSE30803.CLO3,IS2020_FND01,3,0.87,e5+gemini-flash,approved,Thiết kế kiến trúc phân tầng và ánh xạ đối tượng xuống CSDL.
-M059,71ITSE30803.CLO4,ESCO_qa001,2,0.73,e5+gemini-flash,pending,Đối chiếu tính nhất quán giữa yêu cầu người dùng và kịch bản kiểm thử.
-M060,71ITSE30803.CLO5,ONET_2B2C,3,0.85,e5+gemini-flash,approved,Phối hợp nhóm hoàn thành hồ sơ phân tích thiết kế hệ thống.
-M061,71ISDT40903.CLO1,IS2020_ERP03,3,0.94,e5+gemini-flash,approved,Hiểu sâu kiến trúc các phân hệ cốt lõi của hệ thống ERP.
-M062,71ISDT40903.CLO2,IS2020_ERP03,3,0.91,e5+gemini-flash,approved,Thực hành cấu hình quy trình doanh nghiệp trên Odoo/SAP.
-M063,71ISDT40903.CLO3,ESCO_bi404,3,0.89,e5+gemini-flash,approved,Xây dựng báo cáo quản trị Kinh doanh thông minh (BI) từ dữ liệu ERP.
-M064,71ISDT40903.CLO4,IS2020_PM04,2,0.83,e5+gemini-flash,pending,Phân tích Fit-Gap giữa quy trình doanh nghiệp và giải pháp phần mềm.
-M065,71ISDT40903.CLO5,ONET_2C3D,2,0.77,e5+gemini-flash,pending,Quản lý thay đổi và đào tạo người dùng trong triển khai hệ thống mới.
-MX01,71MKTG30103.CLO1,ONET_strat01,2,0.9,e5+gemini,approved,Phân tích STP và chiến lược Marketing Mix cho thương hiệu.
-MX02,71MKTG30103.CLO2,ESCO_mkt103,3,0.94,e5+gemini,approved,Xây dựng trực tiếp kế hoạch Content Marketing và truyền thông IMC.
-MX03,71MKTG40203.CLO1,ESCO_mkt101,3,0.96,e5+gemini,approved,"Triển khai thực chiến SEO, Google Ads, Facebook/TikTok Ads."
-MX04,71MKTG40203.CLO2,ESCO_ecom01,3,0.92,e5+gemini,approved,Đo lường GA4 và vận hành sàn Thương mại điện tử.
-MX05,71MKTG30503.CLO1,ESCO_mkt102,3,0.95,e5+gemini,approved,Thiết kế khảo sát và phân tích dữ liệu hành vi khách hàng.
-MX06,71MKTG30503.CLO2,ONET_2A1B,3,0.88,e5+gemini,approved,Thuyết trình báo cáo chiến lược nghiên cứu thị trường.
-MX07,71BUSI30403.CLO1,ONET_bus201,3,0.94,e5+gemini,approved,Đàm phán thương mại và quản lý hệ thống khách hàng CRM.
-MX08,71BUSI30403.CLO2,ONET_strat01,3,0.89,e5+gemini,approved,Lập kế hoạch kinh doanh và dự báo doanh số vận hành.
-MX09,71ACCT30103.CLO1,ESCO_acc101,3,0.96,e5+gemini,approved,Hạch toán kế toán và lập Báo cáo tài chính chuẩn VAS/IFRS.
-MX10,71ACCT30103.CLO2,ESCO_accsoft01,3,0.93,e5+gemini,approved,Thực hành phần mềm kế toán MISA và Excel tài chính.
-MX11,71ACCT40303.CLO1,ESCO_tax102,3,0.95,e5+gemini,approved,"Kê khai và quyết toán thuế GTGT, TNDN, TNCN và hóa đơn điện tử."
-MX12,71ACCT40303.CLO2,ONET_audit01,2,0.87,e5+gemini,approved,Kiểm soát sai sót chứng từ và rủi ro tuân thủ.
-MX13,71FINA40103.CLO1,ESCO_fin201,3,0.95,e5+gemini,approved,Phân tích dòng tiền và thẩm định đầu tư NPV/IRR.
-MX14,71FINA40103.CLO2,ONET_audit01,3,0.9,e5+gemini,approved,Đánh giá rủi ro tín dụng và kiểm soát nội bộ.
-MX15,71TOUR30203.CLO1,ESCO_tour101,3,0.95,e5+gemini,approved,"Thiết kế lịch trình, tính giá và điều hành chương trình tour."
-MX16,71TOUR30203.CLO2,ONET_eng01,3,0.89,e5+gemini,approved,Giao tiếp tiếng Anh chuyên ngành du lịch quốc tế.
-MX17,71HOSP30503.CLO1,ESCO_hosp102,3,0.94,e5+gemini,approved,Quản trị tiền sảnh khách sạn và phần mềm PMS/OTA.
-MX18,71PRCO40103.CLO1,ESCO_pr201,3,0.95,e5+gemini,approved,"Soạn thông cáo báo chí, kế hoạch PR và xử lý khủng hoảng."
-MX19,71PRCO40103.CLO2,ESCO_event01,3,0.94,e5+gemini,approved,Lập đề án và điều phối tổ chức sự kiện thực tế.
-MX20,71DESI30103.CLO1,ESCO_des101,3,0.96,e5+gemini,approved,"Thiết kế bộ nhận diện thương hiệu, Typography và ấn phẩm."
-MX21,71DESI30103.CLO2,ESCO_des102,3,0.95,e5+gemini,approved,"Sử dụng thành thạo bộ công cụ Adobe Illustrator, Photoshop, InDesign."
-MX22,71DESI40403.CLO1,ESCO_ux01,3,0.93,e5+gemini,approved,Thiết kế giao diện UI/UX và Prototype trên Figma.
-MX23,71DESI40403.CLO2,ESCO_motion01,3,0.94,e5+gemini,approved,Dựng phim và thiết kế đồ họa động Motion Graphics.
+MREAL_DATN_001,71MATL10053.CLO1,ONET_2.A.1.e,2,0.85,e5+gemini (datn-ai),pending,Sinh viên vận dụng kiến thức toán học về ma trận và định thức để giải quyết bài toán hệ phương trình tuyến tính.
+MREAL_DATN_002,71MATL10053.CLO2,ONET_2.C.4.a,2,0.82,e5+gemini (datn-ai),pending,Sinh viên áp dụng kiến thức đại số về ma trận và không gian vectơ để giải các bài toán chuyên môn.
+MREAL_DATN_003,71MATL10053.CLO3,ONET_2.B.2.i,2,0.852,e5+gemini (datn-ai),pending,Sinh viên vận dụng kiến thức để nhận diện và giải quyết các vấn đề thực tế phức tạp.
+MREAL_DATN_004,71MATL10053.CLO4,ONET_2.B.2.i,2,0.852,e5+gemini (datn-ai),pending,Sinh viên áp dụng kỹ năng giải quyết vấn đề để xử lý các tình huống thực tế được đặt ra.
+MREAL_DATN_005,71MATL10053.CLO5,IS2020_DISP_SelfDirected,2,0.873,e5+gemini (datn-ai),pending,CLO hướng tới việc rèn luyện thái độ tự học và chủ động nâng cao năng lực cá nhân.
+MREAL_DATN_006,71ISDT40703.CLO1,ESCO_79e29b8b,1,0.84,e5+gemini (datn-ai),pending,Sinh viên nhận biết và xác định các nguồn dữ liệu cần thu thập cho quá trình phân tích.
+MREAL_DATN_007,71ISDT40703.CLO2,ESCO_2b92a5b2,2,0.833,e5+gemini (datn-ai),pending,Sinh viên vận dụng các phương pháp để phân tích và trực quan hóa dữ liệu hiệu quả.
+MREAL_DATN_008,71ISDT40703.CLO3,ESCO_ccd0a1d9,3,0.812,e5+gemini (datn-ai),pending,Sinh viên sử dụng thành thạo các thư viện lập trình Python phục vụ phân tích dữ liệu.
+MREAL_DATN_009,71ISDT40703.CLO4,ONET_2.B.2.i,3,0.833,e5+gemini (datn-ai),pending,Sinh viên phân tích dữ liệu để xác định vấn đề và tìm ra nguyên nhân cốt lõi.
+MREAL_DATN_010,71ISDT40703.CLO5,IS2020_DISP_Professional,2,0.895,e5+gemini (datn-ai),pending,"CLO hình thành phẩm chất đạo đức nghề nghiệp và sự cẩn thận, trung thực trong công việc."
+MREAL_DATN_011,71ISBC30103.CLO1,ESCO_a47d194d,1,0.818,e5+gemini (datn-ai),pending,Sinh viên trình bày và nhận diện được các thành phần cấu trúc của hệ thống thông tin.
+MREAL_DATN_012,71ISBC30103.CLO2,ESCO_143769cb,2,0.829,e5+gemini (datn-ai),pending,Sinh viên hiểu và giải thích được vai trò của quản lý dữ liệu trong việc hỗ trợ ra quyết định kinh doanh.
+MREAL_DATN_013,71ISBC30103.CLO3,ESCO_be48353d,2,0.817,e5+gemini (datn-ai),pending,Sinh viên vận dụng hệ thống thông tin cơ bản để nắm bắt quá trình xử lý và truyền tải dữ liệu.
+MREAL_DATN_014,71ISBC30103.CLO4,ONET_2.B.4.g,3,0.818,e5+gemini (datn-ai),pending,Sinh viên phân tích mối quan hệ giữa các modules để hiểu cách hệ thống thông tin vận hành.
+MREAL_DATN_015,71ISBC30103.CLO5,IS2020_DISP_Proactive,2,0.861,e5+gemini (datn-ai),pending,CLO tập trung phát triển thái độ chủ động học hỏi và tự nâng cao năng lực bản thân.
+MREAL_DATN_016,71ITSE30503.CLO1,IS2020_WD_5,2,0.835,e5+gemini (datn-ai),pending,"Sinh viên vận dụng các kiến thức cơ bản về HTML, CSS, JS để xây dựng và phát triển giao diện phía client."
+MREAL_DATN_017,71ITSE30503.CLO2,ONET_2.B.3.b,2,0.814,e5+gemini (datn-ai),pending,Sinh viên áp dụng các mô hình và nguyên tắc truyền nhận dữ liệu để thiết kế công nghệ phục vụ người dùng.
+MREAL_DATN_018,71ITSE30503.CLO3,ESCO_4350c38d,3,0.831,e5+gemini (datn-ai),pending,Sinh viên sử dụng thành thạo ngôn ngữ PHP và cơ sở dữ liệu MySQL để lập trình phát triển website.
+MREAL_DATN_019,71ITSE30503.CLO4,IS2020_DISP_Collaborative,3,0.873,e5+gemini (datn-ai),pending,CLO nhấn mạnh thái độ hợp tác và làm việc nhóm để hoàn thành các mục tiêu chung của cá nhân và tập thể.
+MREAL_DATN_020,71ITSE30503.CLO5,IS2020_DISP_Adaptable,1,0.872,e5+gemini (datn-ai),pending,CLO thể hiện thái độ sẵn sàng trao đổi và linh hoạt học hỏi từ những người xung quanh.
+MREAL_DATN_021,71ISDT40203.CLO1,ESCO_56042303,2,0.828,e5+gemini (datn-ai),pending,Sinh viên phân tích các quy trình nghiệp vụ hiện tại để đánh giá hiệu quả hoạt động của tổ chức.
+MREAL_DATN_022,71ISDT40203.CLO2,ESCO_03b9b491,2,0.806,e5+gemini (datn-ai),pending,"Sinh viên vận dụng kiến thức quản lý quy trình để khảo sát, đánh giá và đưa ra các giải pháp giải quyết vấn đề."
+MREAL_DATN_023,71ISDT40203.CLO3,ESCO_2b92a5b2,2,0.827,e5+gemini (datn-ai),pending,Sinh viên phối hợp các kỹ năng thu thập và phân tích thông tin nhằm hỗ trợ quá trình ra quyết định.
+MREAL_DATN_024,71ISDT40203.CLO4,ESCO_6a7792a9,3,0.828,e5+gemini (datn-ai),pending,Sinh viên sử dụng thành thạo các công cụ để mô hình hóa quy trình nghiệp vụ một cách chính xác.
+MREAL_DATN_025,71ISDT40203.CLO5,IS2020_DISP_Proactive,1,0.878,e5+gemini (datn-ai),pending,"CLO thể hiện tinh thần chủ động, sẵn sàng học hỏi và chia sẻ kiến thức trong học tập."
+MREAL_DATN_026,71ISGR40303.CLO1,ESCO_7adb8473,1,0.783,e5+gemini (datn-ai),pending,Sinh viên giải thích và phân tích hệ thống thông tin y tế nhằm hiểu rõ cấu trúc vận hành.
+MREAL_DATN_027,71ISGR40303.CLO2,ESCO_fbafa41f,2,0.813,e5+gemini (datn-ai),pending,Sinh viên phân tích yêu cầu để tạo ra các mô hình dữ liệu phục vụ thiết kế phần mềm y tế.
+MREAL_DATN_028,71ISGR40303.CLO3,ESCO_3bddfd7c,2,0.805,e5+gemini (datn-ai),pending,Sinh viên vận dụng kiến thức để thiết kế kiến trúc dữ liệu và quy trình cho hệ thống thông tin y tế.
+MREAL_DATN_029,71ISGR40303.CLO4,IS2020_ADP_12,2,0.807,e5+gemini (datn-ai),pending,Sinh viên phát triển mã nguồn nhằm hiện thực hóa kiến trúc và thiết kế của hệ thống y tế.
+MREAL_DATN_030,71ISGR40303.CLO5,ONET_2.A.2.b,2,0.799,e5+gemini (datn-ai),pending,Sinh viên chủ động học tập tích cực để cập nhật các kiến thức mới trong lĩnh vực chuyên môn.
+MREAL_DATN_031,71ITDS30103.CLO1,ESCO_bd14968e,2,0.794,e5+gemini (datn-ai),pending,Sinh viên vận dụng có hướng dẫn các kiến thức về công nghệ điện toán đám mây và mô hình dịch vụ.
+MREAL_DATN_032,71ITDS30103.CLO2,ESCO_3bddfd7c,3,0.815,e5+gemini (datn-ai),pending,Sinh viên thiết kế và xây dựng giải pháp phần mềm độc lập dựa trên các yêu cầu công nghệ đám mây.
+MREAL_DATN_033,71ITDS30103.CLO3,ESCO_be48353d,2,0.804,e5+gemini (datn-ai),pending,Sinh viên vận dụng có hướng dẫn việc phân tích và áp dụng các điều kiện kỹ thuật của công nghệ mới.
+MREAL_DATN_034,71ITDS30103.CLO4,ONET_2.B.3.e,2,0.824,e5+gemini (datn-ai),pending,Sinh viên vận dụng có hướng dẫn các kỹ năng lập trình trên môi trường ảo hóa đám mây.
+MREAL_DATN_035,71ITDS30103.CLO5,IS2020_DISP_SelfDirected,1,0.853,e5+gemini (datn-ai),pending,"Thể hiện nhận thức và tinh thần tự học, tự chủ trong việc rèn luyện và chuẩn bị bài học."
+MREAL_DATN_036,71ITIS30103.CLO1,ESCO_29fb0fb5,2,0.82,e5+gemini (datn-ai),pending,Sinh viên vận dụng có hướng dẫn các mô hình thiết kế và hệ quản trị cơ sở dữ liệu vào phần mềm.
+MREAL_DATN_037,71ITIS30103.CLO2,IS2020_DIM_2,3,0.835,e5+gemini (datn-ai),pending,Sinh viên đánh giá và thiết kế cơ sở dữ liệu quan hệ dựa trên các quy tắc chuẩn hóa dữ liệu.
+MREAL_DATN_038,71ITIS30103.CLO3,IS2020_WD_4,2,0.814,e5+gemini (datn-ai),pending,Sinh viên vận dụng có hướng dẫn các kỹ năng làm việc nhóm và phân chia trách nhiệm trong đồ án.
+MREAL_DATN_039,71ITIS30103.CLO4,ESCO_c062bab3,3,0.831,e5+gemini (datn-ai),pending,Sinh viên sử dụng thành thạo và độc lập hệ quản trị cơ sở dữ liệu SQL Server.
+MREAL_DATN_040,71ITIS30103.CLO5,IS2020_DISP_SelfDirected,1,0.852,e5+gemini (datn-ai),pending,Thể hiện ý thức tự học và chủ động nghiên cứu tài liệu để củng cố kiến thức.
+MREAL_DATN_041,71ITIS30203.CLO1,IS2020_DIM_2,2,0.825,e5+gemini (datn-ai),pending,Sinh viên vận dụng có hướng dẫn các phụ thuộc hàm và chuẩn hóa vào thiết kế cơ sở dữ liệu.
+MREAL_DATN_042,71ITIS30203.CLO2,IS2020_DIM_4,3,0.838,e5+gemini (datn-ai),pending,Sinh viên đề xuất và áp dụng độc lập các giải pháp bảo mật và kiểm soát truy cập cơ sở dữ liệu.
+MREAL_DATN_043,71ITIS30203.CLO3,IS2020_MD_4,2,0.815,e5+gemini (datn-ai),pending,Sinh viên vận dụng có hướng dẫn kỹ năng làm việc nhóm để giải quyết các vấn đề trong đồ án.
+MREAL_DATN_044,71ITIS30203.CLO4,IS2020_DIM_3,3,0.816,e5+gemini (datn-ai),pending,"Sinh viên sử dụng độc lập ngôn ngữ lập trình SQL nâng cao để viết hàm, thủ tục và trigger."
+MREAL_DATN_045,71ITIS30203.CLO5,IS2020_DISP_SelfDirected,1,0.852,e5+gemini (datn-ai),pending,"Thể hiện ý thức tự rèn luyện, chủ động nghiên cứu và chuẩn bị bài học đầy đủ."
+MREAL_DATN_046,71ITSE41103.CLO1,ESCO_0e0c9c11,2,0.841,e5+gemini (datn-ai),pending,"CLO yêu cầu đề xuất danh sách yêu cầu, phù hợp với kỹ năng xác định yêu cầu khách hàng."
+MREAL_DATN_047,71ITSE41103.CLO2,ESCO_0ee94c0a,2,0.821,e5+gemini (datn-ai),pending,"CLO tập trung đặc tả yêu cầu, sát với kỹ thuật phân tích yêu cầu nghiệp vụ."
+MREAL_DATN_048,71ITSE41103.CLO3,IS2020_ET_7,2,0.818,e5+gemini (datn-ai),pending,"CLO yêu cầu mô hình hóa và mô phỏng, tương ứng với kỹ năng thiết kế công nghệ và prototyping."
+MREAL_DATN_049,71ITSE41103.CLO4,ESCO_c32ad607,2,0.841,e5+gemini (datn-ai),pending,"CLO diễn đạt yêu cầu cho các bên liên quan, phù hợp với kỹ năng giao tiếp kỹ thuật."
+MREAL_DATN_050,71ITSE41103.CLO5,IS2020_DISP_Adaptable,1,0.853,e5+gemini (datn-ai),pending,CLO thể hiện tinh thần chủ động thích nghi và cập nhật kiến thức mới.
+MREAL_DATN_051,71ISDT40103.CLO1,IS2020_DI_2,1,0.807,e5+gemini (datn-ai),pending,CLO hướng tới việc hiểu khái niệm và vai trò công nghệ số.
+MREAL_DATN_052,71ISDT40103.CLO2,IS2020_DI_1,2,0.8,e5+gemini (datn-ai),pending,"CLO phân tích xu hướng công nghệ mới, khớp với kỹ năng phản ánh về công nghệ mới nổi."
+MREAL_DATN_053,71ISDT40103.CLO3,IS2020_DI_6,2,0.804,e5+gemini (datn-ai),pending,CLO phân tích mức độ sẵn sàng về tài nguyên và quy trình tổ chức.
+MREAL_DATN_054,71ISDT40103.CLO4,IS2020_SAD_4,2,0.814,e5+gemini (datn-ai),pending,CLO rèn luyện khả năng làm việc nhóm hiệu quả.
+MREAL_DATN_055,71ISDT40103.CLO5,ONET_2.A.2.b,2,0.815,e5+gemini (datn-ai),pending,CLO nhấn mạnh việc chủ động học hỏi và nâng cao năng lực.
+MREAL_DATN_056,71ITMA10104.CLO1,ONET_2.C.4.a,1,0.839,e5+gemini (datn-ai),pending,CLO yêu cầu hiểu biết vững vàng về kiến thức toán học cao cấp.
+MREAL_DATN_057,71ITMA10104.CLO2,ESCO_31c69100,2,0.817,e5+gemini (datn-ai),pending,CLO thực hành và vận dụng các phép tính toán học phân tích.
+MREAL_DATN_058,71ITMA10104.CLO3,ONET_1.A.1.c.1,3,0.815,e5+gemini (datn-ai),pending,CLO đánh giá và thực hiện mô phỏng tính toán dựa trên tư duy toán học.
+MREAL_DATN_059,71ITMA10104.CLO4,ONET_2.A.1.e,2,0.845,e5+gemini (datn-ai),pending,CLO vận dụng toán học để giải quyết các vấn đề tính toán.
+MREAL_DATN_060,71ITMA10104.CLO5,IS2020_DISP_Inventive,1,0.857,e5+gemini (datn-ai),pending,CLO thể hiện tinh thần cải tiến sáng tạo trong kỹ năng tính toán.
+ME5_245499_1,71ITSE30803.CLO1,ESCO_901105f8,3,0.8906,e5+gemini,pending,Phân tích và vẽ sơ đồ luồng dữ liệu (DFD) từ ngữ cảnh đến chi tiết.
+ME5_245499_2,71ITSE30803.CLO1,ESCO_84f58e3d,3,0.8796,e5+gemini,pending,Thiết kế sơ đồ cơ sở dữ liệu dựa trên kết quả khảo sát nghiệp vụ.
+ME5_245499_3,71ITSE30803.CLO2,IS2020_IP_8,2,0.8872,e5+gemini,pending,Vận dụng UML trong đặc tả hành vi và cấu trúc hệ thống.
+ME5_245499_4,71ITSE30803.CLO2,ESCO_3bddfd7c,2,0.878,e5+gemini,pending,Xây dựng thiết kế phần mềm bằng các sơ đồ UML chuẩn.
+ME5_245499_5,71ITSE30803.CLO3,ESCO_fd33c66c,3,0.8759,e5+gemini,pending,Thiết kế giao diện người dùng cho hệ thống thông tin.
+ME5_245499_6,71ITSE30803.CLO3,ESCO_3bddfd7c,3,0.8755,e5+gemini,pending,Thiết kế kiến trúc phân tầng và ánh xạ lớp đối tượng.
+ME5_245499_7,71ITSE30803.CLO4,ESCO_0e0c9c11,3,0.879,e5+gemini,pending,Đánh giá tính nhất quán thông qua việc xác định yêu cầu khách hàng.
+ME5_245499_8,71ITSE30803.CLO4,IS2020_ADP_8,3,0.8762,e5+gemini,pending,Thực hiện phân tích yêu cầu hệ thống để kiểm tra thiết kế.
+ME5_245499_9,71ITSE30803.CLO5,IS2020_FIS_8,2,0.9001,e5+gemini,pending,Giải quyết bài toán thiết kế hệ thống thông tin qua làm việc nhóm.
+ME5_245499_10,71ITSE30803.CLO5,ESCO_a47d194d,2,0.8777,e5+gemini,pending,Phối hợp xây dựng hồ sơ thiết kế hệ thống thông tin hoàn chỉnh.
+ME5_245499_11,71ISDT40903.CLO1,IS2020_FIS_1,1,0.8679,e5+gemini,pending,Hiểu và phân loại các thành phần kiến trúc của hệ thống ERP.
+ME5_245499_12,71ISDT40903.CLO1,ESCO_1bba98a7,1,0.8657,e5+gemini,pending,Nhận biết kiến trúc thông tin trong các phân hệ cốt lõi của ERP.
+ME5_245499_13,71ISDT40903.CLO2,IS2020_BPM_2,2,0.8758,e5+gemini,pending,Vận dụng công cụ BPM để thiết kế và cấu hình quy trình nghiệp vụ trên nền tảng ERP.
+ME5_245499_14,71ISDT40903.CLO2,ESCO_bb99af26,2,0.8606,e5+gemini,pending,Thực hành cấu hình và vận hành các quy trình nghiệp vụ trên hệ thống SAP R3 thực tế.
+ME5_245499_15,71ISDT40903.CLO3,ESCO_143769cb,3,0.8801,e5+gemini,pending,Phân tích dữ liệu vận hành từ hệ thống để xây dựng các báo cáo trí tuệ kinh doanh (BI).
+ME5_245499_16,71ISDT40903.CLO3,ESCO_25f0ea33,3,0.8715,e5+gemini,pending,Ứng dụng kỹ thuật khai phá dữ liệu nhằm phục vụ cho phân tích thông tin quản trị.
+ME5_245499_17,71ISDT40903.CLO4,IS2020_FIS_6,3,0.8674,e5+gemini,pending,Đánh giá và đề xuất giải pháp hệ thống doanh nghiệp phù hợp với quy trình kinh doanh.
+ME5_245499_18,71ISDT40903.CLO4,IS2020_FIS_5,3,0.8712,e5+gemini,pending,Phân tích trường hợp và đánh giá giải pháp hệ thống thông tin cho các vấn đề doanh nghiệp.
+ME5_245499_19,71ISDT40903.CLO5,IS2020_IMS_1,2,0.8706,e5+gemini,pending,Áp dụng kỹ năng quản lý chuyên nghiệp để lập kế hoạch và trình bày phương án triển khai hệ thống.
+ME5_245499_20,71ISDT40903.CLO6,IS2020_SAD_4,1,0.8745,e5+gemini,pending,Thể hiện tinh thần làm việc nhóm hiệu quả trong quá trình học tập và hoàn thành nhiệm vụ.
+ME5_245499_21,71ISDT40903.CLO6,IS2020_DISP_Collaborative,1,0.868,e5+gemini,pending,Thực hiện tốt tinh thần hợp tác và chia sẻ công việc cùng các thành viên trong nhóm.
+ME5_245499_22,71MKTG30103.CLO1,ESCO_78482aac,1,0.8702,e5+gemini,pending,Hiểu và vận dụng các mô hình lý thuyết marketing như phân khúc thị trường và định vị.
+ME5_245499_23,71MKTG30103.CLO1,ESCO_b011c8b4,1,0.8739,e5+gemini,pending,Hiểu các phương pháp phân tích thị trường trong nội dung chiến lược thương hiệu.
+ME5_245499_24,71MKTG30103.CLO2,ESCO_9c6e951f,2,0.8815,e5+gemini,pending,Vận dụng lập kế hoạch chiến dịch marketing cho sản phẩm thực tế.
+ME5_245499_25,71MKTG30103.CLO2,ESCO_b0560439,2,0.8766,e5+gemini,pending,Vận dụng chiến lược content marketing vào kế hoạch truyền thông thương hiệu.
+ME5_245499_26,71MKTG30103.CLO2,ESCO_67f21527,2,0.8726,e5+gemini,pending,Vận dụng lập kế hoạch truyền thông tích hợp (IMC).
+ME5_245499_27,71MKTG40203.CLO1,ESCO_736ef286,2,0.888,e5+gemini,pending,Vận dụng lập kế hoạch digital marketing và các chiến dịch quảng cáo.
+ME5_245499_28,71MKTG40203.CLO1,ESCO_a0bf9b9d,2,0.8825,e5+gemini,pending,Thực hiện thiết lập và tối ưu hóa SEO.
+ME5_245499_29,71MKTG40203.CLO1,ESCO_aba1f05b,2,0.8692,e5+gemini,pending,Vận dụng các kỹ thuật quảng cáo trực tuyến theo ngân sách.
+ME5_245499_30,71MKTG40203.CLO2,ESCO_b1272de4,3,0.8796,e5+gemini,pending,Phân tích và vận hành hệ thống thương mại điện tử.
+ME5_245499_31,71MKTG40203.CLO2,ESCO_d04ee340,3,0.8703,e5+gemini,pending,Phân tích và quản trị website trong chiến dịch số.
+ME5_245499_32,71MKTG40203.CLO2,ESCO_5e14de3d,3,0.8653,e5+gemini,pending,Phân tích và nghiên cứu người dùng website qua công cụ đo lường.
+ME5_245499_33,71MKTG30503.CLO1,ESCO_f73ed9e8,3,0.8833,e5+gemini,pending,Thiết kế bảng câu hỏi khảo sát phục vụ nghiên cứu thị trường.
+ME5_245499_34,71MKTG30503.CLO1,ESCO_d63f49de,3,0.8927,e5+gemini,pending,Phân tích dữ liệu khách hàng để giải mã insight.
+ME5_245499_35,71MKTG30503.CLO1,ESCO_fe39d4db,3,0.8975,e5+gemini,pending,Thực hiện nghiên cứu thị trường và xử lý dữ liệu.
+ME5_245499_36,71MKTG30503.CLO2,ESCO_b011c8b4,3,0.9076,e5+gemini,pending,Đánh giá kết quả phân tích thị trường để đề xuất chiến lược.
+ME5_245499_37,71MKTG30503.CLO2,ESCO_31c83903,3,0.8703,e5+gemini,pending,Đánh giá nhu cầu khách hàng qua báo cáo phân tích.
+ME5_245499_38,71MKTG30503.CLO2,ONET_2.B.3.a,3,0.8718,e5+gemini,pending,Phân tích vận hành và bảo vệ đề xuất chiến lược trước hội đồng.
+ME5_245499_39,71BUSI30403.CLO1,ESCO_71152876,2,0.891,e5+gemini,pending,Thực hành kỹ năng đàm phán hợp đồng thương mại.
+ME5_245499_40,71BUSI30403.CLO1,ONET_2.B.1.d,2,0.8843,e5+gemini,pending,Vận dụng kỹ năng đàm phán trong giao dịch B2B/B2C.
+ME5_245499_41,71BUSI30403.CLO1,ESCO_91306a20,2,0.8704,e5+gemini,pending,Vận dụng quản lý phễu khách hàng thông qua hệ thống CRM.
+ME5_245499_42,71BUSI30403.CLO2,ESCO_ead58f22,3,0.8761,e5+gemini,pending,Phát triển kỹ năng xây dựng kế hoạch kinh doanh theo yêu cầu CLO.
+ME5_245499_43,71BUSI30403.CLO2,ESCO_146eccdc,3,0.8696,e5+gemini,pending,Phát triển kỹ năng dự báo doanh số theo giai đoạn.
+ME5_245499_44,71ACCT30103.CLO1,ESCO_ecc18804,2,0.9085,e5+gemini,pending,Vận dụng các nguyên tắc kế toán để định khoản và lập báo cáo tài chính.
+ME5_245499_45,71ACCT30103.CLO1,ESCO_dd7c9dfd,2,0.8701,e5+gemini,pending,Vận dụng lập bộ báo cáo tài chính doanh nghiệp.
+ME5_245499_46,71ACCT30103.CLO2,ESCO_a0d79341,2,0.8535,e5+gemini,pending,Thực hành sử dụng hệ thống phần mềm kế toán.
+ME5_245499_47,71ACCT30103.CLO2,ESCO_2ff405ec,2,0.8649,e5+gemini,pending,Vận dụng các quy định về ghi sổ kế toán thực tế.
+ME5_245499_48,71ACCT40303.CLO1,ESCO_22a173f5,2,0.8632,e5+gemini,pending,Vận dụng chuẩn bị các tờ khai và quyết toán thuế.
+ME5_245499_49,71ACCT40303.CLO1,ESCO_2ecf90f1,2,0.8661,e5+gemini,pending,"Vận dụng tính toán các loại thuế GTGT, TNDN, TNCN."
+ME5_245499_50,71ACCT40303.CLO2,ESCO_8a326ee1,3,0.8929,e5+gemini,pending,Đánh giá và nhận diện các sai sót chứng từ kế toán.
+ME5_245499_51,71ACCT40303.CLO2,ESCO_5f1ebff6,3,0.8654,e5+gemini,pending,Kiểm tra và kiểm soát rủi ro hồ sơ kế toán thuế.
+ME5_245499_52,71FINA40103.CLO1,ESCO_8a43795b,3,0.8859,e5+gemini,pending,Phân tích chuyên sâu hiệu quả tài chính doanh nghiệp.
+ME5_245499_53,71FINA40103.CLO1,ESCO_e95058a6,3,0.8656,e5+gemini,pending,Đánh giá khả năng tài chính và thẩm định dự án đầu tư.
+ME5_245499_54,71FINA40103.CLO2,ESCO_eb8babfb,3,0.8836,e5+gemini,pending,Phù hợp với năng lực đánh giá rủi ro tài chính ở mức độ cao.
+ME5_245499_55,71FINA40103.CLO2,ESCO_89ff28d6,3,0.8709,e5+gemini,pending,Thể hiện kỹ năng kiểm soát nội bộ và kiểm toán tài chính.
+ME5_245499_56,71TOUR30203.CLO1,ESCO_35b8ed9a,2,0.9004,e5+gemini,pending,Vận dụng kiến thức để thiết kế lịch trình và gói chương trình du lịch.
+ME5_245499_57,71TOUR30203.CLO1,ESCO_15b7d066,2,0.88,e5+gemini,pending,Thực hiện điều hành dịch vụ lữ hành và giám sát chuyến đi.
+ME5_245499_58,71TOUR30203.CLO2,ESCO_ce04b5bc,2,0.8894,e5+gemini,pending,Vận dụng ngoại ngữ trong giao tiếp và phục vụ khách quốc tế.
+ME5_245499_59,71TOUR30203.CLO2,ESCO_9763c3d0,2,0.8873,e5+gemini,pending,Xử lý các tình huống phát sinh và đàm phán trong dịch vụ du lịch.
+ME5_245499_60,71HOSP30503.CLO1,ESCO_345486f3,2,0.8548,e5+gemini,pending,Thực hành quy trình đặt chỗ và đón tiếp khách sạn.
+ME5_245499_61,71HOSP30503.CLO1,ONET_2.B.3.h,2,0.8716,e5+gemini,pending,Vận hành hệ thống quản lý PMS/Opera và các kênh OTA.
+ME5_245499_62,71PRCO40103.CLO1,ESCO_7800332c,3,0.8837,e5+gemini,pending,Thiết kế và soạn thảo thông cáo báo chí chuyên nghiệp.
+ME5_245499_63,71PRCO40103.CLO1,ESCO_c606cb12,3,0.8821,e5+gemini,pending,Lập kế hoạch truyền thông PR và chiến lược xử lý khủng hoảng.
+ME5_245499_64,71PRCO40103.CLO2,ESCO_a4b7f1be,3,0.8954,e5+gemini,pending,Lập đề án và thiết kế kế hoạch sự kiện hoàn chỉnh.
+ME5_245499_65,71PRCO40103.CLO2,ESCO_2111dff8,3,0.8903,e5+gemini,pending,Trực tiếp điều phối và quản lý sản xuất sự kiện MICE.
+ME5_245499_66,71DESI30103.CLO1,ESCO_7fb699d9,3,0.9151,e5+gemini,pending,Phát triển năng lực thiết kế đồ họa toàn diện cho hệ thống nhận diện thương hiệu.
+ME5_245499_67,71DESI30103.CLO1,ONET_2.C.3.c,3,0.8763,e5+gemini,pending,Vận dụng kỹ năng thiết kế sáng tạo các ấn phẩm và hướng dẫn thương hiệu.
+ME5_245499_68,71DESI30103.CLO1,ESCO_3c1af34b,3,0.8624,e5+gemini,pending,Sử dụng phần mềm chuyên dụng để hiện thực hóa các sản phẩm thiết kế.
+ME5_245499_69,71DESI30103.CLO2,ESCO_1bc718b6,2,0.8856,e5+gemini,pending,Sử dụng thành thạo các phần mềm sáng tạo thuộc Adobe Suite.
+ME5_245499_70,71DESI30103.CLO2,ESCO_5f782745,2,0.8793,e5+gemini,pending,Tạo ra các hình ảnh kỹ thuật số chuẩn kỹ thuật in ấn và kỹ thuật số.
+ME5_245499_71,71DESI30103.CLO2,ESCO_4b244020,2,0.8862,e5+gemini,pending,Áp dụng kỹ thuật chế bản điện tử trong quá trình thiết kế ấn phẩm.
+ME5_245499_72,71DESI40403.CLO1,ONET_2.B.3.b,3,0.8782,e5+gemini,pending,Thiết kế công nghệ giao diện số và hệ thống thiết kế trên nền tảng số.
+ME5_245499_73,71DESI40403.CLO1,ESCO_7fb699d9,3,0.9085,e5+gemini,pending,Ứng dụng thiết kế đồ họa vào việc xây dựng wireframe và prototype.
+ME5_245499_74,71DESI40403.CLO1,ESCO_3c1af34b,3,0.8735,e5+gemini,pending,Sử dụng thành thạo phần mềm thiết kế chuyên dụng Figma để tạo sản phẩm tương tác.
+ME5_245499_75,71DESI40403.CLO2,ESCO_8afe68ff,2,0.9195,e5+gemini,pending,Sản xuất đồ họa chuyển động (Motion Graphics) đáp ứng yêu cầu truyền thông.
+ME5_245499_76,71DESI40403.CLO2,ESCO_9ce52938,2,0.8875,e5+gemini,pending,Chỉnh sửa hình ảnh và video chuyển động kỹ thuật số bằng Premiere và After Effects.
+ME5_245499_77,71DESI40403.CLO2,ESCO_e8dd9cc1,2,0.9106,e5+gemini,pending,Tạo ra các hình ảnh chuyển động phục vụ cho các sản phẩm video.
+ME5_245499_78,71ENG210023.CLO1,ONET_2.C.7.a,2,0.8737,e5+gemini,pending,Vận dụng kiến thức tiếng Anh để phân tích và thực hiện các bài tập ngôn ngữ.
+ME5_245499_79,71ENG210023.CLO1,ONET_2.A.1.d,2,0.8903,e5+gemini,pending,Thực hành kỹ năng nói trong các chủ đề quen thuộc ở cấp độ A2-.
+ME5_245499_80,71ENG210023.CLO1,ONET_2.A.1.c,2,0.8782,e5+gemini,pending,Thực hành kỹ năng viết sử dụng từ vựng và ngữ pháp cấp độ A2-.
+ME5_245499_81,71ENG210023.CLO2,ONET_2.A.1.a,2,0.9,e5+gemini,pending,Thực hiện các bài tập đọc hiểu văn bản ngắn với từ vựng thường gặp.
+ME5_245499_82,71ENG210023.CLO2,ONET_1.A.1.a.2,2,0.8893,e5+gemini,pending,Phát triển khả năng hiểu văn bản viết ở cấp độ cơ bản.
+ME5_245499_83,71ENG210023.CLO2,ONET_2.C.7.a,2,0.8676,e5+gemini,pending,Ứng dụng ngôn ngữ tiếng Anh vào việc xử lý các văn bản đọc hiểu luyện thi.
+ME5_245499_84,71ENG210023.CLO3,ONET_2.A.1.b,2,0.873,e5+gemini,pending,Phát triển kỹ năng lắng nghe chủ động để nhận diện từ và cụm từ khi nghe.
+ME5_245499_85,71ENG210023.CLO3,ONET_1.A.4.b.4,2,0.894,e5+gemini,pending,Vận dụng khả năng nhận diện lời nói qua các bài tập luyện nghe.
+ME5_245499_86,71ENG210023.CLO4,ONET_2.A.1.d,2,0.899,e5+gemini,pending,Vận dụng kỹ năng nói để giới thiệu bản thân và trả lời câu hỏi.
+ME5_245499_87,71ENG210023.CLO4,ONET_1.A.1.a.3,2,0.8754,e5+gemini,pending,Phát triển khả năng diễn đạt bằng lời nói trong các chủ đề đơn giản.
+ME5_245499_88,71ENG210023.CLO5,ONET_2.A.1.c,2,0.8961,e5+gemini,pending,Vận dụng kỹ năng viết để hoàn thành các đoạn văn ngắn theo yêu cầu.
+ME5_245499_89,71ENG210023.CLO5,ONET_1.A.1.a.4,2,0.8866,e5+gemini,pending,Phát triển khả năng diễn đạt bằng văn bản qua việc tạo đoạn văn.
+ME5_245499_90,71ISDT40303.CLO1,ESCO_ab1e97ed,3,0.885,e5+gemini,pending,Phân tích các nguyên tắc và kiến trúc của hệ quản trị cơ sở dữ liệu.
+ME5_245499_91,71ISDT40303.CLO1,ESCO_43ae58b9,3,0.8658,e5+gemini,pending,Phân tích sâu về cơ sở dữ liệu phân tán và tập trung.
+ME5_245499_92,71ISDT40303.CLO2,ESCO_ab1e97ed,2,0.887,e5+gemini,pending,Áp dụng các phương pháp quản trị hệ thống cơ sở dữ liệu phân tán.
+ME5_245499_93,71ISDT40303.CLO2,ESCO_29fb0fb5,2,0.8808,e5+gemini,pending,Thực hiện tối ưu hóa truy vấn và xử lý giao dịch dữ liệu.
+ME5_245499_94,71ISDT40303.CLO3,ESCO_ab1e97ed,2,0.9013,e5+gemini,pending,Sử dụng thành thạo phần mềm hệ quản trị cơ sở dữ liệu.
+ME5_245499_95,71ISDT40303.CLO3,ESCO_9ef0f3a0,2,0.8718,e5+gemini,pending,Vận dụng công cụ phát triển cơ sở dữ liệu để tối ưu hiệu suất.
+ME5_245499_96,71ISDT40303.CLO4,IS2020_SAD_4,2,0.8853,e5+gemini,pending,Phát triển kỹ năng làm việc nhóm hiệu quả theo nội dung CLO.
+ME5_245499_97,71ISDT40303.CLO4,ONET_2.B.1.b,2,0.8852,e5+gemini,pending,Thể hiện khả năng phối hợp trong các hoạt động nhóm.
+ME5_245499_98,71ISDT40303.CLO5,IS2020_FIS_3,1,0.8675,e5+gemini,pending,Hiểu rõ vai trò và trách nhiệm nghề nghiệp của chuyên gia.
+ME5_245499_99,71POLE10022.CLO1,ONET_2.C.1.c,2,0.8666,e5+gemini,pending,Vận dụng kiến thức kinh tế và kế toán trong học phần.
+ME5_245499_100,71POLE10022.CLO2,ONET_2.C.1.c,2,0.8497,e5+gemini,pending,Vận dụng các vấn đề kinh tế vào thực tiễn phát triển.
+ME5_245499_101,71POLE10022.CLO3,ONET_2.A.2.b,1,0.8698,e5+gemini,pending,Thể hiện tư duy độc lập và học tập chủ động.
+ME5_245499_102,71POLE10022.CLO4,ONET_2.C.1.c,1,0.8551,e5+gemini,pending,Hiểu biết về kinh tế học liên quan đến đường lối phát triển.
+ME5_245499_104,71POLP10013.CLO2,ONET_1.A.1.b.4,2,0.8707,e5+gemini,pending,Sử dụng lý luận và tư duy logic để giải quyết các vấn đề thực tiễn.
+ME5_245499_105,71POLP10013.CLO2,ONET_2.A.2.a,2,0.8468,e5+gemini,pending,Áp dụng tư duy phản biện để phân tích và giải quyết vấn đề.
+ME5_245499_107,71POLP10013.CLO3,IS2020_SAD_4,2,0.872,e5+gemini,pending,Làm việc hiệu quả trong môi trường đội ngũ.
+ME5_245499_108,71POLP10013.CLO4,ONET_2.A.2.a,1,0.8701,e5+gemini,pending,Thể hiện tư duy phản biện trong đánh giá và xử lý thông tin.
+ME5_245499_109,71POLP10013.CLO4,ONET_1.A.1.b.4,1,0.8781,e5+gemini,pending,Hiểu và áp dụng lý luận diễn dịch để lập luận.
+ME5_245499_110,71POLP10013.CLO5,IS2020_DISP_Proactive,2,0.8718,e5+gemini,pending,Thể hiện tính chủ động trong công việc.
+ME5_245499_111,71POLP10013.CLO5,ONET_2.B.5.a,2,0.8758,e5+gemini,pending,Quản lý thời gian tốt để giải quyết công việc chủ động.
+M001,71ITSE30503.CLO1,ESCO_92f1a104,2,0.85,seed,deprecated,CLO trình bày kiến trúc Client-Server và cấu trúc Web hiện đại — nền tảng phát triển Web Full-stack.
+M002,71ITSE30503.CLO2,ESCO_71c8b210,3,0.91,seed,deprecated,"Xây dựng trực tiếp giao diện HTML5, CSS3, JavaScript và responsive tương ứng kỹ năng Front-end."
+M003,71ITSE30503.CLO3,ESCO_4350c38d,3,0.93,seed,deprecated,Sử dụng thành thạo PHP kết nối MySQL xây dựng Website động — khớp trực tiếp kỹ năng ESCO Lập trình PHP & Web Backend.
+M004,71ITSE30503.CLO3,ESCO_92f1a104,3,0.86,seed,deprecated,Kết nối xử lý Backend với CSDL tạo hoàn chỉnh chức năng ứng dụng Web Full-stack.
+M005,71ITSE30503.CLO4,IS2020_SEC01,2,0.88,seed,deprecated,"Phòng chống SQL Injection, XSS và thiết lập xác thực/phân quyền Web."
+M006,71ITSE30503.CLO5,ESCO_git001,2,0.84,seed,deprecated,Thực hành quản lý mã nguồn nhóm bằng Git trong dự án Web thực tế.
+M007,71ITSE30503.CLO5,ONET_2B2C,2,0.81,seed,deprecated,Phối hợp làm việc nhóm phát triển và triển khai sản phẩm Web hoàn chỉnh.
+M008,71ITDS30103.CLO1,ESCO_66d2e119,2,0.86,seed,deprecated,Hiểu kiến trúc .NET/JVM làm nền tảng lập trình ứng dụng doanh nghiệp.
+M009,71ITDS30103.CLO2,ESCO_24a9d801,3,0.92,seed,deprecated,"Vận dụng OOP, Design Patterns và SOLID vào kiến trúc phần mềm."
+M010,71ITDS30103.CLO2,ESCO_66d2e119,3,0.89,seed,deprecated,Thực hành trực tiếp phát triển ứng dụng trên ngôn ngữ C# / .NET.
+M011,71ITDS30103.CLO3,ESCO_api02,3,0.9,seed,deprecated,Xây dựng và tích hợp dịch vụ RESTful API trao đổi dữ liệu JSON.
+M012,71ITDS30103.CLO4,ESCO_qa001,2,0.79,seed,deprecated,Thực hành Unit Test và gỡ lỗi kiểm soát chất lượng phần mềm.
+M013,71ITDS30103.CLO4,ESCO_git001,2,0.83,seed,deprecated,Kiểm soát phiên bản mã nguồn trên Git.
+M014,71ITDS30103.CLO5,IS2020_DEV01,2,0.87,seed,deprecated,Áp dụng quy trình Agile/Scrum trong thực hành phát triển phần mềm.
+M015,71ITIS30103.CLO1,ESCO_db101,2,0.88,seed,deprecated,Nắm vững nền tảng mô hình quan hệ và toàn vẹn dữ liệu.
+M016,71ITIS30103.CLO2,ESCO_db101,3,0.93,seed,deprecated,Thiết kế mô hình ERD và chuyển đổi sang lược đồ CSDL quan hệ.
+M017,71ITIS30103.CLO3,ESCO_db101,3,0.9,seed,deprecated,Chuẩn hóa lược đồ CSDL 3NF/BCNF loại bỏ dị thường dữ liệu.
+M018,71ITIS30103.CLO4,ESCO_sql202,3,0.94,seed,deprecated,"Viết thành thạo truy vấn SQL nhiều bảng (Join, Subquery, Group By)."
+M019,71ITIS30103.CLO5,ONET_2A1B,2,0.76,seed,deprecated,Trình bày báo cáo thiết kế CSDL cho bài toán quản lý thực tế.
+M020,71ITIS30203.CLO1,ESCO_sql202,2,0.86,seed,deprecated,Hiểu cơ chế ACID và kiến trúc hệ quản trị SQL Server.
+M021,71ITIS30203.CLO2,ESCO_sql202,3,0.92,seed,deprecated,"Lập trình Stored Procedure, Function và Trigger xử lý nghiệp vụ trên DBMS."
+M022,71ITIS30203.CLO3,ESCO_sql202,3,0.89,seed,deprecated,Tối ưu truy vấn SQL bằng Index và phân tích Execution Plan.
+M023,71ITIS30203.CLO4,IS2020_DM02,3,0.88,seed,deprecated,"Thiết lập phân quyền truy cập, sao lưu và phục hồi bảo mật dữ liệu."
+M024,71ITIS30203.CLO5,ONET_2B1A,2,0.75,seed,deprecated,Đánh giá rủi ro khóa chết và đề xuất giải pháp quản trị CSDL.
+M025,71ISBC30103.CLO1,IS2020_FND01,2,0.82,seed,deprecated,Sinh viên trình bày và nhận diện được các thành phần cấu trúc của hệ thống thông tin.
+M026,71ISBC30103.CLO2,IS2020_ERP03,2,0.81,seed,deprecated,"Phân loại các hệ thống thông tin doanh nghiệp MIS, DSS, ERP, CRM."
+M027,71ISBC30103.CLO3,ESCO_cld01,2,0.83,seed,deprecated,Giải thích vai trò điện toán đám mây trong chuyển đổi số doanh nghiệp.
+M028,71ISBC30103.CLO4,IS2020_SEC01,2,0.84,seed,deprecated,Nhận diện nguy cơ an toàn thông tin và kiểm soát rủi ro hệ thống.
+M029,71ISBC30103.CLO5,ONET_2A1B,2,0.8,seed,deprecated,Thuyết trình phân tích tình huống ứng dụng HTTT theo nhóm.
+M030,71ITSE41103.CLO1,IS2020_BA01,2,0.89,seed,deprecated,"Phân biệt chính xác các loại yêu cầu nghiệp vụ, chức năng và phi chức năng."
+M031,71ITSE41103.CLO2,IS2020_BA01,3,0.91,seed,deprecated,"Áp dụng kỹ thuật phỏng vấn, workshop khơi gợi yêu cầu từ các bên liên quan."
+M032,71ITSE41103.CLO2,ONET_2A1B,3,0.86,seed,deprecated,"Giao tiếp trực tiếp, phỏng vấn và tổng hợp thông tin với khách hàng/stakeholders."
+M033,71ITSE41103.CLO3,IS2020_BA01,3,0.95,seed,deprecated,"Soạn thảo tài liệu SRS/BRD, User Stories và Acceptance Criteria."
+M034,71ITSE41103.CLO4,ESCO_ux01,3,0.9,seed,deprecated,Thiết kế Wireframe và Prototype trực quan trên Figma.
+M035,71ITSE41103.CLO5,IS2020_PM04,3,0.85,seed,deprecated,Thẩm định và quản lý độ ưu tiên sản phẩm cùng các bên liên quan.
+M036,71ISDT40203.CLO1,ESCO_bpm01,2,0.87,seed,deprecated,Hiểu vòng đời quản trị quy trình nghiệp vụ (BPM).
+M037,71ISDT40203.CLO2,ESCO_bpm01,3,0.95,seed,deprecated,Mô hình hóa trực tiếp quy trình nghiệp vụ chuẩn quốc tế BPMN 2.0.
+M038,71ISDT40203.CLO3,ONET_2B1A,3,0.84,seed,deprecated,Phân tích điểm nghẽn và nguyên nhân gốc rễ trong quy trình vận hành.
+M039,71ISDT40203.CLO4,ESCO_bpm01,3,0.91,seed,deprecated,Tái thiết kế quy trình To-Be và đo lường hiệu suất KPI.
+M040,71ISDT40203.CLO5,ONET_2A1B,3,0.83,seed,deprecated,Thuyết trình bảo vệ phương án cải tiến quy trình trước hội đồng.
+M041,71ISDT40703.CLO1,ESCO_58e0c442,3,0.92,seed,deprecated,Sử dụng Python (Pandas/NumPy) để thu thập và làm sạch tập dữ liệu thực tế.
+M042,71ISDT40703.CLO2,ESCO_stat02,3,0.9,seed,deprecated,"Phân tích EDA, thống kê mô tả và kiểm định giả thuyết trên dữ liệu."
+M043,71ISDT40703.CLO3,ESCO_da303,3,0.94,seed,deprecated,Xây dựng Dashboard trực quan hóa dữ liệu trên Power BI / Tableau.
+M044,71ISDT40703.CLO4,ESCO_dm606,2,0.86,seed,deprecated,"Ứng dụng hồi quy, phân cụm và phân loại khai phá dữ liệu."
+M045,71ISDT40703.CLO5,ESCO_bi404,2,0.82,seed,deprecated,Diễn giải insight dữ liệu thành khuyến nghị kinh doanh thông minh.
+M046,71ITMA10104.CLO1,ESCO_mth01,2,0.89,seed,deprecated,Kiến thức nền tảng giải tích hàm một biến và nhiều biến.
+M047,71ITMA10104.CLO2,ESCO_mth01,3,0.87,seed,deprecated,Giải bài toán tối ưu hóa ứng dụng trong kỹ thuật và kinh tế.
+M048,71ITMA10104.CLO3,ESCO_stat02,2,0.84,seed,deprecated,Ứng dụng xác suất và phân phối thống kê mô hình hóa biến ngẫu nhiên.
+M049,71ITMA10104.CLO4,IS2020_ALG01,2,0.77,seed,deprecated,Chuyển đổi bài toán thực tế thành mô hình toán học tính toán.
+M050,71ITMA10104.CLO5,ONET_2B1A,2,0.78,seed,deprecated,Tư duy logic suy diễn chặt chẽ trong giải quyết vấn đề.
+M051,71MATL10053.CLO1,ESCO_mth01,2,0.88,seed,deprecated,Thành thạo phép toán ma trận và hệ phương trình tuyến tính.
+M052,71MATL10053.CLO2,ESCO_mth01,3,0.85,seed,deprecated,Hiểu không gian vector và tích vô hướng ứng dụng trong học máy/AI.
+M053,71MATL10053.CLO3,ESCO_dm606,2,0.74,seed,deprecated,Ứng dụng phân rã ma trận và giảm chiều dữ liệu PCA.
+M054,71MATL10053.CLO4,IS2020_ALG01,2,0.8,seed,deprecated,Mô hình hóa tính toán dữ liệu đa chiều bằng ma trận.
+M055,71MATL10053.CLO5,ONET_2C3D,2,0.81,seed,deprecated,Tự học và đọc hiểu tài liệu chuyên ngành bằng tiếng Anh.
+M056,71ITSE30803.CLO1,IS2020_SA02,3,0.93,seed,deprecated,Xây dựng sơ đồ luồng dữ liệu DFD nhiều mức mô tả hệ thống.
+M057,71ITSE30803.CLO2,IS2020_SA02,3,0.95,seed,deprecated,"Thiết kế bộ sơ đồ UML chuẩn (Use Case, Sequence, Activity, Class)."
+M058,71ITSE30803.CLO3,IS2020_FND01,3,0.87,seed,deprecated,Thiết kế kiến trúc phân tầng và ánh xạ đối tượng xuống CSDL.
+M059,71ITSE30803.CLO4,ESCO_qa001,2,0.73,seed,deprecated,Đối chiếu tính nhất quán giữa yêu cầu người dùng và kịch bản kiểm thử.
+M060,71ITSE30803.CLO5,ONET_2B2C,3,0.85,seed,deprecated,Phối hợp nhóm hoàn thành hồ sơ phân tích thiết kế hệ thống.
+M061,71ISDT40903.CLO1,IS2020_ERP03,3,0.94,seed,deprecated,Hiểu sâu kiến trúc các phân hệ cốt lõi của hệ thống ERP.
+M062,71ISDT40903.CLO2,IS2020_ERP03,3,0.91,seed,deprecated,Thực hành cấu hình quy trình doanh nghiệp trên Odoo/SAP.
+M063,71ISDT40903.CLO3,ESCO_bi404,3,0.89,seed,deprecated,Xây dựng báo cáo quản trị Kinh doanh thông minh (BI) từ dữ liệu ERP.
+M064,71ISDT40903.CLO4,IS2020_PM04,2,0.83,seed,deprecated,Phân tích Fit-Gap giữa quy trình doanh nghiệp và giải pháp phần mềm.
+M065,71ISDT40903.CLO5,ONET_2C3D,2,0.77,seed,deprecated,Quản lý thay đổi và đào tạo người dùng trong triển khai hệ thống mới.
+MX01,71MKTG30103.CLO1,ONET_strat01,2,0.9,seed,deprecated,Phân tích STP và chiến lược Marketing Mix cho thương hiệu.
+MX02,71MKTG30103.CLO2,ESCO_mkt103,3,0.94,seed,deprecated,Xây dựng trực tiếp kế hoạch Content Marketing và truyền thông IMC.
+MX03,71MKTG40203.CLO1,ESCO_mkt101,3,0.96,seed,deprecated,"Triển khai thực chiến SEO, Google Ads, Facebook/TikTok Ads."
+MX04,71MKTG40203.CLO2,ESCO_ecom01,3,0.92,seed,deprecated,Đo lường GA4 và vận hành sàn Thương mại điện tử.
+MX05,71MKTG30503.CLO1,ESCO_mkt102,3,0.95,seed,deprecated,Thiết kế khảo sát và phân tích dữ liệu hành vi khách hàng.
+MX06,71MKTG30503.CLO2,ONET_2A1B,3,0.88,seed,deprecated,Thuyết trình báo cáo chiến lược nghiên cứu thị trường.
+MX07,71BUSI30403.CLO1,ONET_bus201,3,0.94,seed,deprecated,Đàm phán thương mại và quản lý hệ thống khách hàng CRM.
+MX08,71BUSI30403.CLO2,ONET_strat01,3,0.89,seed,deprecated,Lập kế hoạch kinh doanh và dự báo doanh số vận hành.
+MX09,71ACCT30103.CLO1,ESCO_acc101,3,0.96,seed,deprecated,Hạch toán kế toán và lập Báo cáo tài chính chuẩn VAS/IFRS.
+MX10,71ACCT30103.CLO2,ESCO_accsoft01,3,0.93,seed,deprecated,Thực hành phần mềm kế toán MISA và Excel tài chính.
+MX11,71ACCT40303.CLO1,ESCO_tax102,3,0.95,seed,deprecated,"Kê khai và quyết toán thuế GTGT, TNDN, TNCN và hóa đơn điện tử."
+MX12,71ACCT40303.CLO2,ONET_audit01,2,0.87,seed,deprecated,Kiểm soát sai sót chứng từ và rủi ro tuân thủ.
+MX13,71FINA40103.CLO1,ESCO_fin201,3,0.95,seed,deprecated,Phân tích dòng tiền và thẩm định đầu tư NPV/IRR.
+MX14,71FINA40103.CLO2,ONET_audit01,3,0.9,seed,deprecated,Đánh giá rủi ro tín dụng và kiểm soát nội bộ.
+MX15,71TOUR30203.CLO1,ESCO_tour101,3,0.95,seed,deprecated,"Thiết kế lịch trình, tính giá và điều hành chương trình tour."
+MX16,71TOUR30203.CLO2,ONET_eng01,3,0.89,seed,deprecated,Giao tiếp tiếng Anh chuyên ngành du lịch quốc tế.
+MX17,71HOSP30503.CLO1,ESCO_hosp102,3,0.94,seed,deprecated,Quản trị tiền sảnh khách sạn và phần mềm PMS/OTA.
+MX18,71PRCO40103.CLO1,ESCO_pr201,3,0.95,seed,deprecated,"Soạn thông cáo báo chí, kế hoạch PR và xử lý khủng hoảng."
+MX19,71PRCO40103.CLO2,ESCO_event01,3,0.94,seed,deprecated,Lập đề án và điều phối tổ chức sự kiện thực tế.
+MX20,71DESI30103.CLO1,ESCO_des101,3,0.96,seed,deprecated,"Thiết kế bộ nhận diện thương hiệu, Typography và ấn phẩm."
+MX21,71DESI30103.CLO2,ESCO_des102,3,0.95,seed,deprecated,"Sử dụng thành thạo bộ công cụ Adobe Illustrator, Photoshop, InDesign."
+MX22,71DESI40403.CLO1,ESCO_ux01,3,0.93,seed,deprecated,Thiết kế giao diện UI/UX và Prototype trên Figma.
+MX23,71DESI40403.CLO2,ESCO_motion01,3,0.94,seed,deprecated,Dựng phim và thiết kế đồ họa động Motion Graphics.
+ME5_570435_1,71ISDT40903.CLO6,ONET_2B2C,1,0.8686,e5+gemini,deprecated,Phát triển kỹ năng làm việc nhóm và tinh thần tích cực thông qua hoàn thành nhiệm vụ chung.
+ME5_570435_2,71ENG210023.CLO1,ONET_eng01,2,0.8701,e5+gemini,deprecated,"Vận dụng từ vựng và ngữ pháp tiếng Anh để thực hiện các bài tập nghe, đọc, nói và viết."
+ME5_570435_3,71ENG210023.CLO2,ONET_eng01,2,0.8687,e5+gemini,deprecated,Vận dụng kỹ năng đọc hiểu văn bản tiếng Anh thông qua các bài tập luyện thi.
+ME5_570435_4,71ENG210023.CLO3,ONET_eng01,2,0.8568,e5+gemini,deprecated,Vận dụng kỹ năng nghe hiểu tiếng Anh qua các bài tập nhận biết từ vựng quen thuộc.
+ME5_570435_5,71ENG210023.CLO4,ONET_eng01,2,0.8611,e5+gemini,deprecated,Vận dụng kỹ năng giao tiếp tiếng Anh để giới thiệu bản thân và trả lời câu hỏi.
+ME5_570435_6,71ENG210023.CLO4,ONET_2A1B,2,0.8558,e5+gemini,deprecated,Sử dụng câu ngắn để trình bày thông tin cá nhân cơ bản bằng tiếng Anh.
+ME5_570435_7,71ENG210023.CLO5,ONET_eng01,2,0.8616,e5+gemini,deprecated,Vận dụng kỹ năng viết tiếng Anh để tạo ra các đoạn văn mô tả hoặc nghị luận đơn giản.
+ME5_570435_8,71ISDT40103.CLO1,IS2020_ERP03,1,0.8741,e5+gemini,deprecated,Hiểu rõ khái niệm và vai trò của chuyển đổi số và hoạch định nguồn lực doanh nghiệp.
+ME5_570435_9,71ISDT40103.CLO2,IS2020_ERP03,3,0.8654,e5+gemini,deprecated,Phân tích các xu hướng công nghệ liên quan đến chuyển đổi số trong doanh nghiệp.
+ME5_570435_10,71ISDT40103.CLO3,IS2020_ERP03,3,0.8882,e5+gemini,deprecated,Phân tích mức độ sẵn sàng chuyển đổi số thông qua các hệ thống doanh nghiệp.
+ME5_570435_11,71ISDT40103.CLO3,ESCO_bpm01,3,0.857,e5+gemini,deprecated,Phân tích và tối ưu hóa quy trình nghiệp vụ của tổ chức.
+ME5_570435_12,71ISDT40103.CLO4,ONET_2B2C,1,0.8882,e5+gemini,deprecated,Thể hiện kỹ năng làm việc nhóm liên chức năng và phối hợp hiệu quả.
+ME5_570435_13,71ISDT40103.CLO5,ONET_2C3D,2,0.8696,e5+gemini,deprecated,Chủ động thực hành tự học công nghệ mới và thích ứng trong môi trường số.
+ME5_570435_14,71ISDT40303.CLO1,ESCO_db101,3,0.8857,e5+gemini,deprecated,Phân tích kiến trúc và nguyên tắc hoạt động của cơ sở dữ liệu.
+ME5_570435_15,71ISDT40303.CLO1,ESCO_sql202,3,0.885,e5+gemini,deprecated,Phân tích sâu các thành phần cốt lõi của hệ quản trị cơ sở dữ liệu.
+ME5_570435_16,71ISDT40303.CLO2,ESCO_sql202,2,0.8957,e5+gemini,deprecated,Áp dụng các kỹ thuật truy vấn và quản trị cơ sở dữ liệu nâng cao.
+ME5_570435_17,71ISDT40303.CLO2,ESCO_db101,2,0.8819,e5+gemini,deprecated,Vận dụng kiến thức thiết kế và quản lý cơ sở dữ liệu quan hệ.
+ME5_570435_18,71ISDT40303.CLO3,ESCO_sql202,2,0.8972,e5+gemini,deprecated,Sử dụng công cụ quản trị CSDL để thực hiện truy vấn và tối ưu hiệu suất.
+ME5_570435_19,71ISDT40303.CLO3,ESCO_db101,2,0.881,e5+gemini,deprecated,Vận dụng phần mềm quản lý cơ sở dữ liệu trong môi trường phân tán.
+ME5_570435_20,71ISDT40303.CLO4,ONET_2B2C,2,0.8868,e5+gemini,deprecated,Phát triển kỹ năng làm việc nhóm liên chức năng và phối hợp hiệu quả.
+ME5_570435_21,71ISDT40303.CLO4,ONET_2A1B,2,0.8725,e5+gemini,deprecated,Giao tiếp kỹ thuật và trình bày giải pháp rõ ràng với các bên liên quan.
+ME5_570435_22,71POLE10022.CLO1,ONET_2B1A,2,0.8199,e5+gemini,deprecated,Vận dụng tư duy phản biện để phân tích các vấn đề kinh tế phức tạp.
+ME5_570435_23,71POLE10022.CLO2,ONET_2C3D,2,0.8251,e5+gemini,deprecated,Thể hiện tính chủ động thích ứng và học hỏi các vấn đề hội nhập kinh tế.
+ME5_570435_24,71POLE10022.CLO2,ONET_2B1A,2,0.8253,e5+gemini,deprecated,Áp dụng tư duy phản biện vào quá trình công nghiệp hóa và hội nhập.
+ME5_570435_25,71POLE10022.CLO3,ONET_2B1A,1,0.853,e5+gemini,deprecated,Phát triển tư duy độc lập thông qua việc phân tích và giải quyết vấn đề.
+ME5_570435_26,71POLE10022.CLO3,ONET_2B2C,1,0.8413,e5+gemini,deprecated,Thực hiện các hoạt động nhóm trong học tập và hợp tác hiệu quả.
+ME5_570435_27,71POLP10013.CLO1,ONET_2B1A,2,0.8431,e5+gemini,deprecated,Vận dụng tư duy phản biện để áp dụng triết học vào thực tiễn ngành nghề.
+ME5_570435_28,71POLP10013.CLO2,ONET_2B1A,2,0.8689,e5+gemini,deprecated,Vận dụng tư duy phản biện và giải quyết vấn đề thực tiễn dựa trên triết học Mác-Lênin.
+ME5_570435_29,71POLP10013.CLO3,ONET_2B2C,2,0.8772,e5+gemini,deprecated,Thực hiện và vận dụng kỹ năng làm việc nhóm trong học tập.
+ME5_570435_30,71POLP10013.CLO4,ONET_2B1A,1,0.8853,e5+gemini,deprecated,"Thể hiện tư duy biện chứng, phản biện trong xử lý thông tin và lập luận."
+ME5_570435_31,71POLP10013.CLO5,ONET_2C3D,2,0.848,e5+gemini,deprecated,Phát triển kỹ năng tự học và chủ động thích ứng trong công việc.
+ME5_570435_32,71POLP10013.CLO5,ONET_2B1A,2,0.8728,e5+gemini,deprecated,Vận dụng tư duy phản biện để giải quyết các vấn đề phức tạp.
+ME5_570435_33,71ISGR40303.CLO1,IS2020_FND01,1,0.8701,e5+gemini,deprecated,Hiểu rõ kiến trúc và nền tảng hệ thống thông tin tổng thể trong y tế.
+ME5_570435_34,71ISGR40303.CLO1,ESCO_bpm01,1,0.8496,e5+gemini,deprecated,Nhận biết và hiểu các quy trình nghiệp vụ cốt lõi của bệnh viện.
+ME5_570435_35,71ISGR40303.CLO2,IS2020_SA02,3,0.8914,e5+gemini,deprecated,Phân tích và thiết kế hệ thống thông tin bằng các kỹ thuật mô hình hóa.
+ME5_570435_36,71ISGR40303.CLO2,IS2020_BA01,3,0.8778,e5+gemini,deprecated,Phân tích các phương pháp thu thập và đặc tả yêu cầu nghiệp vụ.
+ME5_570435_37,71ISGR40303.CLO3,IS2020_FND01,2,0.8857,e5+gemini,deprecated,Vận dụng kiến trúc hệ thống để thiết kế giải pháp CNTT y tế.
+ME5_570435_38,71ISGR40303.CLO3,ESCO_db101,2,0.8753,e5+gemini,deprecated,Thiết kế và quản lý cấu trúc cơ sở dữ liệu cho hệ thống y tế.
+ME5_570435_39,71ISGR40303.CLO4,ESCO_66d2e119,2,0.8568,e5+gemini,deprecated,Vận dụng lập trình để phát triển các mô-đun phần mềm cốt lõi.
+ME5_570435_40,71ISGR40303.CLO4,IS2020_SA02,2,0.8786,e5+gemini,deprecated,Ứng dụng phân tích thiết kế hệ thống vào việc xây dựng mô-đun.
+ME5_570435_41,71ISGR40303.CLO5,ONET_2C3D,2,0.8466,e5+gemini,deprecated,"Chủ động học tập và cập nhật công nghệ, kiến thức mới trong lĩnh vực."
+ME5_570435_42,71PESW10042.CLO5,ONET_2C3D,2,0.8382,e5+gemini,deprecated,Phát triển tính chủ động và tự học để rèn luyện sức khỏe cá nhân.
+ME5_570435_43,71PESW10042.CLO6,ONET_2C3D,1,0.8362,e5+gemini,deprecated,Hình thành thói quen tự giác và tích cực vận động thể thao.
+ME5_570435_44,71PESW10042.CLO6,ONET_2B2C,1,0.8171,e5+gemini,deprecated,Biết vận động và kết nối người khác tham gia phong trào thể thao.

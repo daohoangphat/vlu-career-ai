@@ -1,0 +1,8 @@
+# Thu vien Python cho service e5 (VLU CareerAI)
+# Luu y: torch ban CPU duoc cai truoc trong cai_dat_e5.bat tu https://download.pytorch.org/whl/cpu
+#        de tranh tai ban CUDA nang >2 GB tren may khong co GPU NVIDIA.
+fastapi==0.163.1
+uvicorn==0.54.0
+sentence-transformers==6.2.0
+numpy==2.5.4
+openpyxl==3.1.5

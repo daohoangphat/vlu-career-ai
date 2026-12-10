@@ -27,8 +27,20 @@ export {
 export {
   normalizeRagText,
   buildEvidenceRegistry,
-  retrieveEvidence
+  retrieveEvidence,
+  retrieveEvidenceHybrid
 } from '../rag/vector_store.js';
+
+export {
+  isE5Available,
+  getE5Health,
+  invalidateE5HealthCache,
+  e5Search,
+  e5Reindex,
+  e5RebuildEquivalences,
+  e5SuggestCloSkills,
+  e5SuggestCloSkillsBatch
+} from '../rag/e5_client.js';
 
 export {
   generateJobExplanation
@@ -37,3 +49,8 @@ export {
 export {
   askCareerChatbot
 } from '../rag/career_chatbot.js';
+
+export {
+  findUnmappedClos,
+  suggestMappingsForUnmappedClos
+} from '../rag/clo_mapper.js';

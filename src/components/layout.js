@@ -98,6 +98,7 @@ const ROUTE_TITLES = {
   'expert/overview': 'Bảng điều khiển Giảng viên',
   'expert/clo': 'Thẩm định CLO → Kỹ năng',
   'expert/jd': 'Thẩm định JD → Kỹ năng',
+  'expert/equivalences': 'Duyệt Kỹ năng Tương đương',
   'expert/resources': 'Tài nguyên & Học phần gợi ý',
   'expert/feedback': 'Phản hồi sinh viên & XAI',
   'admin/overview': 'Tổng quan vận hành hệ thống',
@@ -184,7 +185,8 @@ export function renderAppSidebar(user, currentRoute, badges = {}) {
         title: 'Thẩm định HITL',
         items: [
           { id: 'expert/clo', label: 'Duyệt CLO → Kỹ năng', icon: 'checkSquare', badge: badges.pendingClo || 0, badgeCls: 'amber' },
-          { id: 'expert/jd', label: 'Duyệt JD → Kỹ năng', icon: 'filter', badge: badges.pendingJd || 0, badgeCls: 'amber' }
+          { id: 'expert/jd', label: 'Duyệt JD → Kỹ năng', icon: 'filter', badge: badges.pendingJd || 0, badgeCls: 'amber' },
+          { id: 'expert/equivalences', label: 'Kỹ năng tương đương', icon: 'layers', badge: badges.activeEquivalences || 0, badgeCls: 'blue' }
         ]
       },
       {
@@ -412,6 +414,14 @@ export function openEvidenceDrawer(citeKey, registry) {
               <div class="text-xs text-muted font-bold">TIÊU ĐỀ BẰNG CHỨNG</div>
               <div style="font-size:15.5px;font-weight:700;margin-top:4px;color:var(--heading);">${escapeHtml(doc.title)}</div>
               <div class="text-sm text-secondary mt-1">${escapeHtml(doc.subtitle)}</div>
+              ${(doc.uri || doc.url) ? `
+                <div class="mt-2">
+                  <a href="${escapeHtml(doc.uri || doc.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-primary">
+                    Mở nguồn chuẩn gốc (URI/URL) ↗
+                  </a>
+                  <div class="mono text-xs text-muted mt-1" style="word-break:break-all;">${escapeHtml(doc.uri || doc.url)}</div>
+                </div>
+              ` : ''}
             </div>
             <div class="card card-compact" style="border-left:3.5px solid var(--vlu-red);background:var(--surface-alt);">
               <div class="text-xs text-muted font-bold mb-1">NỘI DUNG NGUYÊN VĂN TRONG KHO DỮ LIỆU</div>

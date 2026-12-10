@@ -1,0 +1,30 @@
+{
+  "_ghi_chu": "Cấu hình service e5. Máy yếu (RAM < 8 GB) có thể đổi model sang intfloat/multilingual-e5-small (384 chiều) rồi bấm 'Index lại kho RAG' trong Admin.",
+  "model": "intfloat/multilingual-e5-large-instruct",
+  "port": 8090,
+  "batch_size": 16,
+  "chi_dan_e5": {
+    "bang_chung": "Given a question about a student's career fit, retrieve relevant passages from curricula, job postings and skill frameworks",
+    "clo_ksa": "Given a course learning outcome, retrieve the occupational skills it develops",
+    "jd_ksa": "Given a job requirement, retrieve the occupational skills it requires"
+  },
+  "tuong_duong": {
+    "query_task": "Given a job skill requirement, retrieve skills, knowledge or competences that mean the same thing or directly demonstrate it",
+    "cos_min": 0.84,
+    "cos_full": 0.92,
+    "cos_unverified_fallback": 0.90,
+    "max_sources_per_target": 5,
+    "factor_min": 0.6,
+    "factor_span": 0.4,
+    "gemini_batch_size": 45,
+    "gemini_timeout_sec": 60,
+    "gemini_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3-flash-preview",
+      "gemini-3.8-flash",
+      "gemini-3.5-flash",
+      "gemini-3.1-flash-lite",
+      "gemini-flash-latest"
+    ]
+  }
+}

@@ -1,0 +1,340 @@
+﻿targetId,targetName,sourceId,sourceName,cos,factor,nguon_kiem_tra,ly_do
+ESCO_04dfd9fb,Cung cấp tài liệu kỹ thuật,ESCO_64db87c7,Viết tài liệu kỹ thuật cơ sở dữ liệu,0.9002,0.9012,e5+gemini,Tài liệu cơ sở dữ liệu là một loại tài liệu kỹ thuật.
+ESCO_04dfd9fb,Cung cấp tài liệu kỹ thuật,ESCO_78a74fd1,Cung cấp tài liệu kiểm thử phần mềm,0.8957,0.8787,e5+gemini,Tài liệu kiểm thử phần mềm là một phần của tài liệu kỹ thuật chung.
+ESCO_062320e5,Thực hiện phân tích dữ liệu trực tuyến,ESCO_2b92a5b2,Thực hiện phân tích dữ liệu,0.8916,0.8579,e5+gemini,Phân tích dữ liệu bao gồm cả phân tích dữ liệu trực tuyến.
+ESCO_062320e5,Thực hiện phân tích dữ liệu trực tuyến,ESCO_b0a3bb25,Xử lý phân tích trực tuyến (OLAP),0.8857,0.8286,e5+gemini,OLAP là cốt lõi của phân tích dữ liệu trực tuyến.
+ESCO_062320e5,Thực hiện phân tích dữ liệu trực tuyến,IS2020_DBA_4,Thực hiện phân tích dữ liệu khám phá từ khởi đầu đến đề xuất giá trị,0.8825,0.8124,e5+gemini,Phân tích dữ liệu khám phá trực tuyến là một phần của phân tích dữ liệu trực tuyến.
+ESCO_08371fe9,Các quy trình của bộ phận kế toán,ESCO_c5b90c0c,Thực hiện các hoạt động kế toán chi phí,0.8867,0.8336,e5+gemini,Kế toán chi phí là một quy trình cốt lõi của bộ phận kế toán.
+ESCO_08371fe9,Các quy trình của bộ phận kế toán,ESCO_b5cb259e,Soạn thảo các quy trình kế toán,0.8834,0.8168,e5+gemini,Soạn thảo quy trình kế toán là cốt lõi của quy trình bộ phận kế toán.
+ESCO_08371fe9,Các quy trình của bộ phận kế toán,ESCO_ecc18804,Kế toán,0.8794,0.7972,e5+gemini,Kiến thức kế toán bao hàm việc hiểu và thực hiện các quy trình trong bộ phận kế toán.
+ESCO_08371fe9,Các quy trình của bộ phận kế toán,ESCO_880c54f9,Các kỹ thuật kế toán,0.8745,0.7724,e5+gemini,Các kỹ thuật kế toán là nền tảng trực tiếp để thực hiện các quy trình nghiệp vụ kế toán.
+ESCO_0839eea4,Thực hiện nghiên cứu kinh doanh,ESCO_fe39d4db,Thực hiện nghiên cứu thị trường,0.899,0.8949,e5+gemini,Nghiên cứu thị trường là một dạng của nghiên cứu kinh doanh.
+ESCO_08cdec3b,Phân phối các tài liệu thông tin địa phương,ESCO_2274827b,Quản lý phân phối tài liệu quảng bá điểm đến,0.8984,0.8921,e5+gemini,Quản lý phân phối tài liệu quảng bá tương đương phân phối thông tin.
+ESCO_09f2f811,Vòng đời phát triển hệ thống,IS2020_IP_2,Sử dụng phương pháp luận phát triển hệ thống và phần mềm,0.8951,0.8756,e5+gemini,Phương pháp luận phát triển hệ thống đồng nghĩa với vòng đời phát triển hệ thống.
+ESCO_09f2f811,Vòng đời phát triển hệ thống,IS2020_SAD_2,Thực hiện các hoạt động và giai đoạn trong SDLC,0.893,0.8651,e5+gemini,Hiểu các giai đoạn SDLC chính là kiến thức cốt lõi về vòng đời phát triển hệ thống.
+ESCO_09f2f811,Vòng đời phát triển hệ thống,IS2020_FIS_8,Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp,0.8877,0.8383,e5+gemini,Giải quyết bài toán bằng phát triển hệ thống thông tin bao hàm vòng đời phát triển hệ thống.
+ESCO_09f2f811,Vòng đời phát triển hệ thống,IS2020_ADP_12,Phát triển mã nguồn hiện thực hóa kiến trúc và thiết kế hệ thống,0.886,0.8302,e5+gemini,Hiện thực hóa mã nguồn là cốt lõi của vòng đời phát triển hệ thống.
+ESCO_09f2f811,Vòng đời phát triển hệ thống,IS2020_IP_1,Áp dụng vòng đời phát triển hệ thống (SDLC),0.8839,0.8194,e5+gemini,Áp dụng SDLC chính là kỹ năng vòng đời phát triển hệ thống.
+ESCO_0e0c9c11,Xác định các yêu cầu của khách hàng,ESCO_68698869,Xác định nhu cầu của khách hàng,0.9266,1.0,e5+gemini,Xác định nhu cầu khách hàng tương đương xác định yêu cầu khách hàng.
+ESCO_0e0c9c11,Xác định các yêu cầu của khách hàng,ESCO_a8797f21,Tương tác với người dùng để thu thập yêu cầu,0.8893,0.8464,e5+gemini,Tương tác thu thập yêu cầu từ người dùng chính là xác định yêu cầu của khách hàng.
+ESCO_0e0c9c11,Xác định các yêu cầu của khách hàng,ESCO_b04f377b,Phân tích các yêu cầu kinh doanh,0.8889,0.8447,e5+gemini,Phân tích yêu cầu kinh doanh chính là việc xác định các yêu cầu của khách hàng.
+ESCO_0ee94c0a,Các kỹ thuật xác định yêu cầu kinh doanh,ESCO_0e0c9c11,Xác định các yêu cầu của khách hàng,0.8916,0.8581,e5+gemini,Xác định yêu cầu khách hàng là nền tảng cốt lõi của yêu cầu kinh doanh.
+ESCO_0ee94c0a,Các kỹ thuật xác định yêu cầu kinh doanh,IS2020_ADP_8,Thực hiện phân tích yêu cầu hệ thống để giải quyết vấn đề hoặc đạt mục tiêu,0.8854,0.8269,e5+gemini,Phân tích yêu cầu hệ thống là kỹ thuật yêu cầu kinh doanh.
+ESCO_0ee94c0a,Các kỹ thuật xác định yêu cầu kinh doanh,ESCO_b04f377b,Phân tích các yêu cầu kinh doanh,0.8812,0.8059,e5+gemini,Phân tích yêu cầu kinh doanh trực tiếp liên quan đến kỹ thuật yêu cầu.
+ESCO_13e93abd,Đảm bảo sự tập trung vào khách hàng,ESCO_2239694b,Duy trì mối quan hệ với khách hàng,0.8948,0.874,e5+gemini,Duy trì mối quan hệ khách hàng đảm bảo sự tập trung trực tiếp vào khách hàng.
+ESCO_13e93abd,Đảm bảo sự tập trung vào khách hàng,ESCO_a8244907,Đảm bảo quyền riêng tư của khách hàng,0.8894,0.8469,e5+gemini,Quyền riêng tư của khách hàng là cốt lõi trực tiếp của việc đảm bảo sự tập trung vào khách hàng.
+ESCO_13e93abd,Đảm bảo sự tập trung vào khách hàng,ESCO_75dfe1ee,Duy trì dịch vụ khách hàng,0.886,0.8299,e5+gemini,Duy trì dịch vụ khách hàng đảm bảo sự tập trung vào khách hàng.
+ESCO_13e93abd,Đảm bảo sự tập trung vào khách hàng,ESCO_68698869,Xác định nhu cầu của khách hàng,0.8854,0.8268,e5+gemini,Xác định nhu cầu khách hàng cốt lõi để tập trung vào khách hàng.
+ESCO_143769cb,Trí tuệ kinh doanh (Business Intelligence),IS2020_FIS_4,Đề xuất kỹ thuật sử dụng thông tin và tri thức cho ra quyết định kinh doanh và giá trị chiến lược,0.8868,0.8341,e5+gemini,Sử dụng thông tin cho quyết định kinh doanh chính là trí tuệ kinh doanh.
+ESCO_143769cb,Trí tuệ kinh doanh (Business Intelligence),IS2020_FIS_5,Phân tích trường hợp kinh doanh và đánh giá giải pháp hệ thống thông tin phù hợp cho các vấn đề doanh nghiệp,0.8859,0.8296,e5+gemini,Phân tích giải pháp hệ thống cho kinh doanh chính là trí tuệ kinh doanh.
+ESCO_171eee55,Nghiên cứu mức doanh số của sản phẩm,ESCO_b0565bd9,Lập các báo cáo bán hàng,0.8738,0.7688,e5+gemini,Việc lập báo cáo doanh số là cơ sở trực tiếp để nghiên cứu mức độ bán hàng.
+ESCO_171eee55,Nghiên cứu mức doanh số của sản phẩm,ESCO_146eccdc,Dự báo doanh số theo các giai đoạn,0.8735,0.7675,e5+gemini,Dự báo doanh số đòi hỏi phải nghiên cứu và phân tích mức độ bán hàng hiện tại.
+ESCO_172020d1,Sử dụng các công cụ kỹ nghệ phần mềm hỗ trợ bởi máy tính,IS2020_IP_3,Sử dụng các công cụ quản lý quy trình phát triển phần mềm,0.9033,0.9164,e5+gemini,Công cụ quản lý quy trình phần mềm chính là công cụ CASE hỗ trợ máy tính.
+ESCO_172020d1,Sử dụng các công cụ kỹ nghệ phần mềm hỗ trợ bởi máy tính,IS2020_IP_7,"Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",0.8952,0.8762,e5+gemini,Công cụ kiểm thử là một loại công cụ kỹ nghệ phần mềm hỗ trợ bởi máy tính.
+ESCO_172020d1,Sử dụng các công cụ kỹ nghệ phần mềm hỗ trợ bởi máy tính,ESCO_7d10fcb2,Sử dụng lập trình tự động,0.8902,0.8512,e5+gemini,Lập trình tự động thuộc công cụ kỹ nghệ phần mềm CASE.
+ESCO_1bc718b6,Sử dụng các phần mềm sáng tạo,ESCO_3c1af34b,sử dụng phần mềm thiết kế chuyên dụng,0.8923,0.8615,e5+gemini,Phần mềm thiết kế chuyên dụng chính là phần mềm sáng tạo (creative suite).
+ESCO_1bc718b6,Sử dụng các phần mềm sáng tạo,ESCO_8ff314a8,Sử dụng các kỹ thuật minh họa kỹ thuật số,0.871,0.755,e5+gemini,Minh họa kỹ thuật số thường sử dụng các công cụ trong bộ phần mềm sáng tạo.
+ESCO_1bc718b6,Sử dụng các phần mềm sáng tạo,ESCO_4b244020,áp dụng kỹ thuật chế bản điện tử,0.8667,0.7333,e5+gemini,Chế bản điện tử trực tiếp sử dụng các phần mềm sáng tạo như InDesign hay Photoshop.
+ESCO_1e77e42a,Giải thích dữ liệu hiện tại,IS2020_DIV_2,"Thể hiện cách trực quan hóa dữ liệu số, tần suất và tỷ lệ hiệu quả",0.8901,0.8506,e5+gemini,Trực quan hóa dữ liệu số là cốt lõi để giải thích dữ liệu.
+ESCO_1e77e42a,Giải thích dữ liệu hiện tại,ESCO_4216e465,Thực hiện khai phá dữ liệu,0.8899,0.8497,e5+gemini,Khai phá dữ liệu là cơ sở để giải thích dữ liệu hiện tại.
+ESCO_2111dff8,Điều phối sự kiện,ESCO_5785d5e2,Sắp xếp các nhu cầu cho sự kiện,0.9003,0.9015,e5+gemini,Sắp xếp nhu cầu sự kiện là một phần của điều phối sự kiện.
+ESCO_2111dff8,Điều phối sự kiện,ESCO_a4b7f1be,Lập kế hoạch sự kiện,0.8993,0.8967,e5+gemini,Lập kế hoạch sự kiện là cốt lõi của điều phối sự kiện.
+ESCO_2111dff8,Điều phối sự kiện,ESCO_707e9935,Chỉ đạo các công việc hành chính sự kiện,0.8927,0.8633,e5+gemini,Chỉ đạo chi tiết hành chính sự kiện là một phần cốt lõi của điều phối sự kiện.
+ESCO_21c5790c,Quản lý ngân sách,ESCO_4ce09e3d,Cập nhật ngân sách,0.8823,0.8114,e5+gemini,Cập nhật ngân sách là một phần cốt lõi của quản lý ngân sách.
+ESCO_21c5790c,Quản lý ngân sách,ESCO_8157b8e0,lập ngân sách dự án nghệ thuật,0.8801,0.8007,e5+gemini,Lập ngân sách dự án nghệ thuật là một dạng của quản lý ngân sách.
+ESCO_21c5790c,Quản lý ngân sách,ESCO_7d35602d,Quản lý chi phí,0.8735,0.7674,e5+gemini,Quản lý chi phí là thành phần cốt lõi và trực tiếp của việc quản lý ngân sách.
+ESCO_21c5790c,Quản lý ngân sách,ESCO_e2161b42,Theo dõi các khoản chi phí,0.8729,0.7646,e5+gemini,Theo dõi chi phí là hoạt động thiết yếu để thực hiện việc quản lý ngân sách.
+ESCO_21fecc8a,Xây dựng đặc tả dự án,IS2020_SAD_2,Thực hiện các hoạt động và giai đoạn trong SDLC,0.88,0.7999,e5+gemini,Hiểu các giai đoạn SDLC trực tiếp hỗ trợ việc tạo đặc tả dự án.
+ESCO_21fecc8a,Xây dựng đặc tả dự án,IS2020_ADP_9,Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan,0.8794,0.7969,e5+gemini,Việc hóa hình và truyền đạt yêu cầu là bước then chốt để tạo đặc tả dự án.
+ESCO_21fecc8a,Xây dựng đặc tả dự án,IS2020_ADP_10,Đặc tả kiến trúc hệ thống phần mềm với các thành phần và phụ thuộc rõ ràng,0.8789,0.7947,e5+gemini,Đặc tả kiến trúc hệ thống phần mềm là một phần quan trọng trong đặc tả dự án.
+ESCO_21fecc8a,Xây dựng đặc tả dự án,IS2020_ADP_8,Thực hiện phân tích yêu cầu hệ thống để giải quyết vấn đề hoặc đạt mục tiêu,0.8691,0.7453,e5+gemini,Phân tích yêu cầu hệ thống là cơ sở trực tiếp để xây dựng đặc tả dự án.
+ESCO_2522a6ce,Gỡ lỗi phần mềm,ESCO_eb3aa8c1,Tái hiện các lỗi phần mềm từ khách hàng,0.9003,0.9017,e5+gemini,Tái hiện lỗi phần mềm là bước cốt lõi để gỡ lỗi.
+ESCO_2522a6ce,Gỡ lỗi phần mềm,IS2020_MD_11,Gỡ lỗi cú pháp và lỗi logic,0.8923,0.8615,e5+gemini,Gỡ lỗi cú pháp và logic là thành phần cốt lõi của gỡ lỗi phần mềm.
+ESCO_2522a6ce,Gỡ lỗi phần mềm,IS2020_WD_11,Gỡ lỗi cú pháp và lỗi logic,0.8843,0.8214,e5+gemini,Gỡ lỗi cú pháp và logic chính là gỡ lỗi phần mềm.
+ESCO_2522a6ce,Gỡ lỗi phần mềm,IS2020_IP_7,"Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",0.8768,0.7839,e5+gemini,Công cụ kiểm thử là nền tảng trực tiếp để gỡ lỗi phần mềm.
+ESCO_2522a6ce,Gỡ lỗi phần mềm,ESCO_913e7e83,Thực hiện kiểm thử phần mềm,0.8756,0.7781,e5+gemini,Thực hiện kiểm thử phần mềm dẫn trực tiếp đến việc gỡ lỗi phần mềm.
+ESCO_25f4c955,Thực hiện theo bản yêu cầu sáng tạo (brief),ESCO_0dcbf7c5,Chuyển đổi yêu cầu thành nội dung,0.8674,0.7368,e5+gemini,Chuyển đổi yêu cầu thành nội dung chính là thực hiện theo bản yêu cầu.
+ESCO_27ed854c,Thực hiện phân tích kinh doanh,ESCO_56042303,Phân tích quy trình kinh doanh,0.9088,0.9442,e5+gemini,Phân tích quy trình kinh doanh là thành phần cốt lõi của phân tích kinh doanh.
+ESCO_27ed854c,Thực hiện phân tích kinh doanh,ESCO_0ee94c0a,Các kỹ thuật xác định yêu cầu kinh doanh,0.9005,0.9023,e5+gemini,Kỹ thuật yêu cầu kinh doanh là phần cốt lõi của phân tích kinh doanh.
+ESCO_27ed854c,Thực hiện phân tích kinh doanh,ESCO_8a43795b,Phân tích hiệu quả tài chính của doanh nghiệp,0.8959,0.8797,e5+gemini,Phân tích tài chính doanh nghiệp là phần cốt lõi của phân tích kinh doanh.
+ESCO_27ed854c,Thực hiện phân tích kinh doanh,IS2020_BPM_5,Phân tích quy trình nghiệp vụ hiện trạng (AS-IS) bằng kỹ thuật phù hợp,0.8959,0.8796,e5+gemini,Phân tích quy trình nghiệp vụ AS-IS là hoạt động cốt lõi của phân tích kinh doanh.
+ESCO_27ed854c,Thực hiện phân tích kinh doanh,ESCO_633a3637,Phân tích kinh doanh,0.8954,0.877,e5+gemini,Đây là hai mã định danh mô tả cùng một kỹ năng phân tích kinh doanh.
+ESCO_2dd6ecdf,Thực hiện phân tích bán hàng,ESCO_d63f49de,Phân tích dữ liệu khách hàng,0.8846,0.8232,e5+gemini,Phân tích dữ liệu khách hàng là cốt lõi phân tích bán hàng.
+ESCO_2ff405ec,Các quy định về ghi sổ kế toán,ESCO_d6e78d9a,Đảm bảo tuân thủ các nguyên tắc kế toán,0.8907,0.8536,e5+gemini,Tuân thủ nguyên tắc kế toán bao gồm quy định ghi sổ kế toán.
+ESCO_2ff405ec,Các quy định về ghi sổ kế toán,ESCO_da629999,Đảm bảo tuân thủ các tiêu chí công bố thông tin kế toán,0.8766,0.7828,e5+gemini,Tuân thủ tiêu chí thông tin kế toán liên quan trực tiếp quy định ghi sổ.
+ESCO_2ff405ec,Các quy định về ghi sổ kế toán,ESCO_880c54f9,Các kỹ thuật kế toán,0.8731,0.7657,e5+gemini,Kỹ thuật kế toán bao hàm việc tuân thủ các quy định ghi sổ kế toán.
+ESCO_2ff405ec,Các quy định về ghi sổ kế toán,IS2020_IMS_6,"Đảm bảo hệ thống thông tin tổ chức tuân thủ chính sách, luật pháp và quy định hiện hành",0.8705,0.7524,e5+gemini,Đảm bảo tuân thủ pháp luật bao gồm các quy định về ghi sổ kế toán.
+ESCO_31c69100,Thực hiện các tính toán toán học phân tích,ESCO_8316979b,Thực hiện nghiên cứu định lượng,0.8762,0.7812,e5+gemini,Nghiên cứu định lượng bao gồm việc thực hiện các tính toán toán học phân tích.
+ESCO_35b8ed9a,Thiết kế các gói chương trình du lịch,ESCO_6a8e9cfe,Phát triển sản phẩm du lịch,0.8946,0.873,e5+gemini,Phát triển sản phẩm du lịch trực tiếp bao gồm việc thiết kế gói du lịch.
+ESCO_382c11ed,Áp dụng kỹ thuật phân tích thống kê,IS2020_ADP_2,"Áp dụng chuyển đổi dữ liệu sử dụng toán tử số học, gán và chuyển vị",0.8765,0.7823,e5+gemini,Áp dụng chuyển đổi dữ liệu số học hỗ trợ kỹ thuật phân tích thống kê.
+ESCO_3bddfd7c,Thiết kế phần mềm,IS2020_UID_3,Thiết kế và tạo tương tác người dùng hiệu quả lấy con người làm trung tâm,0.8962,0.8808,e5+gemini,Thiết kế tương tác người dùng là một phần của thiết kế phần mềm.
+ESCO_3bddfd7c,Thiết kế phần mềm,IS2020_ADP_12,Phát triển mã nguồn hiện thực hóa kiến trúc và thiết kế hệ thống,0.8906,0.853,e5+gemini,Hiện thực hóa kiến trúc qua mã nguồn chính là thiết kế phần mềm.
+ESCO_3bddfd7c,Thiết kế phần mềm,IS2020_FIS_8,Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp,0.8874,0.8368,e5+gemini,Giải quyết bài toán thiết kế hệ thống thông tin chính là tạo thiết kế phần mềm.
+ESCO_3bddfd7c,Thiết kế phần mềm,ESCO_8ff015a0,Phương pháp luận thiết kế phần mềm,0.8863,0.8315,e5+gemini,Phương pháp luận thiết kế là nền tảng cốt lõi để tạo thiết kế phần mềm.
+ESCO_3c834f6e,Phát triển các chiến lược truyền thông,ESCO_69f36674,Tư vấn về chiến lược truyền thông,0.9009,0.9047,e5+gemini,Tư vấn chiến lược truyền thông là cốt lõi để phát triển chiến lược.
+ESCO_3c834f6e,Phát triển các chiến lược truyền thông,IS2020_IPM_8,Xây dựng và thực hiện kế hoạch quản lý truyền thông dự án,0.8999,0.8997,e5+gemini,Kế hoạch quản lý truyền thông tương đương phát triển chiến lược truyền thông.
+ESCO_4216e465,Thực hiện khai phá dữ liệu,ESCO_25f0ea33,Khai phá dữ liệu,0.9247,1.0,e5+gemini,Khai phá dữ liệu chính là thực hiện khai phá dữ liệu.
+ESCO_4216e465,Thực hiện khai phá dữ liệu,IS2020_DBA_4,Thực hiện phân tích dữ liệu khám phá từ khởi đầu đến đề xuất giá trị,0.895,0.8748,e5+gemini,Phân tích dữ liệu khám phá là bước cốt lõi trong thực hiện khai phá dữ liệu.
+ESCO_4216e465,Thực hiện khai phá dữ liệu,IS2020_DIV_6,Phát triển mô hình và phép biến đổi để khám phá và kiểm tra giả định dữ liệu,0.8872,0.8361,e5+gemini,Mô hình hóa và khám phá dữ liệu chính là khai phá dữ liệu.
+ESCO_46ec0033,Tích hợp dữ liệu CNTT,ESCO_9d0d89be,"Công cụ trích xuất, chuyển đổi và nạp dữ liệu",0.8884,0.842,e5+gemini,"Công cụ ETL (trích xuất, chuyển đổi, nạp) là cốt lõi của việc tích hợp dữ liệu CNTT."
+ESCO_48b68726,Lập báo cáo phân tích chi phí - lợi ích,ESCO_8a43795b,Phân tích hiệu quả tài chính của doanh nghiệp,0.8733,0.7663,e5+gemini,Phân tích tài chính là cơ sở để lập báo cáo chi phí - lợi ích.
+ESCO_48b68726,Lập báo cáo phân tích chi phí - lợi ích,ESCO_c5b90c0c,Thực hiện các hoạt động kế toán chi phí,0.867,0.7351,e5+gemini,Kế toán chi phí cung cấp dữ liệu trực tiếp cho báo cáo chi phí - lợi ích.
+ESCO_48b68726,Lập báo cáo phân tích chi phí - lợi ích,IS2020_IPM_5,Ước tính và kiểm soát chi phí bằng công cụ và quy trình phù hợp,0.8661,0.7307,e5+gemini,Ước tính và kiểm soát chi phí là thành phần của phân tích chi phí - lợi ích.
+ESCO_56042303,Phân tích quy trình kinh doanh,IS2020_BPM_5,Phân tích quy trình nghiệp vụ hiện trạng (AS-IS) bằng kỹ thuật phù hợp,0.9181,0.9907,e5+gemini,Phân tích quy trình hiện trạng là phần cốt lõi của phân tích quy trình.
+ESCO_56042303,Phân tích quy trình kinh doanh,ESCO_6a7792a9,Xây dựng mô hình quy trình kinh doanh,0.8939,0.8696,e5+gemini,Xây dựng mô hình quy trình kinh doanh là cơ sở để phân tích quy trình đó.
+ESCO_56042303,Phân tích quy trình kinh doanh,IS2020_BPM_3,Lựa chọn kỹ thuật khám phá quy trình phù hợp cho các kịch bản kinh doanh,0.8937,0.8685,e5+gemini,Khám phá quy trình là một phần cốt lõi trực tiếp của phân tích quy trình kinh doanh.
+ESCO_561c2525,Báo cáo kết quả kiểm thử,ESCO_a9dc215e,Thực hiện kiểm thử chuyển đổi,0.8846,0.8228,e5+gemini,Kiểm thử chuyển đổi bao gồm báo cáo kết quả kiểm thử.
+ESCO_561c2525,Báo cáo kết quả kiểm thử,IS2020_IP_7,"Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",0.8775,0.7873,e5+gemini,Công cụ kiểm thử tạo ra kết quả để lập báo cáo kiểm thử.
+ESCO_561c2525,Báo cáo kết quả kiểm thử,ESCO_78a74fd1,Cung cấp tài liệu kiểm thử phần mềm,0.8774,0.787,e5+gemini,Cung cấp tài liệu kiểm thử chính là báo cáo kết quả kiểm thử.
+ESCO_5d74614d,Lập kế hoạch kiểm thử phần mềm,ESCO_7253d98c,Phát triển bộ kịch bản kiểm thử CNTT,0.892,0.8599,e5+gemini,Phát triển bộ kịch bản kiểm thử là phần cốt lõi của lập kế hoạch kiểm thử.
+ESCO_5f1d1319,Phân tích và giải thích báo cáo tài chính,ESCO_8a43795b,Phân tích hiệu quả tài chính của doanh nghiệp,0.8917,0.8586,e5+gemini,Phân tích hiệu quả tài chính doanh nghiệp chính là giải thích báo cáo tài chính.
+ESCO_5f1d1319,Phân tích và giải thích báo cáo tài chính,ESCO_3e9b580d,Lập báo cáo kiểm toán tài chính,0.8768,0.784,e5+gemini,Lập báo cáo kiểm toán tài chính bao gồm việc phân tích báo cáo tài chính.
+ESCO_5f1d1319,Phân tích và giải thích báo cáo tài chính,ESCO_99571e68,Phân tích tài chính,0.874,0.7701,e5+gemini,Phân tích tài chính bao hàm việc phân tích và giải thích báo cáo tài chính.
+ESCO_6014921e,Các công cụ gỡ lỗi ICT,ESCO_2522a6ce,Gỡ lỗi phần mềm,0.8803,0.8013,e5+gemini,Gỡ lỗi phần mềm sử dụng trực tiếp các công cụ gỡ lỗi ICT.
+ESCO_6014921e,Các công cụ gỡ lỗi ICT,ESCO_eb3aa8c1,Tái hiện các lỗi phần mềm từ khách hàng,0.8787,0.7933,e5+gemini,Tái hiện lỗi phần mềm sử dụng trực tiếp các công cụ gỡ lỗi ICT.
+ESCO_64be6a06,Khấu hao tài sản,ESCO_4cfc7ef6,Quản lý khả năng sinh lời,0.8463,0.6314,e5+gemini,Quản lý sinh lời bao hàm việc tính toán và kiểm soát các khoản chi phí như khấu hao.
+ESCO_64be6a06,Khấu hao tài sản,ESCO_e95058a6,Đánh giá khả năng tài chính,0.8423,0.6113,e5+gemini,Đánh giá tài chính bao gồm việc phân tích các yếu tố chi phí và khấu hao tài sản.
+ESCO_64be6a06,Khấu hao tài sản,ESCO_8a326ee1,Xác định các sai sót kế toán,0.8402,0.6009,e5+gemini,Xác định sai sót kế toán bao gồm việc kiểm tra tính chính xác của các bút toán khấu hao.
+ESCO_64e09849,Áp dụng Social Media Marketing,ESCO_509909a2,Kỹ thuật marketing trên mạng xã hội,0.9043,0.9216,e5+gemini,Kỹ thuật marketing mạng xã hội đồng nghĩa với việc áp dụng marketing mạng xã hội.
+ESCO_64e09849,Áp dụng Social Media Marketing,ESCO_5303169c,Quản lý mạng xã hội,0.8796,0.7979,e5+gemini,Quản lý mạng xã hội đồng nghĩa và trực tiếp thực thi áp dụng social media marketing.
+ESCO_64e09849,Áp dụng Social Media Marketing,ESCO_9c6e951f,Lập kế hoạch chiến dịch marketing,0.857,0.685,e5+gemini,Lập kế hoạch marketing là bước nền tảng trực tiếp để áp dụng social media marketing.
+ESCO_64e09849,Áp dụng Social Media Marketing,ESCO_13e2378e,Triển khai các chiến lược marketing,0.8515,0.6575,e5+gemini,Triển khai chiến lược marketing bao hàm việc áp dụng các chiến lược social media marketing.
+ESCO_696e3b5b,Trích xuất thông tin,ESCO_25f0ea33,Khai phá dữ liệu,0.8928,0.8638,e5+gemini,Khai phá dữ liệu là một phương pháp trực tiếp để trích xuất thông tin.
+ESCO_696e3b5b,Trích xuất thông tin,ESCO_9d0d89be,"Công cụ trích xuất, chuyển đổi và nạp dữ liệu",0.8896,0.8481,e5+gemini,ETL dữ liệu bao gồm chức năng trích xuất thông tin.
+ESCO_696e3b5b,Trích xuất thông tin,ESCO_4216e465,Thực hiện khai phá dữ liệu,0.8816,0.8079,e5+gemini,Khai phá dữ liệu là phương pháp cốt lõi để trích xuất thông tin.
+ESCO_6a7792a9,Xây dựng mô hình quy trình kinh doanh,IS2020_BPM_2,Sử dụng công cụ BPM để thiết kế và triển khai mô hình quy trình nghiệp vụ,0.9176,0.9879,e5+gemini,Thiết kế và triển khai mô hình quy trình nghiệp vụ chính là xây dựng mô hình quy trình.
+ESCO_6a7792a9,Xây dựng mô hình quy trình kinh doanh,ESCO_98301d4a,Mô hình hóa quy trình kinh doanh,0.9028,0.9139,e5+gemini,Mô hình hóa quy trình kinh doanh đồng nhất với việc xây dựng mô hình quy trình.
+ESCO_6a899482,Quản lý dự án kỹ thuật,IS2020_IPM_12,Sử dụng công cụ và quy trình để quản lý hiệu suất thực hiện dự án,0.8858,0.8288,e5+gemini,Cùng kỹ năng quản lý dự án kỹ thuật.
+ESCO_6a899482,Quản lý dự án kỹ thuật,IS2020_IPM_15,Lựa chọn phương pháp luận quản lý dự án phù hợp với đặc thù dự án,0.8801,0.8003,e5+gemini,Lựa chọn phương pháp luận là phần cốt lõi của quản lý dự án.
+ESCO_6a899482,Quản lý dự án kỹ thuật,IS2020_IPM_9,Dự báo và quản lý rủi ro dự án bằng công cụ và quy trình chuẩn,0.88,0.7999,e5+gemini,Quản lý rủi ro dự án là nhiệm vụ cốt lõi của quản lý dự án.
+ESCO_6a899482,Quản lý dự án kỹ thuật,ESCO_cd5efa8c,Thực hiện quản lý dự án,0.8779,0.7897,e5+gemini,Quản lý dự án nói chung bao hàm việc quản lý các dự án trong lĩnh vực kỹ thuật.
+ESCO_6a8e9cfe,Phát triển sản phẩm du lịch,ESCO_f162173b,Quản lý sản xuất tài liệu quảng bá điểm đến,0.886,0.8298,e5+gemini,Sản xuất tài liệu quảng bá điểm đến là phần của phát triển sản phẩm du lịch.
+ESCO_6c870993,Áp dụng tư duy chiến lược,ESCO_089bab26,Vận dụng nền tảng chiến lược vào công việc hàng ngày,0.8896,0.8478,e5+gemini,Vận dụng nền tảng chiến lược tương đương áp dụng tư duy chiến lược.
+ESCO_6c870993,Áp dụng tư duy chiến lược,IS2020_IMS_5,Thực hiện các kế hoạch chiến lược đã được xây dựng để cung cấp và sử dụng hệ thống thông tin,0.8859,0.8295,e5+gemini,Thực hiện kế hoạch chiến lược đòi hỏi việc áp dụng tư duy chiến lược.
+ESCO_713fb616,Triển khai quy trình chất lượng dữ liệu,ESCO_cc7370dd,Đánh giá chất lượng dữ liệu,0.9031,0.9155,e5+gemini,Đánh giá chất lượng dữ liệu là một phần cốt lõi của quy trình chất lượng dữ liệu.
+ESCO_713fb616,Triển khai quy trình chất lượng dữ liệu,ESCO_50b100ea,Thực hiện làm sạch dữ liệu,0.8986,0.8929,e5+gemini,Làm sạch dữ liệu là cốt lõi của quy trình chất lượng dữ liệu.
+ESCO_71746a0b,Thu thập phản hồi của khách hàng về ứng dụng,ESCO_f8e7c608,Theo dõi và xử lý yêu cầu của người dùng trực tuyến,0.8844,0.8218,e5+gemini,Xử lý yêu cầu người dùng tương đương thu thập phản hồi ứng dụng.
+ESCO_7253d98c,Phát triển bộ kịch bản kiểm thử CNTT,IS2020_IP_7,"Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",0.8899,0.8493,e5+gemini,Sử dụng công cụ kiểm thử tương đương phát triển bộ kịch bản kiểm thử.
+ESCO_7253d98c,Phát triển bộ kịch bản kiểm thử CNTT,ESCO_6a322874,Phát triển các bài kiểm thử phần mềm tự động,0.8886,0.8428,e5+gemini,Phát triển bài kiểm thử tự động chính là phát triển bộ kịch bản kiểm thử CNTT.
+ESCO_736ef286,Lập kế hoạch Digital Marketing,ESCO_9c6e951f,Lập kế hoạch chiến dịch marketing,0.8806,0.8032,e5+gemini,Lập kế hoạch chiến dịch marketing bao gồm lập kế hoạch digital marketing.
+ESCO_736ef286,Lập kế hoạch Digital Marketing,IS2020_DI_6,"Huy động nguồn lực, quy trình và đối tác để hiện thực hóa mô hình kinh doanh số",0.8754,0.7768,e5+gemini,Huy động nguồn lực cho kinh doanh số bao hàm việc lập kế hoạch digital marketing.
+ESCO_736ef286,Lập kế hoạch Digital Marketing,ESCO_90398aca,Điều phối các hoạt động trong kế hoạch marketing,0.8708,0.7541,e5+gemini,Điều phối hoạt động marketing chính là thực thi việc lập kế hoạch digital marketing.
+ESCO_736ef286,Lập kế hoạch Digital Marketing,ESCO_eb2ae1c7,Xây dựng kế hoạch kinh doanh bán hàng trực tuyến,0.8699,0.7497,e5+gemini,Xây dựng kế hoạch kinh doanh trực tuyến bao hàm việc lập kế hoạch digital marketing.
+ESCO_736ef286,Lập kế hoạch Digital Marketing,ESCO_67f21527,Lập kế hoạch truyền thông,0.8687,0.7434,e5+gemini,Lập kế hoạch truyền thông trực tiếp bao hàm việc lập kế hoạch digital marketing.
+ESCO_7378b8c3,Thích ứng với các loại hình truyền thông,ESCO_2daa2d63,Thích ứng với sự thay đổi trong marketing,0.8744,0.772,e5+gemini,Thích ứng với thay đổi trong marketing bao gồm việc thích ứng với các loại hình truyền thông.
+ESCO_7557f0f4,Các công cụ kiểm thử CNTT tự động,IS2020_IP_7,"Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",0.9119,0.9593,e5+gemini,Sử dụng công cụ kiểm thử tương đương sử dụng công cụ kiểm thử tự động.
+ESCO_75dfe1ee,Duy trì dịch vụ khách hàng,ESCO_91306a20,Thực hiện quản lý khách hàng,0.896,0.8802,e5+gemini,Quản lý khách hàng trực tiếp duy trì dịch vụ chăm sóc khách hàng.
+ESCO_75dfe1ee,Duy trì dịch vụ khách hàng,ESCO_50181a4b,Thực hiện chăm sóc khách hàng sau bán hàng,0.8779,0.7897,e5+gemini,Chăm sóc khách hàng sau bán hàng là một phần cốt lõi của duy trì dịch vụ khách hàng.
+ESCO_7961413f,Thực hiện kiểm thử đơn vị phần mềm,IS2020_IP_7,"Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",0.9271,1.0,e5+gemini,Sử dụng công cụ kiểm thử bao gồm thực hiện kiểm thử đơn vị.
+ESCO_7961413f,Thực hiện kiểm thử đơn vị phần mềm,IS2020_ADP_13,Kiểm thử mọi thành phần mã nguồn để đảm bảo độ chính xác và nhất quán,0.9084,0.9418,e5+gemini,Kiểm thử các thành phần mã nguồn chính là thực hiện kiểm thử đơn vị.
+ESCO_797a4416,Phát triển bản mẫu phần mềm,ESCO_ed1d8bd4,Phát triển theo mô hình Prototyping,0.9136,0.9682,e5+gemini,Phát triển theo mô hình Prototyping tương đương phát triển bản mẫu phần mềm.
+ESCO_797a4416,Phát triển bản mẫu phần mềm,IS2020_ADP_12,Phát triển mã nguồn hiện thực hóa kiến trúc và thiết kế hệ thống,0.8881,0.8403,e5+gemini,Phát triển mã nguồn hiện thực hóa thiết kế hệ thống chính là phát triển bản mẫu phần mềm.
+ESCO_797a4416,Phát triển bản mẫu phần mềm,ESCO_3bddfd7c,Thiết kế phần mềm,0.8878,0.8391,e5+gemini,Tạo thiết kế phần mềm là cơ sở trực tiếp để phát triển bản mẫu phần mềm.
+ESCO_797a4416,Phát triển bản mẫu phần mềm,ESCO_bacbfc27,Thiết kế các bản mẫu (prototypes),0.886,0.83,e5+gemini,Thiết kế bản mẫu chính là phát triển bản mẫu phần mềm.
+ESCO_797a4416,Phát triển bản mẫu phần mềm,IS2020_MD_6,"Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danhportfolio bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",0.8793,0.7967,e5+gemini,Tạo ứng dụng di động hoàn chỉnh bao hàm việc phát triển bản mẫu phần mềm (prototype).
+ESCO_7a17d7ce,Theo dõi xu hướng công nghệ,IS2020_ET_1,Nghiên cứu và xác định các công nghệ hiện tại và mới nổi,0.8819,0.8093,e5+gemini,Nghiên cứu công nghệ mới nổi tương đương với theo dõi xu hướng công nghệ.
+ESCO_7a17d7ce,Theo dõi xu hướng công nghệ,ESCO_0d90f823,theo dõi các phát triển công nghệ trong thiết kế,0.88,0.7998,e5+gemini,Theo dõi công nghệ thiết kế tương đương với theo dõi xu hướng công nghệ.
+ESCO_7d092d81,Hoàn thành dự án trong phạm vi ngân sách,ESCO_8157b8e0,lập ngân sách dự án nghệ thuật,0.8793,0.7967,e5+gemini,Lập ngân sách dự án trực tiếp phục vụ mục tiêu hoàn thành dự án trong ngân sách.
+ESCO_7d092d81,Hoàn thành dự án trong phạm vi ngân sách,ESCO_21c5790c,Quản lý ngân sách,0.8757,0.7785,e5+gemini,Quản lý ngân sách là yếu tố quyết định để hoàn thành dự án trong phạm vi ngân sách.
+ESCO_7d092d81,Hoàn thành dự án trong phạm vi ngân sách,ESCO_cd5efa8c,Thực hiện quản lý dự án,0.8747,0.7734,e5+gemini,Quản lý dự án bao gồm nhiệm vụ kiểm soát chi phí và hoàn thành dự án trong ngân sách.
+ESCO_7edc05fe,Thực hiện các hoạt động quan hệ công chúng,ESCO_5330b70e,Quan hệ công chúng (PR),0.8998,0.8988,e5+gemini,Quan hệ công chúng và thực hiện PR là một kỹ năng.
+ESCO_7edc05fe,Thực hiện các hoạt động quan hệ công chúng,ESCO_7053c54a,Thiết lập mối quan hệ với giới truyền thông,0.8942,0.8711,e5+gemini,Quan hệ với truyền thông là hoạt động cốt lõi của quan hệ công chúng.
+ESCO_7ee4c2ea,Thống kê,IS2020_DIV_2,"Thể hiện cách trực quan hóa dữ liệu số, tần suất và tỷ lệ hiệu quả",0.8947,0.8736,e5+gemini,Trực quan hóa dữ liệu số và tỷ lệ là nội dung cốt lõi của thống kê.
+ESCO_7ee4c2ea,Thống kê,ESCO_382c11ed,Áp dụng kỹ thuật phân tích thống kê,0.8838,0.8188,e5+gemini,Áp dụng phân tích thống kê tương đương với kỹ năng thống kê.
+ESCO_7ee4c2ea,Thống kê,ESCO_8316979b,Thực hiện nghiên cứu định lượng,0.8711,0.7554,e5+gemini,Nghiên cứu định lượng đòi hỏi và chứng minh năng lực sử dụng thống kê.
+ESCO_7ee4c2ea,Thống kê,ESCO_2b92a5b2,Thực hiện phân tích dữ liệu,0.8682,0.7411,e5+gemini,Phân tích dữ liệu bao hàm việc áp dụng các phương pháp thống kê.
+ESCO_7fb699d9,Thiết kế đồ họa,ESCO_f058bf62,Thiết kế hình ảnh đồ họa,0.884,0.8201,e5+gemini,Thiết kế hình ảnh đồ họa đồng nghĩa với thiết kế đồ họa.
+ESCO_7fb699d9,Thiết kế đồ họa,ESCO_2d6d4784,Chuyển đổi khái niệm yêu cầu thành thiết kế trực quan,0.8699,0.7494,e5+gemini,Chuyển đổi yêu cầu thành thiết kế trực quan là bản chất của thiết kế đồ họa.
+ESCO_7fb699d9,Thiết kế đồ họa,ESCO_90e3b759,tạo hình ảnh bằng bút và giấy,0.8692,0.746,e5+gemini,Vẽ tay là kỹ năng nền tảng quan trọng trong lĩnh vực thiết kế đồ họa.
+ESCO_7fb699d9,Thiết kế đồ họa,ESCO_8ff314a8,Sử dụng các kỹ thuật minh họa kỹ thuật số,0.8609,0.7047,e5+gemini,Sử dụng kỹ thuật minh họa số là kỹ năng trực tiếp của thiết kế đồ họa.
+ESCO_7fb699d9,Thiết kế đồ họa,ESCO_1bc718b6,Sử dụng các phần mềm sáng tạo,0.8602,0.7011,e5+gemini,Sử dụng phần mềm sáng tạo là công cụ cốt lõi của thiết kế đồ họa.
+ESCO_83e97138,Tuân thủ các nghĩa vụ pháp lý,IS2020_IMS_6,"Đảm bảo hệ thống thông tin tổ chức tuân thủ chính sách, luật pháp và quy định hiện hành",0.8887,0.8437,e5+gemini,Đảm bảo tuân thủ chính sách và luật pháp chính là việc tuân thủ các nghĩa vụ pháp lý.
+ESCO_83e97138,Tuân thủ các nghĩa vụ pháp lý,ESCO_047fcf0a,Duy trì các sổ sách pháp định,0.8828,0.8141,e5+gemini,Duy trì sổ sách pháp định là phần cốt lõi của tuân thủ nghĩa vụ pháp lý.
+ESCO_84f58e3d,Thiết kế sơ đồ cơ sở dữ liệu,ESCO_6c08403c,Thiết kế lược đồ cơ sở dữ liệu,0.8906,0.8531,e5+gemini,Thiết kế lược đồ cơ sở dữ liệu tương đương tạo sơ đồ CSDL.
+ESCO_84f58e3d,Thiết kế sơ đồ cơ sở dữ liệu,IS2020_DIM_2,Thiết kế cơ sở dữ liệu quan hệ,0.888,0.8401,e5+gemini,Thiết kế cơ sở dữ liệu quan hệ chính là cốt lõi của việc tạo sơ đồ cơ sở dữ liệu.
+ESCO_84f58e3d,Thiết kế sơ đồ cơ sở dữ liệu,IS2020_SAD_5,Mô tả các kỹ thuật mô hình hóa dữ liệu,0.8807,0.8033,e5+gemini,Mô hình hóa dữ liệu dẫn trực tiếp đến thiết kế sơ đồ cơ sở dữ liệu.
+ESCO_84f58e3d,Thiết kế sơ đồ cơ sở dữ liệu,ESCO_9ef0f3a0,Công cụ phát triển cơ sở dữ liệu,0.8771,0.7853,e5+gemini,Công cụ phát triển CSDL trực tiếp phục vụ việc tạo sơ đồ CSDL.
+ESCO_85f46538,Các cấp độ kiểm thử phần mềm,IS2020_IP_7,"Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",0.8957,0.8786,e5+gemini,Sử dụng công cụ kiểm thử bao gồm việc hiểu các cấp độ kiểm thử phần mềm.
+ESCO_85f46538,Các cấp độ kiểm thử phần mềm,ESCO_5d74614d,Lập kế hoạch kiểm thử phần mềm,0.89,0.8499,e5+gemini,Lập kế hoạch kiểm thử bao gồm việc xác định các cấp độ kiểm thử.
+ESCO_85f46538,Các cấp độ kiểm thử phần mềm,ESCO_913e7e83,Thực hiện kiểm thử phần mềm,0.884,0.8199,e5+gemini,Thực hiện kiểm thử phần mềm bao gồm các cấp độ kiểm thử.
+ESCO_8696aff0,Các tiêu chuẩn của Hiệp hội World Wide Web (W3C),IS2020_WD_7,Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio,0.871,0.7551,e5+gemini,Làm web app hoàn chỉnh yêu cầu tuân thủ các chuẩn W3C.
+ESCO_8696aff0,Các tiêu chuẩn của Hiệp hội World Wide Web (W3C),IS2020_WD_5,"Thể hiện kỹ năng phát triển Front-end gồm HTML, CSS, JavaScript và thư viện",0.8655,0.7277,e5+gemini,"Phát triển Front-end với HTML, CSS, JS gắn liền với chuẩn W3C."
+ESCO_86d2e2ea,Áp dụng các chính sách bảo mật thông tin,IS2020_IMS_6,"Đảm bảo hệ thống thông tin tổ chức tuân thủ chính sách, luật pháp và quy định hiện hành",0.9108,0.9538,e5+gemini,Đảm bảo hệ thống tuân thủ chính sách chính là áp dụng chính sách bảo mật.
+ESCO_86d2e2ea,Áp dụng các chính sách bảo mật thông tin,IS2020_WD_10,Thực hiện các biện pháp bảo mật cho trang web,0.8938,0.8692,e5+gemini,Bảo mật website là việc áp dụng chính sách bảo mật thông tin cụ thể.
+ESCO_86d2e2ea,Áp dụng các chính sách bảo mật thông tin,IS2020_MD_9,Thực hiện các biện pháp an ninh mạng cho ứng dụng di động,0.884,0.8199,e5+gemini,An ninh mạng di động là áp dụng chính sách bảo mật thông tin.
+ESCO_880c54f9,Các kỹ thuật kế toán,ESCO_ecc18804,Kế toán,0.879,0.7951,e5+gemini,Kế toán bao hàm việc thực hiện các kỹ thuật kế toán.
+ESCO_89ba58e8,Đo lường phản hồi của khách hàng,ESCO_08e2ff26,Quản lý phản hồi,0.8847,0.8237,e5+gemini,Quản lý phản hồi tương đương đo lường phản hồi khách hàng.
+ESCO_89ba58e8,Đo lường phản hồi của khách hàng,ESCO_c5d018ca,Phân tích các khảo sát dịch vụ khách hàng,0.8808,0.8039,e5+gemini,Phân tích khảo sát dịch vụ khách hàng là cách đo lường phản hồi.
+ESCO_8a326ee1,Xác định các sai sót kế toán,ESCO_880c54f9,Các kỹ thuật kế toán,0.8699,0.7495,e5+gemini,Thành thạo kỹ thuật kế toán giúp xác định các sai sót kế toán.
+ESCO_8a326ee1,Xác định các sai sót kế toán,ESCO_541cdc23,Phát hiện gian lận,0.8627,0.7133,e5+gemini,Phát hiện gian lận bao gồm việc xác định các sai sót kế toán.
+ESCO_8a326ee1,Xác định các sai sót kế toán,ESCO_2ff405ec,Các quy định về ghi sổ kế toán,0.8603,0.7015,e5+gemini,Nắm vững quy định ghi sổ giúp xác định các sai sót kế toán.
+ESCO_8a43795b,Phân tích hiệu quả tài chính của doanh nghiệp,ESCO_99571e68,Phân tích tài chính,0.8813,0.8063,e5+gemini,Phân tích tài chính chính là phân tích hiệu quả tài chính doanh nghiệp.
+ESCO_8a43795b,Phân tích hiệu quả tài chính của doanh nghiệp,ESCO_3e9b580d,Lập báo cáo kiểm toán tài chính,0.8761,0.7807,e5+gemini,Lập báo cáo kiểm toán đòi hỏi phân tích hiệu quả tài chính.
+ESCO_8a43795b,Phân tích hiệu quả tài chính của doanh nghiệp,ESCO_e95058a6,Đánh giá khả năng tài chính,0.8709,0.7543,e5+gemini,Đánh giá khả năng tài chính chính là phân tích hiệu quả tài chính.
+ESCO_8a43795b,Phân tích hiệu quả tài chính của doanh nghiệp,ESCO_4cfc7ef6,Quản lý khả năng sinh lời,0.87,0.7499,e5+gemini,Quản lý khả năng sinh lời gắn liền với phân tích tài chính công ty.
+ESCO_8afe68ff,Đồ họa chuyển động,ESCO_e8dd9cc1,tạo hình ảnh chuyển động,0.9074,0.9372,e5+gemini,Tạo hình ảnh chuyển động chính là định nghĩa của đồ họa chuyển động.
+ESCO_8afe68ff,Đồ họa chuyển động,ESCO_eee58e6d,phát triển hoạt ảnh,0.8867,0.8335,e5+gemini,Phát triển hoạt ảnh đồng nghĩa với đồ họa chuyển động.
+ESCO_8afe68ff,Đồ họa chuyển động,ESCO_9ce52938,Chỉnh sửa hình ảnh chuyển động kỹ thuật số,0.8711,0.7553,e5+gemini,Chỉnh sửa hình ảnh động chính là tạo ra đồ họa chuyển động.
+ESCO_8b94aa1e,Sử dụng các thư viện phần mềm,ESCO_484df271,Thư viện các thành phần phần mềm,0.8951,0.8753,e5+gemini,Thư viện thành phần phần mềm là đối tượng được sử dụng trong việc dùng thư viện phần mềm.
+ESCO_8bbf9c69,bối cảnh hóa tác phẩm nghệ thuật,ESCO_86c8482c,thảo luận về tác phẩm nghệ thuật,0.8689,0.7445,e5+gemini,Thảo luận về tác phẩm nghệ thuật đòi hỏi bối cảnh hóa tác phẩm.
+ESCO_8bc75dce,Tư vấn cải thiện hiệu quả hoạt động,IS2020_BPM_6,Cải tiến và xây dựng quy trình tương lai (TO-BE) bằng cách xử lý điểm nghẽn,0.8831,0.8156,e5+gemini,Cải tiến quy trình kinh doanh là cốt lõi của tư vấn cải thiện hiệu quả.
+ESCO_8c4c49d4,Phát triển các ý tưởng sáng tạo,ESCO_f08e2bd6,Sáng tạo các khái niệm mới,0.9066,0.9329,e5+gemini,Sáng tạo khái niệm mới đồng nhất với việc phát triển ý tưởng sáng tạo.
+ESCO_8c4c49d4,Phát triển các ý tưởng sáng tạo,ESCO_614c627b,Động não hình thành ý tưởng,0.8959,0.8795,e5+gemini,Động não ý tưởng là phương pháp cốt lõi để phát triển ý tưởng sáng tạo.
+ESCO_8c4c49d4,Phát triển các ý tưởng sáng tạo,ESCO_dade132a,phát triển ý tưởng thiết kế,0.8929,0.8644,e5+gemini,Phát triển ý tưởng thiết kế là một phần cốt lõi của phát triển ý tưởng sáng tạo.
+ESCO_8c4c49d4,Phát triển các ý tưởng sáng tạo,IS2020_DISP_Inventive,Sáng tạo và đổi mới,0.8882,0.8408,e5+gemini,Sáng tạo và đổi mới là nền tảng trực tiếp để phát triển các ý tưởng sáng tạo.
+ESCO_8c4c49d4,Phát triển các ý tưởng sáng tạo,ESCO_f975091a,Tìm kiếm sự đổi mới trong các hoạt động hiện tại,0.8851,0.8257,e5+gemini,Tìm kiếm đổi mới chính là phát triển ý tưởng sáng tạo.
+ESCO_90e3b759,tạo hình ảnh bằng bút và giấy,ESCO_325ef602,Sử dụng các kỹ thuật minh họa truyền thống,0.876,0.7801,e5+gemini,Minh họa truyền thống chính là tạo hình ảnh bằng bút và giấy.
+ESCO_9242ad54,Các kỹ thuật marketing thương hiệu,ESCO_2967e6cf,Kỹ thuật marketing Below-the-line,0.8743,0.7717,e5+gemini,Marketing Below-the-line là một kỹ thuật marketing thương hiệu cụ thể.
+ESCO_9242ad54,Các kỹ thuật marketing thương hiệu,ESCO_13e2378e,Triển khai các chiến lược marketing,0.8701,0.7505,e5+gemini,Triển khai chiến lược marketing bao gồm các kỹ thuật marketing thương hiệu.
+ESCO_976455eb,hệ điều hành di động,ESCO_d8829a1d,Hệ điều hành Android,0.8793,0.7965,e5+gemini,Android là một hệ điều hành di động cụ thể.
+ESCO_976455eb,hệ điều hành di động,IS2020_MD_6,"Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danhportfolio bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",0.8781,0.7907,e5+gemini,Tạo ứng dụng di động chứng minh sự hiểu biết về hệ điều hành di động.
+ESCO_976455eb,hệ điều hành di động,IS2020_MD_7,Mô tả và phân biệt các nền tảng phát triển di động khác nhau,0.8731,0.7656,e5+gemini,Phân biệt các nền tảng phát triển di động bao hàm hiểu biết hệ điều hành di động.
+ESCO_976455eb,hệ điều hành di động,ESCO_968ea96d,Hệ điều hành Windows Phone,0.8666,0.7332,e5+gemini,Windows Phone là một hệ điều hành di động.
+ESCO_976455eb,hệ điều hành di động,IS2020_MD_5,Sử dụng khung phát triển ứng dụng di động đương đại,0.8634,0.7171,e5+gemini,Sử dụng framework di động đòi hỏi kiến thức về hệ điều hành di động.
+ESCO_99207709,Ngôn ngữ truy vấn khung mô tả tài nguyên,ESCO_9cf681c7,Ngôn ngữ truy vấn,0.8741,0.7706,e5+gemini,Ngôn ngữ truy vấn nói chung bao hàm ngôn ngữ truy vấn RDF.
+ESCO_99b163e8,Định khoản kế toán,ESCO_ecc18804,Kế toán,0.8854,0.8272,e5+gemini,Kế toán trực tiếp bao gồm định khoản kế toán.
+ESCO_99b163e8,Định khoản kế toán,ESCO_e9030465,Đính kèm chứng từ vào các giao dịch kế toán,0.885,0.8252,e5+gemini,Đính kèm chứng từ là một phần của định khoản kế toán.
+ESCO_9c6e951f,Lập kế hoạch chiến dịch marketing,ESCO_90398aca,Điều phối các hoạt động trong kế hoạch marketing,0.8946,0.8732,e5+gemini,Điều phối kế hoạch marketing là một phần của việc lập kế hoạch chiến dịch.
+ESCO_9c6e951f,Lập kế hoạch chiến dịch marketing,ESCO_b679ef35,Phối hợp xây dựng các chiến lược marketing,0.8865,0.8323,e5+gemini,Phối hợp xây dựng chiến lược là thành phần của lập kế hoạch marketing.
+ESCO_9ce670ec,Đặc tả phần mềm CNTT-TT,ESCO_ee3b1553,Xác minh các đặc tả kỹ thuật CNTT chính thức,0.8852,0.826,e5+gemini,Xác minh đặc tả CNTT tương đương đặc tả phần mềm.
+ESCO_9ce670ec,Đặc tả phần mềm CNTT-TT,IS2020_ADP_10,Đặc tả kiến trúc hệ thống phần mềm với các thành phần và phụ thuộc rõ ràng,0.8818,0.8092,e5+gemini,Đặc tả kiến trúc hệ thống là phần cốt lõi của đặc tả phần mềm.
+ESCO_9ce670ec,Đặc tả phần mềm CNTT-TT,ESCO_f28617ad,Phân tích đặc tả phần mềm,0.8761,0.7807,e5+gemini,Phân tích đặc tả phần mềm trực tiếp liên quan đến đặc tả phần mềm CNTT.
+ESCO_9cf681c7,Ngôn ngữ truy vấn,ESCO_3f4dab51,Ngôn ngữ truy vấn XQuery,0.8913,0.8563,e5+gemini,XQuery là một ngôn ngữ truy vấn cụ thể.
+ESCO_9cf681c7,Ngôn ngữ truy vấn,ESCO_99207709,Ngôn ngữ truy vấn khung mô tả tài nguyên,0.8818,0.8092,e5+gemini,RDF query language là một dạng cụ thể của ngôn ngữ truy vấn.
+ESCO_9cf681c7,Ngôn ngữ truy vấn,IS2020_DIM_1,Truy vấn mô hình quan hệ,0.8695,0.7473,e5+gemini,Truy vấn mô hình quan hệ sử dụng ngôn ngữ truy vấn (như SQL).
+ESCO_9d0d89be,"Công cụ trích xuất, chuyển đổi và nạp dữ liệu",IS2020_DIV_6,Phát triển mô hình và phép biến đổi để khám phá và kiểm tra giả định dữ liệu,0.8897,0.8483,e5+gemini,Phát triển mô hình biến đổi dữ liệu chính là công cụ ETL dữ liệu.
+ESCO_9d0d89be,"Công cụ trích xuất, chuyển đổi và nạp dữ liệu",ESCO_696e3b5b,Trích xuất thông tin,0.8859,0.8294,e5+gemini,Trích xuất thông tin là bước cốt lõi trong quy trình ETL dữ liệu.
+ESCO_9d2e926f,Các công cụ quản lý cấu hình phần mềm,IS2020_IP_4,Sử dụng công cụ quản lý phiên bản mã nguồn và tài nguyên,0.8956,0.878,e5+gemini,Công cụ quản lý phiên bản mã nguồn chính là công cụ quản lý cấu hình.
+ESCO_9d2e926f,Các công cụ quản lý cấu hình phần mềm,ESCO_f47a1998,Jenkins (công cụ quản lý cấu hình phần mềm),0.8834,0.8171,e5+gemini,Jenkins là công cụ cụ thể thuộc nhóm công cụ quản lý cấu hình phần mềm.
+ESCO_9f10e94b,Tối đa hóa doanh thu bán hàng,ESCO_ad28c970,Phát triển chiến lược tạo doanh thu,0.8968,0.884,e5+gemini,Chiến lược tạo doanh thu là cốt lõi để tối đa hóa doanh thu.
+ESCO_9f10e94b,Tối đa hóa doanh thu bán hàng,ESCO_d207a30b,Xác định các cơ hội kinh doanh mới,0.8747,0.7737,e5+gemini,Tìm kiếm cơ hội kinh doanh giúp tối đa hóa doanh thu bán hàng.
+ESCO_9f10e94b,Tối đa hóa doanh thu bán hàng,ESCO_51317990,Kỹ thuật trưng bày và quản lý hàng hóa,0.8729,0.7643,e5+gemini,Kỹ thuật trưng bày hàng hóa trực tiếp hỗ trợ tối đa hóa doanh thu.
+ESCO_9ff9db9d,Quản lý dữ liệu,ESCO_a80fb090,Quản lý hệ thống thu thập dữ liệu,0.8937,0.8684,e5+gemini,Quản lý hệ thống thu thập dữ liệu là một phần cốt lõi của quản lý dữ liệu.
+ESCO_9ff9db9d,Quản lý dữ liệu,ESCO_a571ae14,Kiểm tra và giám sát dữ liệu,0.8922,0.8609,e5+gemini,Kiểm tra dữ liệu là một nhiệm vụ cốt lõi trực tiếp trong quản lý dữ liệu.
+ESCO_9ff9db9d,Quản lý dữ liệu,ESCO_4216e465,Thực hiện khai phá dữ liệu,0.8903,0.8517,e5+gemini,Khai phá dữ liệu là một hoạt động quản lý dữ liệu chuyên sâu.
+ESCO_9ff9db9d,Quản lý dữ liệu,ESCO_713fb616,Triển khai quy trình chất lượng dữ liệu,0.887,0.835,e5+gemini,Quy trình chất lượng dữ liệu là một phần của quản lý dữ liệu.
+ESCO_9ff9db9d,Quản lý dữ liệu,ESCO_fecf8a0d,Mô hình dữ liệu,0.8862,0.831,e5+gemini,Mô hình dữ liệu là thành phần cốt lõi của quản lý dữ liệu.
+ESCO_a80fb090,Quản lý hệ thống thu thập dữ liệu,ESCO_4216e465,Thực hiện khai phá dữ liệu,0.8779,0.7895,e5+gemini,Khai phá dữ liệu là một phần trong quản lý hệ thống thu thập dữ liệu.
+ESCO_a80fb090,Quản lý hệ thống thu thập dữ liệu,IS2020_IMS_4,"Tạo và quản lý cơ chế giám sát để tổ chức đánh giá, định hướng và theo dõi công nghệ thông tin",0.8769,0.7847,e5+gemini,Giám sát và định hướng CNTT bao gồm quản lý hệ thống thu thập dữ liệu.
+ESCO_a8797f21,Tương tác với người dùng để thu thập yêu cầu,ESCO_0e0c9c11,Xác định các yêu cầu của khách hàng,0.8988,0.8942,e5+gemini,Xác định yêu cầu khách hàng tương đương tương tác thu thập yêu cầu.
+ESCO_a8797f21,Tương tác với người dùng để thu thập yêu cầu,IS2020_ADP_9,Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan,0.8904,0.8522,e5+gemini,Truyền đạt yêu cầu cho các bên là cốt lõi tương tác thu thập yêu cầu.
+ESCO_a9c205ef,Truyền đạt kế hoạch kinh doanh cho các cộng tác viên,IS2020_IMS_1,Áp dụng kỹ năng quản lý chuyên nghiệp để thiết kế và quản lý tổ chức hệ thống thông tin hiệu quả,0.8721,0.7605,e5+gemini,Quản lý tổ chức hệ thống thông tin bao gồm truyền đạt kế hoạch kinh doanh.
+ESCO_aa7eac5f,Tích hợp chiến lược marketing với chiến lược tổng thể,ESCO_90398aca,Điều phối các hoạt động trong kế hoạch marketing,0.8775,0.7874,e5+gemini,Điều phối hoạt động marketing hỗ trợ việc tích hợp chiến lược marketing.
+ESCO_aa7eac5f,Tích hợp chiến lược marketing với chiến lược tổng thể,IS2020_IMS_5,Thực hiện các kế hoạch chiến lược đã được xây dựng để cung cấp và sử dụng hệ thống thông tin,0.8721,0.7603,e5+gemini,Thực hiện kế hoạch chiến lược hệ thống thông tin hỗ trợ tích hợp chiến lược.
+ESCO_aa7eac5f,Tích hợp chiến lược marketing với chiến lược tổng thể,ESCO_f7b5d916,Thực hiện lập kế hoạch chiến lược,0.8666,0.7328,e5+gemini,Lập kế hoạch chiến lược là nền tảng để tích hợp chiến lược marketing.
+ESCO_ab1e97ed,Hệ quản trị cơ sở dữ liệu,ESCO_7369f779,Vận hành hệ quản trị cơ sở dữ liệu quan hệ,0.9023,0.9117,e5+gemini,Vận hành hệ CSDL quan hệ thể hiện năng lực cốt lõi về hệ quản trị CSDL.
+ESCO_ab1e97ed,Hệ quản trị cơ sở dữ liệu,ESCO_29fb0fb5,Quản trị cơ sở dữ liệu,0.8969,0.8846,e5+gemini,Quản trị cơ sở dữ liệu bao hàm hệ quản trị cơ sở dữ liệu.
+ESCO_ab1e97ed,Hệ quản trị cơ sở dữ liệu,IS2020_DIM_4,Bảo mật cơ sở dữ liệu,0.894,0.8702,e5+gemini,Bảo mật cơ sở dữ liệu là khía cạnh cốt lõi của hệ quản trị cơ sở dữ liệu.
+ESCO_acd11c45,Cung cấp các sản phẩm tùy chỉnh,ESCO_d6d3fee7,Sự am hiểu về sản phẩm,0.8769,0.7846,e5+gemini,Am hiểu sản phẩm là tiền đề để cung cấp các sản phẩm tùy chỉnh.
+ESCO_acd11c45,Cung cấp các sản phẩm tùy chỉnh,ESCO_d15ba5cb,Thực hiện lập kế hoạch sản phẩm,0.8727,0.7637,e5+gemini,Lập kế hoạch sản phẩm bao hàm việc định hướng cung cấp sản phẩm tùy chỉnh.
+ESCO_acd11c45,Cung cấp các sản phẩm tùy chỉnh,ESCO_6a8e9cfe,Phát triển sản phẩm du lịch,0.8697,0.7483,e5+gemini,Phát triển sản phẩm du lịch liên quan đến việc cung cấp sản phẩm.
+ESCO_acd11c45,Cung cấp các sản phẩm tùy chỉnh,ESCO_1585fc98,Đặc điểm của sản phẩm,0.8654,0.7269,e5+gemini,Nắm rõ đặc điểm sản phẩm giúp cung cấp sản phẩm tùy chỉnh hiệu quả.
+ESCO_b04f377b,Phân tích các yêu cầu kinh doanh,IS2020_ADP_8,Thực hiện phân tích yêu cầu hệ thống để giải quyết vấn đề hoặc đạt mục tiêu,0.9018,0.9088,e5+gemini,Phân tích yêu cầu hệ thống tương đương với phân tích yêu cầu kinh doanh.
+ESCO_b04f377b,Phân tích các yêu cầu kinh doanh,IS2020_FIS_5,Phân tích trường hợp kinh doanh và đánh giá giải pháp hệ thống thông tin phù hợp cho các vấn đề doanh nghiệp,0.8909,0.8543,e5+gemini,Phân tích giải pháp hệ thống tương đương phân tích yêu cầu kinh doanh.
+ESCO_b04f377b,Phân tích các yêu cầu kinh doanh,ESCO_56042303,Phân tích quy trình kinh doanh,0.8901,0.8504,e5+gemini,Phân tích quy trình kinh doanh là nền tảng phân tích yêu cầu kinh doanh.
+ESCO_b0560439,Chiến lược Content Marketing,ESCO_509909a2,Kỹ thuật marketing trên mạng xã hội,0.873,0.765,e5+gemini,Marketing mạng xã hội là một thành phần của chiến lược Content Marketing.
+ESCO_b0560439,Chiến lược Content Marketing,ESCO_13e2378e,Triển khai các chiến lược marketing,0.8629,0.7143,e5+gemini,Triển khai chiến lược marketing bao gồm triển khai chiến lược content marketing.
+ESCO_b0560439,Chiến lược Content Marketing,ESCO_3c834f6e,Phát triển các chiến lược truyền thông,0.8583,0.6913,e5+gemini,Phát triển chiến lược truyền thông bao hàm chiến lược Content Marketing.
+ESCO_b0560439,Chiến lược Content Marketing,ESCO_9c6e951f,Lập kế hoạch chiến dịch marketing,0.8571,0.6853,e5+gemini,Lập kế hoạch chiến dịch marketing bao gồm lập chiến lược content marketing.
+ESCO_b0560439,Chiến lược Content Marketing,ESCO_aa7eac5f,Tích hợp chiến lược marketing với chiến lược tổng thể,0.8547,0.6736,e5+gemini,Tích hợp chiến lược marketing liên quan mật thiết đến chiến lược content.
+ESCO_b0565bd9,Lập các báo cáo bán hàng,ESCO_2dd6ecdf,Thực hiện phân tích bán hàng,0.8804,0.8019,e5+gemini,Phân tích bán hàng là cơ sở để lập các báo cáo bán hàng.
+ESCO_b0565bd9,Lập các báo cáo bán hàng,ESCO_171eee55,Nghiên cứu mức doanh số của sản phẩm,0.8757,0.7786,e5+gemini,Nghiên cứu doanh số cung cấp dữ liệu để lập báo cáo bán hàng.
+ESCO_b0565bd9,Lập các báo cáo bán hàng,ESCO_cf22d572,Giám sát các hoạt động bán hàng,0.8746,0.7731,e5+gemini,Giám sát bán hàng là cơ sở để tổng hợp và lập báo cáo bán hàng.
+ESCO_b2f9eb81,chuyển đổi thành đối tượng hoạt hình,ESCO_e8dd9cc1,tạo hình ảnh chuyển động,0.9005,0.9023,e5+gemini,Tạo hình ảnh động chính là tạo đối tượng hoạt hình.
+ESCO_b2f9eb81,chuyển đổi thành đối tượng hoạt hình,ESCO_eee58e6d,phát triển hoạt ảnh,0.8919,0.8594,e5+gemini,Phát triển hoạt ảnh tương đương với chuyển đổi thành đối tượng hoạt hình.
+ESCO_b2f9eb81,chuyển đổi thành đối tượng hoạt hình,ESCO_1b2889c2,Xây dựng cốt truyện hoạt hình,0.891,0.8551,e5+gemini,Xây dựng cốt truyện hoạt hình là phần cốt lõi tạo đối tượng hoạt hình.
+ESCO_b679ef35,Phối hợp xây dựng các chiến lược marketing,ESCO_22c3b4ff,Hỗ trợ triển khai các hoạt động phát triển chiến dịch marketing,0.9015,0.9075,e5+gemini,Hỗ trợ triển khai chiến dịch là một phần của phối hợp phát triển chiến lược marketing.
+ESCO_b679ef35,Phối hợp xây dựng các chiến lược marketing,ESCO_90398aca,Điều phối các hoạt động trong kế hoạch marketing,0.8916,0.8578,e5+gemini,Điều phối kế hoạch marketing là một phần của việc xây dựng chiến lược marketing.
+ESCO_bacbfc27,Thiết kế các bản mẫu (prototypes),ESCO_ed1d8bd4,Phát triển theo mô hình Prototyping,0.886,0.8302,e5+gemini,Phát triển theo mô hình Prototyping đồng nghĩa với thiết kế bản mẫu.
+ESCO_bacbfc27,Thiết kế các bản mẫu (prototypes),ESCO_797a4416,Phát triển bản mẫu phần mềm,0.8829,0.8146,e5+gemini,Phát triển bản mẫu phần mềm tương đương với thiết kế các bản mẫu.
+ESCO_bacbfc27,Thiết kế các bản mẫu (prototypes),ESCO_fd4386c5,Phát triển thiết kế sản phẩm,0.8779,0.7893,e5+gemini,Thiết kế sản phẩm bao hàm việc thiết kế và tạo các bản mẫu.
+ESCO_be48353d,Giải thích các yêu cầu kỹ thuật,ESCO_d9e5349e,Xác định các yêu cầu kỹ thuật,0.9037,0.9184,e5+gemini,Xác định yêu cầu kỹ thuật bao hàm trực tiếp việc giải thích yêu cầu kỹ thuật.
+ESCO_be48353d,Giải thích các yêu cầu kỹ thuật,IS2020_ADP_8,Thực hiện phân tích yêu cầu hệ thống để giải quyết vấn đề hoặc đạt mục tiêu,0.8951,0.8757,e5+gemini,Phân tích yêu cầu hệ thống trực tiếp tương đương với diễn giải yêu cầu kỹ thuật.
+ESCO_c46cf6f9,Chế bản điện tử,ESCO_4b244020,áp dụng kỹ thuật chế bản điện tử,0.9313,1.0,e5+gemini,Áp dụng kỹ thuật chế bản điện tử chính là chế bản điện tử.
+ESCO_c4b1f326,Triển khai thiết kế giao diện web (front-end),IS2020_WD_5,"Thể hiện kỹ năng phát triển Front-end gồm HTML, CSS, JavaScript và thư viện",0.9194,0.9971,e5+gemini,Kỹ năng phát triển Front-end chính là triển khai thiết kế giao diện web.
+ESCO_c4b1f326,Triển khai thiết kế giao diện web (front-end),IS2020_WD_7,Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio,0.9053,0.9263,e5+gemini,Tạo ứng dụng web hoàn chỉnh bao gồm kỹ năng triển khai giao diện web.
+ESCO_c753a3b5,Duy trì hồ sơ khách hàng,ESCO_2239694b,Duy trì mối quan hệ với khách hàng,0.8853,0.8267,e5+gemini,Duy trì quan hệ khách hàng bao gồm quản lý hồ sơ khách hàng.
+ESCO_c97ba966,Xây dựng mạng lưới liên kết với nhà cung cấp dịch vụ du lịch,ESCO_3cd35f5d,Duy trì mối quan hệ với nhà cung cấp,0.8903,0.8515,e5+gemini,Duy trì quan hệ nhà cung cấp là phần cốt lõi xây dựng mạng lưới cung cấp.
+ESCO_d0c6d77e,Hạ tầng ICT,IS2020_II_1,"Giải thích các khái niệm hạ tầng cốt lõi, chức năng và cách quản lý hạ tầng",0.9055,0.9275,e5+gemini,Giải thích và quản lý hạ tầng cốt lõi tương đương kỹ năng hạ tầng ICT.
+ESCO_d0c6d77e,Hạ tầng ICT,IS2020_II_7,Khảo sát và đánh giá hạ tầng IT của tổ chức,0.8954,0.8768,e5+gemini,Khảo sát và đánh giá hạ tầng IT đòi hỏi sự hiểu biết về hạ tầng ICT.
+ESCO_d0c6d77e,Hạ tầng ICT,IS2020_II_3,Giải thích các thành phần giải pháp hạ tầng IT gồm client/server và phần cứng mạng,0.8913,0.8565,e5+gemini,Kiến thức hạ tầng IT là phần cốt lõi của hạ tầng ICT.
+ESCO_d15ba5cb,Thực hiện lập kế hoạch sản phẩm,ESCO_29fb886c,Lập kế hoạch quản lý sản phẩm,0.9168,0.9839,e5+gemini,Lập kế hoạch quản lý sản phẩm tương đương thực hiện lập kế hoạch sản phẩm.
+ESCO_d15ba5cb,Thực hiện lập kế hoạch sản phẩm,ESCO_fd4386c5,Phát triển thiết kế sản phẩm,0.8863,0.8313,e5+gemini,Phát triển thiết kế sản phẩm gắn liền với lập kế hoạch sản phẩm.
+ESCO_d207a30b,Xác định các cơ hội kinh doanh mới,IS2020_DI_6,"Huy động nguồn lực, quy trình và đối tác để hiện thực hóa mô hình kinh doanh số",0.8871,0.8357,e5+gemini,Hiện thực hóa mô hình kinh doanh số bao gồm xác định cơ hội mới.
+ESCO_d207a30b,Xác định các cơ hội kinh doanh mới,ESCO_e5635e02,Xác định các thị trường tiềm năng cho doanh nghiệp,0.8819,0.8096,e5+gemini,Xác định thị trường tiềm năng là phần cốt lõi của cơ hội kinh doanh.
+ESCO_d207a30b,Xác định các cơ hội kinh doanh mới,ESCO_6d97bf55,Tìm kiếm khách hàng tiềm năng,0.874,0.7698,e5+gemini,Tìm kiếm khách hàng tiềm năng là trực tiếp xác định các cơ hội kinh doanh mới.
+ESCO_d669af41,Pháp luật về thuế,ESCO_161a6c5a,Tư vấn lập kế hoạch thuế,0.8796,0.7979,e5+gemini,Tư vấn lập kế hoạch thuế bắt buộc và trực tiếp chứng minh am hiểu pháp luật thuế.
+ESCO_d6d3fee7,Sự am hiểu về sản phẩm,ESCO_1585fc98,Đặc điểm của sản phẩm,0.8707,0.7533,e5+gemini,Nắm vững đặc điểm sản phẩm trực tiếp chứng minh sự am hiểu về sản phẩm.
+ESCO_d8f5acd1,Đàm phán giá dịch vụ du lịch,ESCO_7ee9fb56,Đàm phán giá cả,0.8966,0.8831,e5+gemini,Đàm phán giá là phần trực tiếp của đàm phán giá dịch vụ du lịch.
+ESCO_dc72ad0a,Xây dựng các mối quan hệ kinh doanh,ESCO_2239694b,Duy trì mối quan hệ với khách hàng,0.8845,0.8224,e5+gemini,Duy trì quan hệ khách hàng tương đương xây dựng quan hệ kinh doanh.
+ESCO_dc72ad0a,Xây dựng các mối quan hệ kinh doanh,IS2020_DI_6,"Huy động nguồn lực, quy trình và đối tác để hiện thực hóa mô hình kinh doanh số",0.882,0.8102,e5+gemini,Huy động đối tác và nguồn lực là cốt lõi của xây dựng quan hệ kinh doanh.
+ESCO_dc72ad0a,Xây dựng các mối quan hệ kinh doanh,ESCO_3cd35f5d,Duy trì mối quan hệ với nhà cung cấp,0.8809,0.8047,e5+gemini,Duy trì quan hệ nhà cung cấp là phần cốt lõi của quan hệ kinh doanh.
+ESCO_dc72ad0a,Xây dựng các mối quan hệ kinh doanh,ESCO_c97ba966,Xây dựng mạng lưới liên kết với nhà cung cấp dịch vụ du lịch,0.8739,0.7694,e5+gemini,Xây dựng mạng lưới nhà cung cấp dịch vụ du lịch là một dạng cụ thể của xây dựng quan hệ kinh doanh.
+ESCO_e7219848,Các chiến lược bán hàng,ESCO_b99aa3b8,Triển khai các chiến lược bán hàng,0.9047,0.9235,e5+gemini,Triển khai chiến lược bán hàng thể hiện rõ khả năng nắm bắt chiến lược bán hàng.
+ESCO_e7219848,Các chiến lược bán hàng,ESCO_ad28c970,Phát triển chiến lược tạo doanh thu,0.8814,0.8068,e5+gemini,Chiến lược tạo doanh thu là cốt lõi của chiến lược bán hàng.
+ESCO_e9030465,Đính kèm chứng từ vào các giao dịch kế toán,ESCO_faf8943c,Duy trì hồ sơ tài chính,0.8644,0.7222,e5+gemini,Duy trì hồ sơ tài chính bao gồm công việc đính kèm chứng từ vào các giao dịch kế toán.
+ESCO_ea412de3,Thực hiện kiểm thử tích hợp,IS2020_IP_7,"Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",0.9258,1.0,e5+gemini,Sử dụng công cụ kiểm thử tích hợp bao gồm thực hiện kiểm thử tích hợp.
+ESCO_ea412de3,Thực hiện kiểm thử tích hợp,IS2020_ADP_13,Kiểm thử mọi thành phần mã nguồn để đảm bảo độ chính xác và nhất quán,0.9017,0.9084,e5+gemini,Kiểm thử mã nguồn để đảm bảo thống nhất chính là thực hiện kiểm thử tích hợp.
+ESCO_ea412de3,Thực hiện kiểm thử tích hợp,ESCO_ed8de897,Tích hợp các thành phần hệ thống,0.8979,0.8894,e5+gemini,Tích hợp thành phần hệ thống là nền tảng để kiểm thử tích hợp.
+ESCO_eaa9727c,Lập bảng cân đối thử kế toán,ESCO_585ed991,Thực hiện các nghiệp vụ bảng cân đối kế toán,0.8955,0.8774,e5+gemini,Nghiệp vụ bảng cân đối kế toán trực tiếp phục vụ việc lập bảng cân đối thử.
+ESCO_eaa9727c,Lập bảng cân đối thử kế toán,ESCO_dd7c9dfd,Lập báo cáo tài chính,0.8788,0.7939,e5+gemini,Lập báo cáo tài chính đòi hỏi phải thực hiện và hoàn thành bảng cân đối thử kế toán.
+ESCO_eaa9727c,Lập bảng cân đối thử kế toán,ESCO_3e9b580d,Lập báo cáo kiểm toán tài chính,0.8744,0.7718,e5+gemini,Lập báo cáo kiểm toán tài chính bao gồm việc kiểm tra và chuẩn bị bảng cân đối thử.
+ESCO_eb2ae1c7,Xây dựng kế hoạch kinh doanh bán hàng trực tuyến,ESCO_ead58f22,Xây dựng kế hoạch kinh doanh,0.8606,0.7031,e5+gemini,Phát triển kế hoạch kinh doanh tổng quát bao hàm việc xây dựng kế hoạch kinh doanh bán hàng trực tuyến.
+ESCO_eb3aa8c1,Tái hiện các lỗi phần mềm từ khách hàng,ESCO_2522a6ce,Gỡ lỗi phần mềm,0.8758,0.7792,e5+gemini,"Gỡ lỗi phần mềm bao gồm việc phân tích và tái hiện các sự cố, lỗi phần mềm từ người dùng."
+ESCO_eee58e6d,phát triển hoạt ảnh,ESCO_e8dd9cc1,tạo hình ảnh chuyển động,0.912,0.9601,e5+gemini,Tạo hình ảnh chuyển động tương đương phát triển hoạt ảnh.
+ESCO_eee58e6d,phát triển hoạt ảnh,ESCO_1b2889c2,Xây dựng cốt truyện hoạt hình,0.908,0.94,e5+gemini,Xây dựng cốt truyện hoạt hình là phần cốt lõi của phát triển hoạt ảnh.
+ESCO_eee58e6d,phát triển hoạt ảnh,ESCO_b2f9eb81,chuyển đổi thành đối tượng hoạt hình,0.878,0.7902,e5+gemini,Chuyển đổi đối tượng thành hoạt hình là một phần cốt lõi của việc phát triển hoạt ảnh.
+ESCO_f14ff4b7,Phối hợp làm việc với các nhà quản lý,ESCO_fe0bd9ea,Liên lạc với quản lý kênh phân phối,0.8918,0.8589,e5+gemini,Quản lý kênh phân phối là một dạng nhà quản lý cụ thể trong phối hợp.
+ESCO_f28617ad,Phân tích đặc tả phần mềm,IS2020_ADP_8,Thực hiện phân tích yêu cầu hệ thống để giải quyết vấn đề hoặc đạt mục tiêu,0.9026,0.9131,e5+gemini,Phân tích yêu cầu hệ thống là cốt lõi của phân tích đặc tả phần mềm.
+ESCO_f28617ad,Phân tích đặc tả phần mềm,IS2020_ADP_9,Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan,0.8854,0.8269,e5+gemini,Truyền đạt yêu cầu phần mềm chính là phân tích đặc tả.
+ESCO_f28617ad,Phân tích đặc tả phần mềm,ESCO_be48353d,Giải thích các yêu cầu kỹ thuật,0.8808,0.8042,e5+gemini,Giải thích yêu cầu kỹ thuật là một phần của phân tích đặc tả phần mềm.
+ESCO_f4a85869,Đánh giá lỗ hổng bảo mật,ESCO_fe1c2b32,Xác định các rủi ro bảo mật CNTT,0.8782,0.7911,e5+gemini,Xác định rủi ro bảo mật CNTT là cơ sở trực tiếp để thực hiện đánh giá lỗ hổng bảo mật.
+ESCO_f4a85869,Đánh giá lỗ hổng bảo mật,ESCO_dad7e408,Nhận diện điểm yếu hệ thống ICT,0.862,0.7102,e5+gemini,Nhận diện điểm yếu hệ thống ICT chính là hoạt động cốt lõi của đánh giá lỗ hổng bảo mật.
+ESCO_f9670490,Phát triển các ứng dụng xử lý dữ liệu,ESCO_4216e465,Thực hiện khai phá dữ liệu,0.8864,0.8322,e5+gemini,Khai phá dữ liệu là thành phần của phát triển ứng dụng xử lý dữ liệu.
+ESCO_faf8943c,Duy trì hồ sơ tài chính,ESCO_047fcf0a,Duy trì các sổ sách pháp định,0.8913,0.8565,e5+gemini,Duy trì sổ sách pháp định là một phần hồ sơ tài chính.
+ESCO_faf8943c,Duy trì hồ sơ tài chính,ESCO_ecc18804,Kế toán,0.8858,0.8292,e5+gemini,Kế toán trực tiếp bao gồm duy trì hồ sơ tài chính.
+ESCO_faf8943c,Duy trì hồ sơ tài chính,ESCO_89ff28d6,Thực hiện kiểm toán tài chính,0.885,0.8248,e5+gemini,Kiểm toán tài chính đòi hỏi duy trì hồ sơ tài chính.
+ESCO_faf8943c,Duy trì hồ sơ tài chính,ESCO_e345cf05,Duy trì sổ đăng ký cổ đông,0.884,0.8201,e5+gemini,Duy trì sổ cổ đông là một phần cốt lõi của duy trì hồ sơ tài chính.
+ESCO_fbafa41f,Xây dựng mô hình dữ liệu,IS2020_DIV_6,Phát triển mô hình và phép biến đổi để khám phá và kiểm tra giả định dữ liệu,0.9138,0.9689,e5+gemini,Phát triển mô hình và biến đổi dữ liệu chính là xây dựng mô hình dữ liệu.
+ESCO_fbafa41f,Xây dựng mô hình dữ liệu,ESCO_fecf8a0d,Mô hình dữ liệu,0.8987,0.8934,e5+gemini,Kiến thức mô hình dữ liệu dẫn trực tiếp đến tạo mô hình dữ liệu.
+ESCO_fbafa41f,Xây dựng mô hình dữ liệu,IS2020_SAD_5,Mô tả các kỹ thuật mô hình hóa dữ liệu,0.8975,0.8873,e5+gemini,Mô tả kỹ thuật mô hình dữ liệu tương đương tạo mô hình dữ liệu.
+ESCO_fbafa41f,Xây dựng mô hình dữ liệu,IS2020_DIM_6,Phát triển các mô hình phi quan hệ,0.8891,0.8456,e5+gemini,Phát triển mô hình phi quan hệ là một phần cốt lõi của việc xây dựng mô hình dữ liệu.
+ESCO_fe39d4db,Thực hiện nghiên cứu thị trường,ESCO_b011c8b4,Phân tích thị trường,0.9026,0.913,e5+gemini,Phân tích thị trường tương đương trực tiếp với việc thực hiện nghiên cứu thị trường.
+ESCO_fe39d4db,Thực hiện nghiên cứu thị trường,ESCO_8770350e,Nghiên cứu thị trường,0.8906,0.853,e5+gemini,Nghiên cứu thị trường hoàn toàn đồng nghĩa với thực hiện nghiên cứu thị trường.
+ESCO_fe39d4db,Thực hiện nghiên cứu thị trường,ESCO_e5635e02,Xác định các thị trường tiềm năng cho doanh nghiệp,0.8875,0.8374,e5+gemini,Xác định thị trường tiềm năng là một phần cốt lõi của việc thực hiện nghiên cứu thị trường.
+ESCO_fecf8a0d,Mô hình dữ liệu,IS2020_SAD_5,Mô tả các kỹ thuật mô hình hóa dữ liệu,0.9011,0.9056,e5+gemini,Mô tả kỹ thuật mô hình hóa dữ liệu chính là nắm vững các mô hình dữ liệu.
+ESCO_fecf8a0d,Mô hình dữ liệu,ESCO_fbafa41f,Xây dựng mô hình dữ liệu,0.8949,0.8745,e5+gemini,Tạo mô hình dữ liệu chính là kiến thức và kỹ năng về mô hình dữ liệu.
+ESCO_fecf8a0d,Mô hình dữ liệu,IS2020_DIM_1,Truy vấn mô hình quan hệ,0.8947,0.8736,e5+gemini,Truy vấn mô hình quan hệ là thao tác cốt lõi trên mô hình dữ liệu.
+ESCO_fecf8a0d,Mô hình dữ liệu,IS2020_DIV_6,Phát triển mô hình và phép biến đổi để khám phá và kiểm tra giả định dữ liệu,0.8944,0.872,e5+gemini,Phát triển mô hình dữ liệu là cốt lõi của khái niệm mô hình dữ liệu.
+ESCO_fecf8a0d,Mô hình dữ liệu,IS2020_ADP_6,Lựa chọn và sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính phù hợp,0.8776,0.788,e5+gemini,Sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính chứng minh khả năng thiết kế mô hình dữ liệu.
+IS2020_UID_3,Thiết kế và tạo tương tác người dùng hiệu quả lấy con người làm trung tâm,IS2020_MD_8,Thể hiện thiết kế giao diện người dùng di động và trải nghiệm người dùng,0.9024,0.9119,e5+gemini,Thiết kế giao diện di động là một phần trực tiếp của thiết kế tương tác người dùng.
+IS2020_UID_3,Thiết kế và tạo tương tác người dùng hiệu quả lấy con người làm trung tâm,ESCO_fd33c66c,Thiết kế giao diện người dùng,0.8897,0.8485,e5+gemini,Thiết kế giao diện người dùng tương đương thiết kế tương tác người dùng.
+IS2020_WD_6,Thể hiện kỹ năng phát triển Back-end sử dụng ngôn ngữ lập trình phía máy chủ,IS2020_WD_7,Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio,0.8981,0.8905,e5+gemini,Tạo ứng dụng web đầy đủ bao gồm cả kỹ năng phát triển back-end.
+IS2020_WD_7,Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio,ESCO_c4b1f326,Triển khai thiết kế giao diện web (front-end),0.8761,0.7807,e5+gemini,Thiết kế front-end là thành phần cốt lõi của ứng dụng web.
+ONET_1.A.1.a.4,Khả năng diễn đạt bằng văn bản,ONET_2.A.1.c,Kỹ năng viết,0.8882,0.8411,e5+gemini,Kỹ năng viết tương đương trực tiếp với khả năng diễn đạt bằng văn bản.
+ONET_1.A.1.a.4,Khả năng diễn đạt bằng văn bản,IS2020_DIV_3,"Trình bày thông tin rõ ràng, hiệu quả và thẩm mỹ để giải thích và phân tích",0.8665,0.7327,e5+gemini,Trình bày thông tin rõ ràng là thành phần của diễn đạt bằng văn bản.
+ONET_1.A.1.a.4,Khả năng diễn đạt bằng văn bản,IS2020_ADP_9,Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan,0.8603,0.7015,e5+gemini,Truyền đạt yêu cầu bằng văn bản chính là diễn đạt bằng văn bản.
+ONET_2.A.1.a,Đọc hiểu,ONET_1.A.1.a.2,Khả năng hiểu văn bản viết,0.9078,0.9392,e5+gemini,Khả năng hiểu văn bản viết tương đương trực tiếp với kỹ năng đọc hiểu.
+ONET_2.A.1.a,Đọc hiểu,ESCO_be48353d,Giải thích các yêu cầu kỹ thuật,0.8607,0.7035,e5+gemini,Giải thích yêu cầu kỹ thuật đòi hỏi kỹ năng đọc hiểu.
+ONET_2.A.1.d,Kỹ năng nói,ONET_1.A.1.a.3,Khả năng diễn đạt bằng lời nói,0.889,0.8448,e5+gemini,Khả năng diễn đạt bằng lời nói là bản chất trực tiếp của kỹ năng nói.
+ONET_2.A.1.d,Kỹ năng nói,ONET_1.A.4.b.5,Độ rõ của lời nói,0.8869,0.8346,e5+gemini,Độ rõ của lời nói là thành phần cốt lõi của kỹ năng nói.
+ONET_2.A.2.a,Tư duy phản biện,ESCO_b9f16465,Giải quyết vấn đề một cách tư duy phản biện,0.8913,0.8563,e5+gemini,Giải quyết vấn đề bằng tư duy phản biện tương đương tư duy phản biện.
+ONET_2.A.2.a,Tư duy phản biện,IS2020_DI_1,Trình bày và suy ngẫm phản biện về các tính năng độc đáo mà ứng dụng công nghệ mới nổi mang lại,0.8667,0.7337,e5+gemini,Suy ngẫm phản biện chính là cốt lõi của tư duy phản biện.
+ONET_2.A.2.a,Tư duy phản biện,ONET_1.A.1.b.4,Lý luận diễn dịch,0.8587,0.6934,e5+gemini,Lý luận diễn dịch là nền tảng cốt lõi của tư duy phản biện.
+ONET_2.B.2.i,Giải quyết vấn đề phức tạp,IS2020_FIS_8,Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp,0.897,0.8852,e5+gemini,Giải quyết bài toán thiết kế bằng phát triển hệ thống chính là giải quyết vấn đề phức tạp.
+ONET_2.B.2.i,Giải quyết vấn đề phức tạp,IS2020_ADP_4,"Thể hiện giải pháp giải quyết vấn đề bằng cấu trúc tuần tự, rẽ nhánh và lặp",0.8813,0.8064,e5+gemini,Giải quyết vấn đề bằng thuật toán là biểu hiện của giải quyết vấn đề phức tạp.
+ONET_2.B.3.a,Phân tích vận hành,IS2020_BPM_5,Phân tích quy trình nghiệp vụ hiện trạng (AS-IS) bằng kỹ thuật phù hợp,0.8845,0.8225,e5+gemini,Phân tích quy trình nghiệp vụ hiện trạng là phân tích vận hành.
+ONET_2.B.3.a,Phân tích vận hành,ESCO_56042303,Phân tích quy trình kinh doanh,0.8794,0.7972,e5+gemini,Phân tích quy trình kinh doanh chính là phân tích vận hành.
+ONET_2.B.3.e,Lập trình,ESCO_21d2f96d,Lập trình máy tính,0.9009,0.9046,e5+gemini,Lập trình máy tính tương đương hoàn toàn với kỹ năng lập trình.
+ONET_2.B.3.e,Lập trình,IS2020_WD_6,Thể hiện kỹ năng phát triển Back-end sử dụng ngôn ngữ lập trình phía máy chủ,0.8873,0.8363,e5+gemini,Phát triển Back-end trực tiếp bao gồm kỹ năng lập trình.
+ONET_2.B.3.e,Lập trình,IS2020_ADP_12,Phát triển mã nguồn hiện thực hóa kiến trúc và thiết kế hệ thống,0.8854,0.8269,e5+gemini,Phát triển mã nguồn là kỹ năng lập trình.
+ONET_2.B.3.e,Lập trình,IS2020_ADP_5,"Mô-đun hóa năng lực lập trình và vận hành bằng hàm, phương thức hoặc cấu trúc tương tự",0.8851,0.8257,e5+gemini,Mô-đun hóa mã lệnh là cốt lõi của lập trình.
+ONET_2.B.3.e,Lập trình,ESCO_ccd0a1d9,Lập trình Python,0.8827,0.8136,e5+gemini,Lập trình Python là một hình thức cụ thể của kỹ năng lập trình.
+ONET_2.B.3.k,Khắc phục sự cố,ESCO_9e06bac6,Giải quyết sự cố hệ thống ICT,0.8811,0.8056,e5+gemini,Giải quyết sự cố hệ thống ICT chính là kỹ năng khắc phục sự cố.
+ONET_2.B.3.k,Khắc phục sự cố,ESCO_eb3aa8c1,Tái hiện các lỗi phần mềm từ khách hàng,0.8766,0.7831,e5+gemini,Tái hiện lỗi phần mềm là hành động cốt lõi của khắc phục sự cố.
+ONET_2.B.3.k,Khắc phục sự cố,ESCO_2522a6ce,Gỡ lỗi phần mềm,0.8714,0.7568,e5+gemini,Gỡ lỗi phần mềm là hành động cốt lõi của khắc phục sự cố.
+ONET_2.B.3.k,Khắc phục sự cố,ONET_2.B.3.l,Sửa chữa,0.8648,0.7239,e5+gemini,Sửa chữa là một phần trực tiếp của khắc phục sự cố.
+ONET_2.B.3.m,Phân tích kiểm soát chất lượng,ESCO_5d34adde,Giám sát kiểm soát chất lượng,0.8751,0.7755,e5+gemini,Giám sát kiểm soát chất lượng chính là phân tích kiểm soát chất lượng.
+ONET_2.B.3.m,Phân tích kiểm soát chất lượng,ESCO_713fb616,Triển khai quy trình chất lượng dữ liệu,0.872,0.7601,e5+gemini,Triển khai quy trình chất lượng dữ liệu thuộc phân tích kiểm soát chất lượng.
+ONET_2.C.3.a,Máy tính và Điện tử,ESCO_9983816d,thiết bị máy tính,0.8852,0.8258,e5+gemini,Thiết bị máy tính thuộc lĩnh vực máy tính và điện tử.
+ONET_2.C.3.a,Máy tính và Điện tử,ESCO_d15ce60f,có kiến thức tin học cơ bản,0.8817,0.8083,e5+gemini,Kiến thức tin học cơ bản tương đương kiến thức máy tính và điện tử.

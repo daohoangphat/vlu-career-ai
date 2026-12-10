@@ -1,0 +1,1132 @@
+﻿id,nameEn,groupId,cosine
+ESCO_56042303,analyse business processes,ESCO_bpm01,0.8504
+ESCO_9714735d,analyse the context of an organisation,ONET_2B1A,0.8148
+ESCO_48b68726,provide cost benefit analysis reports,ESCO_fin201,0.8453
+ESCO_07e51c60,propose ICT solutions to business problems,IS2020_ALG01,0.8287
+ESCO_3c03ee71,apply change management,IS2020_DM02,0.8180
+ESCO_2d6d4784,translate requirement concepts into visual design,ESCO_ux01,0.8610
+ESCO_0ee94c0a,business requirements techniques,IS2020_BA01,0.8395
+ESCO_f7b5d916,implement strategic planning,ONET_2C3D,0.8133
+ESCO_6a7792a9,create business process models,ESCO_bpm01,0.8537
+ESCO_a846cb9e,legal requirements of ICT products,IS2020_PM04,0.8160
+ESCO_4913d0c0,product usage risks analysis,IS2020_PM04,0.8436
+ESCO_d9e5349e,define technical requirements,ONET_2A1B,0.8526
+ESCO_b9bf9e17,identify legal requirements,IS2020_BA01,0.8317
+ESCO_0e0c9c11,identify customer requirements,IS2020_PM04,0.8607
+ESCO_a8797f21,interact with users to gather requirements,IS2020_BA01,0.8733
+ESCO_b04f377b,analyse business requirements,IS2020_PM04,0.8757
+ESCO_98301d4a,business process modelling,ESCO_bpm01,0.8833
+ESCO_3ce1fe19,decision support systems,IS2020_FND01,0.8249
+ESCO_09f2f811,systems development life-cycle,IS2020_DEV01,0.8433
+ESCO_bd698bbe,business strategy concepts,GRP_OTHER_data_db,0.7931
+ESCO_ccdbd9bb,business ICT systems,IS2020_ERP03,0.8471
+ESCO_31c69100,execute analytical mathematical calculations,ESCO_mth01,0.8935
+ESCO_696e3b5b,information extraction,ESCO_dm606,0.8176
+ESCO_79f24a62,organisational resilience,IS2020_SEC01,0.8061
+ESCO_c5e8abde,unstructured data,ESCO_da303,0.8052
+ESCO_0daaf096,internal risk management policy,IS2020_SEC01,0.8181
+ESCO_3c76296d,manage ICT project,ESCO_cld01,0.8259
+ESCO_2fb8480e,innovation processes,IS2020_DEV01,0.8323
+ESCO_348b74cd,visual presentation techniques,ESCO_da303,0.8166
+ESCO_385479b7,provide user documentation,ONET_2A1B,0.8334
+ESCO_1bba98a7,information architecture,IS2020_FND01,0.8606
+ESCO_2c28fc20,design process,IS2020_SA02,0.8308
+ESCO_143769cb,business intelligence,ESCO_bi404,0.8621
+ESCO_93aaf65c,information categorisation,ESCO_dm606,0.8207
+ESCO_bd14968e,cloud technologies,ESCO_cld01,0.8613
+ESCO_e5609f89,ICT market,IS2020_FND01,0.8185
+ESCO_ee7f90cc,align efforts towards business development,ONET_2B2C,0.8323
+ESCO_f60c9e52,make strategic business decisions,ONET_strat01,0.8517
+ESCO_633a3637,business analysis,ESCO_mkt102,0.8346
+ESCO_8a43795b,analyse financial performance of a company,ESCO_fin201,0.8500
+ESCO_ce5b1446,analyse external factors of companies,ESCO_mkt102,0.8389
+ESCO_91816e1a,analyse internal factors of companies,ONET_audit01,0.8318
+ESCO_fa465db3,conduct qualitative research,ONET_2B1A,0.8483
+ESCO_8770350e,market research,ESCO_mkt102,0.8633
+ESCO_43d1d56b,identify undetected organisational needs,IS2020_PM04,0.8407
+ESCO_dc72ad0a,build business relationships,ONET_bus201,0.8470
+ESCO_ed3f3dba,scientific research methodology,ESCO_stat02,0.8371
+ESCO_6eff134b,risk management,IS2020_SEC01,0.8079
+ESCO_8316979b,conduct quantitative research,ESCO_mth01,0.8737
+ESCO_5f1d1319,interpret financial statements,ESCO_fin201,0.8254
+ESCO_8bc75dce,advise on efficiency improvements,IS2020_PM04,0.8226
+ESCO_5da3c765,analyse business plans,ONET_strat01,0.8346
+ESCO_f14ff4b7,liaise with managers,ONET_bus201,0.8414
+ESCO_27ed854c,perform business analysis,ESCO_mkt102,0.8536
+ESCO_1212ac42,advise on personnel management,ONET_2A1B,0.8175
+ESCO_812590e4,keep updated on the political landscape,GRP_OTHER_soft_skills,0.7983
+ESCO_3a5231a0,organisational policies,GRP_OTHER_data_db,0.7981
+ESCO_0efbe2dc,advise on risk management,ONET_audit01,0.8329
+ESCO_341c4478,business law,GRP_OTHER_soft_skills,0.7962
+ESCO_d2dc31f1,advise on organisation climate,ONET_2B2C,0.8024
+ESCO_c544a9f3,report analysis results,ESCO_stat02,0.8193
+ESCO_f975091a,seek innovation in current practices,ONET_2C3D,0.8340
+ESCO_4a460161,financial statements,ESCO_acc101,0.8279
+ESCO_7b3abd38,advise client on technical possibilities,ONET_2A1B,0.8649
+ESCO_79c36c91,advise on financial matters,ESCO_tax102,0.8324
+ESCO_ccbd0898,support implementation of quality management systems,ESCO_bpm01,0.8042
+ESCO_d53b04fb,define organisational standards,GRP_OTHER_sys_cloud,0.7985
+ESCO_62bf2e21,market entry strategies,ESCO_mkt102,0.8160
+ESCO_69f36674,advise on communication strategies,ONET_2A1B,0.8409
+ESCO_66d47084,interview people,GRP_OTHER_ba_process,0.7956
+ESCO_d77d7685,corporate law,GRP_OTHER_soft_skills,0.7838
+ESCO_8d4271ca,quality standards,ONET_2A1B,0.8015
+ESCO_f1155d3f,shape organisational teams based on competencies,ONET_2B2C,0.8226
+ESCO_b0a3bb25,online analytical processing,ESCO_da303,0.8427
+ESCO_d74df140,execute feasibility study,ONET_2B1A,0.8291
+ESCO_861313ba,manage ICT legacy implication,IS2020_DM02,0.8290
+ESCO_fb7aee4d,software metrics,IS2020_DEV01,0.8238
+ESCO_ed39edd3,ICT performance analysis methods,IS2020_DEV01,0.8287
+ESCO_d0c6d77e,ICT infrastructure,ESCO_cld01,0.8451
+ESCO_85f46538,levels of software testing,ESCO_qa001,0.8426
+ESCO_dad7e408,identify ICT system weaknesses,IS2020_FND01,0.8513
+ESCO_ce354460,manage system testing,ESCO_qa001,0.8416
+ESCO_2450c3b3,software architecture models,IS2020_FND01,0.8406
+ESCO_fbafa41f,create data models,ESCO_bpm01,0.8349
+ESCO_a47d194d,design information system,IS2020_FND01,0.8880
+ESCO_7adb8473,analyse ICT system,IS2020_ALG01,0.8490
+ESCO_9e06bac6,solve ICT system problems,IS2020_ALG01,0.8496
+ESCO_9190d87f,monitor system performance,IS2020_DEV01,0.8121
+ESCO_382c11ed,apply statistical analysis techniques,ESCO_stat02,0.8628
+ESCO_f4a85869,perform security vulnerability assessments,IS2020_SEC01,0.8445
+ESCO_f28617ad,analyse software specifications,IS2020_PM04,0.8474
+ESCO_19a8293b,Java (computer programming),ESCO_66d2e119,0.8370
+ESCO_63f0aa84,Outsourcing model,ESCO_24a9d801,0.8238
+ESCO_e043aeeb,hardware architectures,IS2020_FND01,0.8365
+ESCO_be80acfc,Swift (computer programming),ESCO_58e0c442,0.8422
+ESCO_51586df8,R,IS2020_DEV01,0.8313
+ESCO_034c29fa,Erlang,IS2020_DEV01,0.8426
+ESCO_117373c8,hardware platforms,IS2020_FND01,0.8219
+ESCO_83218cac,service-oriented modelling,ESCO_24a9d801,0.8385
+ESCO_b16200f4,Open source model,ESCO_24a9d801,0.8419
+ESCO_e8b89eb6,Pascal (computer programming),ESCO_58e0c442,0.8296
+ESCO_d56fc2b5,Scratch (computer programming),IS2020_DEV01,0.8393
+ESCO_ffddfc7c,Scala,IS2020_DEV01,0.8390
+ESCO_eeca3780,SaaS (service-oriented modelling),ESCO_24a9d801,0.8239
+ESCO_67a118f4,Hybrid model,ESCO_24a9d801,0.8262
+ESCO_52cf3037,Groovy,IS2020_DEV01,0.8307
+ESCO_401eb8d8,Perl,ESCO_24a9d801,0.8365
+ESCO_ccd0a1d9,Python (computer programming),ESCO_58e0c442,0.8810
+ESCO_3f4dab51,XQuery,GRP_OTHER_data_db,0.7955
+ESCO_5be3d306,object-oriented modelling,ESCO_24a9d801,0.8604
+ESCO_4350c38d,PHP,ESCO_4350c38d,0.8556
+ESCO_bb99af26,SAP R3,IS2020_DEV01,0.8472
+ESCO_eb0e5615,ABAP,ESCO_24a9d801,0.8346
+ESCO_56a7f561,ASP.NET,ESCO_66d2e119,0.8554
+ESCO_0cd6dcf1,Common Lisp,ESCO_24a9d801,0.8330
+ESCO_897b393f,distributed computing,IS2020_ALG01,0.8142
+ESCO_283cbcd3,provide ICT consulting advice,ONET_2A1B,0.8345
+ESCO_0de61385,Lisp,IS2020_DEV01,0.8385
+ESCO_867137fb,TypeScript,ESCO_24a9d801,0.8481
+ESCO_2bde42ae,Prolog (computer programming),ESCO_58e0c442,0.8308
+ESCO_9cf681c7,query languages,ESCO_sql202,0.8320
+ESCO_1b7c716e,MDX,GRP_OTHER_web_dev,0.7944
+ESCO_25f0ea33,data mining,ESCO_dm606,0.8890
+ESCO_c7d24594,LINQ,ESCO_66d2e119,0.8004
+ESCO_300d432b,OpenEdge Advanced Business Language,ESCO_24a9d801,0.8467
+ESCO_f597f772,N1QL,ESCO_sql202,0.8068
+ESCO_7193cb6d,unified modelling language,ESCO_24a9d801,0.8317
+ESCO_9973a5a2,Objective-C,ESCO_24a9d801,0.8596
+ESCO_a57a54b6,LDAP,ESCO_sql202,0.8004
+ESCO_42ed3bfb,Smalltalk (computer programming),IS2020_DEV01,0.8344
+ESCO_4c016b68,C#,ESCO_66d2e119,0.8548
+ESCO_8369ede5,Microsoft Visual C++,ESCO_git001,0.8061
+ESCO_99207709,resource description framework query language,ESCO_db101,0.8220
+ESCO_5da8018b,SPARQL,ESCO_sql202,0.8076
+ESCO_993b1e23,CoffeeScript,IS2020_DEV01,0.8452
+ESCO_b4dc6e4f,AJAX,IS2020_DEV01,0.8373
+ESCO_c3a03c5a,MATLAB,ESCO_mth01,0.8394
+ESCO_0ccdfe98,Ruby (computer programming),ESCO_58e0c442,0.8258
+ESCO_dcdd5ddf,VBScript,IS2020_DEV01,0.8401
+ESCO_6a536b36,audit techniques,ESCO_da303,0.8258
+ESCO_58d7a289,APL,ESCO_24a9d801,0.8302
+ESCO_a4d336a6,ML (computer programming),ESCO_24a9d801,0.8365
+ESCO_21d2f96d,computer programming,ESCO_24a9d801,0.8400
+ESCO_b633eb55,C++,ESCO_24a9d801,0.8459
+ESCO_13bdd41a,Visual Studio .NET,ESCO_66d2e119,0.8691
+ESCO_04f1b938,SAS language,ESCO_24a9d801,0.8357
+ESCO_def007fa,COBOL,ESCO_24a9d801,0.8369
+ESCO_000f1d3d,Haskell,IS2020_DEV01,0.8354
+ESCO_3cd569a2,JavaScript,IS2020_DEV01,0.8308
+ESCO_47b9bbcf,Assembly (computer programming),ESCO_24a9d801,0.8359
+ESCO_fafe0b9d,ICT process quality models,IS2020_DEV01,0.8088
+ESCO_46ec0033,integrate ICT data,ESCO_da303,0.8324
+ESCO_fecf8a0d,data models,IS2020_ALG01,0.8599
+ESCO_54c9c155,define data quality criteria,IS2020_DM02,0.8273
+ESCO_cc7370dd,data quality assessment,ESCO_da303,0.8476
+ESCO_7ee4c2ea,statistics,ESCO_stat02,0.8459
+ESCO_79e29b8b,collect ICT data,ESCO_dm606,0.8366
+ESCO_a56dec32,information confidentiality,IS2020_DM02,0.8325
+ESCO_4a193795,handle data samples,ESCO_stat02,0.8538
+ESCO_713fb616,implement data quality processes,IS2020_DM02,0.8672
+ESCO_2daec0e6,establish data processes,IS2020_ALG01,0.8536
+ESCO_50b100ea,perform data cleansing,ESCO_da303,0.8614
+ESCO_47a49cd6,analyse big data,ESCO_dm606,0.8791
+ESCO_4216e465,perform data mining,ESCO_dm606,0.8890
+ESCO_327d15c8,documentation types,ONET_2C3D,0.8039
+ESCO_1e77e42a,interpret current data,IS2020_PM04,0.8451
+ESCO_9ff9db9d,manage data,IS2020_DM02,0.8771
+ESCO_03ff0d53,information structure,IS2020_FND01,0.8353
+ESCO_07889c08,normalise data,ESCO_db101,0.8397
+ESCO_a7f0fbe0,data storage,ESCO_cld01,0.8199
+ESCO_43ae58b9,database,ESCO_db101,0.8335
+ESCO_c3e36d05,deliver visual presentation of data,ESCO_da303,0.8538
+ESCO_0c766ca3,gather data for forensic purposes,ESCO_dm606,0.8274
+ESCO_a80fb090,manage data collection systems,ESCO_dm606,0.8473
+ESCO_1605025e,web analytics,ESCO_mkt102,0.8399
+ESCO_6c08403c,design database scheme,ESCO_db101,0.8659
+ESCO_505e4ef3,build recommender systems,IS2020_ALG01,0.8427
+ESCO_f9670490,develop data processing applications,ESCO_58e0c442,0.8502
+ESCO_4d85b881,manage ICT data architecture,IS2020_DM02,0.8558
+ESCO_03a74eee,manage ICT data classification,IS2020_DM02,0.8390
+ESCO_59ea80e1,technical drawings,ESCO_ux01,0.8205
+ESCO_6014921e,ICT debugging tools,ESCO_qa001,0.8190
+ESCO_2522a6ce,debug software,ESCO_qa001,0.8124
+ESCO_541561bc,use technical drawing software,ESCO_ux01,0.8236
+ESCO_9d2e926f,tools for software configuration management,ESCO_git001,0.8634
+ESCO_72a74f69,engineering processes,IS2020_DEV01,0.8200
+ESCO_209a5498,engineering principles,IS2020_FND01,0.8112
+ESCO_6a899482,manage engineering project,ONET_2A1B,0.8150
+ESCO_797a4416,develop software prototype,ESCO_ux01,0.8445
+ESCO_925463a7,integrated development environment software,ESCO_66d2e119,0.8358
+ESCO_be48353d,interpret technical requirements,ONET_2A1B,0.8580
+ESCO_0b0335f3,develop automated migration methods,IS2020_DEV01,0.8260
+ESCO_901105f8,create flowchart diagram,ESCO_ux01,0.8117
+ESCO_04dfd9fb,provide technical documentation,ONET_2A1B,0.8635
+ESCO_172020d1,utilise computer-aided software engineering tools,ESCO_24a9d801,0.8516
+ESCO_7111b95d,project management,ONET_2C3D,0.8232
+ESCO_2b7a79e5,use software design patterns,ESCO_24a9d801,0.8753
+ESCO_4fabca9a,perform scientific research,ESCO_stat02,0.8168
+ESCO_8b94aa1e,use software libraries,ESCO_24a9d801,0.8334
+ESCO_8696aff0,World Wide Web Consortium standards,ESCO_92f1a104,0.8177
+ESCO_71746a0b,collect customer feedback on applications,IS2020_PM04,0.8374
+ESCO_f47a1998,Jenkins (tools for software configuration management),ESCO_qa001,0.8193
+ESCO_438ff259,software anomalies,IS2020_DEV01,0.8335
+ESCO_020918ef,migrate existing data,ESCO_dm606,0.8321
+ESCO_25b291b5,use concurrent programming,IS2020_ALG01,0.8468
+ESCO_0d168770,Apache Maven,ESCO_qa001,0.8302
+ESCO_6b6a9252,Eclipse (integrated development environment software),ESCO_66d2e119,0.8186
+ESCO_449d119b,Xcode,ESCO_git001,0.8005
+ESCO_6417a4cc,Puppet (tools for software configuration management),ESCO_qa001,0.8311
+ESCO_69f0167e,STAF,ESCO_qa001,0.8142
+ESCO_d31fab87,use functional programming,IS2020_ALG01,0.8457
+ESCO_6f8a40d6,Ansible,ESCO_qa001,0.8129
+ESCO_fd33c66c,design user interface,ESCO_ux01,0.8625
+ESCO_8369c2d6,utilise machine learning,ESCO_dm606,0.8731
+ESCO_c7451027,Salt (tools for software configuration management),ESCO_qa001,0.8211
+ESCO_5b9cde20,use object-oriented programming,ESCO_24a9d801,0.8604
+ESCO_8c4c49d4,develop creative ideas,ONET_2C3D,0.8212
+ESCO_013441c1,KDevelop,ESCO_git001,0.8084
+ESCO_2c4e11ef,use logic programming,IS2020_ALG01,0.8570
+ESCO_f049d050,Internet of Things,IS2020_FND01,0.8321
+ESCO_ed8de897,integrate system components,ESCO_api02,0.8348
+ESCO_f5308e60,adapt to changes in technological development plans,ONET_2C3D,0.8354
+ESCO_7814e88f,ICT security legislation,IS2020_SEC01,0.8139
+ESCO_7d10fcb2,use automatic programming,IS2020_ALG01,0.8371
+ESCO_69bbd53f,web programming,ESCO_4350c38d,0.8490
+ESCO_e74f4f21,content development processes,ESCO_mkt103,0.8397
+ESCO_0af062de,use markup languages,ESCO_58e0c442,0.8156
+ESCO_85c11255,interpret technical texts,ONET_2A1B,0.8329
+ESCO_c4b1f326,implement front-end website design,ESCO_71c8b210,0.8797
+ESCO_c2999f0c,style sheet languages,ESCO_71c8b210,0.8041
+ESCO_902fb91c,web application security threats,IS2020_SEC01,0.8426
+ESCO_29154735,conduct content quality assurance,ONET_2B2C,0.8288
+ESCO_8785ccda,JSSS,GRP_OTHER_web_dev,0.7841
+ESCO_1110c92f,Sass,GRP_OTHER_web_dev,0.7801
+ESCO_e5d1f825,CSS,GRP_OTHER_web_dev,0.7870
+ESCO_26fa7a33,LESS,GRP_OTHER_web_dev,0.7786
+ESCO_e8d9ce55,compose description for web elements,ESCO_ux01,0.8160
+ESCO_41bf7ede,manage business knowledge,IS2020_DM02,0.8362
+ESCO_7369f779,operate relational database management system,ESCO_db101,0.8411
+ESCO_906323f4,create data sets,ESCO_dm606,0.8293
+ESCO_2b92a5b2,perform data analysis,ESCO_stat02,0.8720
+ESCO_ab1e97ed,database management systems,ESCO_sql202,0.8491
+ESCO_0dc7aa1b,assess ICT knowledge,IS2020_ALG01,0.8215
+ESCO_29fb0fb5,manage database,ESCO_db101,0.8647
+ESCO_84f58e3d,create database diagrams,ESCO_db101,0.8611
+ESCO_9ef0f3a0,database development tools,ESCO_db101,0.8482
+ESCO_cdd8b6b2,systems theory,IS2020_FND01,0.8090
+ESCO_cbe2c304,apply ICT systems theory,IS2020_ALG01,0.8226
+ESCO_cb5cccc9,manage standards for data exchange,IS2020_DM02,0.8468
+ESCO_64db87c7,write database documentation,ESCO_db101,0.8391
+ESCO_3bddfd7c,create software design,ESCO_24a9d801,0.8665
+ESCO_0a9acb6b,Agile project management,IS2020_DEV01,0.8488
+ESCO_ab67fbfb,design database backup specifications,ESCO_sql202,0.8421
+ESCO_a8d07b5a,PostgreSQL,ESCO_58e0c442,0.8098
+ESCO_c062bab3,SQL Server,ESCO_sql202,0.8244
+ESCO_022dc430,define database physical structure,IS2020_FND01,0.8198
+ESCO_3d03c40c,Microsoft Access,ESCO_66d2e119,0.8055
+ESCO_3cee858e,DB2,ESCO_bi404,0.8087
+ESCO_c5ed451b,CA Datacom/DB,ESCO_66d2e119,0.8069
+ESCO_de9f85ba,Oracle Relational Database,ESCO_db101,0.8156
+ESCO_b8eb2517,Filemaker (database management systems),ESCO_etl505,0.8040
+ESCO_84251cb1,IBM Informix,ESCO_bi404,0.8083
+ESCO_da6393d5,Lean project management,IS2020_DEV01,0.8276
+ESCO_43ec6db6,OpenEdge Database,ESCO_66d2e119,0.8045
+ESCO_bec4359e,ICT project management methodologies,IS2020_DEV01,0.8801
+ESCO_d5a59ca8,Process-based management,ESCO_bpm01,0.8434
+ESCO_f5dd06b8,perform resource planning,IS2020_ERP03,0.8214
+ESCO_4da171e5,MySQL,ESCO_sql202,0.8060
+ESCO_4959697d,ObjectStore,ESCO_24a9d801,0.8134
+ESCO_d9eaf831,Teradata Database,ESCO_db101,0.8072
+ESCO_5da73370,use access control software,IS2020_SEC01,0.8283
+ESCO_c32ad607,apply technical communication skills,ONET_2A1B,0.9046
+ESCO_e2fb1ee4,test ICT queries,ESCO_qa001,0.8338
+ESCO_9ba8fd27,balance database resources,ESCO_cld01,0.8332
+ESCO_e207163b,estimate duration of work,ESCO_mth01,0.8185
+ESCO_86d2e2ea,apply information security policies,IS2020_DM02,0.8577
+ESCO_cf3e976d,perform backups,IS2020_DM02,0.8394
+ESCO_9d0d89be,"data extraction, transformation and loading tools",ESCO_etl505,0.8650
+ESCO_42c3287f,Pentaho Data Integration,ESCO_bi404,0.8122
+ESCO_3af687cb,Oracle Data Integrator,ESCO_etl505,0.8155
+ESCO_03b9b491,create solutions to problems,ONET_2B1A,0.8649
+ESCO_7e1f9657,execute ICT audits,IS2020_FND01,0.8310
+ESCO_ee3b1553,verify formal ICT specifications,IS2020_ALG01,0.8323
+ESCO_81b082fb,IBM InfoSphere Information Server,IS2020_FND01,0.8089
+ESCO_14fdac88,IBM InfoSphere DataStage,ESCO_bi404,0.8141
+ESCO_b9f16465,address problems critically,ONET_2B1A,0.8909
+ESCO_913e7e83,execute software tests,ESCO_qa001,0.8599
+ESCO_97bdd757,QlikView Expressor,ESCO_etl505,0.8147
+ESCO_ea412de3,execute integration testing,ESCO_qa001,0.8460
+ESCO_fe1c2b32,identify ICT security risks,IS2020_SEC01,0.8632
+ESCO_0f00f63f,Informatica PowerCenter,IS2020_FND01,0.8062
+ESCO_23900e3d,Oracle Warehouse Builder,ESCO_bi404,0.8190
+ESCO_6f7512ab,SQL Server Integration Services,IS2020_FND01,0.8086
+ESCO_f88002a8,ICT power consumption,IS2020_ALG01,0.8142
+ESCO_f8e3425c,SAP Data Services,IS2020_ERP03,0.8154
+ESCO_22b8039c,set quality assurance objectives,IS2020_PM04,0.8047
+ESCO_5d74614d,plan software testing,ESCO_qa001,0.8517
+ESCO_561c2525,report test findings,ESCO_stat02,0.8220
+ESCO_eb3aa8c1,replicate customer software issues,IS2020_DEV01,0.8350
+ESCO_7253d98c,develop ICT test suite,ESCO_qa001,0.8535
+ESCO_78a74fd1,provide software testing documentation,ESCO_qa001,0.8462
+ESCO_be0ff6d8,measure software usability,IS2020_PM04,0.8338
+ESCO_9d1b08b3,conduct ICT code review,ESCO_git001,0.8410
+ESCO_7557f0f4,tools for ICT test automation,ESCO_qa001,0.8656
+ESCO_6a322874,develop automated software tests,ESCO_qa001,0.8704
+ESCO_ff25cbf0,perform software recovery testing,IS2020_DEV01,0.8468
+ESCO_d83cba15,perform quality audits,ESCO_stat02,0.8083
+ESCO_c55caed2,give live presentation,ONET_2A1B,0.8416
+ESCO_5ef0c719,use scripting programming,ESCO_58e0c442,0.8471
+ESCO_0e1fe34b,manage schedule of tasks,ONET_strat01,0.8331
+ESCO_7961413f,perform software unit testing,ESCO_qa001,0.8447
+ESCO_4b51e76e,hardware components,IS2020_FND01,0.8206
+ESCO_484df271,software components libraries,ESCO_24a9d801,0.8146
+ESCO_c4b626c1,application usability,IS2020_DEV01,0.8162
+ESCO_d6d3fee7,product comprehension,IS2020_PM04,0.8536
+ESCO_aba1f05b,advertising techniques,ESCO_mkt101,0.8123
+ESCO_29fb886c,plan product management,IS2020_PM04,0.8465
+ESCO_17c9a790,conduct impact evaluation of ICT processes on business,ONET_2B2C,0.8167
+ESCO_fe39d4db,perform market research,ESCO_mkt102,0.8847
+ESCO_d15ba5cb,perform product planning,IS2020_PM04,0.8766
+ESCO_21c5790c,manage budgets,ONET_strat01,0.8348
+ESCO_9ce670ec,ICT software specifications,IS2020_ALG01,0.8234
+ESCO_ca73ac82,ICT system user requirements,IS2020_BA01,0.8281
+ESCO_7a17d7ce,monitor technology trends,ONET_2C3D,0.8135
+ESCO_92721092,manage contracts,ONET_bus201,0.8245
+ESCO_3497ebe1,ICT hardware specifications,IS2020_FND01,0.8233
+ESCO_1dd23dba,perform risk analysis,ONET_audit01,0.8390
+ESCO_7d35602d,cost management,ONET_strat01,0.8272
+ESCO_21fecc8a,create project specifications,IS2020_BA01,0.8322
+ESCO_8ff015a0,software design methodologies,IS2020_DEV01,0.9149
+ESCO_6a876489,Waterfall development,IS2020_DEV01,0.8782
+ESCO_628664ec,ICT sales methodologies,IS2020_DEV01,0.8368
+ESCO_3be6b84a,ICT quality policy,IS2020_DM02,0.8214
+ESCO_ed1d8bd4,Prototyping development,IS2020_DEV01,0.8550
+ESCO_dba46f87,Agile development,IS2020_DEV01,0.8810
+ESCO_a9bf8565,manage localisation,ESCO_git001,0.8179
+ESCO_94dd823c,ICT project management,IS2020_DEV01,0.8305
+ESCO_4840338b,Spiral development,IS2020_DEV01,0.8696
+ESCO_062320e5,perform online data analysis,ESCO_mkt102,0.8547
+ESCO_00c04e40,Incremental development,IS2020_DEV01,0.8695
+ESCO_96eb286a,Rapid application development,IS2020_DEV01,0.8547
+ESCO_f0de4973,DevOps,IS2020_DEV01,0.8488
+ESCO_33d49d4f,Iterative development,IS2020_DEV01,0.8713
+ESCO_736ef286,plan digital marketing,ESCO_mkt101,0.8527
+ESCO_ce592b28,perform copywriting,ESCO_mkt103,0.8446
+ESCO_6c870993,apply strategic thinking,ONET_strat01,0.8496
+ESCO_f08e2bd6,create new concepts,ONET_2C3D,0.8055
+ESCO_5ce80f97,perform video editing,GRP_OTHER_web_dev,0.7922
+ESCO_415abd43,use different communication channels,ONET_2A1B,0.8378
+ESCO_91ba97f5,perform image editing,GRP_OTHER_web_dev,0.7917
+ESCO_b0560439,content marketing strategy,ESCO_mkt103,0.8509
+ESCO_a571ae14,inspect data,ESCO_mkt102,0.8424
+ESCO_f37d9f67,apply customer engagement strategy,ONET_bus201,0.8158
+ESCO_b99aa3b8,implement sales strategies,ONET_bus201,0.8307
+ESCO_f75b740c,company policies,GRP_OTHER_ba_process,0.7896
+ESCO_cd5efa8c,perform project management,ONET_strat01,0.8394
+ESCO_64e09849,apply social media marketing,ESCO_mkt101,0.8373
+ESCO_a9dc215e,execute conversion testing,ESCO_mkt102,0.8238
+ESCO_56a10e3e,use content management system software,ESCO_mkt103,0.8247
+ESCO_b1272de4,e-commerce systems,ESCO_ecom01,0.8487
+ESCO_13e2378e,implement marketing strategies,ESCO_mkt101,0.8111
+ESCO_ed392b45,conduct mobile marketing,ESCO_mkt101,0.8268
+ESCO_36931cb7,execute email marketing,ONET_bus201,0.8492
+ESCO_a507f45d,printed goods processes,GRP_OTHER_ba_process,0.7809
+ESCO_2daa2d63,adapt to change in marketing,ONET_2C3D,0.8229
+ESCO_ce5598ec,competition law,GRP_OTHER_data_db,0.7952
+ESCO_2ad081e6,intellectual property law,GRP_OTHER_ba_process,0.7746
+ESCO_ab5c3fac,supervise brand management,ESCO_mkt103,0.8208
+ESCO_7a66b8a3,deal with pressure from unexpected circumstances,ONET_2C3D,0.8112
+ESCO_a0bf9b9d,conduct search engine optimisation,ESCO_mkt101,0.8592
+ESCO_6e4f75b4,ICT communications protocols,ONET_2A1B,0.8036
+ESCO_b679ef35,collaborate in the development of marketing strategies,ESCO_mkt102,0.8448
+ESCO_1c460d2d,pricing strategies,GRP_OTHER_data_db,0.7987
+ESCO_9242ad54,brand marketing techniques,ESCO_mkt102,0.8322
+ESCO_ff862044,analyse work-related written reports,ONET_eng01,0.8256
+ESCO_d3e585e9,marketing mix,ESCO_mkt102,0.8072
+ESCO_4cfc7ef6,manage profitability,ONET_strat01,0.8289
+ESCO_9c6e951f,plan marketing campaign,ESCO_mkt101,0.8678
+ESCO_e5635e02,identify potential markets for companies,ESCO_mkt102,0.8482
+ESCO_a9c205ef,impart business plans to collaborators,ONET_strat01,0.8462
+ESCO_089bab26,integrate strategic foundation in daily performance,ONET_strat01,0.8279
+ESCO_90398aca,coordinate marketing plan actions,ONET_strat01,0.8416
+ESCO_171eee55,study sales levels of products,ESCO_mkt102,0.8304
+ESCO_750caee5,analyse consumer buying trends,ESCO_mkt102,0.8601
+ESCO_8dcbcabe,track key performance indicators,ONET_strat01,0.8131
+ESCO_d5111703,market pricing,GRP_OTHER_data_db,0.7983
+ESCO_66db424f,corporate social responsibility,GRP_OTHER_ba_process,0.7902
+ESCO_660060e4,create annual marketing budget,ESCO_mkt102,0.8178
+ESCO_aa7eac5f,integrate marketing strategies with the global strategy,ESCO_mkt102,0.8210
+ESCO_08fd2839,plan marketing strategy,ONET_strat01,0.8251
+ESCO_c5d018ca,analyse customer service surveys,ESCO_mkt102,0.8543
+ESCO_7a986287,define measurable marketing objectives,ESCO_mkt102,0.8253
+ESCO_3d96dc4c,evaluate marketing content,ESCO_mkt103,0.8425
+ESCO_6457122e,evaluate advertising campaign,ESCO_mkt101,0.8154
+ESCO_bdcf429c,show entrepreneurial spirit,ONET_2C3D,0.8396
+ESCO_13e93abd,ensure customer focus,ONET_bus201,0.8321
+ESCO_11747665,identify suppliers,IS2020_PM04,0.8285
+ESCO_947e6a15,consumer law,GRP_OTHER_data_db,0.7934
+ESCO_b0565bd9,produce sales reports,ONET_bus201,0.8274
+ESCO_5330b70e,public relations,ONET_2A1B,0.8084
+ESCO_22c3b4ff,assist in the practical actions for developing marketing campaigns,ONET_bus201,0.8318
+ESCO_bf40aa7c,identify market niches,ESCO_mkt102,0.8435
+ESCO_f8e7c608,follow up online user requests,ONET_2C3D,0.8153
+ESCO_67117c88,organise on-site amenities,ONET_2A1B,0.8086
+ESCO_0c0488b3,sales argumentation,ONET_2A1B,0.8159
+ESCO_d4789070,authoring software,GRP_OTHER_soft_skills,0.7872
+ESCO_fd4386c5,develop product design,ESCO_mkt102,0.8379
+ESCO_97b713f0,employment law,GRP_OTHER_soft_skills,0.7713
+ESCO_146eccdc,forecast sales over periods of time,ONET_strat01,0.8303
+ESCO_06f33d6a,keywords in digital content,ESCO_mkt101,0.8029
+ESCO_683bc3e3,use analytics for commercial purposes,ESCO_da303,0.8333
+ESCO_d63f49de,analyse data about clients,ESCO_mkt102,0.8768
+ESCO_5e14de3d,research website users,ESCO_mkt102,0.8619
+ESCO_f6d294f4,carry out forum moderation,ESCO_pr201,0.8119
+ESCO_5cfd2ec5,evaluate performance of organisational collaborators,ONET_2B2C,0.8252
+ESCO_c9b6aa32,online moderation techniques,ESCO_ecom01,0.8065
+ESCO_97bcbb41,negotiate improvement with suppliers,ONET_2C3D,0.8178
+ESCO_88ba6ce6,examine advertisement layout,ESCO_mkt102,0.8362
+ESCO_5785d5e2,arrange event needs,ESCO_event01,0.8433
+ESCO_fe0bd9ea,liaise with distribution channel managers,ONET_bus201,0.8181
+ESCO_791e2eea,market participants,ONET_bus201,0.8083
+ESCO_2dd6ecdf,carry out sales analysis,ESCO_mkt102,0.8232
+ESCO_5f2efbdf,negotiate terms with suppliers,ONET_bus201,0.8381
+ESCO_679e221d,approve advertising campaign,ESCO_mkt101,0.8173
+ESCO_c1388df1,sales department processes,ONET_bus201,0.8364
+ESCO_39e7d2a3,present arguments persuasively,ONET_2A1B,0.8156
+ESCO_269b8734,behavioural science,ESCO_mkt102,0.8125
+ESCO_ac516e9b,manage content development projects,ESCO_mkt103,0.8608
+ESCO_0b144726,perform multiple tasks at the same time,ONET_2B2C,0.8439
+ESCO_eda4d727,search engine optimisation,ESCO_mkt101,0.8066
+ESCO_bf9879fa,report accounts of the professional activity,ONET_2A1B,0.8308
+ESCO_811bdb9d,financial capability,ONET_strat01,0.8246
+ESCO_cf22d572,supervise sales activities,ONET_bus201,0.8290
+ESCO_afd49651,conflict management,ONET_bus201,0.8042
+ESCO_5c606d18,contract law,GRP_OTHER_soft_skills,0.7734
+ESCO_08e2ff26,manage feedback,ONET_2B2C,0.8413
+ESCO_0e503b48,manage event structure installation,GRP_OTHER_math_analytics,0.7971
+ESCO_cbdce1f8,set sales goals,ONET_bus201,0.8241
+ESCO_5a214c90,store design layout,ESCO_ecom01,0.8062
+ESCO_67f21527,create media plan,ESCO_mkt101,0.8268
+ESCO_df996a98,create content title,ESCO_mkt103,0.8297
+ESCO_6d25ef0c,manage personnel,ONET_bus201,0.8073
+ESCO_509909a2,social media marketing techniques,ESCO_mkt101,0.8496
+ESCO_9af252ce,channel marketing,ONET_bus201,0.8157
+ESCO_22c2af9e,motivate employees,ONET_2C3D,0.8119
+ESCO_c0326e27,prepare visual data,ONET_2A1B,0.8122
+ESCO_5aa57bdc,hire human resources,ONET_bus201,0.8039
+ESCO_0da516ee,communicate with customers,ONET_2A1B,0.8432
+ESCO_ead58f22,develop business plans,ONET_strat01,0.8661
+ESCO_78482aac,use theoretical marketing models,ONET_strat01,0.8169
+ESCO_ddfe79e2,identify ICT user needs,ESCO_mkt102,0.8355
+ESCO_b216d9a2,ensure cross-department cooperation,ONET_2B2C,0.8755
+ESCO_9710092c,manage content metadata,ESCO_mkt103,0.8242
+ESCO_213e73d8,forecast catering services,ONET_strat01,0.8242
+ESCO_136e0cab,customer segmentation,ESCO_mkt102,0.8346
+ESCO_a5b0cd5c,teamwork principles,ONET_2B2C,0.8163
+ESCO_e2e15494,manage accounts,ESCO_acc101,0.8232
+ESCO_56c59e98,estimate profitability,GRP_OTHER_math_analytics,0.7991
+ESCO_978657cb,select optimal distribution channel,IS2020_PM04,0.8285
+ESCO_2967e6cf,below-the-line technique,ESCO_mkt102,0.8087
+ESCO_8ccbc13b,teach marketing principles,ESCO_mkt102,0.8170
+ESCO_fe30a4b0,communication principles,ONET_2A1B,0.8069
+ESCO_ab6265f2,manage inventory,IS2020_PM04,0.8362
+ESCO_6bc02a4a,abide by business ethical code of conducts,ONET_bus201,0.8017
+ESCO_d6a58927,capture people's attention,ONET_2A1B,0.8217
+ESCO_5bbaa0e6,marketing management,ESCO_mkt102,0.8344
+ESCO_1d25213c,integrate headquarter's guidelines into local operations,ONET_strat01,0.8035
+ESCO_918f5211,write work-related reports,ONET_2A1B,0.8302
+ESCO_28c5e844,promote event,GRP_OTHER_soft_skills,0.7896
+ESCO_e95058a6,assess financial viability,ESCO_fin201,0.8529
+ESCO_a800a15c,develop online community plan,ONET_2B2C,0.8139
+ESCO_880c54f9,accounting techniques,ESCO_acc101,0.8339
+ESCO_96d549bb,analyse supply chain strategies,ONET_strat01,0.8508
+ESCO_bf5d77ad,develop professional network,ONET_2B2C,0.8197
+ESCO_5a5adfe3,manage distribution channels,IS2020_PM04,0.8324
+ESCO_be40c4c3,provide written content,ONET_2A1B,0.8500
+ESCO_0dcbf7c5,translate requirement concepts into content,ESCO_mkt103,0.8352
+ESCO_a4b7f1be,plan events,ESCO_event01,0.8549
+ESCO_e7219848,sales strategies,ONET_bus201,0.8164
+ESCO_71152876,negotiate sales contracts,ONET_bus201,0.8610
+ESCO_339ac029,manage staff,ONET_strat01,0.8051
+ESCO_11cbcf7f,international trade,ONET_eng01,0.8058
+ESCO_3cd35f5d,maintain relationship with suppliers,ONET_bus201,0.8386
+ESCO_7893605c,liaise with advertising agencies,ESCO_mkt102,0.8250
+ESCO_c44b3ddd,investigate customer complaints,ESCO_mkt102,0.8277
+ESCO_2962214b,prepare exhibition marketing plan,ESCO_mkt103,0.8271
+ESCO_c4271d05,define geographic sales areas,ONET_bus201,0.8243
+ESCO_9db1c890,trading law,GRP_OTHER_ba_process,0.7747
+ESCO_16132f2b,telemarketing,ONET_2A1B,0.8151
+ESCO_de03f4fd,marketing principles,ESCO_mkt102,0.8037
+ESCO_51317990,merchandising techniques,ONET_bus201,0.8257
+ESCO_05fc6f8d,customer insight,ESCO_mkt102,0.8361
+ESCO_2111dff8,coordinate events,ESCO_event01,0.8630
+ESCO_65715f7a,recruit personnel,ONET_2B2C,0.8174
+ESCO_c0799f81,manage the handling of promotional materials,ONET_strat01,0.8206
+ESCO_5303169c,social media management,ESCO_mkt103,0.8339
+ESCO_3e04e39d,organise business documents,ONET_bus201,0.8088
+ESCO_83e97138,follow the statutory obligations,ESCO_tax102,0.8318
+ESCO_84605f91,marketing department processes,ONET_bus201,0.8153
+ESCO_ec0bbf39,draft corporate emails,ONET_eng01,0.8627
+ESCO_dc9a236c,customer relationship management,ONET_bus201,0.8486
+ESCO_7ec3c77b,manage personnel agenda,ONET_strat01,0.8033
+ESCO_da56feea,communicate schedules to the people concerned,ONET_2A1B,0.8312
+ESCO_48391ec6,process commissioned instructions,GRP_OTHER_soft_skills,0.7969
+ESCO_7c3865d1,perform office routine activities,ONET_strat01,0.8206
+ESCO_f241fbf8,revise drafts made by managers,ONET_2C3D,0.8126
+ESCO_0839eea4,perform business research,ONET_bus201,0.8342
+ESCO_4ce09e3d,update budget,ONET_2C3D,0.8155
+ESCO_1ba59ce0,prepare presentation material,ONET_2A1B,0.8411
+ESCO_4bd6e2ad,support managers,ONET_bus201,0.8300
+ESCO_fd8c0029,translate language concepts,ONET_eng01,0.8136
+ESCO_401d8d12,liaise with financiers,ONET_bus201,0.8286
+ESCO_53cc0cc2,attend trade fairs,ESCO_mkt102,0.8034
+ESCO_2de4572a,speak different languages,ONET_eng01,0.8467
+ESCO_d63c2bad,commercial law,GRP_OTHER_ba_process,0.7883
+ESCO_fd446407,conduct public presentations,ONET_2A1B,0.8494
+ESCO_eeb62ae4,perform mystery shopping,ESCO_mkt102,0.8241
+ESCO_ca1844f3,revise questionnaires,ESCO_mkt102,0.8232
+ESCO_7800332c,draft press releases,ESCO_pr201,0.8439
+ESCO_81513fdf,contact customers,ONET_bus201,0.8092
+ESCO_0d11711b,persuade clients with alternatives,ONET_2A1B,0.8270
+ESCO_daa52226,tabulate survey results,ESCO_mkt102,0.8175
+ESCO_ecc18804,accounting,ESCO_acc101,0.8528
+ESCO_f73ed9e8,design questionnaires,ESCO_mkt102,0.8408
+ESCO_d04ee340,manage website,ESCO_ecom01,0.8374
+ESCO_4ddf5204,apply business acumen,ONET_2C3D,0.8299
+ESCO_949ced5f,strategic planning,ONET_strat01,0.8551
+ESCO_2b5143f9,expand store regional presence,ONET_bus201,0.8048
+ESCO_99571e68,financial analysis,ONET_2B1A,0.8030
+ESCO_b011c8b4,market analysis,ESCO_mkt102,0.8788
+ESCO_d207a30b,identify new business opportunities,ONET_bus201,0.8465
+ESCO_6d97bf55,prospect new customers,ONET_bus201,0.8269
+ESCO_87de6e49,negotiate with stakeholders,ONET_bus201,0.8396
+ESCO_f130eab9,market entry planning,ESCO_mkt102,0.8420
+ESCO_03bc5f23,analyse cultural trends,ONET_2C3D,0.8071
+ESCO_8e602c80,attend events,ONET_2A1B,0.8105
+ESCO_d4199178,negotiate settlements,ONET_bus201,0.8146
+ESCO_2a2fa8e8,strive for company growth,ONET_2C3D,0.8043
+ESCO_91306a20,perform customer management,ONET_bus201,0.8613
+ESCO_614c627b,brainstorm ideas,ESCO_ux01,0.8269
+ESCO_31c83903,perform customers’ needs analysis,ESCO_mkt102,0.8699
+ESCO_50181a4b,implement customer follow-up,ONET_bus201,0.8288
+ESCO_c753a3b5,maintain customer records,IS2020_DM02,0.8359
+ESCO_15a33d76,customer service,ONET_bus201,0.8049
+ESCO_9889b795,use customer relationship management software,ONET_bus201,0.8638
+ESCO_fb3bc9b5,characteristics of services,GRP_OTHER_soft_skills,0.7944
+ESCO_0a43729f,apply company policies,ONET_2A1B,0.8102
+ESCO_1585fc98,characteristics of products,ONET_2A1B,0.8022
+ESCO_f4d3a8ff,keep records on sales,ONET_bus201,0.8304
+ESCO_7ee9fb56,negotiate price,ONET_bus201,0.8184
+ESCO_9f10e94b,maximise sales revenues,ONET_bus201,0.8330
+ESCO_59fe85c4,forecast account metrics,ONET_strat01,0.8139
+ESCO_5592ab32,adapt to changing situations,ONET_2C3D,0.8250
+ESCO_8c4b7305,pose questions referring to documents,ONET_2C3D,0.8133
+ESCO_2f573ad6,deliver a sales pitch,ONET_2A1B,0.8372
+ESCO_7ff2c668,use communication techniques,ONET_2A1B,0.8500
+ESCO_7ae62140,consumer protection,ESCO_mkt102,0.8035
+ESCO_22a173f5,prepare tax returns forms,ESCO_tax102,0.8433
+ESCO_2ecf90f1,calculate tax,ESCO_tax102,0.8444
+ESCO_99b163e8,accounting entries,ESCO_acc101,0.8253
+ESCO_541cdc23,fraud detection,ONET_audit01,0.8311
+ESCO_b5cb259e,draft accounting procedures,ESCO_acc101,0.8548
+ESCO_2ff405ec,bookkeeping regulations,ESCO_tax102,0.8286
+ESCO_eaa9727c,prepare trial accounting balances,ESCO_acc101,0.8281
+ESCO_64be6a06,depreciation,GRP_OTHER_web_dev,0.7883
+ESCO_d669af41,tax legislation,ESCO_tax102,0.8262
+ESCO_5f1ebff6,check accounting records,ONET_audit01,0.8453
+ESCO_39e43f7c,financial department processes,ESCO_acc101,0.8200
+ESCO_8a326ee1,identify accounting errors,ONET_audit01,0.8473
+ESCO_60f51172,prepare financial statements,ESCO_acc101,0.8513
+ESCO_08371fe9,accounting department processes,ONET_audit01,0.8222
+ESCO_585ed991,perform balance sheet operations,ESCO_acc101,0.8351
+ESCO_e9030465,attach accounting certificates to accounting transactions,ESCO_acc101,0.8206
+ESCO_d6e78d9a,ensure compliance with accounting conventions,ESCO_tax102,0.8319
+ESCO_cb059032,explain accounting records,ESCO_acc101,0.8311
+ESCO_24e67151,liaise with auditors,ONET_audit01,0.8448
+ESCO_3e9b580d,prepare financial auditing reports,ONET_audit01,0.8518
+ESCO_24229e89,consult with production director,ESCO_event01,0.8379
+ESCO_3ee090a1,manage payroll reports,ESCO_tax102,0.8360
+ESCO_493b20c2,film production process,GRP_OTHER_math_analytics,0.7797
+ESCO_658a38bd,manage corporate bank accounts,ONET_audit01,0.8309
+ESCO_b8656b5c,disseminate information on tax legislation,ESCO_tax102,0.8344
+ESCO_6f8f86f8,calculate production costs,ESCO_fin201,0.8124
+ESCO_f7e7ccb6,handle financial transactions,ONET_audit01,0.8367
+ESCO_6556cbf1,evaluate budgets,ONET_audit01,0.8332
+ESCO_c5b90c0c,perform cost accounting activities,ONET_audit01,0.8426
+ESCO_89ff28d6,conduct financial audits,ONET_audit01,0.8684
+ESCO_147170ba,support development of annual budget,ESCO_acc101,0.8140
+ESCO_72c02483,resolve difficult account allocation cases,ESCO_tax102,0.8405
+ESCO_4b2db903,financial forecasting,ESCO_acc101,0.8347
+ESCO_1d0c2220,consult with producer,ONET_2A1B,0.8097
+ESCO_d0c425c6,national generally accepted accounting principles,ESCO_acc101,0.8193
+ESCO_b08ec8ff,exert expenditure control,ONET_audit01,0.8330
+ESCO_3e28860e,manage revenue,ESCO_tax102,0.8441
+ESCO_91003b4a,insolvency law,ONET_audit01,0.8008
+ESCO_e2161b42,keep track of expenses,ONET_audit01,0.8208
+ESCO_d52487b0,monitor after sales records,GRP_OTHER_math_analytics,0.7915
+ESCO_153517bb,check the production schedule,ONET_2C3D,0.8028
+ESCO_4a855abe,international financial reporting standards,ESCO_acc101,0.8431
+ESCO_7e305865,perform dunning activities,ONET_2C3D,0.8179
+ESCO_781797f4,liquidity management,GRP_OTHER_soft_skills,0.7954
+ESCO_e3c7bd87,offer financial services,ESCO_tax102,0.8277
+ESCO_7cacd304,microeconomics,GRP_OTHER_data_db,0.7749
+ESCO_88af9294,economics,ESCO_fin201,0.8227
+ESCO_52e53619,financial management,ESCO_fin201,0.8203
+ESCO_dd7c9dfd,create a financial report,ESCO_acc101,0.8452
+ESCO_d1910ad7,macroeconomics,ESCO_fin201,0.8002
+ESCO_d37bc902,prepare financial projections,ESCO_fin201,0.8444
+ESCO_9e84a506,business processes,GRP_OTHER_math_analytics,0.7948
+ESCO_d41262ae,consider economic criteria in decision making,ONET_2B1A,0.8283
+ESCO_c35b19ad,monitor loan portfolio,ONET_audit01,0.8721
+ESCO_b078d38c,monitor stock market,ESCO_fin201,0.8186
+ESCO_7eb4c570,handle mergers and acquisitions,ONET_audit01,0.8153
+ESCO_452c4c68,develop investment portfolio,ESCO_fin201,0.8185
+ESCO_075c68d7,mergers and acquisitions,GRP_OTHER_web_dev,0.7893
+ESCO_99c45fa5,cost metrics,ESCO_fin201,0.8162
+ESCO_0bd4c62a,financial products,ESCO_acc101,0.8137
+ESCO_eb8babfb,analyse financial risk,ONET_audit01,0.8501
+ESCO_b895bd42,stock market,GRP_OTHER_web_dev,0.7570
+ESCO_0f5bd097,explain financial technicalities to clients,ONET_2A1B,0.8592
+ESCO_f4cd7802,public offering,GRP_OTHER_web_dev,0.7861
+ESCO_da629999,ensure compliance with disclosure criteria of accounting information,ONET_audit01,0.8409
+ESCO_56ff27ef,create a financial plan,ESCO_acc101,0.8389
+ESCO_161a6c5a,advise on tax planning,ESCO_tax102,0.8367
+ESCO_68b51538,follow up accounts receivables,ONET_audit01,0.8251
+ESCO_faf8943c,maintain financial records,ESCO_tax102,0.8473
+ESCO_a0d79341,use accounting systems,ESCO_acc101,0.8326
+ESCO_e717b036,perform account allocation,ESCO_acc101,0.8284
+ESCO_28a2ff4b,allocate bills,ESCO_acc101,0.8342
+ESCO_e3e42d54,issue sales invoices,ESCO_acc101,0.8329
+ESCO_71dde84c,use office systems,ONET_eng01,0.8018
+ESCO_08fe5910,labour legislation,GRP_OTHER_soft_skills,0.7697
+ESCO_3982571a,manage cash desk,ONET_audit01,0.8482
+ESCO_3c209873,banking activities,GRP_OTHER_math_analytics,0.7979
+ESCO_e345cf05,maintain register of shareholders,ONET_audit01,0.8102
+ESCO_047fcf0a,maintain statutory books,ONET_audit01,0.8061
+ESCO_dc417e19,manage the general ledger,ESCO_tax102,0.8293
+ESCO_360bad99,advertise travel insurance,ESCO_tour101,0.8230
+ESCO_28d715e3,handle customer complaints,ESCO_pr201,0.8042
+ESCO_350c932d,provide tourism related information,ESCO_tour101,0.8259
+ESCO_d0f2f8a7,present reports,ONET_2A1B,0.8578
+ESCO_68698869,identify customer's needs,IS2020_PM04,0.8597
+ESCO_75dfe1ee,maintain customer service,ONET_2A1B,0.8123
+ESCO_fa64c52c,geographical areas relevant to tourism,GRP_OTHER_ba_process,0.7976
+ESCO_acd11c45,provide customised products,ONET_2B2C,0.8196
+ESCO_32b02bd1,quote prices,ESCO_tour101,0.8015
+ESCO_c09bf6d4,achieve sales targets,GRP_OTHER_soft_skills,0.7982
+ESCO_15b7d066,oversee travel arrangements,ESCO_tour101,0.8663
+ESCO_08cdec3b,distribute local information materials,ESCO_tour101,0.8228
+ESCO_345486f3,process booking,ESCO_hosp102,0.8237
+ESCO_a8244907,ensure the privacy of guests,ONET_2A1B,0.8084
+ESCO_ce04b5bc,apply foreign languages in tourism,ONET_eng01,0.8468
+ESCO_4b406514,sell tourist packages,ESCO_tour101,0.8638
+ESCO_306a1555,upsell products,GRP_OTHER_soft_skills,0.7768
+ESCO_10dd298f,produce content for tourism brochures,ESCO_tour101,0.8499
+ESCO_89ba58e8,measure customer feedback,GRP_OTHER_soft_skills,0.7984
+ESCO_bdcac0c8,process payments,ESCO_hosp102,0.8365
+ESCO_2239694b,maintain relationship with customers,ONET_2A1B,0.8336
+ESCO_0ff99f51,comply with food safety and hygiene,ONET_2A1B,0.8101
+ESCO_86ffa56b,manage time in tourism,ESCO_tour101,0.8452
+ESCO_deb31109,follow ethical code of conduct in tourism,ESCO_tour101,0.8330
+ESCO_8c8da904,work in a hospitality team,ONET_2B2C,0.8202
+ESCO_75ef4eed,carry out internet research,ONET_2C3D,0.8305
+ESCO_4d313147,perform interviews,ESCO_pr201,0.8262
+ESCO_c606cb12,develop public relations strategies,ESCO_pr201,0.8717
+ESCO_2e046d83,organise press conferences,ESCO_pr201,0.8291
+ESCO_7053c54a,establish relationship with the media,ESCO_pr201,0.8340
+ESCO_3c834f6e,develop communication strategies,ESCO_pr201,0.8489
+ESCO_d952e003,advise on public image,ONET_2A1B,0.8028
+ESCO_7edc05fe,perform public relations,ESCO_pr201,0.8535
+ESCO_aa56a80c,rhetoric,ONET_2A1B,0.8056
+ESCO_25a7fc25,protect client interests,ONET_2C3D,0.8122
+ESCO_5753e2ca,diplomatic principles,GRP_OTHER_soft_skills,0.7908
+ESCO_0c50c0cb,speak in public,ONET_2A1B,0.8185
+ESCO_2691f4d8,advise on public relations,ESCO_pr201,0.8587
+ESCO_9194696f,forming of public opinion,GRP_OTHER_web_dev,0.7861
+ESCO_0023e7a5,apply diplomatic principles,ONET_2A1B,0.8121
+ESCO_99ca6ed2,liaise with quality assurance,ONET_2B2C,0.8209
+ESCO_89c1d71c,types of media,GRP_OTHER_web_dev,0.7951
+ESCO_e1e94871,build international relations,ONET_2B2C,0.8306
+ESCO_28f98c7e,build community relations,ESCO_pr201,0.8118
+ESCO_66fda9e5,develop promotional tools,ONET_2C3D,0.8261
+ESCO_6543eef3,work closely with news teams,ESCO_pr201,0.8273
+ESCO_1b1cf435,government representation,ONET_2A1B,0.8023
+ESCO_dff7260b,psychological concepts,GRP_OTHER_soft_skills,0.7869
+ESCO_cd74c564,liaise with politicians,ONET_2A1B,0.8207
+ESCO_f39a5dcd,follow the news,ESCO_pr201,0.8115
+ESCO_ae6af2c6,coordinate advertising campaigns,ESCO_pr201,0.8271
+ESCO_e2103a1d,copyright legislation,GRP_OTHER_sys_cloud,0.7762
+ESCO_96a67da1,compile content,ESCO_pr201,0.8165
+ESCO_07d3074b,respect publication formats,ONET_2A1B,0.8144
+ESCO_c46cf6f9,desktop publishing,ESCO_des102,0.8120
+ESCO_7abf5b24,convert scribbles into virtual sketches,ESCO_des102,0.8233
+ESCO_7fb699d9,graphic design,ESCO_des101,0.8574
+ESCO_7d092d81,finish project within budget,ONET_2C3D,0.8097
+ESCO_f058bf62,design graphics,ESCO_des101,0.8422
+ESCO_bacbfc27,design prototypes,ESCO_des101,0.8142
+ESCO_7378b8c3,adapt to type of media,ESCO_motion01,0.8195
+ESCO_25f4c955,follow a brief,ONET_2A1B,0.8278
+ESCO_1bc718b6,use creative suite software,ESCO_des102,0.8550
+ESCO_c7b1e520,use photographic equipment,ESCO_des102,0.8008
+ESCO_f5b33464,operate 3D computer graphics software,ESCO_motion01,0.8352
+ESCO_6e53fd99,3D lighting,GRP_OTHER_data_db,0.7946
+ESCO_8afe68ff,motion graphics,ESCO_motion01,0.8554
+ESCO_3cc1ee94,digital compositing,ESCO_des102,0.8129
+ESCO_39f9b48c,publishing industry,GRP_OTHER_soft_skills,0.7980
+ESCO_9ce52938,edit digital moving images,ESCO_motion01,0.8646
+ESCO_38509fa4,photography,GRP_OTHER_sys_cloud,0.7925
+ESCO_aa8b0abf,create advertisements,ESCO_des101,0.8355
+ESCO_14ced458,Adobe Photoshop,ESCO_des102,0.8566
+ESCO_8ff314a8,use digital illustration techniques,ESCO_des102,0.8224
+ESCO_85038d57,SketchBook Pro,ESCO_des102,0.8274
+ESCO_44b768da,meet expectations of target audience,ONET_2A1B,0.8325
+ESCO_b34e2ba1,use CAD software,ESCO_des102,0.8262
+ESCO_1b2889c2,create animated narratives,ESCO_motion01,0.8221
+ESCO_27b913f0,Adobe Illustrator,ESCO_des102,0.8626
+ESCO_0fba68dc,edit negatives,ESCO_des102,0.8309
+ESCO_1859883d,apply 3D imaging techniques,ESCO_motion01,0.8309
+ESCO_325ef602,use traditional illustration techniques,ESCO_des102,0.8046
+ESCO_b0ac313d,Synfig,ESCO_des102,0.8028
+ESCO_a71577b2,graphics editor software,ESCO_des102,0.8445
+ESCO_6db3ac8e,aesthetics,GRP_OTHER_web_dev,0.7845
+ESCO_df11ab22,edit photographs,ESCO_des102,0.8454
+ESCO_97965983,3D modelling,GRP_OTHER_data_db,0.7857
+ESCO_4a466c62,GIMP (graphics editor software),ESCO_des102,0.8026
+ESCO_6b21150f,create 3D characters,ESCO_des102,0.8227
+ESCO_0620ecd1,create 3D environments,ESCO_motion01,0.8150
+ESCO_e8dd9cc1,create moving images,ESCO_motion01,0.8618
+ESCO_eee58e6d,develop animations,ESCO_motion01,0.8447
+ESCO_4b244020,apply desktop publishing techniques,ESCO_des102,0.8299
+ESCO_fc4fcb4b,draw design sketches,ESCO_des101,0.8081
+ESCO_86f7126d,Microsoft Visio,ESCO_des102,0.8084
+ESCO_6c6f0d6e,art history,GRP_OTHER_web_dev,0.7795
+ESCO_dade132a,develop design concept,ONET_2C3D,0.8117
+ESCO_bff8e986,define artistic approach,GRP_OTHER_soft_skills,0.7892
+ESCO_8bbf9c69,contextualise artistic work,GRP_OTHER_soft_skills,0.7875
+ESCO_d15ce60f,have computer literacy,ONET_2C3D,0.8460
+ESCO_d9c7afc0,gather reference materials for artwork,GRP_OTHER_soft_skills,0.7851
+ESCO_3c1af34b,use specialised design software,ESCO_des102,0.8412
+ESCO_b2f9eb81,convert into animated object,ESCO_motion01,0.8145
+ESCO_0d90f823,monitor developments in technology used for design,ONET_2C3D,0.8015
+ESCO_86c8482c,confer on artwork,ONET_2A1B,0.8213
+ESCO_90e3b759,create pen-and-paper images,ESCO_des102,0.8541
+ESCO_5f782745,create digital images,ESCO_motion01,0.8455
+ESCO_28c4b670,plan art educational activities,ONET_2C3D,0.8052
+ESCO_b1a5d83a,design materials for multimedia campaigns,ESCO_motion01,0.8445
+ESCO_c45848bc,present exhibition,ONET_2A1B,0.8335
+ESCO_9df34bc3,keep personal administration,ONET_2C3D,0.8130
+ESCO_88cc9573,develop educational activities,ONET_2A1B,0.8006
+ESCO_1e25d043,assess conservation needs,ONET_2C3D,0.8047
+ESCO_3a5b7435,develop educational resources,ONET_2C3D,0.8159
+ESCO_f264ce55,participate in artistic mediation activities,ONET_2A1B,0.8049
+ESCO_8157b8e0,develop artistic project budgets,ONET_2C3D,0.8078
+ESCO_9bfae677,prepare digital art for master photograph,ESCO_des102,0.8650
+ESCO_f6424ebb,ICT network simulation,IS2020_ALG01,0.8308
+ESCO_b105ec9b,ICT system programming,IS2020_FND01,0.8507
+ESCO_6fa1c2c0,ICT system integration,IS2020_FND01,0.8283
+ESCO_976455eb,mobile operating systems,ESCO_mob001,0.8314
+ESCO_ba04b19b,BlackBerry,GRP_OTHER_sys_cloud,0.7862
+ESCO_ce26e71f,iOS,IS2020_FND01,0.8178
+ESCO_968ea96d,Windows Phone,IS2020_FND01,0.8025
+ESCO_d8829a1d,Android (mobile operating systems),IS2020_FND01,0.8037
+ESCO_b8c01891,mobile device software frameworks,ESCO_mob001,0.8554
+ESCO_eb2ae1c7,develop online sales business plan,ONET_bus201,0.8309
+ESCO_ece25f2f,show diplomacy,ONET_2A1B,0.8171
+ESCO_fde186df,negotiate buying conditions,ONET_bus201,0.8355
+ESCO_a572fd00,monitor online competitors,ESCO_ecom01,0.8365
+ESCO_940a70fa,manage processes,ONET_strat01,0.8360
+ESCO_378caeec,e-procurement,ESCO_ecom01,0.8280
+ESCO_0aa02c52,carry out strategic research,ONET_strat01,0.8424
+ESCO_d8f5acd1,negotiate tourism rates,ESCO_tour101,0.8320
+ESCO_5f3025b4,oversee the design of touristic publications,ESCO_tour101,0.8307
+ESCO_cc3b901c,plan medium to long term objectives,ONET_2C3D,0.8114
+ESCO_6ee0f29a,tourism market,ESCO_tour101,0.8297
+ESCO_496932f1,recruit employees,ONET_2C3D,0.8168
+ESCO_5d34adde,oversee quality control,ONET_2B2C,0.8025
+ESCO_4e0076f7,translate strategy into operation,ONET_2A1B,0.8135
+ESCO_ad28c970,develop revenue generation strategies,ONET_2A1B,0.8170
+ESCO_70bdcb55,oversee the printing of touristic publications,ESCO_pr201,0.8228
+ESCO_e8ef317f,develop strategies for accessibility,ONET_2A1B,0.8125
+ESCO_6a8e9cfe,develop tourism products,ESCO_tour101,0.8690
+ESCO_5d5ba629,handle personal identifiable information,ONET_2A1B,0.8273
+ESCO_c97ba966,build a network of contacts with suppliers of tourist services,ESCO_tour101,0.8227
+ESCO_183134a2,set up pricing strategies,ONET_2B1A,0.8083
+ESCO_35b8ed9a,prepare travel packages,ESCO_tour101,0.8738
+ESCO_9763c3d0,negotiate tourism experience purchases,ESCO_tour101,0.8395
+ESCO_c64c4f42,develop working procedures,GRP_OTHER_soft_skills,0.7985
+ESCO_f162173b,manage production of destination promotional materials,ESCO_tour101,0.8617
+ESCO_2274827b,manage distribution of destination promotional materials,ESCO_tour101,0.8540
+ESCO_ae62a626,develop tourism destinations,ESCO_tour101,0.8537
+ESCO_afdb41dd,coordinate operational activities,ONET_2B2C,0.8182
+ESCO_43858b92,confer with event staff,ESCO_event01,0.8363
+ESCO_080d918f,develop event topics,ESCO_event01,0.8362
+ESCO_720a8d7e,supervise event staff,ESCO_event01,0.8381
+ESCO_707e9935,direct event administrative details,ONET_2A1B,0.8111
+ESCO_51b27007,inspect event facilities,ESCO_event01,0.8326
+ESCO_c0156cdb,maintain event records,ESCO_event01,0.8236
+ESCO_c08ec608,evaluate events,ESCO_event01,0.8109
+ESCO_5079319b,review event bills,GRP_OTHER_data_db,0.7795
+ESCO_63963d06,organise event participants' registration,ESCO_event01,0.8006
+ESCO_1e05596a,negotiate contracts with event providers,ESCO_event01,0.8301
+ESCO_a571791c,monitor event activities,ESCO_event01,0.8152
+ESCO_b73035a9,work with respect for own safety,ONET_2C3D,0.8203
+ESCO_20a41697,liaise with event sponsors,ESCO_event01,0.8382
+ESCO_3bba59fa,obtain event permits,ESCO_event01,0.8062
+ESCO_3e4c40b7,determine event objectives,ONET_2A1B,0.8411
+ESCO_4707bc7a,document safety actions,GRP_OTHER_soft_skills,0.7996
+ESCO_2cf1b872,select event providers,ESCO_event01,0.8230
+ESCO_8bd21f21,solicit event publicity,ESCO_event01,0.8239
+ESCO_271a36a0,write risk assessment on performing arts production,ESCO_event01,0.8093
+ESCO_8c8d0196,analyse the need for technical resources,ONET_2A1B,0.8339
+ESCO_a59708e3,multimedia systems,ESCO_motion01,0.8032
+ESCO_130f6043,manage technical resources stock,ONET_2A1B,0.8267
+ESCO_9983816d,computer equipment,ONET_2A1B,0.8125
+ESCO_194c05ed,follow work schedule,ONET_2C3D,0.8097
+ESCO_92f983d4,hire new personnel,ONET_2C3D,0.8068
+ESCO_97db841c,analyse a script,ONET_2B1A,0.8255
+ESCO_258d3de5,motion capture,ESCO_motion01,0.8150
+ESCO_a599d221,study relationships between characters,GRP_OTHER_soft_skills,0.7866
+ESCO_b90316c1,manage portfolio,ONET_2C3D,0.8176
+ESCO_e63da991,create 2D painting,ESCO_des102,0.8295
+ESCO_e8171178,render 3D images,ESCO_des102,0.8209
+ONET_1.A.1.a.1,Oral Comprehension,ONET_2A1B,0.8160
+ONET_1.A.1.a.2,Written Comprehension,ONET_2A1B,0.8048
+ONET_1.A.1.a.3,Oral Expression,ONET_2A1B,0.8137
+ONET_1.A.1.a.4,Written Expression,ONET_2A1B,0.8046
+ONET_1.A.1.b.1,Fluency of Ideas,ONET_2B1A,0.8056
+ONET_1.A.1.b.2,Originality,ONET_2B1A,0.8129
+ONET_1.A.1.b.3,Problem Sensitivity,ONET_2B1A,0.8102
+ONET_1.A.1.b.4,Deductive Reasoning,ONET_2B1A,0.8589
+ONET_1.A.1.b.5,Inductive Reasoning,ONET_2B1A,0.8347
+ONET_1.A.1.b.6,Information Ordering,IS2020_ALG01,0.8100
+ONET_1.A.1.b.7,Category Flexibility,ESCO_dm606,0.8091
+ONET_1.A.1.c.1,Mathematical Reasoning,ONET_2B1A,0.8519
+ONET_1.A.1.c.2,Number Facility,ONET_2B1A,0.8018
+ONET_1.A.1.d.1,Memorization,ESCO_dm606,0.8060
+ONET_1.A.1.e.1,Speed of Closure,ONET_2B1A,0.8327
+ONET_1.A.1.e.2,Flexibility of Closure,GRP_OTHER_soft_skills,0.7975
+ONET_1.A.1.e.3,Perceptual Speed,GRP_OTHER_soft_skills,0.7889
+ONET_1.A.1.f.1,Spatial Orientation,GRP_OTHER_math_analytics,0.7872
+ONET_1.A.1.f.2,Visualization,ESCO_ux01,0.8137
+ONET_1.A.1.g.1,Selective Attention,ONET_2C3D,0.8059
+ONET_1.A.1.g.2,Time Sharing,GRP_OTHER_soft_skills,0.7920
+ONET_1.A.2.a.1,Arm-Hand Steadiness,GRP_OTHER_sys_cloud,0.7880
+ONET_1.A.2.a.2,Manual Dexterity,GRP_OTHER_soft_skills,0.7874
+ONET_1.A.2.a.3,Finger Dexterity,GRP_OTHER_soft_skills,0.7769
+ONET_1.A.2.b.1,Control Precision,ESCO_cld01,0.8067
+ONET_1.A.2.b.2,Multilimb Coordination,GRP_OTHER_web_dev,0.7696
+ONET_1.A.2.b.3,Response Orientation,GRP_OTHER_soft_skills,0.7800
+ONET_1.A.2.b.4,Rate Control,GRP_OTHER_web_dev,0.7897
+ONET_1.A.2.c.1,Reaction Time,GRP_OTHER_soft_skills,0.7844
+ONET_1.A.2.c.2,Wrist-Finger Speed,GRP_OTHER_soft_skills,0.7831
+ONET_1.A.2.c.3,Speed of Limb Movement,ONET_2C3D,0.8011
+ONET_1.A.3.a.1,Static Strength,GRP_OTHER_math_analytics,0.7921
+ONET_1.A.3.a.2,Explosive Strength,GRP_OTHER_soft_skills,0.7753
+ONET_1.A.3.a.3,Dynamic Strength,GRP_OTHER_soft_skills,0.7791
+ONET_1.A.3.a.4,Trunk Strength,GRP_OTHER_soft_skills,0.7793
+ONET_1.A.3.b.1,Stamina,GRP_OTHER_soft_skills,0.7823
+ONET_1.A.3.c.1,Extent Flexibility,GRP_OTHER_soft_skills,0.7970
+ONET_1.A.3.c.2,Dynamic Flexibility,ONET_2C3D,0.8066
+ONET_1.A.3.c.3,Gross Body Coordination,GRP_OTHER_soft_skills,0.7918
+ONET_1.A.3.c.4,Gross Body Equilibrium,GRP_OTHER_sys_cloud,0.7931
+ONET_1.A.4.a.1,Near Vision,GRP_OTHER_data_db,0.7965
+ONET_1.A.4.a.2,Far Vision,GRP_OTHER_data_db,0.7917
+ONET_1.A.4.a.3,Visual Color Discrimination,GRP_OTHER_web_dev,0.7943
+ONET_1.A.4.a.4,Night Vision,GRP_OTHER_data_db,0.7960
+ONET_1.A.4.a.5,Peripheral Vision,GRP_OTHER_ba_process,0.7748
+ONET_1.A.4.a.6,Depth Perception,GRP_OTHER_soft_skills,0.7909
+ONET_1.A.4.a.7,Glare Sensitivity,GRP_OTHER_soft_skills,0.7723
+ONET_1.A.4.b.1,Hearing Sensitivity,GRP_OTHER_math_analytics,0.7763
+ONET_1.A.4.b.2,Auditory Attention,GRP_OTHER_soft_skills,0.7866
+ONET_1.A.4.b.3,Sound Localization,GRP_OTHER_data_db,0.7892
+ONET_1.A.4.b.4,Speech Recognition,ESCO_dm606,0.8121
+ONET_1.A.4.b.5,Speech Clarity,ONET_2A1B,0.8231
+ONET_2.A.1.a,Reading Comprehension,ONET_eng01,0.8423
+ONET_2.A.1.b,Active Listening,ONET_2C3D,0.8493
+ONET_2.A.1.c,Writing,ONET_2A1B,0.8348
+ONET_2.A.1.d,Speaking,ONET_2A1B,0.8337
+ONET_2.A.1.e,Mathematics,ESCO_mth01,0.8608
+ONET_2.A.1.f,Science,IS2020_ALG01,0.8306
+ONET_2.A.2.a,Critical Thinking,ONET_2B1A,0.9024
+ONET_2.A.2.b,Active Learning,ONET_2C3D,0.8791
+ONET_2.A.2.c,Learning Strategies,ONET_2C3D,0.8346
+ONET_2.A.2.d,Monitoring,ONET_audit01,0.8126
+ONET_2.B.1.a,Social Perceptiveness,ONET_2B1A,0.8059
+ONET_2.B.1.b,Coordination,ONET_2B2C,0.8172
+ONET_2.B.1.c,Persuasion,GRP_OTHER_soft_skills,0.7950
+ONET_2.B.1.d,Negotiation,ONET_bus201,0.8186
+ONET_2.B.1.e,Instructing,GRP_OTHER_soft_skills,0.7962
+ONET_2.B.1.f,Service Orientation,ONET_2C3D,0.8367
+ONET_2.B.2.i,Complex Problem Solving,ONET_2B1A,0.8857
+ONET_2.B.3.a,Operations Analysis,IS2020_PM04,0.8687
+ONET_2.B.3.b,Technology Design,ESCO_ux01,0.8269
+ONET_2.B.3.c,Equipment Selection,ESCO_etl505,0.8198
+ONET_2.B.3.d,Installation,ESCO_cld01,0.8278
+ONET_2.B.3.e,Programming,ESCO_58e0c442,0.8510
+ONET_2.B.3.g,Operations Monitoring,ESCO_da303,0.8077
+ONET_2.B.3.h,Operation and Control,ESCO_cld01,0.8119
+ONET_2.B.3.j,Equipment Maintenance,IS2020_DM02,0.8104
+ONET_2.B.3.k,Troubleshooting,ONET_2B1A,0.8492
+ONET_2.B.3.l,Repairing,ESCO_dm606,0.8098
+ONET_2.B.3.m,Quality Control Analysis,ONET_audit01,0.8297
+ONET_2.B.4.e,Judgment and Decision Making,ONET_2B1A,0.8507
+ONET_2.B.4.g,Systems Analysis,IS2020_SA02,0.8271
+ONET_2.B.4.h,Systems Evaluation,ONET_audit01,0.8070
+ONET_2.B.5.a,Time Management,ONET_2B2C,0.8149
+ONET_2.B.5.b,Management of Financial Resources,ESCO_acc101,0.8409
+ONET_2.B.5.c,Management of Material Resources,IS2020_DM02,0.8067
+ONET_2.B.5.d,Management of Personnel Resources,ONET_bus201,0.8212
+ONET_2.C.1.a,Administration and Management,ONET_strat01,0.8414
+ONET_2.C.1.b,Administrative,ONET_eng01,0.8231
+ONET_2.C.1.c,Economics and Accounting,ESCO_acc101,0.8394
+ONET_2.C.1.d,Sales and Marketing,ONET_bus201,0.8327
+ONET_2.C.1.e,Customer and Personal Service,ONET_bus201,0.8229
+ONET_2.C.1.f,Personnel and Human Resources,IS2020_ERP03,0.8349
+ONET_2.C.10,Transportation,ESCO_tour101,0.8109
+ONET_2.C.2.a,Production and Processing,IS2020_PM04,0.8152
+ONET_2.C.2.b,Food Production,GRP_OTHER_sys_cloud,0.7914
+ONET_2.C.3.a,Computers and Electronics,IS2020_FND01,0.8379
+ONET_2.C.3.b,Engineering and Technology,ONET_2A1B,0.8116
+ONET_2.C.3.c,Design,ESCO_des101,0.8284
+ONET_2.C.3.d,Building and Construction,IS2020_FND01,0.8015
+ONET_2.C.3.e,Mechanical,ESCO_dm606,0.8162
+ONET_2.C.4.a,Mathematics,ESCO_mth01,0.8620
+ONET_2.C.4.b,Physics,GRP_OTHER_math_analytics,0.7946
+ONET_2.C.4.c,Chemistry,GRP_OTHER_sys_cloud,0.7701
+ONET_2.C.4.d,Biology,GRP_OTHER_sys_cloud,0.7925
+ONET_2.C.4.e,Psychology,ESCO_mkt102,0.8028
+ONET_2.C.4.f,Sociology and Anthropology,ESCO_mkt102,0.8024
+ONET_2.C.4.g,Geography,GRP_OTHER_sys_cloud,0.7894
+ONET_2.C.5.a,Medicine and Dentistry,ESCO_dm606,0.8059
+ONET_2.C.5.b,Therapy and Counseling,ONET_2A1B,0.8241
+ONET_2.C.6,Education and Training,ESCO_db101,0.8101
+ONET_2.C.7.a,English Language,ONET_eng01,0.8426
+ONET_2.C.7.b,Foreign Language,ONET_eng01,0.8287
+ONET_2.C.7.c,Fine Arts,ESCO_motion01,0.8068
+ONET_2.C.7.d,History and Archeology,ESCO_dm606,0.8056
+ONET_2.C.7.e,Philosophy and Theology,GRP_OTHER_soft_skills,0.7888
+ONET_2.C.8.a,Public Safety and Security,IS2020_SEC01,0.8171
+ONET_2.C.8.b,Law and Government,GRP_OTHER_ba_process,0.7996
+ONET_2.C.9.a,Telecommunications,ONET_2A1B,0.8406
+ONET_2.C.9.b,Communications and Media,ESCO_pr201,0.8219
+IS2020_FIS_1,"Classify the components, elements, operations, and impact of IS",IS2020_FND01,0.8314
+IS2020_FIS_2,"Interpret the dimensions, characteristics, and value of quality information",IS2020_DM02,0.8239
+IS2020_FIS_3,"Explain the roles, responsibilities, and characteristics of the IS professional",IS2020_FND01,0.8130
+IS2020_FIS_4,Recommend techniques for using information and knowledge for business decision making and strategic value,ESCO_bi404,0.8112
+IS2020_FIS_5,"Analyze a business case and critique appropriate IS solutions to common business problems, based on the different components, elements, types, and levels of IS",IS2020_ALG01,0.8296
+IS2020_FIS_6,Critique and recommend Enterprise Systems for a given business problem and processes,IS2020_ERP03,0.8370
+IS2020_FIS_7,Identify techniques for transmitting and securing information in an organization,IS2020_SEC01,0.8304
+IS2020_FIS_8,"Demonstrate an ability to solve basic computational and design problems using IS development with appropriate methodologies, software tools and innovative methods for improving processes and organizational change",IS2020_ALG01,0.8688
+IS2020_DIM_1,Query the relational model,ESCO_db101,0.8461
+IS2020_DIM_2,Design relational databases,ESCO_db101,0.8790
+IS2020_DIM_3,Program database systems using functions and triggers,ESCO_sql202,0.8715
+IS2020_DIM_4,Secure a database,ESCO_sql202,0.8698
+IS2020_DIM_5,Compare tradeoffs of different concurrency modes,ESCO_sql202,0.8269
+IS2020_DIM_6,Develop non-relational models,ESCO_db101,0.8427
+IS2020_DBA_1,Apply the principles of computational thinking (CT) to learning data science,ESCO_dm606,0.8401
+IS2020_DBA_2,Analyze data science problems with a CT framework,IS2020_ALG01,0.8432
+IS2020_DBA_3,Express a business problem as a data problem,ESCO_da303,0.8335
+IS2020_DBA_4,Perform exploratory data analysis from inception to the value proposition Knowledge-skill Pairs:,ESCO_da303,0.8505
+IS2020_DBA_5,"Explain the core principles behind various analytics tasks such as classification, clustering, optimization, recommendation",ESCO_dm606,0.8397
+IS2020_DBA_6,Articulate the nature and potential of Big Data,ESCO_dm606,0.8432
+IS2020_DBA_7,Demonstrate the use of big data tools on real world case-studies,ESCO_dm606,0.8317
+IS2020_DIV_1,Explain the fundamentals of human perception and vision,GRP_OTHER_sys_cloud,0.7979
+IS2020_DIV_2,"Demonstrate effective ways of displaying numeric data, counts, and proportions",ESCO_stat02,0.8287
+IS2020_DIV_3,"Present information in an understandable, efficient, effective, and aesthetic manner, for the purposes of explaining ideas and analyzing data",ESCO_da303,0.8513
+IS2020_DIV_4,"Use a tool such as R (or Python) to perform basic data manipulation such as filtering, aggregating, and organizing data sets",ESCO_dm606,0.8436
+IS2020_DIV_5,Produce graphics using a visualization tool,ESCO_da303,0.8348
+IS2020_DIV_6,"Develop transformations and model to fit, explore and check assumptions about data",ESCO_stat02,0.8574
+IS2020_DIV_7,Express the story of the data in a compelling narrative,ESCO_da303,0.8159
+IS2020_II_1,"Explain key infrastructure concepts, including how it functions, how to define critical functions, and how to plan and manage infrastructure",IS2020_FND01,0.8431
+IS2020_II_2,Explain the principles of layered network architectures,IS2020_FND01,0.8296
+IS2020_II_3,"Explain the components of IT infrastructure solutions from client/server, network hardware, (including wireless and wired)",IS2020_FND01,0.8421
+IS2020_II_4,Explain the principles of network software and configuration,IS2020_FND01,0.8358
+IS2020_II_5,Explain network protocols and their configuration,IS2020_FND01,0.8028
+IS2020_II_6,Explain security principles as they pertain to networks,IS2020_SEC01,0.8192
+IS2020_II_7,Examine and critique IT infrastructure for organizations,IS2020_FND01,0.8420
+IS2020_II_8,Examine and critique IT server architecture (both physical or cloud-based),IS2020_FND01,0.8464
+IS2020_II_9,Explain concepts of Enterprise Architecture,IS2020_FND01,0.8507
+IS2020_SC_1,Explain the purpose of cryptography and how it can be used in data communications,GRP_OTHER_data_db,0.7989
+IS2020_SC_2,"Describe the concepts of authentication, authorization, access control, and data integrity in the context of data communication",IS2020_DM02,0.8353
+IS2020_SC_3,Explain the security requirements that are important during software design,ESCO_24a9d801,0.8273
+IS2020_SC_4,"Analyze the concepts of identification, authentication, and access authorization in the context of protecting people and devices",IS2020_DM02,0.8211
+IS2020_SC_5,Analyze the importance of social media privacy and security,IS2020_SEC01,0.8196
+IS2020_SC_6,"Illustrate how cyberattacks work, how to avoid them and how to counteract their malicious consequences",IS2020_SEC01,0.8024
+IS2020_SC_7,Describe risk management techniques to identify and prioritize risk factors for information assets and how risk is assessed,IS2020_SEC01,0.8430
+IS2020_SC_8,"Illustrate the types of security laws, regulations, and standards within which an organization operates",GRP_OTHER_sys_cloud,0.7979
+IS2020_ET_1,Research and identify a selection of current and emerging technologies.,ONET_2C3D,0.8103
+IS2020_ET_2,Evaluate technologies based on a range of business requirements,IS2020_PM04,0.8412
+IS2020_ET_3,Make recommendations about the usage of technologies Knowledge-Skill Pairs: Knowledge Element Skill Level (Bloom cognitive level) Recommender frameworks 5 - Evaluate Decision making 5 - Evaluate Simulations 4 - Analyze,IS2020_BA01,0.8073
+IS2020_ET_4,Investigate technologies through a theoretical lens,ONET_2C3D,0.8140
+IS2020_ET_5,Evaluate technologies from an ethical and sustainability perspective,IS2020_PM04,0.8168
+IS2020_ET_6,Identify the impact of technologies on society and business,GRP_OTHER_sys_cloud,0.7959
+IS2020_ET_7,Practically design and apply technologies to a business problem,IS2020_PM04,0.8383
+IS2020_ET_8,Apply emerging technologies in a teamwork scenario,ONET_2B2C,0.8460
+IS2020_SAD_1,Explain what systems are and how they are developed.,IS2020_FND01,0.8274
+IS2020_SAD_2,Demonstrate the SDLC phases and activities,IS2020_DEV01,0.8290
+IS2020_SAD_3,"Identify SDLC Models (Agile, Waterfall, V-shaped, iterative, spiral, etc.)",IS2020_DEV01,0.8783
+IS2020_SAD_4,Work effectively in a team environment,ONET_2B2C,0.8390
+IS2020_SAD_5,Describe data modeling techniques,ESCO_db101,0.8547
+IS2020_SAD_6,Describe the role and responsibilities of the participants in the SDLC,ONET_2A1B,0.8208
+IS2020_SAD_7,Explain the common ways projects fail and how to avoid these failures,IS2020_DEV01,0.8068
+IS2020_SAD_8,Identify Enterprise Architecture concepts related to SDLC phases,IS2020_FND01,0.8377
+IS2020_ADP_1,Develop data storage strategies using elemental data types in a computer’s volatile memory.,IS2020_ALG01,0.8108
+IS2020_ADP_2,"Apply data transformations using arithmetic, assignment, and transpositional operators.",ESCO_mth01,0.8273
+IS2020_ADP_3,Develop predicate expressions using relational and logical operators.,IS2020_ALG01,0.8331
+IS2020_ADP_4,"Express algorithmic problem-solving using sequence, selection, and repetition structures.",IS2020_ALG01,0.8508
+IS2020_ADP_5,"Modularize the algorithmic and operating capabilities of a program using functions, methods, subroutines or similar organizing structures.",IS2020_ALG01,0.8373
+IS2020_ADP_6,Select and utilize appropriate linear and non-linear data structures to maintain and manage sets of related data in non-volatile memory.,ESCO_db101,0.8241
+IS2020_ADP_7,Utilize Object-Oriented concepts in the organization and structuring of programs for behavior and concept management,ESCO_24a9d801,0.8716
+IS2020_ADP_8,Conduct a systematic requirements analysis to determine the basic facts used to organize the application of programming effort to solve a problem or reach a goal,IS2020_BA01,0.8465
+IS2020_ADP_9,Formalize and communicate requirements in a manner that is comprehensible for all stakeholders that will determine the success of the software system,IS2020_BA01,0.8418
+IS2020_ADP_10,Specify the software system architecture such that the principal components and dependencies of the system are visible and comprehensible for all involved in shaping the materials of design and construction,ESCO_24a9d801,0.8718
+IS2020_ADP_11,Identify the lateral components and libraries that the designed and developed system will depend on,ESCO_api02,0.8379
+IS2020_ADP_12,Develop the programming code implementation that realizes the system architecture and design,ESCO_24a9d801,0.8667
+IS2020_ADP_13,"Test all developed programming code components to ensure fidelity, consistency, and fit",ESCO_qa001,0.8374
+IS2020_ADP_14,Maintain software throughout deployment and utilization such that extant or new intentions and requirements are accommodated such that the intended purpose will function,IS2020_DEV01,0.8467
+IS2020_ADP_15,"Adopt, or adapt, an appropriate software systems process methodology such that people, resources, design requirements and other dynamic considerations allow for correctness and utility",IS2020_DEV01,0.8531
+IS2020_ADP_16,Establish and maintain the appropriate dialog among stakeholders that ensure a degree of communication and information transparency to maintain the viability of the software system,ONET_2A1B,0.8403
+IS2020_OOP_1,Apply fundamental elements of objects and classes,ESCO_24a9d801,0.8473
+IS2020_OOP_2,Utilize instantiation modalities,ESCO_24a9d801,0.8370
+IS2020_OOP_3,Utilize intra-entity communication and messaging,ESCO_66d2e119,0.8309
+IS2020_OOP_4,Design for encapsulation,ESCO_24a9d801,0.8466
+IS2020_OOP_5,Design for inheritance and dependency management,ESCO_24a9d801,0.8407
+IS2020_OOP_6,Design for abstraction,ESCO_24a9d801,0.8281
+IS2020_OOP_7,Apply polymorphism,ESCO_24a9d801,0.8244
+IS2020_OOP_8,Utilize design patterns,ESCO_24a9d801,0.8605
+IS2020_OOP_9,Utilize objects and classes for entity modeling,ESCO_24a9d801,0.8647
+IS2020_WD_1,Demonstrate an operational understanding of the protocols that enable the Internet,ESCO_4350c38d,0.8223
+IS2020_WD_2,Create and analyze an algorithm for effectiveness and efficiency.,ONET_2B1A,0.8221
+IS2020_WD_3,Implement good documentation practices in programming,ESCO_24a9d801,0.8347
+IS2020_WD_4,"Demonstrate teamwork, interpersonal group skills, and team software development",ONET_2B2C,0.8455
+IS2020_WD_5,"Demonstrate skills in client-side (Front-end) web application development technologies including HTML, CSS, JavaScript, and JavaScript libraries.",ESCO_71c8b210,0.8873
+IS2020_WD_6,"Demonstrate skills in server-side (back-end) web application development technologies using a back-end programming language (i.e., Node/Express, Python/Django, etc.)",ESCO_4350c38d,0.8826
+IS2020_WD_7,"Create a functioning web application suitable for portfolio presentation including but not limited to skills shown using front-end, back-end, SQL, and current web development tools",ESCO_92f1a104,0.8774
+IS2020_WD_8,"Explain the different internet design patterns (i.e., MVC, MVVM, etc.) and ability to know advantages and disadvantages of each",ESCO_24a9d801,0.8204
+IS2020_WD_9,Analyze and explain the different design layouts and pros and cons of each,ESCO_db101,0.8073
+IS2020_WD_10,Implement security measures for a website,IS2020_SEC01,0.8448
+IS2020_WD_11,Debug syntactical and logical errors,ONET_2B1A,0.8246
+IS2020_WD_12,Explain the Internet Copyright laws,GRP_OTHER_sys_cloud,0.7799
+IS2020_WD_13,Deploy a website to a host server,ESCO_4350c38d,0.8218
+IS2020_MD_1,Describe the Internet of Things (IoT) enabled devices and the mobile industry,ESCO_mob001,0.8137
+IS2020_MD_2,Create and analyze an algorithm for effectiveness and efficiency,ONET_2B1A,0.8240
+IS2020_MD_3,Implement good documentation practices in programming,ESCO_24a9d801,0.8335
+IS2020_MD_4,"Demonstrate teamwork, interpersonal group skills, and team software development",ONET_2B2C,0.8453
+IS2020_MD_5,Utilize a contemporary mobile application development framework,ESCO_mob001,0.8697
+IS2020_MD_6,"Create a functioning mobile application suitable for portfolio presentation including but not limited to skills shown using database management, hardware interaction, APIs, cross platform development and current mobile development tools",ESCO_mob001,0.8631
+IS2020_MD_7,Describe and distinguish different mobile development platforms,ESCO_mob001,0.8431
+IS2020_MD_8,Demonstrate mobile user interface design and the user experience,ESCO_ux01,0.8605
+IS2020_MD_9,Implement cyber security measures for a mobile application,IS2020_SEC01,0.8378
+IS2020_MD_10,Explain memory allocation and management,ESCO_sql202,0.8154
+IS2020_MD_11,Debug syntactical and logical errors,ONET_2B1A,0.8252
+IS2020_MD_12,Explain the importance of Copyright laws,GRP_OTHER_sys_cloud,0.7782
+IS2020_MD_13,Market and publish a mobile application,ESCO_mob001,0.8250
+IS2020_UID_1,Apply principles of user-Centered design (UCD),IS2020_SA02,0.8263
+IS2020_UID_2,Apply user-system interaction principles,GRP_OTHER_ba_process,0.7955
+IS2020_UID_3,Design and create effective user-centered user interaction with an application,ESCO_ux01,0.8514
+IS2020_UID_4,Identify and evaluate attributes of effective UX,ESCO_ux01,0.8397
+IS2020_UID_5,Evaluate the influence user centered design has on user experience (UX),ESCO_ux01,0.8450
+IS2020_IES_1,Demonstrate ethical behavior during data collection,IS2020_DM02,0.8186
+IS2020_IES_2,Identify the moral issues that surround the storage and usage of data,IS2020_DM02,0.8220
+IS2020_IES_3,Examine ethical philosophies and their practical application,ONET_2B1A,0.8139
+IS2020_IES_4,Investigate ethical codes of practice and their implications for society,GRP_OTHER_soft_skills,0.7863
+IS2020_IES_5,Identify aspects of sustainability and adaptive systems and data,IS2020_FND01,0.8082
+IS2020_IES_6,Categorize ethical stakeholders and their importance to Information Systems,IS2020_FND01,0.8199
+IS2020_IES_7,"Investigate sustainable processes, actions, and performance to support organizations",ONET_2C3D,0.8074
+IS2020_IES_8,"Investigate sustainable processes, actions, and performance to support the individual",ONET_2C3D,0.8061
+IS2020_IES_9,"Investigate sustainable processes, actions, and performance to support society at large",GRP_OTHER_soft_skills,0.7992
+IS2020_IMS_1,Apply professional managerial skills to design and manage an effective IS organization,ONET_2A1B,0.8255
+IS2020_IMS_2,Ensure operational efficiency and effectiveness in service delivery of organizational information,IS2020_DM02,0.8384
+IS2020_IMS_3,Manage the information resources in coordination with line management,IS2020_DM02,0.8452
+IS2020_IMS_4,"Create and manage the oversight mechanisms by which an organization evaluates, directs, and monitors organizational information technology - managing decision rights and organizational information technology decision-making practices",IS2020_DM02,0.8369
+IS2020_IMS_5,Implement strategic plans that have been created for the delivery and use of organizational information systems,IS2020_ERP03,0.8146
+IS2020_IMS_6,"Ensure organizational information systems comply with policies, applicable laws, and regulations",IS2020_DM02,0.8393
+IS2020_IMS_7,Manage organizational risk and develop risk mitigation plans,IS2020_SEC01,0.8487
+IS2020_IMS_8,Create IT procurement policies and understand and negotiate IT contracts,IS2020_ERP03,0.8331
+IS2020_IMS_9,"Develop plans for workforce development, training, talent acquisition, and employee retention",IS2020_ERP03,0.8258
+IS2020_IMS_10,"Apply leading service management frameworks, such as ITIL and CMMI",ESCO_cld01,0.8439
+IS2020_IMS_11,"Identify commonly used governance frameworks, such as COBIT and TOGAF, to align IS with organizational requirements.",IS2020_FND01,0.8189
+IS2020_DI_1,Articulate and critically reflect on the unique features that an application of emerging technology may offer,ONET_2C3D,0.8254
+IS2020_DI_2,Demonstrate knowledge of the role of digital business technologies in social and mobile domains,IS2020_ERP03,0.8150
+IS2020_DI_3,Identify and critique characteristics necessary for digital innovation,IS2020_PM04,0.8202
+IS2020_DI_4,Identify and validate an opportunity to develop a new digital business model,IS2020_PM04,0.8210
+IS2020_DI_5,Identify and evaluate key issues related to implementation and infrastructure issues.,IS2020_DEV01,0.8358
+IS2020_DI_6,"Identify and assemble the required resources, processes, and partners to bring a digital business model to fruition.",IS2020_ERP03,0.8354
+IS2020_DI_7,Practically demonstrate the investigation and application of a new innovation.,ONET_2C3D,0.8250
+IS2020_BPM_1,Explain the characteristics of a process and the different perspectives of a process model,ESCO_bpm01,0.8183
+IS2020_BPM_2,Use a BPM tool to design and implement business process models,ESCO_bpm01,0.8642
+IS2020_BPM_3,Choose appropriate process discovery techniques for different business scenarios,ESCO_bpm01,0.8262
+IS2020_BPM_4,Design a Process Architecture,IS2020_FND01,0.8170
+IS2020_BPM_5,Analyze an AS-IS business process using appropriate techniques,ESCO_bpm01,0.8463
+IS2020_BPM_6,"Use process improvement methods and implement TO-BE processes by eliminating the bottlenecks, enhancing, and innovating the AS-IS process",ESCO_bpm01,0.8719
+IS2020_BPM_7,"Evaluate techniques and tools that support the planning, design, analysis, operation, and monitoring of business processes",ESCO_bpm01,0.8626
+IS2020_IPM_1,Explain basic project management concepts and terms,ESCO_bpm01,0.8069
+IS2020_IPM_2,"Use integration management tools, techniques, and processes",IS2020_DEV01,0.8321
+IS2020_IPM_3,"Use scope management tools, techniques, and processes",IS2020_DEV01,0.8464
+IS2020_IPM_4,"Develop estimates and time tracking using appropriate tools, techniques, and processes",IS2020_DEV01,0.8458
+IS2020_IPM_5,"Develop estimates and cost tracking using appropriate tools, techniques, and processes",IS2020_DEV01,0.8246
+IS2020_IPM_6,Utilize the change control process to maintain and control quality,ESCO_git001,0.8059
+IS2020_IPM_7,"Implement human resource management tools, techniques, and processes",IS2020_ERP03,0.8349
+IS2020_IPM_8,Define and implement a communication management plan,ONET_2A1B,0.8265
+IS2020_IPM_9,"Predict and manage project risk through the use of tools, techniques, and processes",IS2020_SEC01,0.8320
+IS2020_IPM_10,Define and explain procurement management,IS2020_ERP03,0.8151
+IS2020_IPM_11,Identify and manage stakeholders within the phases of a project,IS2020_PM04,0.8155
+IS2020_IPM_12,"Utilize tools, techniques, and processes to manage project performance",IS2020_DEV01,0.8382
+IS2020_IPM_13,Apply agile project management principles and methods in practice,IS2020_DEV01,0.8692
+IS2020_IPM_14,Apply the Scrum development process,IS2020_DEV01,0.8515
+IS2020_IPM_15,Select an appropriate project management methodology based on project characteristics,IS2020_DEV01,0.8538
+IS2020_IP_1,Apply the SDLC,IS2020_DEV01,0.8384
+IS2020_IP_2,Utilize a systems/software development methodology,IS2020_DEV01,0.8868
+IS2020_IP_3,Utilize tools for software process management,IS2020_DEV01,0.8479
+IS2020_IP_4,Utilize tools for code and resource version control,ESCO_git001,0.8538
+IS2020_IP_5,Utilize tools for team collaboration and communication,ESCO_git001,0.8472
+IS2020_IP_6,Utilize tools for client collaboration and communication,ONET_2B2C,0.8446
+IS2020_IP_7,"Utilize tools for testing (unit, integration, acceptance)",ESCO_qa001,0.8476
+IS2020_IP_8,"Align and utilize UML, ERD, and Class/Object Design",ESCO_24a9d801,0.8759
+IS2020_IP_9,Apply Object-Oriented principles in system/software design and implementation,ESCO_24a9d801,0.8986
+IS2020_IP_10,Utilize Object-Relational Mapping tools,ESCO_db101,0.8326
+IS2020_IP_11,Apply principles of systems delivery and maintenance,IS2020_DEV01,0.8582
+IS2020_IP_12,Utilize upfront design for system security,ESCO_24a9d801,0.8316
+IS2020_DISP_Adaptable,Adaptable,ONET_2C3D,0.8825
+IS2020_DISP_Collaborative,Collaborative,ONET_2B2C,0.8906
+IS2020_DISP_Inventive,Inventive,ONET_2C3D,0.8772
+IS2020_DISP_Meticulous,Meticulous,ONET_2C3D,0.8626
+IS2020_DISP_Passionate,Passionate,ONET_2C3D,0.8638
+IS2020_DISP_Proactive,Proactive,ONET_2C3D,0.9049
+IS2020_DISP_Professional,Professional,ONET_2C3D,0.8701
+IS2020_DISP_PurposeDriven,Purpose-Driven,ONET_2C3D,0.8664
+IS2020_DISP_Responsible,Responsible,ONET_2C3D,0.8629
+IS2020_DISP_Responsive,Responsive,ONET_2C3D,0.8770
+IS2020_DISP_SelfDirected,Self-Directed,ONET_2C3D,0.8609

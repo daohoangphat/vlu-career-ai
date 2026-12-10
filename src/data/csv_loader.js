@@ -159,7 +159,7 @@ export async function loadDatasetsFromCSV() {
       skillId: r.skill_id,
       level: Number(r.proficiency_level) || 2,
       confidence: Number(r.confidence) || 0.85,
-      model: r.ai_model || 'e5+gemini',
+      model: r.ai_model || 'seed',
       status: r.status || 'approved',
       reason: r.reason || ''
     }));
@@ -189,7 +189,7 @@ export async function loadDatasetsFromCSV() {
       skillId: r.skill_id,
       level: Number(r.level) || 2,
       confidence: Number(r.confidence) || 0.88,
-      model: r.ai_model || 'e5+gemini',
+      model: r.ai_model || 'seed',
       status: r.status || 'approved',
       reason: r.reason || ''
     }));

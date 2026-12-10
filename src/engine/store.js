@@ -53,12 +53,19 @@ function ensureMultiMajorState(stateObj) {
   stateObj.courses = mergeByKey(stateObj.courses, EXTRA_MAJOR_COURSES, 'code');
 
   const seedSkills = buildDefaultSkills();
-  stateObj.skills = mergeByKey(stateObj.skills || [], seedSkills, 'id');
+  // Nếu CSDL đã chuyển sang khung năng lực thật (có state.skillGroups), KHÔNG gộp 53 kỹ năng mã tự đặt vào skills nữa
+  if (Array.isArray(stateObj.skillGroups) && stateObj.skillGroups.length > 0) {
+    stateObj.skills = Array.isArray(stateObj.skills) ? stateObj.skills : [];
+  } else {
+    stateObj.skillGroups = Array.isArray(stateObj.skillGroups) ? stateObj.skillGroups : [];
+    stateObj.skills = mergeByKey(stateObj.skills || [], seedSkills, 'id');
+  }
 
   stateObj.cloMappings = mergeByKey(stateObj.cloMappings || [], EXTRA_CLO_MAPPINGS, 'id');
 
   stateObj.jobRoles = (stateObj.jobRoles || []).map(r => ({ majorId: r.majorId || 'cntt_httt', ...r }));
   stateObj.jobRoles = mergeByKey(stateObj.jobRoles, EXTRA_JOB_ROLES, 'id');
+  stateObj.skillEquivalences = Array.isArray(stateObj.skillEquivalences) ? stateObj.skillEquivalences : [];
 
   stateObj.resources = mergeByKey(stateObj.resources || [], EXTRA_RESOURCES, 'id');
 
@@ -78,6 +85,8 @@ export function createInitialState() {
     currentUserId: null, // null -> màn hình đăng nhập
     majors: clone(INITIAL_MAJORS),
     skills: buildDefaultSkills(),
+    skillGroups: [],
+    skillEquivalences: [],
     users: clone(INITIAL_USERS),
     courses: clone(COURSES),
     cloMappings: clone(INITIAL_CLO_MAPPINGS),
@@ -427,11 +436,55 @@ class Store {
     this.save();
   }
 
+  addCloMappingsBatch(newMappings = []) {
+    if (!Array.isArray(newMappings) || newMappings.length === 0) return 0;
+    const pairSet = new Set(this.state.cloMappings.map(m => `${m.cloId}::${m.skillId}`));
+    let added = 0;
+    for (const item of newMappings) {
+      if (!item || !item.cloId || !item.skillId) continue;
+      const key = `${item.cloId}::${item.skillId}`;
+      if (pairSet.has(key)) continue;
+      pairSet.add(key);
+      this.state.cloMappings.push(item);
+      added++;
+    }
+    if (added > 0) this.save();
+    return added;
+  }
+
   updateJdMapping(jdmId, updates) {
     const m = this.state.jdMappings.find(x => x.id === jdmId);
     if (!m) return;
     Object.assign(m, updates);
     this.save();
+  }
+
+  updateSkillEquivalence(sourceId, targetId, updates) {
+    const list = this.state.skillEquivalences || [];
+    const item = list.find(x => x.sourceId === sourceId && x.targetId === targetId);
+    if (!item) return false;
+    Object.assign(item, updates, { reviewedAt: new Date().toLocaleString('vi-VN') });
+    this.save();
+    return true;
+  }
+
+  replaceSkillEquivalences(newEquivalences = []) {
+    if (!Array.isArray(newEquivalences)) return { ok: false, error: 'Dữ liệu bảng tương đương không hợp lệ.' };
+    // Bảo lưu trạng thái từ chối (rejected) mà Chuyên gia đã đánh dấu trước đó
+    const rejectedKeys = new Set(
+      (this.state.skillEquivalences || [])
+        .filter(x => x && x.status === 'rejected')
+        .map(x => `${x.sourceId}->${x.targetId}`)
+    );
+    this.state.skillEquivalences = newEquivalences.map(item => {
+      const k = `${item.sourceId}->${item.targetId}`;
+      return {
+        ...item,
+        status: rejectedKeys.has(k) ? 'rejected' : (item.status || 'approved')
+      };
+    });
+    this.save();
+    return { ok: true, count: this.state.skillEquivalences.length, preservedRejected: rejectedKeys.size };
   }
 
   addResource(resource) {
