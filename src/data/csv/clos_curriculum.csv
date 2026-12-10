@@ -1,54 +1,54 @@
 ﻿course_code,major_id,course_name,credits,semester,course_group,clo_id,bloom_level,clo_text
-71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO1,Hiểu,"Trình bày kiến trúc Client-Server, giao thức HTTP và cấu trúc ứng dụng Web hiện đại."
-71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO2,Vận dụng,"Xây dựng giao diện Web tương tác chuẩn HTML5, CSS3, JavaScript và thiết kế đáp ứng đa thiết bị."
-71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO3,Vận dụng,Sử dụng thành thạo ngôn ngữ lập trình PHP và kết nối Cơ sở dữ liệu MySQL để phát triển Website động.
-71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO4,Phân tích,"Thiết kế xác thực phiên làm việc, phân quyền người dùng và phòng chống các lỗ hổng bảo mật Web phổ biến (SQL Injection, XSS)."
-71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO5,Sáng tạo,Làm việc nhóm phát triển và triển khai hoàn chỉnh một ứng dụng Web thực tế có quản lý mã nguồn bằng Git.
-71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO1,Hiểu,Giải thích kiến trúc nền tảng .NET/JVM và vòng đời xây dựng phần mềm doanh nghiệp.
-71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO2,Vận dụng,"Áp dụng lập trình hướng đối tượng (OOP), Design Patterns và nguyên lý SOLID với C# / .NET."
-71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO3,Vận dụng,Xây dựng và tiêu thụ các dịch vụ RESTful API trao đổi dữ liệu định dạng JSON.
-71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO4,Phân tích,"Thực hiện kiểm thử đơn vị (Unit Test), gỡ lỗi và kiểm soát chất lượng mã nguồn trên Git."
-71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO5,Vận dụng,Vận dụng quy trình phát triển phần mềm Agile/Scrum khi cộng tác xây dựng ứng dụng theo nhóm.
-71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO1,Hiểu,"Trình bày các khái niệm cốt lõi của hệ cơ sở dữ liệu quan hệ, đại số quan hệ và ràng buộc toàn vẹn."
-71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO2,Phân tích,Phân tích bài toán thực tế để thiết kế mô hình thực thể – mối kết hợp (ERD) và chuyển đổi sang mô hình quan hệ.
-71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO3,Phân tích,Chuẩn hóa lược đồ cơ sở dữ liệu đến dạng chuẩn 3NF/BCNF nhằm loại bỏ dư thừa và dị thường dữ liệu.
-71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO4,Vận dụng,"Viết thành thạo các câu lệnh SQL (DDL, DML, Join, Subquery, Group By) truy vấn dữ liệu từ nhiều bảng."
-71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO5,Đánh giá,Kiểm chứng tính toàn vẹn dữ liệu và trình bày báo cáo thiết kế CSDL cho một hệ thống quản lý thực tế.
-71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO1,Hiểu,"Giải thích kiến trúc lưu trữ, cơ chế giao dịch (ACID) và quản lý đồng thời trong hệ quản trị CSDL SQL Server."
-71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO2,Vận dụng,"Lập trình Stored Procedure, Function, View và Trigger để thực thi nghiệp vụ dữ liệu phía máy chủ."
-71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO3,Phân tích,Phân tích kế hoạch thực thi và sử dụng chỉ mục (Index) để tối ưu hiệu năng truy vấn SQL.
-71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO4,Vận dụng,"Thiết lập chính sách phân quyền truy cập, sao lưu (Backup) và phục hồi (Restore) đảm bảo an toàn dữ liệu."
-71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO5,Đánh giá,Đánh giá rủi ro khóa chết (Deadlock) và đề xuất phương án quản trị CSDL doanh nghiệp.
+71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO1,Vận dụng,"Sử dụng các kiến thức cơ bản về HTML, CSS, JS và các kỹ thuật thiết kế website nhằm phát triển Web theo nhu cầu thị trường."
+71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO2,Vận dụng,"Áp dụng các mô hình website, kiến trúc và các nguyên tắc hoạt động truyền và nhận dữ liệu vào quá trình xây dựng website."
+71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO3,Vận dụng,Sử dụng thành thạo các ngôn ngữ lập trình PHP và kết nối Cơ sở dữ liệu MySQL để phát triển Website.
+71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO4,Vận dụng,Thực hiện đầy đủ vai trò và trách nhiệm của cá nhân để đạt mục tiêu chung.
+71ITSE30503,cntt_httt,Lập trình ứng dụng Web,3,HK4,Chuyên ngành,71ITSE30503.CLO5,Hiểu,"Thể hiện ý thức sẵn sàng trao đổi, chia sẻ và học tập từ người khác trong mọi tình huống."
+71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO1,Vận dụng,Đề xuất các kiến thức về các mô hình dịch vụ của điện toán đám mây
+71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO2,Sáng tạo,Xây dựng giải pháp phát triển phần mềm ứng dụng công nghệ mới của mô hình dịch vụ điện toán đám mây.
+71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO3,Vận dụng,Thiết lập các yêu cầu về các công nghệ mới trên nền tảng điện toán đám mây để hỗ trợ sinh viên định hướng cho các môn học của chuyên ngành sau này.
+71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO4,Vận dụng,"Sử dụng môi trường ảo để thực hành cài đặt và làm việc với các phần mềm ứng dụng về code, database, mạng máy tính, IoT, trí tuệ nhân tạo và machine learning trên nền tảng điện toán đám mây."
+71ITDS30103,cntt_httt,Các nền tảng phát triển phần mềm,3,HK3,Cơ sở ngành,71ITDS30103.CLO5,Hiểu,"Thể hiện ý thức tự rèn luyện học tập thường xuyên và chủ động nghiên cứu để củng cố kiến thức, nâng cao năng lực bản thân, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên."
+71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO1,Vận dụng,Phát triển cơ sở dữ liệu vào việc xây dựng phần mềm theo đúng yêu cầu của doanh nghiệp
+71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO2,Đánh giá,Đề xuất các quy tắc chuẩn hóa hóa dữ liệu vào việc đánh giá thiết kế Cơ sở dữ liệu phù hợp cho việc xây dựng phần mềm
+71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO3,Vận dụng,Thực hiện trách nhiệm cá nhân vào việc thực hiện đồ án nhóm và giải quyết các vấn đề liên quan đến nhóm.
+71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO4,Vận dụng,"Sử dụng thành thạo phần mềm Microsoft SQL Server Express 2014 trở lên vào việc thiết kế, lập trình, truy vấn Cơ sở dữ liệu."
+71ITIS30103,cntt_httt,Cơ sở dữ liệu,3,HK3,Cơ sở ngành,71ITIS30103.CLO5,Hiểu,"Thể hiện ý thức tự rèn luyện học tập thường xuyên và nghiên cứu vào việc củng cố kiến thức, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên."
+71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO1,Vận dụng,"Phát triển cơ sở dữ liệu vào việc phân tích và thiết kế cơ sở dữ liệu dựa trên các vấn đề về phụ thuộc hàm như cách xác định phụ thuộc hàm, các hệ luật dẫn, tìm bao đóng, tìm khóa, tìm phủ tối thiểu, tối ưu hóa câu truy vấn."
+71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO2,Sáng tạo,Đề xuất các giải pháp bảo mật vào việc quản trị cơ sở dữ liệu và đảm bảo tính an toàn dữ liệu.
+71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO3,Vận dụng,Thực hiện trách nhiệm cá nhân vào việc thực hiện đồ án nhóm và giải quyết các vấn đề liên quan đến nhóm
+71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO4,Vận dụng,"Sử dụng thành thạo phần mềm Microsoft SQL Server Express 2014 trở lên vào việc lập trình, truy vấn Cơ sở dữ liệu nâng cao."
+71ITIS30203,cntt_httt,Hệ quản trị cơ sở dữ liệu,3,HK4,Chuyên ngành,71ITIS30203.CLO5,Hiểu,"Thể hiện ý thức tự rèn luyện học tập thường xuyên và nghiên cứu vào việc củng cố kiến thức, thường xuyên lên lớp đầy đủ và chuẩn bị cho giờ lên lớp theo yêu cầu của giảng viên."
 71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO1,Nhớ,Trình bày các thành phần của hệ thống thông tin và cách thức mà các thành phần làm việc với nhau để tạo thành hệ thống thông tin.
-71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO2,Hiểu,"Phân loại các hệ thống thông tin doanh nghiệp (TPS, MIS, DSS, ERP, CRM) và vai trò chiến lược trong tổ chức."
-71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO3,Hiểu,"Giải thích vai trò của hạ tầng điện toán đám mây, dữ liệu lớn và chuyển đổi số trong doanh nghiệp hiện đại."
-71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO4,Vận dụng,Nhận diện các nguy cơ an toàn thông tin và biện pháp kiểm soát rủi ro trong vận hành hệ thống.
-71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO5,Vận dụng,Thuyết trình phân tích tình huống ứng dụng hệ thống thông tin tại một doanh nghiệp thực tế theo nhóm.
-71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO1,Hiểu,"Phân biệt yêu cầu nghiệp vụ, yêu cầu người dùng, yêu cầu chức năng và yêu cầu phi chức năng trong dự án phần mềm."
-71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO2,Vận dụng,"Áp dụng các kỹ thuật khơi gợi yêu cầu (phỏng vấn, khảo sát, workshop, quan sát) với các bên liên quan."
-71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO3,Phân tích,"Soạn thảo tài liệu đặc tả yêu cầu phần mềm chuẩn (SRS/BRD), User Stories và tiêu chí chấp nhận (Acceptance Criteria)."
-71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO4,Vận dụng,Thiết kế bản mẫu giao diện (Wireframe/Prototype trên Figma) nhằm xác nhận yêu cầu trực quan với khách hàng.
-71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO5,Đánh giá,"Thẩm định, quản lý thay đổi yêu cầu và giải quyết xung đột ưu tiên sản phẩm cùng nhóm dự án."
-71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO1,Hiểu,Giải thích vòng đời quản trị quy trình nghiệp vụ (BPM) và mối liên hệ với chiến lược chuyển đổi số.
-71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO2,Vận dụng,Mô hình hóa quy trình nghiệp vụ thực tế (As-Is) chuẩn xác bằng ký pháp quốc tế BPMN 2.0.
-71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO3,Phân tích,"Phân tích điểm nghẽn, thời gian chu kỳ và rủi ro vận hành trong quy trình doanh nghiệp."
-71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO4,Sáng tạo,Tái thiết kế quy trình mục tiêu (To-Be) gắn với tự động hóa luồng công việc và đo lường KPI.
-71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO5,Đánh giá,Trình bày đề xuất cải tiến quy trình trước hội đồng phản biện bằng lập luận định lượng thuyết phục.
-71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO1,Vận dụng,"Thực hiện thu thập, làm sạch, xử lý giá trị thiếu và tiền xử lý tập dữ liệu thực tế bằng Python (Pandas/NumPy)."
-71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO2,Phân tích,"Tiến hành phân tích dữ liệu khám phá (EDA), tính toán thống kê mô tả và kiểm định giả thuyết."
-71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO3,Vận dụng,Xây dựng mô hình trực quan hóa dữ liệu và Dashboard kinh doanh thông minh trên Power BI / Tableau.
-71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO4,Phân tích,"Ứng dụng các thuật toán khai phá dữ liệu cơ bản (hồi quy, phân cụm, phân loại) để dự báo xu hướng kinh doanh."
-71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO5,Đánh giá,Diễn giải kết quả phân tích dữ liệu thành khuyến nghị hành động (Data Storytelling) cho lãnh đạo.
-71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO1,Hiểu,"Nắm vững khái niệm giới hạn, đạo hàm, vi phân và tích phân hàm một biến và nhiều biến."
-71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO2,Vận dụng,"Giải quyết các bài toán cực trị, tối ưu hóa có ràng buộc ứng dụng trong kỹ thuật và kinh tế."
-71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO3,Vận dụng,Vận dụng xác suất cơ bản và phân phối thống kê để mô hình hóa các biến ngẫu nhiên.
-71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO4,Phân tích,Mô hình hóa bài toán thực tế thành biểu thức toán học và kiểm chứng tính hợp lý của nghiệm.
-71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO5,Vận dụng,Sử dụng tư duy logic suy diễn chính xác trong trình bày lời giải toán ứng dụng CNTT.
-71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO1,Vận dụng,"Thực hiện thành thạo các phép toán ma trận, định thức và giải hệ phương trình tuyến tính."
-71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO2,Hiểu,"Hiểu không gian vector, cơ sở trực chuẩn, tích vô hướng và ứng dụng đo độ tương đồng trong AI."
-71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO3,Phân tích,"Tính toán trị riêng, vector riêng và phân rã ma trận ứng dụng trong giảm chiều dữ liệu (PCA)."
-71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO4,Vận dụng,Chuyển đổi bài toán xử lý dữ liệu đa chiều sang mô hình ma trận tính toán bằng máy tính.
-71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO5,Vận dụng,Rèn luyện tư duy phản biện và khả năng tự học tài liệu toán tin học bằng tiếng Anh.
+71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO2,Hiểu,Giải thích vai trò then chốt của việc quản lý và khai thác giá trị của dữ liệu để hỗ trợ việc ra quyết định
+71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO3,Vận dụng,Sử dụng thành thạo một hệ thống thông tin ở mức cơ bản để hiểu rõ quá trình xử lý và truyền tải dữ liệu và thông tin.
+71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO4,Phân tích,Phân tích mối liên hệ giữa các modules trong một hệ thống thông tin để giải quyết bài toán đặt ra.
+71ISBC30103,cntt_httt,Nhập môn hệ thống thông tin,3,HK2,Cơ sở ngành,71ISBC30103.CLO5,Vận dụng,Chủ động học hỏi và nâng cao năng lực bản thân
+71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO1,Vận dụng,"Đề xuất danh sách các yêu cầu của sản phẩm CNTT để đáp ứng đúng nhu cầu của các bên liên quan, đặc biệt là khách hàng và người sử dụng."
+71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO2,Vận dụng,"Đặc tả danh sách các yêu cầu của sản phẩm CNTT theo độ ưu tiên từ cao tới thấp trong các tài liệu liên quan để đáp ứng nhu cầu của các bên liên quan, đặc biệt là khách hàng và người sử dụng."
+71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO3,Vận dụng,Sử dụng thành thạo công cụ để mô hình hóa các yêu cầu và mô phỏng (Prototyping) sản phẩm CNTT trong giai đoạn lấy yêu cầu.
+71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO4,Hiểu,"Diễn đạt nội dung các yêu cầu của sản phẩm CNTT chính xác, rõ ràng để các bên liên quan hiểu rõ và xác nhận."
+71ITSE41103,cntt_httt,Kỹ thuật lấy yêu cầu,3,HK5,Chuyên ngành,71ITSE41103.CLO5,Hiểu,Thể hiện tinh thần chủ động cập nhật các kiến thức liên quan để xây dựng các yêu cầu của sản phẩm CNTT đáp ứng đúng nhu cầu của các bên liên quan.
+71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO1,Phân tích,"Phân tích các quy trình nghiệp vụ để hiểu rõ hiện trạng vận hành của tổ chức, phục vụ cho việc đánh giá quy trình nghiệp vụ và đề xuất các giải pháp CNTT tương ứng."
+71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO2,Vận dụng,"Vận dụng kiến thức quản lý quy trình nghiệp vụ vào việc khảo sát, phân tích, đánh giá việc quản lý các nghiệp vụ để đưa ra các đề xuất phù hợp cho tổ chức."
+71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO3,Vận dụng,"Phối hợp thành thạo các kỹ năng tra cứu, thu thập, phân tích và xử lý thông tin trong việc khai phá, đặc tả các quy trình nghiệp vụ hỗ trợ quy trình ra quyết định trong tổ chức."
+71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO4,Vận dụng,"Sử dụng thành thạo các công cụ mô hình hóa quy trình nghiệp vụ để biểu thị thông tin chính xác, hiệu quả."
+71ISDT40203,cntt_httt,Quản lý quy trình nghiệp vụ,3,HK5,Chuyên ngành,71ISDT40203.CLO5,Hiểu,"Thể hiện thái độ học tập tích cực, chủ động, sẵn sàng học hỏi và chia sẻ để cùng tiến bộ."
+71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO1,Nhớ,"Xác định rõ nguồn dữ liệu, và danh sách dữ liệu cần thu thập để phân tích."
+71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO2,Vận dụng,Vận dụng các kỹ thuật và phương pháp để phân tích và biểu thị trực quan dữ liệu hiệu quả
+71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO3,Vận dụng,"Sử dụng thành thạo các thư viện phân tích dữ liệu như Numpy, Pandas, matplotlib"
+71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO4,Phân tích,Xác định được vấn đề và nguyên nhân cốt lõi của vấn đề dựa trên nền tảng dữ liệu
+71ISDT40703,cntt_httt,Phân tích dữ liệu,3,HK5,Chuyên ngành,71ISDT40703.CLO5,Hiểu,"Hình thành được đức tính cẩn thận, trung thực, kiên trì, trách nhiệm trong công việc, và đạo đức nghề nghiệp."
+71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO1,Hiểu,"PI 2.3: Hiểu biết vững vàng kiến thức đạo hàm, cực trị, tích phân xác định, tích phân kép, tích phân đường, tích phân mặt, các phương trình vi phân cấp 1 và cấp 2"
+71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO2,Vận dụng,"PI 3.3: Vận dụng và thực hành đạo hàm, cực trị, tích phân xác định, tích phân kép, tích phân đường, tích phân mặt"
+71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO3,Đánh giá,"PI 5.1: Đánh giá và vận dụng thực hiện mô phỏng tính toán giải tích: đạo hàm, vi phân, tích phân và chuỗi số."
+71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO4,Vận dụng,"PI 7.1: Khả năng vận dụng, giải quyết một số vấn đề tính toán đạo hàm, tích phân"
+71ITMA10104,cntt_httt,Toán cao cấp và ứng dụng,4,HK1,Đại cương,71ITMA10104.CLO5,Nhớ,"PI 10.2: Thể hiện thái độ và tinh thần luôn học hỏi, nâng cao năng lực chuyên môn và cải tiến sáng tạo kỹ năng tính toán khoa học"
+71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO1,Vận dụng,Áp dụng kiến thức về ma trận và định thức để giải và biện luận hệ phương trình tuyến tính.
+71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO2,Vận dụng,"Áp dụng kiến thức về ma trận và không gian vector để giải các bài toán về ánh xạ tuyến tính, ma trận chéo hóa được và dấu của dạng toàn phương"
+71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO3,Vận dụng,Có khả năng giải quyết một số vấn đề thực tế
+71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO4,Vận dụng,Có khả năng giải quyết một số vấn đề thực tế
+71MATL10053,cntt_httt,Đại số tuyến tính và ứng dụng,3,HK1,Đại cương,71MATL10053.CLO5,Hiểu,Rèn luyện ý thức tự học
 71ITSE30803,cntt_httt,Phân tích và thiết kế hệ thống thông tin,3,HK4,Chuyên ngành,71ITSE30803.CLO1,Phân tích,Khảo sát nghiệp vụ và vẽ sơ đồ luồng dữ liệu (DFD) từ mức ngữ cảnh đến mức chi tiết.
 71ITSE30803,cntt_httt,Phân tích và thiết kế hệ thống thông tin,3,HK4,Chuyên ngành,71ITSE30803.CLO2,Vận dụng,"Xây dựng bộ sơ đồ UML chuẩn (Use Case, Activity, Sequence, Class Diagram) đặc tả hành vi và cấu trúc hệ thống."
 71ITSE30803,cntt_httt,Phân tích và thiết kế hệ thống thông tin,3,HK4,Chuyên ngành,71ITSE30803.CLO3,Phân tích,"Thiết kế kiến trúc phân tầng, giao diện người dùng và ánh xạ lớp đối tượng xuống lược đồ CSDL."
@@ -59,6 +59,7 @@
 71ISDT40903,cntt_httt,Hệ thống thông tin quản lý và ERP,3,HK6,Chuyên ngành,71ISDT40903.CLO3,Phân tích,Phân tích dữ liệu vận hành từ hệ thống MIS/ERP để xây dựng báo cáo Kinh doanh thông minh (BI).
 71ISDT40903,cntt_httt,Hệ thống thông tin quản lý và ERP,3,HK6,Chuyên ngành,71ISDT40903.CLO4,Đánh giá,Đánh giá mức độ phù hợp (Fit-Gap) giữa quy trình doanh nghiệp và giải pháp ERP khi triển khai chuyển đổi số.
 71ISDT40903,cntt_httt,Hệ thống thông tin quản lý và ERP,3,HK6,Chuyên ngành,71ISDT40903.CLO5,Vận dụng,"Trình bày phương án triển khai ERP, quản lý thay đổi và đào tạo người dùng cuối."
+71ISDT40903,cntt_httt,Hệ thống thông tin quản lý và ERP,3,HK6,Chuyên ngành,71ISDT40903.CLO6,Hiểu,Thể hiện tinh thần làm việc tích cực và cầu tiến thông qua hoàn thành các công việc cá nhân và nhóm.
 71MKTG30103,qtkd_mkt,Marketing căn bản và Chiến lược thương hiệu,3,HK2,Cơ sở ngành,71MKTG30103.CLO1,Hiểu,"Phân tích mô hình Marketing Mix (4Ps/7Ps), phân khúc thị trường (STP) và định vị thương hiệu."
 71MKTG30103,qtkd_mkt,Marketing căn bản và Chiến lược thương hiệu,3,HK2,Cơ sở ngành,71MKTG30103.CLO2,Vận dụng,Xây dựng kế hoạch nội dung truyền thông thương hiệu tích hợp (IMC) cho sản phẩm thực tế.
 71MKTG40203,qtkd_mkt,Digital Marketing và Quảng cáo trực tuyến,3,HK4,Chuyên ngành,71MKTG40203.CLO1,Vận dụng,"Thiết lập và tối ưu chiến dịch SEO, Google Ads, Facebook/TikTok Ads theo ngân sách và KPI chuyển đổi."
@@ -82,3 +83,38 @@
 71DESI30103,tk_nt,Thiết kế Nhận diện Thương hiệu và Nghệ thuật Chữ,3,HK3,Chuyên ngành,71DESI30103.CLO2,Vận dụng,"Sử dụng thành thạo Adobe Illustrator, Photoshop và InDesign chuẩn kỹ thuật in ấn và kỹ thuật số."
 71DESI40403,tk_nt,Thiết kế Giao diện UI/UX và Đồ họa Động (Motion),3,HK5,Chuyên ngành,71DESI40403.CLO1,Sáng tạo,"Thiết kế Wireframe, Design System và Prototype tương tác sản phẩm số trên Figma."
 71DESI40403,tk_nt,Thiết kế Giao diện UI/UX và Đồ họa Động (Motion),3,HK5,Chuyên ngành,71DESI40403.CLO2,Vận dụng,Sản xuất video truyền thông và đồ họa chuyển động Motion Graphics bằng Premiere & After Effects.
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO1,Vận dụng,"Sử dụng thành thạo phần lớn các từ và cụm từ đã học (chủ yếu ở cấp độ A2-) với các chủ đề quen thuộc và các cấu trúc ngữ pháp ở cấp độ A2- để phân tích các bài tập nghe, đọc và thực hiện các bài tập nói, viết."
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO2,Vận dụng,"Thực hiện các bài tập đọc – hiểu theo hình thức luyện thi với các văn bản ngắn, đơn giản (khoảng 300 đến 400 từ) chứa các từ vựng thường gặp nhất."
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO3,Vận dụng,"Thực hiện các bài tập nghe theo hình thức luyện thi, nhận biết các từ và cụm từ về các chủ đề quen thuộc với các bài nghe có tốc độ chậm và được phát âm rõ ràng."
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO4,Vận dụng,"Sử dụng các cụm từ và câu ngắn để giới thiệu bản thân, phát biểu dài và trả lời câu hỏi về các chủ đề đơn giản có liên quan đến bản thân trong tối thiểu 3.5 phút."
+71ENG210023,cntt_httt,Anh văn 2 (AV2),3,HK5,Đại cương,71ENG210023.CLO5,Vận dụng,"Thực hiện viết các đoạn văn (tối thiểu 80 từ) thuộc các thể loại quen thuộc như mô tả hoặc nghị luận, sử dụng các cụm từ và câu đơn giản được liên kết bởi các từ nối đơn giản."
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO1,Hiểu,Hiểu được khái niệm và vai trò của chuyển đổi số trong doanh nghiệp và xã hội.
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO2,Phân tích,Phân tích và mô tả được các xu hướng công nghệ then chốt thúc đẩy quá trình chuyển đổi số
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO3,Phân tích,"Phân tích mức độ sẵn sàng về mặt công nghệ, nhân lực và quy trình của một tổ chức để thực hiện chuyển đổi số."
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO4,Hiểu,Thể hiện khả năng làm việc nhóm hiệu quả trong bối cảnh chuyển đổi số
+71ISDT40103,cntt_httt,Nhập môn chuyển đổi số,3,HK6,Chuyên ngành,71ISDT40103.CLO5,Vận dụng,Chủ động học hỏi và nâng cao năng lực bản thân trong thời đại số
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO1,Phân tích,"Phân tích các nguyên tắc hoạt động, kiến trúc phân tán và các thành phần cốt lõi của một hệ quản trị cơ sở dữ liệu phân tán so với hệ quản trị cơ sở dữ liệu tập trung."
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO2,Vận dụng,"Áp dụng các phương pháp như phân tán dữ liệu, tối ưu hóa truy vấn và xử lý giao dịch trong hệ thống cơ sở dữ liệu phân tán, đảm bảo tính nhất quán và sẵn sàng cao của dữ liệu."
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO3,Vận dụng,"Thành thạo công cụ, phần mềm hệ quản trị cơ sở dữ liệu để thực hiện phân tán dữ liệu, truy vấn phức tạp trong môi trường cơ sở dữ liệu phân tán và tối ưu hóa hiệu suất hệ thống."
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO4,Vận dụng,Giao tiếp và làm việc nhóm hiệu quả để đạt mục tiêu chung.
+71ISDT40303,cntt_httt,Hệ quản trị CSDL nâng cao,3,HK8,Chuyên ngành,71ISDT40303.CLO5,Hiểu,Thể hiện tinh thần học hỏi suốt đời và trách nhiệm nghề nghiệp.
+71POLE10022,cntt_httt,Kinh tế chính trị Mác-Lênin,2,HK3,Đại cương,71POLE10022.CLO1,Vận dụng,"Áp dụng những kiến thức cơ bản của Chủ nghĩa Mác – Lênin về giá trị, giá trị thặng dư và độc quyền trong nền kinh tế thị trường tư bản chủ nghĩa"
+71POLE10022,cntt_httt,Kinh tế chính trị Mác-Lênin,2,HK3,Đại cương,71POLE10022.CLO2,Vận dụng,"Áp dụng những vấn đề về công nghiệp hóa, hiện đại hóa và hội nhập kinh tế quốc tế trong quá trình phát triển kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam"
+71POLE10022,cntt_httt,Kinh tế chính trị Mác-Lênin,2,HK3,Đại cương,71POLE10022.CLO3,Hiểu,Thể hiện tư duy độc lập trong nghiên cứu và thực hiện các hoạt động nhóm trong học tập
+71POLE10022,cntt_httt,Kinh tế chính trị Mác-Lênin,2,HK3,Đại cương,71POLE10022.CLO4,Hiểu,Tuân thủ đường lối phát triển kinh tế của Đảng và Nhà nước
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO1,Vận dụng,"Áp dụng những nội dung cơ bản về vai trò của triết học, triết học Mác Lênin vào phạm vi ngành nghề."
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO2,Vận dụng,Áp dụng những nội dung cơ bản về chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử giải quyết các vấn đề thực tiễn.
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO3,Vận dụng,Thực hiện kỹ năng làm việc nhóm.
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO4,Hiểu,"Thể hiện tư duy biện chứng trong xử lý và đánh giá thông tin, lập luận và đưa ra kết luận."
+71POLP10013,cntt_httt,Triết học Mác-Lênin,3,HK2,Đại cương,71POLP10013.CLO5,Vận dụng,Chủ động giải quyết công việc.
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO1,Hiểu,"Giải thích được hệ sinh thái y tế, các quy trình nghiệp vụ cốt lõi và vai trò của hệ thống thông tin y tế trong vận hành và quản trị bệnh viện."
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO2,Phân tích,"Phân tích các phương pháp thu thập yêu cầu nghiệp vụ, và các kỹ thuật mô hình hóa phục vụ thiết kế kiến trúc dữ liệu và quy trình cho phần mềm y tế."
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO3,Vận dụng,Thiết kế kiến trúc dữ liệu và quy trình cho hệ thống thông tin y tế.
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO4,Vận dụng,Phát triển các mô-đun cốt lõi của hệ thống thông tin y tế.
+71ISGR40303,cntt_httt,Chuyên đề Hệ thống thông tin Y tế,3,HK8,Chuyên ngành,71ISGR40303.CLO5,Vận dụng,Chủ động nâng cao năng lực chuyên môn và cập nhật kiến thức mới trong lĩnh vực hệ thống thông tin y tế.
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO1,Hiểu,"Trình bày được vị trí, ý nghĩa, lợi ích tác dụng của môn học Giáo dục thể chất nói chung và môn Bơi lội nói riêng đối với sinh viên."
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO2,Hiểu,Phân biệt được những kiến thức cơ bản và phương pháp tập luyện của môn Bơi lội
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO3,Vận dụng,Thực hiện được những kỹ thuật cơ bản của môn Bơi lội theo quy định trong chương trình.
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO4,Vận dụng,Biết cách tổ chức thi đấu một giải bơi lội của lớp của khoa và trường.
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO5,Vận dụng,"Vận dụng kiến thức, kỹ năng môn Bơi lội đã học để tự tập luyện nhằm tăng cường bảo vệ sức khỏe, phát triển tố chất thể lực chung."
+71PESW10042,cntt_httt,Bơi lội (*),2,HK4,Điều kiện (*),71PESW10042.CLO6,Hiểu,"Có thói quen vận động, tự giác, tích cực tập luyện thể dục thể thao, rèn luyện sức khỏe. Đồng thời, biết vận động người khác cùng tham gia vào phong trào thể dục thể thao của trường và địa phương."
