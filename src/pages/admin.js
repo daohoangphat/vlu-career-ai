@@ -21,6 +21,8 @@ export function renderAdminOverview(ctx) {
   const jdApproved = state.jdMappings.filter(m => m.status === 'approved').length;
   const jdPending = state.jdMappings.filter(m => m.status === 'pending').length;
   const aiLive = hasLiveAIConfigured(state.config);
+  const e5 = ctx.uiState?.e5Health;
+  const e5Ready = Boolean(e5 && e5.ok);
 
   return `
     <div class="page-header">
@@ -90,7 +92,14 @@ export function renderAdminOverview(ctx) {
           ${[
             { layer: '1. Giao diện & Phân quyền (SPA RBAC)', tech: '3 không gian tách biệt: Sinh viên · Giảng viên · Quản trị viên', status: 'Hoạt động', cls: 'badge-emerald' },
             { layer: '2. Nghiệp vụ & Chấm điểm Xác định', tech: `Deterministic Weighted Scoring (Essential ×${state.config.essentialWeight}, Optional ×${state.config.optionalWeight})`, status: 'Xác định 100%', cls: 'badge-blue' },
-            { layer: '3. Truy xuất Bằng chứng (Hybrid RAG)', tech: 'Chunker + BM25/IDF Vector Index (CLO + KSA + JD) chống ảo giác', status: 'Đã lập chỉ mục', cls: 'badge-emerald' },
+            {
+              layer: '3. Truy xuất Bằng chứng (Hybrid RAG)',
+              tech: e5Ready
+                ? `Hybrid BM25 + ${e5.model || 'multilingual-e5'} (${e5.dim || 1024} chiều · ${e5.chunks || 0} mảnh RAG · ${e5.skills || 0} kỹ năng)`
+                : 'Chunker + BM25/IDF cục bộ (bật ai_service\\chay_e5.bat để kích hoạt vector E5)',
+              status: e5Ready ? 'E5 Hybrid Live' : 'BM25 dự phòng',
+              cls: e5Ready ? 'badge-emerald' : 'badge-amber'
+            },
             { layer: '4. Mô hình AI duy nhất (Google Gemini)', tech: aiLive ? `Đang kết nối: ${getActiveAIProviderLabel(state.config)} (Quản lý tập trung tại Admin)` : 'Local Deterministic RAG dự phòng (Chờ Admin nhập Gemini API Key)', status: aiLive ? 'Gemini Live' : 'Local Engine', cls: aiLive ? 'badge-emerald' : 'badge-purple' },
             { layer: '5. Kho dữ liệu JSON & 8 File CSV', tech: 'JSON Relational Store + 8 tập CSV chuẩn (CLO, JD, Skills, Chunks)', status: store.serverSyncStatus === 'synced' ? 'Đã đồng bộ' : 'LocalStorage', cls: 'badge-slate' }
           ].map(row => `

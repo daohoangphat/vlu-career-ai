@@ -358,10 +358,22 @@ class SuggestReq(BaseModel):
     course_name: Optional[str] = ""
     top_k: int = 8
     major_id: Optional[str] = None
+    task_key: Optional[str] = "clo_ksa"
 
 
 class SuggestBatchReq(BaseModel):
     items: List[SuggestReq]
+
+
+class JdSuggestReq(BaseModel):
+    text: str
+    job_title: Optional[str] = ""
+    top_k: int = 6
+    major_id: Optional[str] = None
+
+
+class JdSuggestBatchReq(BaseModel):
+    items: List[JdSuggestReq]
 
 
 class RebuildEquivReq(BaseModel):
@@ -430,8 +442,16 @@ def reindex(wait: int = 1):
     return res
 
 
-def _suggest(items: List[SuggestReq]):
-    task = CHI_DAN.get("clo_ksa", "Given a course learning outcome, retrieve the occupational skills it develops")
+def _suggest(items: List[SuggestReq], default_task_key: str = "clo_ksa"):
+    if not items:
+        return []
+    first_key = getattr(items[0], "task_key", None) or default_task_key
+    fallback_prompt = (
+        "Given a job requirement, retrieve the occupational skills it requires"
+        if first_key == "jd_ksa"
+        else "Given a course learning outcome, retrieve the occupational skills it develops"
+    )
+    task = CHI_DAN.get(first_key, fallback_prompt)
     texts = [f"{it.clo_text.strip()} (Học phần: {it.course_name})" if it.course_name else it.clo_text.strip()
              for it in items]
     qs = encode_queries(texts, task)
@@ -440,6 +460,30 @@ def _suggest(items: List[SuggestReq]):
         major = (it.major_id or "").strip()
         mask = None
         if major:
+            mask = np.array([s["major_id"] in (major, "ALL", "") for s in skill_index.items], dtype=bool)
+        top = skill_index.search(q, max(1, min(it.top_k, 50)), mask)
+        out.append([{
+            "skill_id": skill_index.items[i]["skill_id"],
+            "name_vi": skill_index.items[i]["name_vi"],
+            "name_en": skill_index.items[i]["name_en"],
+            "framework": skill_index.items[i]["framework"],
+            "score": round(s, 4),
+        } for i, s in top])
+    return out
+
+
+def _suggest_jd(items: List[JdSuggestReq]):
+    if not items:
+        return []
+    task = CHI_DAN.get("jd_ksa", "Given a job requirement, retrieve the occupational skills it requires")
+    texts = [f"{it.text.strip()} (Vị trí: {it.job_title})" if it.job_title else it.text.strip()
+             for it in items]
+    qs = encode_queries(texts, task)
+    out = []
+    for it, q in zip(items, qs):
+        major = (it.major_id or "").strip()
+        mask = None
+        if major and major != "ALL":
             mask = np.array([s["major_id"] in (major, "ALL", "") for s in skill_index.items], dtype=bool)
         top = skill_index.search(q, max(1, min(it.top_k, 50)), mask)
         out.append([{
@@ -465,6 +509,22 @@ def suggest_clo_skills_batch(req: SuggestBatchReq):
     """Bản theo lô (encode một lần cho nhiều CLO) - dùng ở trang Chuyên gia khi đề xuất hàng loạt."""
     require_ready()
     return {"results": _suggest(req.items) if req.items else []}
+
+
+@app.post("/suggest_jd_skills")
+def suggest_jd_skills(req: JdSuggestReq):
+    """Gợi ý Top-K kỹ năng chuẩn gần nhất cho 1 yêu cầu JD dùng chỉ dẫn jd_ksa."""
+    require_ready()
+    if not req.text.strip():
+        return []
+    return _suggest_jd([req])[0]
+
+
+@app.post("/suggest_jd_skills_batch")
+def suggest_jd_skills_batch(req: JdSuggestBatchReq):
+    """Gợi ý Top-K kỹ năng chuẩn theo lô cho các đoạn/câu trong JD tuyển dụng."""
+    require_ready()
+    return {"results": _suggest_jd(req.items) if req.items else []}
 
 
 # ---------------------------------------------------------------- cập nhật bảng kỹ năng tương đương (Bước 4)
@@ -536,31 +596,40 @@ def _verify_eq_batch_gemini(batch_items, api_key: str, exhausted: set):
 
     models = [m for m in EQ_CFG.get("gemini_models", ["gemini-3.5-flash-lite", "gemini-3-flash-preview"]) if m not in exhausted]
     timeout_sec = int(EQ_CFG.get("gemini_timeout_sec", 60))
+    endpoints = [
+        lambda m: f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+    ]
+    if api_key.startswith("AQ."):
+        endpoints.append(
+            lambda m: f"https://aiplatform.googleapis.com/v1/publishers/google/models/{m}:generateContent?key={api_key}"
+        )
     for model in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        req_obj = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-        try:
-            with urllib.request.urlopen(req_obj, timeout=timeout_sec) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-            arr = _parse_json_array_str("".join(p.get("text", "") for p in parts))
-            if arr is not None:
-                out = {}
-                for item in arr:
-                    k = str(item.get("key") or "").strip()
-                    kl = str(item.get("ket_luan") or "").strip().lower()
-                    out[k] = {
-                        "ok": kl in ("co", "có", "yes", "true", "1"),
-                        "ly_do": str(item.get("ly_do") or "").strip(),
-                        "model": model,
-                    }
-                return out
-        except urllib.error.HTTPError as e:
-            if e.code in (429, 404):
-                exhausted.add(model)
-            continue
-        except Exception:  # noqa: BLE001
-            continue
+        for build_url in endpoints:
+            url = build_url(model)
+            req_obj = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                with urllib.request.urlopen(req_obj, timeout=timeout_sec) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                arr = _parse_json_array_str("".join(p.get("text", "") for p in parts))
+                if arr is not None:
+                    out = {}
+                    for item in arr:
+                        k = str(item.get("key") or "").strip()
+                        kl = str(item.get("ket_luan") or "").strip().lower()
+                        out[k] = {
+                            "ok": kl in ("co", "có", "yes", "true", "1"),
+                            "ly_do": str(item.get("ly_do") or "").strip(),
+                            "model": model,
+                        }
+                    return out
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    exhausted.add(model)
+                    break
+                continue
+            except Exception:  # noqa: BLE001
+                continue
     return None
 
 
@@ -770,7 +839,15 @@ def rebuild_equivalences(req: Optional[RebuildEquivReq] = None):
 
 
 if __name__ == "__main__":
+    import socket
     import uvicorn
+
+    # Kiểm tra trước cổng để báo lỗi tiếng Việt rõ ràng thay vì stack trace khó hiểu
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as _sock:
+        if _sock.connect_ex(("127.0.0.1", PORT)) == 0:
+            log(f"Cổng {PORT} đang có một tiến trình Service e5 (hoặc ứng dụng khác) chạy sẵn!")
+            log("Hãy đóng cửa sổ Service e5 cũ hoặc chạy lại ai_service\\chay_e5.bat để tự động khởi động lại.")
+            sys.exit(1)
 
     log(f"Khởi động service e5 tại http://localhost:{PORT} (gốc dự án: {ROOT})")
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")

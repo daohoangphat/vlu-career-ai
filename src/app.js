@@ -22,6 +22,7 @@ import {
   getE5Health,
   e5Reindex,
   e5RebuildEquivalences,
+  e5SuggestCloSkills,
   suggestMappingsForUnmappedClos
 } from './engine/rag.js';
 import {
@@ -231,16 +232,22 @@ function navigate(route) {
   uiState.route = user ? enforceRoleRoute(user, route) : (route === 'login' ? 'login' : 'login');
   uiState.sidebarOpen = false;
   render();
-  if (uiState.route === 'admin/config') {
+  if (
+    uiState.route === 'admin/config' ||
+    uiState.route === 'admin/overview' ||
+    uiState.route === 'expert/overview' ||
+    uiState.route === 'expert/clo' ||
+    uiState.route === 'student/chatbot'
+  ) {
     refreshE5Status(false);
   }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 async function refreshE5Status(forceRefresh = false) {
-  if (uiState.e5Checking) return;
+  if (uiState.e5Checking) return uiState.e5Health;
   uiState.e5Checking = true;
-  render();
+  if (uiState.route === 'admin/config') render();
   const health = await getE5Health(forceRefresh);
   uiState.e5Health = health;
   uiState.e5Checking = false;
@@ -266,7 +273,8 @@ function render() {
     pendingJd: state.jdMappings.filter(m => m.status === 'pending').length,
     activeEquivalences: (state.skillEquivalences || []).filter(x => x.status !== 'rejected').length,
     needsTranscript: user?.role === 'student' && !ctx.hasConfirmedTranscript,
-    aiLive: hasLiveAIConfigured(state.config)
+    aiLive: hasLiveAIConfigured(state.config),
+    e5Health: uiState.e5Health
   };
 
   let bodyHtml = '';
@@ -1537,43 +1545,70 @@ function openAddCourseModal(state) {
     const fd = new FormData(e.target);
     const majorId = fd.get('majorId');
     const code = String(fd.get('code')).trim().toUpperCase();
+    const courseName = String(fd.get('name') || '').trim();
     const cloText = String(fd.get('cloText')).trim();
     const cloId = `${code}.CLO1`;
 
-    const aiRes = await extractSkillsFromJdAI({
-      jdText: `${fd.get('name')}. ${cloText}`,
-      jobTitle: String(fd.get('name')),
-      majorId,
-      existingSkills: state.skills || [],
-      config: state.config
-    });
+    let proposedMappings = [];
+    let newlyCreatedSkills = [];
+    let usedMethod = '';
 
-    const proposedMappings = (aiRes.extractedReqs || []).slice(0, 3).map((rq, i) => ({
-      id: `M_${String(Date.now()).slice(-5)}_${i}`,
-      cloId,
-      skillId: rq.skillId,
-      level: Math.round(rq.requiredLevel),
-      confidence: rq.confidence,
-      model: aiRes.method,
-      status: 'pending',
-      reason: `AI đối chiếu chuẩn đầu ra học phần "${fd.get('name')}" sang kỹ năng "${rq.skill?.nameVi || rq.skillId}".`
-    }));
+    // Ưu tiên gọi trực tiếp service E5 (/suggest_clo_skills) nếu đang chạy để lấy điểm cosine thực
+    const e5Hits = await e5SuggestCloSkills(cloText, courseName, 6, majorId);
+    const threshold = Number(state.config?.e5Threshold ?? 0.72);
+    const validE5 = Array.isArray(e5Hits)
+      ? e5Hits.filter(h => Number(h.score) >= threshold).slice(0, 3)
+      : [];
+
+    if (validE5.length > 0) {
+      usedMethod = 'e5';
+      proposedMappings = validE5.map((h, i) => ({
+        id: `ME5_${String(Date.now()).slice(-5)}_${i}`,
+        cloId,
+        skillId: h.skill_id,
+        level: Number(h.score) >= 0.88 ? 3 : 2,
+        confidence: +Number(h.score).toFixed(4),
+        model: 'e5',
+        status: 'pending',
+        reason: `Vector ngữ nghĩa E5 đối chiếu CLO học phần "${courseName}" sang kỹ năng "${h.name_vi || h.skill_id}" (cosine = ${Number(h.score).toFixed(3)}).`
+      }));
+    } else {
+      const aiRes = await extractSkillsFromJdAI({
+        jdText: `${courseName}. ${cloText}`,
+        jobTitle: courseName,
+        majorId,
+        existingSkills: state.skills || [],
+        config: state.config
+      });
+      usedMethod = aiRes.method;
+      newlyCreatedSkills = aiRes.newlyCreatedSkills || [];
+      proposedMappings = (aiRes.extractedReqs || []).slice(0, 3).map((rq, i) => ({
+        id: `M_${String(Date.now()).slice(-5)}_${i}`,
+        cloId,
+        skillId: rq.skillId,
+        level: Math.round(rq.requiredLevel),
+        confidence: rq.confidence,
+        model: aiRes.method,
+        status: 'pending',
+        reason: `AI đối chiếu chuẩn đầu ra học phần "${courseName}" sang kỹ năng "${rq.skill?.nameVi || rq.skillId}".`
+      }));
+    }
 
     store.addCourseWithClos(
       {
         code,
         majorId,
-        name: fd.get('name'),
+        name: courseName,
         credits: Number(fd.get('credits')) || 3,
         semester: fd.get('semester') || 'HK5',
         group: 'Chuyên ngành',
         clos: [{ id: cloId, bloom: fd.get('bloom'), text: cloText }]
       },
       proposedMappings,
-      aiRes.newlyCreatedSkills || []
+      newlyCreatedSkills
     );
     closeModal();
-    showToast(`Đã nạp học phần ${code} và sinh ${proposedMappings.length} ánh xạ kỹ năng đa ngành!`, 'success');
+    showToast(`Đã nạp học phần ${code} và sinh ${proposedMappings.length} ánh xạ kỹ năng (${usedMethod || 'AI'})!`, 'success');
   });
 }
 
@@ -1928,7 +1963,8 @@ function openDeleteUserModal(userId, state) {
   });
 }
 
-// Khởi chạy ứng dụng & đăng ký lắng nghe store + đồng bộ file CSDL database/vlu_career_db.json
+// Khởi chạy ứng dụng & đăng ký lắng nghe store + đồng bộ file CSDL database/vlu_career_db.json + kiểm tra service E5
 store.subscribe(() => render());
 render();
 store.syncFromServer();
+refreshE5Status(false);

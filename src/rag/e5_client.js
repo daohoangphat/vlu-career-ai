@@ -218,3 +218,47 @@ export async function e5SuggestCloSkillsBatch(items = []) {
     return null;
   }
 }
+
+/**
+ * Gợi ý Top-K kỹ năng theo lô cho các đoạn/câu yêu cầu từ JD tuyển dụng (POST /suggest_jd_skills_batch)
+ * Tự động tương thích ngược với phiên bản e5_service đang chạy sẵn qua /suggest_clo_skills_batch nếu chưa restart.
+ */
+export async function e5SuggestJdSkillsBatch(items = []) {
+  if (!Array.isArray(items) || items.length === 0) return [];
+  const payloadItems = items.map(it => ({
+    text: String(it.text || '').trim(),
+    job_title: String(it.job_title || it.jobTitle || ''),
+    top_k: Number(it.top_k || it.topK) || 6,
+    ...(it.major_id && it.major_id !== 'ALL' ? { major_id: it.major_id } : {})
+  }));
+
+  try {
+    const res = await fetchWithTimeout(`${E5_BASE_URL}/suggest_jd_skills_batch`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: payloadItems })
+    }, SUGGEST_TIMEOUT_MS);
+
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data?.results)) return data.results;
+    }
+
+    // Tương thích ngược nếu service e5 đang chạy trước khi thêm endpoint /suggest_jd_skills_batch
+    if (res.status === 404) {
+      const compatItems = payloadItems.map(it => ({
+        clo_text: it.text,
+        course_name: it.job_title,
+        top_k: it.top_k,
+        ...(it.major_id ? { major_id: it.major_id } : {})
+      }));
+      return await e5SuggestCloSkillsBatch(compatItems);
+    }
+
+    if (res.status === 503) invalidateE5HealthCache();
+    return null;
+  } catch {
+    invalidateE5HealthCache();
+    return null;
+  }
+}

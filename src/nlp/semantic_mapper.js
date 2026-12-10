@@ -8,6 +8,7 @@ import { buildJdSkillExtractionPrompt } from '../llm/prompts.js';
 import { VLU_DIRECT_SKILL_RULES, DOMAIN_GUESS_RULES } from '../data/vlu_transcript_dict.js';
 import { normalizeViText } from './transcript_parser.js';
 import { splitIntoSemanticUnits, recursiveSlidingWindowChunk } from '../rag/chunker.js';
+import { isE5Available, e5SuggestJdSkillsBatch } from '../rag/e5_client.js';
 import { applyEquivalences } from '../engine/equivalence.js';
 
 function guessDomainFromText(text) {
@@ -21,32 +22,100 @@ function guessDomainFromText(text) {
 export async function extractSkillsFromJdAI({ jdText, jobTitle, majorId = 'ALL', existingSkills = [], config = {} }) {
   const cleanText = String(jdText || '').trim();
   const cleanTitle = String(jobTitle || 'Vị trí tuyển dụng mới').trim();
+  const skillById = Object.fromEntries((existingSkills || []).map(s => [s.id, s]));
 
-  // 1. Nếu Admin đã kết nối Google Gemini API -> dùng Gemini bóc tách ngữ nghĩa JD đa ngành
+  // Chia đoạn ngữ nghĩa JD trước để dùng chung cho cả E5 và bộ trích xuất cục bộ
+  const semanticUnits = splitIntoSemanticUnits(cleanText).filter(s => s.length >= 10);
+  const slidingChunks = recursiveSlidingWindowChunk(cleanText);
+  const clauses = semanticUnits.length > 0 ? semanticUnits : slidingChunks;
+  const fullSearchLines = clauses.length > 0 ? clauses : [cleanText];
+
+  // 0. Truy xuất kỹ năng ứng viên ngữ nghĩa bằng vector E5 (nếu service e5 cổng 8090 đang chạy)
+  let e5ClauseMatches = null;
+  const e5ScoreBySkillId = new Map();
+  const e5Ready = await isE5Available();
+  if (e5Ready && fullSearchLines.length > 0) {
+    const batchLines = fullSearchLines.slice(0, 12);
+    const e5Res = await e5SuggestJdSkillsBatch(
+      batchLines.map(line => ({
+        text: line,
+        job_title: cleanTitle,
+        top_k: 5,
+        major_id: majorId && majorId !== 'ALL' ? majorId : null
+      }))
+    );
+    if (Array.isArray(e5Res) && e5Res.length === batchLines.length) {
+      e5ClauseMatches = e5Res;
+      for (const hits of e5Res) {
+        for (const hit of (hits || [])) {
+          const sid = hit?.skill_id;
+          const sc = Number(hit?.score ?? 0);
+          if (sid && sc > (e5ScoreBySkillId.get(sid) || 0)) {
+            e5ScoreBySkillId.set(sid, sc);
+          }
+        }
+      }
+    }
+  }
+
+  // 1. Nếu Admin đã kết nối Google Gemini API -> kết hợp ứng viên ngữ nghĩa E5 (nếu có) với Gemini bóc tách JD đa ngành
   if (hasLiveAIConfigured(config)) {
-    const aiResult = await tryGeminiJdExtraction(cleanText, cleanTitle, majorId, existingSkills, config);
+    const aiResult = await tryGeminiJdExtraction(cleanText, cleanTitle, majorId, existingSkills, config, e5ScoreBySkillId);
     if (aiResult && aiResult.extractedReqs.length > 0) {
+      if (e5ScoreBySkillId.size > 0) {
+        aiResult.method = `e5 + ${aiResult.method}`;
+        aiResult.extractedReqs = aiResult.extractedReqs.map(rq => {
+          const e5Cos = e5ScoreBySkillId.get(rq.skillId);
+          return e5Cos ? { ...rq, confidence: +Math.max(rq.confidence, e5Cos).toFixed(3) } : rq;
+        });
+      }
       return aiResult;
     }
   }
 
-  // 2. Bộ bóc tách ngữ nghĩa cục bộ (sử dụng trực tiếp bộ phân mảnh câu & cửa sổ trượt từ ../rag/chunker.js)
-  const semanticUnits = splitIntoSemanticUnits(cleanText).filter(s => s.length >= 10);
-  const slidingChunks = recursiveSlidingWindowChunk(cleanText);
-  const clauses = semanticUnits.length > 0 ? semanticUnits : slidingChunks;
-
-  const fullSearchLines = clauses.length > 0 ? clauses : [cleanText];
+  // 2. Bộ bóc tách ngữ nghĩa lai E5 Vector + Lexical (tận dụng tối đa E5 khi không gọi Gemini)
   const matchedBySkillId = new Map();
   const unmatchedClauses = [];
+  const e5JdThreshold = Math.max(0.78, Number(config?.e5Threshold ?? 0.72));
+  let e5UsedCount = 0;
 
-  for (const clause of fullSearchLines) {
+  for (let idx = 0; idx < fullSearchLines.length; idx++) {
+    const clause = fullSearchLines[idx];
     const normClause = normalizeViText(clause);
     const clauseTokens = normClause.split(' ').filter(w => w.length >= 3);
     if (clauseTokens.length === 0) continue;
 
+    const isEssentialHint = /thanh thao|bat buoc|cot loi|kinh nghiem|vung|chuyen sau|strong|must|required|nam vung/i.test(normClause);
+    const reqLevel = isEssentialHint ? 2.4 : 2.0;
+
+    // 2A. Ưu tiên ứng viên vector E5 (cosine >= e5JdThreshold) cho đoạn yêu cầu này
+    let matchedViaE5 = false;
+    const e5Hits = Array.isArray(e5ClauseMatches?.[idx]) ? e5ClauseMatches[idx] : [];
+    for (const hit of e5Hits.slice(0, 2)) {
+      const cos = Number(hit?.score ?? 0);
+      const sk = skillById[hit?.skill_id];
+      if (!sk || cos < e5JdThreshold) continue;
+      matchedViaE5 = true;
+      e5UsedCount++;
+      const prev = matchedBySkillId.get(sk.id);
+      const conf = +cos.toFixed(3);
+      if (!prev || conf > prev.confidence) {
+        matchedBySkillId.set(sk.id, {
+          skillId: sk.id,
+          skill: sk,
+          requiredLevel: prev ? Math.max(prev.requiredLevel, reqLevel) : reqLevel,
+          prevalence: isEssentialHint ? 88 : 74,
+          essential: prev ? (prev.essential || isEssentialHint) : isEssentialHint,
+          confidence: conf,
+          sentence: clause,
+          reason: `Vector ngữ nghĩa E5 đối chiếu câu yêu cầu trong JD với kỹ năng chuẩn "${sk.nameVi}" (cosine = ${cos.toFixed(3)}).`
+        });
+      }
+    }
+
+    // 2B. Bổ sung so khớp từ khóa trực tiếp (tránh bỏ sót tên công nghệ/chứng chỉ cụ thể)
     let bestSkill = null;
     let bestScore = 0;
-
     for (const sk of existingSkills) {
       const skKeywords = (sk.keywords || []).map(normalizeViText);
       const normNameVi = normalizeViText(sk.nameVi);
@@ -71,12 +140,12 @@ export async function extractSkillsFromJdAI({ jdText, jobTitle, majorId = 'ALL',
       }
     }
 
-    const isEssentialHint = /thanh thao|bat buoc|cot loi|kinh nghiem|vung|chuyen sau|strong|must|required|nam vung/i.test(normClause);
-    const reqLevel = isEssentialHint ? 2.4 : 2.0;
-
     if (bestSkill && bestScore >= 2.0) {
       const prev = matchedBySkillId.get(bestSkill.id);
-      const conf = Math.min(0.96, +(0.74 + Math.min(0.22, bestScore * 0.03)).toFixed(2));
+      const e5Cos = e5ScoreBySkillId.get(bestSkill.id);
+      const conf = e5Cos
+        ? +Math.max(e5Cos, Math.min(0.96, 0.74 + Math.min(0.22, bestScore * 0.03))).toFixed(3)
+        : Math.min(0.96, +(0.74 + Math.min(0.22, bestScore * 0.03)).toFixed(2));
       if (!prev || conf > prev.confidence) {
         matchedBySkillId.set(bestSkill.id, {
           skillId: bestSkill.id,
@@ -86,10 +155,12 @@ export async function extractSkillsFromJdAI({ jdText, jobTitle, majorId = 'ALL',
           essential: prev ? (prev.essential || isEssentialHint) : isEssentialHint,
           confidence: conf,
           sentence: clause,
-          reason: `AI đối chiếu câu yêu cầu trong JD với kỹ năng chuẩn "${bestSkill.nameVi}" (${bestSkill.framework}).`
+          reason: e5Cos
+            ? `Đối chiếu kết hợp từ khóa & vector E5 sang kỹ năng chuẩn "${bestSkill.nameVi}" (cosine = ${e5Cos.toFixed(3)}).`
+            : `AI đối chiếu câu yêu cầu trong JD với kỹ năng chuẩn "${bestSkill.nameVi}" (${bestSkill.framework}).`
         });
       }
-    } else if (clause.length >= 18 && clause.length <= 160) {
+    } else if (!matchedViaE5 && clause.length >= 18 && clause.length <= 160) {
       unmatchedClauses.push({ clause, isEssentialHint });
     }
   }
@@ -127,24 +198,34 @@ export async function extractSkillsFromJdAI({ jdText, jobTitle, majorId = 'ALL',
     });
   }
 
-  const extractedReqs = Array.from(matchedBySkillId.values());
+  const extractedReqs = Array.from(matchedBySkillId.values())
+    .sort((a, b) => (b.essential ? 1 : 0) - (a.essential ? 1 : 0) || b.confidence - a.confidence);
   if (extractedReqs.length > 0 && !extractedReqs.some(r => r.essential)) {
     extractedReqs[0].essential = true;
   }
 
   return {
-    method: 'Local Multi-Major AI Semantic Mapper',
+    method: e5UsedCount > 0 ? 'e5 Semantic JD Mapper (multilingual-e5)' : 'Local Multi-Major AI Semantic Mapper',
     extractedReqs,
     newlyCreatedSkills
   };
 }
 
-async function tryGeminiJdExtraction(jdText, jobTitle, majorId, existingSkills, config) {
+async function tryGeminiJdExtraction(jdText, jobTitle, majorId, existingSkills, config, e5ScoreBySkillId = new Map()) {
   try {
-    const candidateCatalog = existingSkills
+    // Ưu tiên đưa các kỹ năng có điểm vector E5 cao nhất lên đầu danh mục gửi cho Gemini
+    const rankedExisting = [...existingSkills]
       .filter(s => !s.majorId || s.majorId === 'cntt_httt' || s.majorId === majorId || s.majorId === 'ALL' || majorId === 'ALL')
+      .sort((a, b) => (e5ScoreBySkillId.get(b.id) || 0) - (e5ScoreBySkillId.get(a.id) || 0));
+
+    const candidateCatalog = rankedExisting
       .slice(0, 65)
-      .map(s => ({ id: s.id, nameVi: s.nameVi, domain: s.domain }));
+      .map(s => ({
+        id: s.id,
+        nameVi: s.nameVi,
+        domain: s.domain,
+        ...(e5ScoreBySkillId.has(s.id) ? { e5Cosine: +e5ScoreBySkillId.get(s.id).toFixed(3) } : {})
+      }));
 
     const prompt = buildJdSkillExtractionPrompt(jobTitle, majorId, candidateCatalog, jdText);
 
