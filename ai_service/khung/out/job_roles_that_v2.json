@@ -21,123 +21,123 @@
     "requiredSkills": [
       {
         "skillId": "ESCO_c4b1f326",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.2,
+        "prevalence": 55.4,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_8696aff0",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_69bbd53f",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_21d2f96d",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_e74f4f21",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_0af062de",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 38/148 (25.7%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_2522a6ce",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.0,
+        "prevalence": 53.4,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 33/148 (22.3%); ESCO essential (1/1)"
       },
       {
-        "skillId": "ESCO_9d2e926f",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "skillId": "IS2020_WD_7",
+        "requiredLevel": 2.3,
+        "prevalence": 50.7,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 125/148 (84.5%)"
       },
       {
-        "skillId": "ESCO_71746a0b",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "skillId": "ONET_2.B.3.e",
+        "requiredLevel": 2.3,
+        "prevalence": 50.0,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_797a4416",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_2b7a79e5",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_925463a7",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_2d6d4784",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_f28617ad",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 42/148 (28.4%); O*NET imp 4.12"
       },
       {
         "skillId": "ESCO_04dfd9fb",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "requiredLevel": 2.0,
+        "prevalence": 46.1,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 15/148 (10.1%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ONET_2.A.1.d",
+        "requiredLevel": 2.0,
+        "prevalence": 43.8,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 44/148 (29.7%); O*NET imp 3.25"
+      },
+      {
+        "skillId": "ESCO_9d2e926f",
+        "requiredLevel": 2.0,
+        "prevalence": 43.7,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 9/148 (6.1%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "IS2020_ADP_12",
+        "requiredLevel": 2.4,
+        "prevalence": 43.4,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 107/148 (72.3%)"
+      },
+      {
+        "skillId": "ONET_2.C.3.a",
+        "requiredLevel": 1.8,
+        "prevalence": 43.1,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 20/148 (13.5%); O*NET imp 4.38"
+      },
+      {
+        "skillId": "ESCO_71746a0b",
+        "requiredLevel": 2.0,
+        "prevalence": 42.0,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 5/148 (3.4%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_797a4416",
+        "requiredLevel": 1.3,
+        "prevalence": 41.2,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/148 (2.0%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_925463a7",
+        "requiredLevel": 2.0,
+        "prevalence": 41.2,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/148 (2.0%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_8b94aa1e",
+        "requiredLevel": 2.0,
+        "prevalence": 41.2,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/148 (2.0%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "IS2020_WD_6",
+        "requiredLevel": 2.3,
+        "prevalence": 40.9,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 101/148 (68.2%)"
+      },
+      {
+        "skillId": "ESCO_8696aff0",
+        "requiredLevel": 3.0,
+        "prevalence": 40.8,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/148 (1.4%); ESCO essential (1/1)"
       }
     ],
     "sampleJDs": [
@@ -194,124 +194,124 @@
     "description": "Cầu nối giữa khách hàng/đơn vị nghiệp vụ và đội ngũ kỹ thuật: khảo sát yêu cầu, vẽ quy trình BPMN/UML, viết SRS/User Story, thiết kế prototype Figma và nghiệm thu UAT.",
     "requiredSkills": [
       {
+        "skillId": "ESCO_0ee94c0a",
+        "requiredLevel": 2.1,
+        "prevalence": 71.4,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 22/42 (52.4%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_a8797f21",
+        "requiredLevel": 2.1,
+        "prevalence": 68.6,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 20/42 (47.6%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_f14ff4b7",
+        "requiredLevel": 1.8,
+        "prevalence": 58.6,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 13/42 (31.0%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ONET_2.A.1.d",
+        "requiredLevel": 2.2,
+        "prevalence": 57.7,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 18/42 (42.9%); O*NET imp 4.00"
+      },
+      {
+        "skillId": "ESCO_b04f377b",
+        "requiredLevel": 2.2,
+        "prevalence": 51.4,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 8/42 (19.0%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_56042303",
+        "requiredLevel": 2.1,
+        "prevalence": 50.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 7/42 (16.7%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_8bc75dce",
+        "requiredLevel": 2.0,
+        "prevalence": 45.7,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 4/42 (9.5%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "IS2020_BPM_7",
+        "requiredLevel": 2.2,
+        "prevalence": 45.7,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 32/42 (76.2%)"
+      },
+      {
+        "skillId": "ONET_2.B.3.a",
+        "requiredLevel": 2.5,
+        "prevalence": 45.4,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 15/42 (35.7%); O*NET imp 3.00"
+      },
+      {
+        "skillId": "ESCO_385479b7",
+        "requiredLevel": 2.0,
+        "prevalence": 45.4,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 15/42 (35.7%); ESCO optional (1/2)"
+      },
+      {
         "skillId": "ESCO_27ed854c",
-        "requiredLevel": 3.0,
+        "requiredLevel": 2.5,
+        "prevalence": 44.3,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/42 (7.1%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_6a7792a9",
+        "requiredLevel": 2.5,
+        "prevalence": 44.3,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/42 (7.1%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_2d6d4784",
+        "requiredLevel": 2.0,
         "prevalence": 42.9,
         "essential": false,
         "source": "jd_that_HTTT",
         "evidence": "JD 2/42 (4.8%); ESCO essential (1/2)"
       },
       {
-        "skillId": "ESCO_0ee94c0a",
-        "requiredLevel": 3.0,
-        "prevalence": 41.4,
+        "skillId": "ONET_2.B.2.i",
+        "requiredLevel": 2.3,
+        "prevalence": 42.4,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "JD 1/42 (2.4%); ESCO essential (1/2)"
+        "evidence": "JD 9/42 (21.4%); O*NET imp 3.69"
       },
       {
-        "skillId": "ESCO_56042303",
-        "requiredLevel": 3.0,
-        "prevalence": 41.4,
+        "skillId": "ONET_1.A.1.a.4",
+        "requiredLevel": 2.2,
+        "prevalence": 42.4,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "JD 1/42 (2.4%); ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_b04f377b",
-        "requiredLevel": 3.0,
-        "prevalence": 41.4,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "JD 1/42 (2.4%); ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_0e0c9c11",
-        "requiredLevel": 3.0,
-        "prevalence": 41.4,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "JD 1/42 (2.4%); ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_98301d4a",
-        "requiredLevel": 3.0,
-        "prevalence": 41.4,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "JD 1/42 (2.4%); ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_2d6d4784",
-        "requiredLevel": 2.0,
-        "prevalence": 41.4,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "JD 1/42 (2.4%); ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_48b68726",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_b9bf9e17",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_fa465db3",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_43d1d56b",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_07e51c60",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_5da3c765",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_f60c9e52",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_8a43795b",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
+        "evidence": "JD 9/42 (21.4%); O*NET imp 3.69"
       }
     ],
     "sampleJDs": [
@@ -369,118 +369,118 @@
     "requiredSkills": [
       {
         "skillId": "ESCO_4216e465",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.1,
+        "prevalence": 90.9,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_143769cb",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 39/46 (84.8%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_713fb616",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.0,
+        "prevalence": 62.2,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 17/46 (37.0%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ONET_2.A.1.d",
+        "requiredLevel": 2.1,
+        "prevalence": 59.7,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 22/46 (47.8%); O*NET imp 3.88"
       },
       {
         "skillId": "ESCO_382c11ed",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.0,
+        "prevalence": 59.6,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_31c69100",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_1e77e42a",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 15/46 (32.6%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_fecf8a0d",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "requiredLevel": 2.1,
+        "prevalence": 53.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 10/46 (21.7%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_143769cb",
+        "requiredLevel": 2.2,
+        "prevalence": 49.1,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 7/46 (15.2%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_46ec0033",
+        "requiredLevel": 2.0,
+        "prevalence": 46.5,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 5/46 (10.9%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_7ee4c2ea",
+        "requiredLevel": 1.0,
+        "prevalence": 43.9,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 3/46 (6.5%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_31c69100",
+        "requiredLevel": 2.5,
+        "prevalence": 42.6,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/46 (4.3%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_9ff9db9d",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "requiredLevel": 2.0,
+        "prevalence": 41.3,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_79e29b8b",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_54c9c155",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_07889c08",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_4a193795",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_c5e8abde",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 1/46 (2.2%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_696e3b5b",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "requiredLevel": 2.0,
+        "prevalence": 41.3,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 1/46 (2.2%); ESCO essential (1/1)"
       },
       {
-        "skillId": "ESCO_93aaf65c",
+        "skillId": "ESCO_9cf681c7",
+        "requiredLevel": 1.0,
+        "prevalence": 41.3,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/46 (2.2%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ONET_1.A.1.a.4",
+        "requiredLevel": 2.0,
+        "prevalence": 41.1,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 7/46 (15.2%); O*NET imp 4.00"
+      },
+      {
+        "skillId": "ONET_2.A.2.a",
+        "requiredLevel": 2.0,
+        "prevalence": 40.2,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 7/46 (15.2%); O*NET imp 3.88"
+      },
+      {
+        "skillId": "ESCO_1e77e42a",
         "requiredLevel": 1.5,
         "prevalence": 40.0,
         "essential": false,
@@ -541,119 +541,119 @@
     "description": "Thiết kế kiến trúc, phát triển và tối ưu hệ thống phần mềm quy mô doanh nghiệp (.NET, Java, Microservices, API, CSDL và quy trình CI/CD).",
     "requiredSkills": [
       {
-        "skillId": "ESCO_172020d1",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "skillId": "ONET_2.B.3.e",
+        "requiredLevel": 2.4,
+        "prevalence": 58.6,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_72a74f69",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 12/27 (44.4%); O*NET imp 4.00"
       },
       {
         "skillId": "ESCO_f28617ad",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.0,
+        "prevalence": 53.3,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 6/27 (22.2%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_be48353d",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.0,
+        "prevalence": 53.3,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_2b7a79e5",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_797a4416",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_9d2e926f",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 6/27 (22.2%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_2522a6ce",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.2,
+        "prevalence": 53.3,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 6/27 (22.2%); ESCO essential (1/1)"
       },
       {
-        "skillId": "ESCO_541561bc",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "skillId": "ESCO_04dfd9fb",
+        "requiredLevel": 2.0,
+        "prevalence": 48.9,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 4/27 (14.8%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "IS2020_ADP_12",
+        "requiredLevel": 2.3,
+        "prevalence": 48.9,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 22/27 (81.5%)"
+      },
+      {
+        "skillId": "ONET_2.C.3.a",
+        "requiredLevel": 1.7,
+        "prevalence": 44.7,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 3/27 (11.1%); O*NET imp 4.75"
+      },
+      {
+        "skillId": "ESCO_9d2e926f",
+        "requiredLevel": 2.0,
+        "prevalence": 44.4,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/27 (7.4%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_6014921e",
+        "requiredLevel": 3.0,
+        "prevalence": 44.4,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/27 (7.4%); ESCO essential (1/1)"
+      },
+      {
+        "skillId": "ESCO_797a4416",
+        "requiredLevel": 2.0,
+        "prevalence": 42.2,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/27 (3.7%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_925463a7",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "requiredLevel": 2.0,
+        "prevalence": 42.2,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_0b0335f3",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
-      },
-      {
-        "skillId": "ESCO_0e0c9c11",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 1/27 (3.7%); ESCO essential (1/1)"
       },
       {
         "skillId": "ESCO_6a899482",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "requiredLevel": 2.0,
+        "prevalence": 42.2,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 1/27 (3.7%); ESCO essential (1/1)"
       },
       {
-        "skillId": "ESCO_8b94aa1e",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "skillId": "IS2020_WD_6",
+        "requiredLevel": 2.4,
+        "prevalence": 42.2,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 19/27 (70.4%)"
+      },
+      {
+        "skillId": "ONET_2.B.2.i",
+        "requiredLevel": 2.0,
+        "prevalence": 40.4,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/1)"
+        "evidence": "JD 6/27 (22.2%); O*NET imp 3.38"
       },
       {
-        "skillId": "ESCO_209a5498",
+        "skillId": "ESCO_172020d1",
         "requiredLevel": 1.5,
         "prevalence": 40.0,
         "essential": false,
@@ -715,124 +715,124 @@
     "description": "Đảm bảo chất lượng phần mềm thông qua phân tích SRS, thiết kế kịch bản kiểm thử (Test Plan/Test Case), kiểm thử API/SQL và xây dựng script kiểm thử tự động.",
     "requiredSkills": [
       {
-        "skillId": "ESCO_913e7e83",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "skillId": "ESCO_5d74614d",
+        "requiredLevel": 2.0,
+        "prevalence": 91.1,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (3/3)"
-      },
-      {
-        "skillId": "ESCO_85f46538",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (3/3)"
-      },
-      {
-        "skillId": "ESCO_eb3aa8c1",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (3/3)"
-      },
-      {
-        "skillId": "ESCO_561c2525",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (3/3)"
-      },
-      {
-        "skillId": "ESCO_b9f16465",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (3/3)"
-      },
-      {
-        "skillId": "ESCO_438ff259",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/3)"
+        "evidence": "JD 57/67 (85.1%); ESCO essential (1/3)"
       },
       {
         "skillId": "ESCO_7253d98c",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "requiredLevel": 2.0,
+        "prevalence": 84.8,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
+        "evidence": "JD 50/67 (74.6%); ESCO essential (1/3)"
       },
       {
-        "skillId": "ESCO_ce354460",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
+        "skillId": "ESCO_eb3aa8c1",
+        "requiredLevel": 2.0,
+        "prevalence": 68.7,
+        "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
+        "evidence": "JD 32/67 (47.8%); ESCO essential (3/3)"
       },
       {
-        "skillId": "ESCO_22b8039c",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "skillId": "ESCO_ea412de3",
+        "requiredLevel": 2.0,
+        "prevalence": 52.7,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 32/67 (47.8%); ESCO optional (2/3)"
+      },
+      {
+        "skillId": "ONET_2.B.3.k",
+        "requiredLevel": 2.0,
+        "prevalence": 52.6,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 33/67 (49.3%); O*NET imp 2.88"
+      },
+      {
+        "skillId": "ESCO_85f46538",
+        "requiredLevel": 2.1,
+        "prevalence": 51.6,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 13/67 (19.4%); ESCO essential (3/3)"
+      },
+      {
+        "skillId": "ESCO_561c2525",
+        "requiredLevel": 2.0,
+        "prevalence": 51.6,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 13/67 (19.4%); ESCO essential (3/3)"
+      },
+      {
+        "skillId": "ESCO_2522a6ce",
+        "requiredLevel": 2.0,
+        "prevalence": 50.9,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 30/67 (44.8%); ESCO optional (3/3)"
+      },
+      {
+        "skillId": "ESCO_78a74fd1",
+        "requiredLevel": 2.0,
+        "prevalence": 50.7,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 12/67 (17.9%); ESCO essential (3/3)"
+      },
+      {
+        "skillId": "ESCO_7557f0f4",
+        "requiredLevel": 2.0,
+        "prevalence": 49.1,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 28/67 (41.8%); ESCO optional (3/3)"
+      },
+      {
+        "skillId": "ONET_2.A.1.d",
+        "requiredLevel": 2.1,
+        "prevalence": 49.0,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
+        "evidence": "JD 20/67 (29.9%); O*NET imp 3.88"
       },
       {
         "skillId": "ESCO_f4a85869",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "requiredLevel": 2.5,
+        "prevalence": 44.5,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
+        "evidence": "JD 5/67 (7.5%); ESCO essential (1/3)"
       },
       {
-        "skillId": "ESCO_fb7aee4d",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "skillId": "ONET_2.B.3.m",
+        "requiredLevel": 2.0,
+        "prevalence": 44.1,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
+        "evidence": "JD 19/67 (28.4%); O*NET imp 3.38"
       },
       {
-        "skillId": "ESCO_2450c3b3",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "skillId": "ESCO_7961413f",
+        "requiredLevel": 1.6,
+        "prevalence": 43.6,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
+        "evidence": "JD 4/67 (6.0%); ESCO essential (1/3)"
       },
       {
-        "skillId": "ESCO_dad7e408",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "skillId": "ONET_2.A.1.a",
+        "requiredLevel": 2.0,
+        "prevalence": 43.6,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
-      },
-      {
-        "skillId": "ESCO_cbe2c304",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
-      },
-      {
-        "skillId": "ESCO_cdd8b6b2",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
+        "evidence": "JD 13/67 (19.4%); O*NET imp 4.00"
       }
     ],
     "sampleJDs": [
@@ -888,7 +888,79 @@
     "description": "Xây dựng và vận hành đường ống dữ liệu (ETL/ELT), thiết kế Data Warehouse/Data Lake trên Cloud, đảm bảo chất lượng và bảo mật dữ liệu quy mô lớn.",
     "requiredSkills": [
       {
+        "skillId": "ESCO_713fb616",
+        "requiredLevel": 2.1,
+        "prevalence": 95.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 15/18 (83.3%); ESCO essential (1/3)"
+      },
+      {
         "skillId": "ESCO_9d0d89be",
+        "requiredLevel": 2.4,
+        "prevalence": 93.3,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 14/18 (77.8%); ESCO essential (1/3)"
+      },
+      {
+        "skillId": "ESCO_ab1e97ed",
+        "requiredLevel": 2.3,
+        "prevalence": 88.3,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 11/18 (61.1%); ESCO essential (2/3)"
+      },
+      {
+        "skillId": "ESCO_fecf8a0d",
+        "requiredLevel": 2.2,
+        "prevalence": 83.3,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 8/18 (44.4%); ESCO essential (1/3)"
+      },
+      {
+        "skillId": "ESCO_f9670490",
+        "requiredLevel": 2.2,
+        "prevalence": 76.7,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 4/18 (22.2%); ESCO essential (1/3)"
+      },
+      {
+        "skillId": "ESCO_fbafa41f",
+        "requiredLevel": 2.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/18 (16.7%); ESCO essential (1/3)"
+      },
+      {
+        "skillId": "ESCO_a80fb090",
+        "requiredLevel": 2.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/18 (16.7%); ESCO essential (1/3)"
+      },
+      {
+        "skillId": "ESCO_cb5cccc9",
+        "requiredLevel": 2.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/18 (16.7%); ESCO essential (1/3)"
+      },
+      {
+        "skillId": "ESCO_3bddfd7c",
+        "requiredLevel": 2.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/18 (16.7%); ESCO essential (1/3)"
+      },
+      {
+        "skillId": "ESCO_0b0335f3",
         "requiredLevel": 2.0,
         "prevalence": 73.3,
         "essential": true,
@@ -896,8 +968,16 @@
         "evidence": "JD 2/18 (11.1%); ESCO essential (1/3)"
       },
       {
-        "skillId": "ESCO_7369f779",
-        "requiredLevel": 2.5,
+        "skillId": "ESCO_86d2e2ea",
+        "requiredLevel": 2.0,
+        "prevalence": 73.3,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/18 (11.1%); ESCO essential (1/3)"
+      },
+      {
+        "skillId": "ESCO_84f58e3d",
+        "requiredLevel": 2.0,
         "prevalence": 73.3,
         "essential": true,
         "source": "jd_that_HTTT",
@@ -907,105 +987,25 @@
         "skillId": "ESCO_9cf681c7",
         "requiredLevel": 3.0,
         "prevalence": 71.7,
-        "essential": true,
+        "essential": false,
         "source": "jd_that_HTTT",
         "evidence": "JD 1/18 (5.6%); ESCO essential (3/3)"
       },
       {
+        "skillId": "ONET_2.C.3.a",
+        "requiredLevel": 1.8,
+        "prevalence": 70.2,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 6/18 (33.3%); O*NET imp 4.30"
+      },
+      {
         "skillId": "ESCO_99207709",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 70.0,
-        "essential": true,
+        "essential": false,
         "source": "jd_that_HTTT",
         "evidence": "ESCO essential (3/3)"
-      },
-      {
-        "skillId": "ESCO_64db87c7",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/3)"
-      },
-      {
-        "skillId": "ESCO_9ef0f3a0",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/3)"
-      },
-      {
-        "skillId": "ESCO_6c08403c",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/3)"
-      },
-      {
-        "skillId": "ESCO_c544a9f3",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/3)"
-      },
-      {
-        "skillId": "ESCO_713fb616",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
-      },
-      {
-        "skillId": "ESCO_fecf8a0d",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
-      },
-      {
-        "skillId": "ESCO_f9670490",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
-      },
-      {
-        "skillId": "ESCO_a80fb090",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
-      },
-      {
-        "skillId": "ESCO_cb5cccc9",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
-      },
-      {
-        "skillId": "ESCO_0b0335f3",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
-      },
-      {
-        "skillId": "ESCO_79e29b8b",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/3)"
       }
     ],
     "sampleJDs": [
@@ -1062,12 +1062,116 @@
     "description": "Phát triển ứng dụng di động đa nền tảng (Flutter, React Native) hoặc native (Kotlin, Swift), tích hợp RESTful API và tối ưu hiệu năng trải nghiệm người dùng.",
     "requiredSkills": [
       {
-        "skillId": "ESCO_21d2f96d",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
+        "skillId": "IS2020_MD_6",
+        "requiredLevel": 2.3,
+        "prevalence": 53.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 38/43 (88.4%)"
+      },
+      {
+        "skillId": "ESCO_2522a6ce",
+        "requiredLevel": 2.0,
+        "prevalence": 47.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 5/43 (11.6%); ESCO essential (2/2)"
+      },
+      {
+        "skillId": "ESCO_976455eb",
+        "requiredLevel": 1.8,
+        "prevalence": 45.6,
         "essential": false,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
+        "evidence": "JD 4/43 (9.3%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_71746a0b",
+        "requiredLevel": 2.0,
+        "prevalence": 45.6,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 4/43 (9.3%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_797a4416",
+        "requiredLevel": 1.7,
+        "prevalence": 44.2,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/43 (7.0%); ESCO essential (2/2)"
+      },
+      {
+        "skillId": "ONET_2.B.3.e",
+        "requiredLevel": 2.3,
+        "prevalence": 43.2,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 8/43 (18.6%); O*NET imp 4.00"
+      },
+      {
+        "skillId": "ESCO_172020d1",
+        "requiredLevel": 2.5,
+        "prevalence": 42.8,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/43 (4.7%); ESCO essential (2/2)"
+      },
+      {
+        "skillId": "ESCO_8b94aa1e",
+        "requiredLevel": 2.0,
+        "prevalence": 42.8,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/43 (4.7%); ESCO essential (2/2)"
+      },
+      {
+        "skillId": "ESCO_0e0c9c11",
+        "requiredLevel": 2.0,
+        "prevalence": 42.8,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/43 (4.7%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_925463a7",
+        "requiredLevel": 3.0,
+        "prevalence": 41.4,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/43 (2.3%); ESCO essential (2/2)"
+      },
+      {
+        "skillId": "ESCO_04dfd9fb",
+        "requiredLevel": 2.0,
+        "prevalence": 41.4,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/43 (2.3%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ONET_2.C.3.a",
+        "requiredLevel": 2.0,
+        "prevalence": 40.8,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/43 (4.7%); O*NET imp 4.75"
+      },
+      {
+        "skillId": "IS2020_UID_3",
+        "requiredLevel": 2.1,
+        "prevalence": 40.4,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 29/43 (67.4%)"
+      },
+      {
+        "skillId": "IS2020_ADP_12",
+        "requiredLevel": 2.2,
+        "prevalence": 40.4,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 29/43 (67.4%)"
       },
       {
         "skillId": "ESCO_0b0335f3",
@@ -1076,110 +1180,6 @@
         "essential": false,
         "source": "jd_that_HTTT",
         "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_797a4416",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_172020d1",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_2b7a79e5",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_925463a7",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_2522a6ce",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_f28617ad",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_8b94aa1e",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_901105f8",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_6014921e",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_9d2e926f",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_85c11255",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_976455eb",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_71746a0b",
-        "requiredLevel": 1.5,
-        "prevalence": 40.0,
-        "essential": false,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
       }
     ],
     "sampleJDs": [
@@ -1235,122 +1235,122 @@
     "description": "Thiết kế kiến trúc hệ thống thông tin tổng thể, hoạch định lộ trình sản phẩm số (Product Backlog), tư vấn giải pháp ERP/Chuyển đổi số và điều phối liên phòng ban.",
     "requiredSkills": [
       {
-        "skillId": "ESCO_09f2f811",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
+        "skillId": "ESCO_d15ba5cb",
+        "requiredLevel": 2.1,
+        "prevalence": 95.0,
         "essential": true,
         "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_d9e5349e",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_d0c6d77e",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (2/2)"
-      },
-      {
-        "skillId": "ESCO_29fb886c",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_a47d194d",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_21fecc8a",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
+        "evidence": "JD 5/6 (83.3%); ESCO essential (1/2)"
       },
       {
         "skillId": "ESCO_d6d3fee7",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
+        "requiredLevel": 2.1,
+        "prevalence": 95.0,
         "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 5/6 (83.3%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_fe39d4db",
+        "requiredLevel": 2.2,
+        "prevalence": 85.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 3/6 (50.0%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_09f2f811",
+        "requiredLevel": 2.0,
+        "prevalence": 80.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 2/6 (33.3%); ESCO essential (2/2)"
+      },
+      {
+        "skillId": "ONET_2.A.1.d",
+        "requiredLevel": 2.2,
+        "prevalence": 76.0,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 4/6 (66.7%); O*NET imp 4.00"
+      },
+      {
+        "skillId": "ESCO_21fecc8a",
+        "requiredLevel": 3.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/6 (16.7%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_56042303",
+        "requiredLevel": 2.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/6 (16.7%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_21c5790c",
+        "requiredLevel": 2.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/6 (16.7%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_48b68726",
+        "requiredLevel": 2.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/6 (16.7%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_7a17d7ce",
+        "requiredLevel": 2.0,
+        "prevalence": 75.0,
+        "essential": true,
+        "source": "jd_that_HTTT",
+        "evidence": "JD 1/6 (16.7%); ESCO essential (1/2)"
+      },
+      {
+        "skillId": "ESCO_d0c6d77e",
+        "requiredLevel": 1.5,
+        "prevalence": 70.0,
+        "essential": false,
+        "source": "jd_that_HTTT",
+        "evidence": "ESCO essential (2/2)"
+      },
+      {
+        "skillId": "ESCO_a47d194d",
+        "requiredLevel": 1.5,
+        "prevalence": 70.0,
+        "essential": false,
         "source": "jd_that_HTTT",
         "evidence": "ESCO essential (1/2)"
       },
       {
         "skillId": "ESCO_f28617ad",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 70.0,
-        "essential": true,
+        "essential": false,
         "source": "jd_that_HTTT",
         "evidence": "ESCO essential (1/2)"
       },
       {
         "skillId": "ESCO_861313ba",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_56042303",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
+        "essential": false,
         "source": "jd_that_HTTT",
         "evidence": "ESCO essential (1/2)"
       },
       {
         "skillId": "ESCO_a8797f21",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_3ce1fe19",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_dad7e408",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_21c5790c",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
-        "source": "jd_that_HTTT",
-        "evidence": "ESCO essential (1/2)"
-      },
-      {
-        "skillId": "ESCO_2450c3b3",
-        "requiredLevel": 2.0,
-        "prevalence": 70.0,
-        "essential": true,
+        "essential": false,
         "source": "jd_that_HTTT",
         "evidence": "ESCO essential (1/2)"
       }
@@ -1410,11 +1410,11 @@
     "requiredSkills": [
       {
         "skillId": "ESCO_fe39d4db",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (3/4); e5-role 0.830"
+        "evidence": "ESCO essential (3/4); e5-role 0.830 (#12/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_736ef286",
@@ -1422,7 +1422,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.880"
+        "evidence": "ESCO essential (2/4); e5-role 0.880 (#1/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_b0560439",
@@ -1430,31 +1430,31 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.841"
+        "evidence": "ESCO essential (2/4); e5-role 0.841 (#8/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_64e09849",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.814"
+        "evidence": "ESCO essential (2/4); e5-role 0.814 (#27/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_6c870993",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.804"
+        "evidence": "ESCO essential (2/4); e5-role 0.804 (#36/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_415abd43",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.802"
+        "evidence": "ESCO essential (2/4); e5-role 0.802 (#40/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_9c6e951f",
@@ -1462,7 +1462,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.862"
+        "evidence": "ESCO essential (1/4); e5-role 0.862 (#2/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_b1272de4",
@@ -1470,7 +1470,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.853"
+        "evidence": "ESCO essential (1/4); e5-role 0.853 (#3/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_b679ef35",
@@ -1478,7 +1478,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.848"
+        "evidence": "ESCO essential (1/4); e5-role 0.848 (#4/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_90398aca",
@@ -1486,47 +1486,47 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.846"
+        "evidence": "ESCO essential (1/4); e5-role 0.846 (#7/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_9242ad54",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.839"
+        "evidence": "ESCO essential (1/4); e5-role 0.839 (#9/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_eb2ae1c7",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.838"
+        "evidence": "ESCO essential (1/4); e5-role 0.838 (#10/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_b99aa3b8",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.835"
+        "evidence": "ESCO essential (1/4); e5-role 0.835 (#11/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_aa7eac5f",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.828"
+        "evidence": "ESCO essential (1/4); e5-role 0.828 (#13/74 ESCO-ess)"
       },
       {
         "skillId": "ESCO_062320e5",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.827"
+        "evidence": "ESCO essential (1/4); e5-role 0.827 (#14/74 ESCO-ess)"
       }
     ],
     "sampleJDs": []
@@ -1553,43 +1553,43 @@
     "requiredSkills": [
       {
         "skillId": "ESCO_171eee55",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (3/3); e5-role 0.809"
+        "evidence": "ESCO essential (3/3); e5-role 0.809 (#37/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_e7219848",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.834"
+        "evidence": "ESCO essential (2/3); e5-role 0.834 (#17/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_b0565bd9",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.831"
+        "evidence": "ESCO essential (2/3); e5-role 0.831 (#20/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_9242ad54",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.825"
+        "evidence": "ESCO essential (2/3); e5-role 0.825 (#27/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_2dd6ecdf",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.800"
+        "evidence": "ESCO essential (2/3); e5-role 0.800 (#52/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_9889b795",
@@ -1597,7 +1597,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.854"
+        "evidence": "ESCO essential (1/3); e5-role 0.854 (#1/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_d207a30b",
@@ -1605,7 +1605,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.852"
+        "evidence": "ESCO essential (1/3); e5-role 0.852 (#2/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_dc72ad0a",
@@ -1613,7 +1613,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.852"
+        "evidence": "ESCO essential (1/3); e5-role 0.852 (#3/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_f14ff4b7",
@@ -1621,7 +1621,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.842"
+        "evidence": "ESCO essential (1/3); e5-role 0.842 (#5/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_9f10e94b",
@@ -1629,7 +1629,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.841"
+        "evidence": "ESCO essential (1/3); e5-role 0.841 (#6/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_a9c205ef",
@@ -1637,7 +1637,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.841"
+        "evidence": "ESCO essential (1/3); e5-role 0.841 (#7/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_c753a3b5",
@@ -1645,31 +1645,31 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.839"
+        "evidence": "ESCO essential (1/3); e5-role 0.839 (#8/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_13e93abd",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.839"
+        "evidence": "ESCO essential (1/3); e5-role 0.839 (#9/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_b679ef35",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.839"
+        "evidence": "ESCO essential (1/3); e5-role 0.839 (#10/70 ESCO-ess)"
       },
       {
         "skillId": "ESCO_fe39d4db",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.838"
+        "evidence": "ESCO essential (1/3); e5-role 0.838 (#11/70 ESCO-ess)"
       }
     ],
     "sampleJDs": []
@@ -1700,7 +1700,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.882"
+        "evidence": "ESCO essential (2/3); e5-role 0.882 (#1/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_8a326ee1",
@@ -1708,7 +1708,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.858"
+        "evidence": "ESCO essential (2/3); e5-role 0.858 (#4/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_e9030465",
@@ -1716,87 +1716,87 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.848"
+        "evidence": "ESCO essential (2/3); e5-role 0.848 (#8/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_08371fe9",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.847"
+        "evidence": "ESCO essential (2/3); e5-role 0.847 (#10/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_2ff405ec",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.846"
+        "evidence": "ESCO essential (2/3); e5-role 0.846 (#12/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_5f1d1319",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.845"
+        "evidence": "ESCO essential (2/3); e5-role 0.845 (#13/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_eaa9727c",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.830"
+        "evidence": "ESCO essential (2/3); e5-role 0.830 (#24/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_0839eea4",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.824"
+        "evidence": "ESCO essential (2/3); e5-role 0.824 (#28/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_83e97138",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.803"
+        "evidence": "ESCO essential (2/3); e5-role 0.803 (#35/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_99b163e8",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.801"
+        "evidence": "ESCO essential (2/3); e5-role 0.801 (#38/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_d669af41",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.797"
+        "evidence": "ESCO essential (2/3); e5-role 0.797 (#39/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_7ee4c2ea",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.777"
+        "evidence": "ESCO essential (2/3); e5-role 0.777 (#44/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_64be6a06",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.754"
+        "evidence": "ESCO essential (2/3); e5-role 0.754 (#47/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_8a43795b",
@@ -1804,7 +1804,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.867"
+        "evidence": "ESCO essential (1/3); e5-role 0.867 (#3/47 ESCO-ess)"
       },
       {
         "skillId": "ESCO_faf8943c",
@@ -1812,7 +1812,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.857"
+        "evidence": "ESCO essential (1/3); e5-role 0.857 (#5/47 ESCO-ess)"
       }
     ],
     "sampleJDs": []
@@ -1839,35 +1839,35 @@
     "requiredSkills": [
       {
         "skillId": "ESCO_acd11c45",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.816"
+        "evidence": "ESCO essential (2/4); e5-role 0.816 (#46/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_75dfe1ee",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.809"
+        "evidence": "ESCO essential (2/4); e5-role 0.809 (#60/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_0ff99f51",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.807"
+        "evidence": "ESCO essential (2/4); e5-role 0.807 (#62/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_89ba58e8",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/4); e5-role 0.796"
+        "evidence": "ESCO essential (2/4); e5-role 0.796 (#75/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_6a8e9cfe",
@@ -1875,7 +1875,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.875"
+        "evidence": "ESCO essential (1/4); e5-role 0.875 (#1/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_15b7d066",
@@ -1883,7 +1883,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.875"
+        "evidence": "ESCO essential (1/4); e5-role 0.875 (#2/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_5f3025b4",
@@ -1891,7 +1891,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.874"
+        "evidence": "ESCO essential (1/4); e5-role 0.874 (#3/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_35b8ed9a",
@@ -1899,7 +1899,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.869"
+        "evidence": "ESCO essential (1/4); e5-role 0.869 (#5/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_c97ba966",
@@ -1907,55 +1907,55 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.856"
+        "evidence": "ESCO essential (1/4); e5-role 0.856 (#8/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_2111dff8",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.851"
+        "evidence": "ESCO essential (1/4); e5-role 0.851 (#9/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_08cdec3b",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.847"
+        "evidence": "ESCO essential (1/4); e5-role 0.847 (#11/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_3c834f6e",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.847"
+        "evidence": "ESCO essential (1/4); e5-role 0.847 (#12/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_d8f5acd1",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.845"
+        "evidence": "ESCO essential (1/4); e5-role 0.845 (#13/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_7edc05fe",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.841"
+        "evidence": "ESCO essential (1/4); e5-role 0.841 (#18/91 ESCO-ess)"
       },
       {
         "skillId": "ESCO_720a8d7e",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/4); e5-role 0.840"
+        "evidence": "ESCO essential (1/4); e5-role 0.840 (#19/91 ESCO-ess)"
       }
     ],
     "sampleJDs": []
@@ -1986,31 +1986,31 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.898"
+        "evidence": "ESCO essential (2/3); e5-role 0.898 (#1/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_7378b8c3",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.823"
+        "evidence": "ESCO essential (2/3); e5-role 0.823 (#12/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_25f4c955",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.798"
+        "evidence": "ESCO essential (2/3); e5-role 0.798 (#26/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_7d092d81",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (2/3); e5-role 0.785"
+        "evidence": "ESCO essential (2/3); e5-role 0.785 (#32/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_8afe68ff",
@@ -2018,7 +2018,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.870"
+        "evidence": "ESCO essential (1/3); e5-role 0.870 (#2/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_90e3b759",
@@ -2026,7 +2026,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.868"
+        "evidence": "ESCO essential (1/3); e5-role 0.868 (#3/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_eee58e6d",
@@ -2034,7 +2034,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.866"
+        "evidence": "ESCO essential (1/3); e5-role 0.866 (#6/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_2d6d4784",
@@ -2042,7 +2042,7 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.865"
+        "evidence": "ESCO essential (1/3); e5-role 0.865 (#7/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_8c4c49d4",
@@ -2050,55 +2050,55 @@
         "prevalence": 100.0,
         "essential": true,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.848"
+        "evidence": "ESCO essential (1/3); e5-role 0.848 (#8/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_1bc718b6",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.848"
+        "evidence": "ESCO essential (1/3); e5-role 0.848 (#9/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_b2f9eb81",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.824"
+        "evidence": "ESCO essential (1/3); e5-role 0.824 (#11/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_c46cf6f9",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.822"
+        "evidence": "ESCO essential (1/3); e5-role 0.822 (#13/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_bacbfc27",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.821"
+        "evidence": "ESCO essential (1/3); e5-role 0.821 (#14/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_9ce670ec",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.818"
+        "evidence": "ESCO essential (1/3); e5-role 0.818 (#16/41 ESCO-ess)"
       },
       {
         "skillId": "ESCO_8bbf9c69",
-        "requiredLevel": 2.0,
+        "requiredLevel": 1.5,
         "prevalence": 100.0,
-        "essential": true,
+        "essential": false,
         "source": "khung_chuan_chua_co_JD",
-        "evidence": "ESCO essential (1/3); e5-role 0.814"
+        "evidence": "ESCO essential (1/3); e5-role 0.814 (#17/41 ESCO-ess)"
       }
     ],
     "sampleJDs": []

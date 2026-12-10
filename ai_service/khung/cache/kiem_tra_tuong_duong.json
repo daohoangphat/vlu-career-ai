@@ -1543,5 +1543,2685 @@
     "ok": true,
     "ly_do": "Sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính chứng minh khả năng thiết kế mô hình dữ liệu.",
     "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_6->IS2020_WD_7": {
+    "ok": false,
+    "ly_do": "Phát triển ứng dụng di động khác nền tảng web.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_7->IS2020_MD_6": {
+    "ok": false,
+    "ly_do": "Phát triển ứng dụng web khác nền tảng di động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_5->IS2020_UID_3": {
+    "ok": false,
+    "ly_do": "Đánh giá ảnh hưởng khác với thiết kế tương tác thực tế.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4b244020->ESCO_c46cf6f9": {
+    "ok": true,
+    "ly_do": "Áp dụng kỹ thuật chế bản điện tử chính là chế bản điện tử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_70bdcb55->ESCO_5f3025b4": {
+    "ok": false,
+    "ly_do": "Giám sát in ấn khác với giám sát thiết kế ấn phẩm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0ee94c0a->ESCO_b04f377b": {
+    "ok": false,
+    "ly_do": "Kỹ thuật xác định yêu cầu khác với phân tích yêu cầu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_7961413f": {
+    "ok": true,
+    "ly_do": "Sử dụng công cụ kiểm thử bao gồm thực hiện kiểm thử đơn vị.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_68698869->ESCO_0e0c9c11": {
+    "ok": true,
+    "ly_do": "Xác định nhu cầu khách hàng tương đương xác định yêu cầu khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_ea412de3": {
+    "ok": true,
+    "ly_do": "Sử dụng công cụ kiểm thử tích hợp bao gồm thực hiện kiểm thử tích hợp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DI_4->ESCO_d207a30b": {
+    "ok": false,
+    "ly_do": "Xác định mô hình kinh doanh số khác với cơ hội kinh doanh chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_25f0ea33->ESCO_4216e465": {
+    "ok": true,
+    "ly_do": "Khai phá dữ liệu chính là thực hiện khai phá dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ae62a626->ESCO_6a8e9cfe": {
+    "ok": false,
+    "ly_do": "Phát triển điểm đến du lịch khác với phát triển sản phẩm du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_5->IS2020_WD_6": {
+    "ok": false,
+    "ly_do": "Phát triển Front-end khác với phát triển Back-end.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9763c3d0->ESCO_d8f5acd1": {
+    "ok": false,
+    "ly_do": "Đàm phán mua trải nghiệm khác với đàm phán giá dịch vụ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_7->ESCO_56042303": {
+    "ok": false,
+    "ly_do": "Đánh giá công cụ quy trình khác với phân tích quy trình kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c606cb12->ESCO_7edc05fe": {
+    "ok": false,
+    "ly_do": "Phát triển chiến lược PR khác với thực hiện hoạt động PR.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ae6af2c6->ESCO_90398aca": {
+    "ok": false,
+    "ly_do": "Điều phối chiến dịch quảng cáo khác với điều phối kế hoạch marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_5->ESCO_c4b1f326": {
+    "ok": true,
+    "ly_do": "Kỹ năng phát triển Front-end chính là triển khai thiết kế giao diện web.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_1->IS2020_UID_3": {
+    "ok": false,
+    "ly_do": "Áp dụng nguyên tắc thiết kế khác với thiết kế tương tác hoàn chỉnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_10->IS2020_ADP_12": {
+    "ok": false,
+    "ly_do": "Đặc tả kiến trúc phần mềm khác với viết mã nguồn hiện thực hóa.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_5->ESCO_56042303": {
+    "ok": true,
+    "ly_do": "Phân tích quy trình hiện trạng là phần cốt lõi của phân tích quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_2->IS2020_BPM_7": {
+    "ok": false,
+    "ly_do": "Sử dụng công cụ thiết kế khác với đánh giá công cụ và quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c606cb12->ESCO_3c834f6e": {
+    "ok": false,
+    "ly_do": "Chiến lược quan hệ công chúng khác với chiến lược truyền thông chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_2->ESCO_6a7792a9": {
+    "ok": true,
+    "ly_do": "Thiết kế và triển khai mô hình quy trình nghiệp vụ chính là xây dựng mô hình quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DI_6->ESCO_6a7792a9": {
+    "ok": false,
+    "ly_do": "Huy động nguồn lực kinh doanh số khác với xây dựng mô hình quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_913e7e83->ESCO_7961413f": {
+    "ok": false,
+    "ly_do": "Thực hiện kiểm thử phần mềm chung khác với kiểm thử đơn vị cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_29fb886c->ESCO_d15ba5cb": {
+    "ok": true,
+    "ly_do": "Lập kế hoạch quản lý sản phẩm tương đương thực hiện lập kế hoạch sản phẩm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_a47d194d": {
+    "ok": false,
+    "ly_do": "Giải quyết bài toán tính toán chung khác với thiết kế hệ thống thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_5->IS2020_WD_7": {
+    "ok": false,
+    "ly_do": "Phát triển Front-end chưa đủ để tạo ứng dụng web hoàn chỉnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_4->IS2020_BPM_7": {
+    "ok": false,
+    "ly_do": "Ước tính thời gian khác với đánh giá công cụ phân tích quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_6->ESCO_fbafa41f": {
+    "ok": true,
+    "ly_do": "Phát triển mô hình và biến đổi dữ liệu chính là xây dựng mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_13e2378e->ESCO_b99aa3b8": {
+    "ok": false,
+    "ly_do": "Triển khai marketing khác với triển khai bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ed1d8bd4->ESCO_797a4416": {
+    "ok": true,
+    "ly_do": "Phát triển theo mô hình Prototyping tương đương phát triển bản mẫu phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b8656b5c->ESCO_d669af41": {
+    "ok": false,
+    "ly_do": "Phổ biến thông tin pháp luật thuế khác với chuyên môn pháp luật thuế.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e8dd9cc1->ESCO_eee58e6d": {
+    "ok": true,
+    "ly_do": "Tạo hình ảnh chuyển động tương đương phát triển hoạt ảnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_7557f0f4": {
+    "ok": true,
+    "ly_do": "Sử dụng công cụ kiểm thử tương đương sử dụng công cụ kiểm thử tự động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_6->ESCO_86d2e2ea": {
+    "ok": true,
+    "ly_do": "Đảm bảo hệ thống tuân thủ chính sách chính là áp dụng chính sách bảo mật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a9dc215e->ESCO_ea412de3": {
+    "ok": false,
+    "ly_do": "Kiểm thử chuyển đổi khác với kiểm thử tích hợp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_6->ESCO_a8797f21": {
+    "ok": false,
+    "ly_do": "Sử dụng công cụ giao tiếp chung khác với tương tác thu thập yêu cầu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_3->ESCO_a8797f21": {
+    "ok": false,
+    "ly_do": "Thiết kế tương tác ứng dụng khác với tương tác thu thập yêu cầu người dùng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_27ed854c->ESCO_0839eea4": {
+    "ok": false,
+    "ly_do": "Phân tích kinh doanh khác với nghiên cứu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_56042303->ESCO_27ed854c": {
+    "ok": true,
+    "ly_do": "Phân tích quy trình kinh doanh là thành phần cốt lõi của phân tích kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2239694b->ESCO_75dfe1ee": {
+    "ok": false,
+    "ly_do": "Duy trì quan hệ khách hàng khác với duy trì dịch vụ khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_13->ESCO_7961413f": {
+    "ok": true,
+    "ly_do": "Kiểm thử các thành phần mã nguồn chính là thực hiện kiểm thử đơn vị.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_13e2378e->ESCO_b679ef35": {
+    "ok": false,
+    "ly_do": "Triển khai chiến lược khác với phối hợp xây dựng chiến lược marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_1b2889c2->ESCO_eee58e6d": {
+    "ok": true,
+    "ly_do": "Xây dựng cốt truyện hoạt hình là phần cốt lõi của phát triển hoạt ảnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.1.a.2->ONET_2.A.1.a": {
+    "ok": true,
+    "ly_do": "Khả năng hiểu văn bản viết tương đương trực tiếp với kỹ năng đọc hiểu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e8dd9cc1->ESCO_8afe68ff": {
+    "ok": true,
+    "ly_do": "Tạo hình ảnh chuyển động chính là định nghĩa của đồ họa chuyển động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->IS2020_ADP_12": {
+    "ok": false,
+    "ly_do": "Giải quyết bài toán tổng quát khác với phát triển mã nguồn kiến trúc cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a322874->ESCO_5d74614d": {
+    "ok": false,
+    "ly_do": "Phát triển kiểm thử tự động không phải là lập kế hoạch kiểm thử tổng thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f08e2bd6->ESCO_8c4c49d4": {
+    "ok": true,
+    "ly_do": "Sáng tạo khái niệm mới đồng nhất với việc phát triển ý tưởng sáng tạo.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_12->IS2020_BPM_7": {
+    "ok": false,
+    "ly_do": "Quản lý hiệu suất dự án khác với đánh giá công cụ quy trình nghiệp vụ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ET_2->ESCO_0ee94c0a": {
+    "ok": false,
+    "ly_do": "Đánh giá công nghệ không trực tiếp là kỹ thuật xác định yêu cầu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_22c3b4ff->ESCO_90398aca": {
+    "ok": false,
+    "ly_do": "Hỗ trợ hành động marketing khác với điều phối toàn bộ kế hoạch marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_II_1->ESCO_d0c6d77e": {
+    "ok": true,
+    "ly_do": "Giải thích và quản lý hạ tầng cốt lõi tương đương kỹ năng hạ tầng ICT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ET_2->ESCO_b04f377b": {
+    "ok": false,
+    "ly_do": "Đánh giá công nghệ khác biệt so với phân tích yêu cầu kinh doanh chi tiết.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_7->ESCO_c4b1f326": {
+    "ok": true,
+    "ly_do": "Tạo ứng dụng web hoàn chỉnh bao gồm kỹ năng triển khai giao diện web.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7557f0f4->ESCO_7253d98c": {
+    "ok": false,
+    "ly_do": "Công cụ kiểm thử tự động khác với hoạt động phát triển bộ kịch bản kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_2->ESCO_8bc75dce": {
+    "ok": false,
+    "ly_do": "Đảm bảo hiệu quả dịch vụ thông tin không trực tiếp là tư vấn cải thiện hiệu quả.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b99aa3b8->ESCO_e7219848": {
+    "ok": true,
+    "ly_do": "Triển khai chiến lược bán hàng thể hiện rõ khả năng nắm bắt chiến lược bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_509909a2->ESCO_64e09849": {
+    "ok": true,
+    "ly_do": "Kỹ thuật marketing mạng xã hội đồng nghĩa với việc áp dụng marketing mạng xã hội.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_9->ESCO_be48353d": {
+    "ok": false,
+    "ly_do": "Truyền đạt yêu cầu chung khác với việc giải thích các yêu cầu kỹ thuật chuyên sâu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_d9e5349e->ESCO_be48353d": {
+    "ok": true,
+    "ly_do": "Xác định yêu cầu kỹ thuật bao hàm trực tiếp việc giải thích yêu cầu kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_3->ESCO_1e77e42a": {
+    "ok": false,
+    "ly_do": "Trình bày thông tin thẩm mỹ khác với chuyên môn giải thích dữ liệu hiện tại.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_5->IS2020_BPM_7": {
+    "ok": false,
+    "ly_do": "Phân tích quy trình hiện trạng khác với đánh giá công cụ hỗ trợ quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_1->ESCO_a47d194d": {
+    "ok": false,
+    "ly_do": "Quản lý tổ chức hệ thống thông tin không đồng nghĩa với thiết kế hệ thống thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_385479b7->ESCO_04dfd9fb": {
+    "ok": false,
+    "ly_do": "Tài liệu người dùng khác biệt về bản chất so với tài liệu kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_3->ESCO_172020d1": {
+    "ok": true,
+    "ly_do": "Công cụ quản lý quy trình phần mềm chính là công cụ CASE hỗ trợ máy tính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f8e7c608->ESCO_a8797f21": {
+    "ok": false,
+    "ly_do": "Xử lý yêu cầu trực tuyến khác với việc tương tác chuyên sâu thu thập yêu cầu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_cc7370dd->ESCO_713fb616": {
+    "ok": true,
+    "ly_do": "Đánh giá chất lượng dữ liệu là một phần cốt lõi của quy trình chất lượng dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2691f4d8->ESCO_7edc05fe": {
+    "ok": false,
+    "ly_do": "Tư vấn quan hệ công chúng khác với thực hiện trực tiếp hoạt động đó.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c0156cdb->ESCO_faf8943c": {
+    "ok": false,
+    "ly_do": "Hồ sơ sự kiện không liên quan chuyên môn đến hồ sơ tài chính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_98301d4a->ESCO_6a7792a9": {
+    "ok": true,
+    "ly_do": "Mô hình hóa quy trình kinh doanh đồng nhất với việc xây dựng mô hình quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_8->ESCO_f28617ad": {
+    "ok": true,
+    "ly_do": "Phân tích yêu cầu hệ thống là cốt lõi của phân tích đặc tả phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b011c8b4->ESCO_fe39d4db": {
+    "ok": true,
+    "ly_do": "Phân tích thị trường tương đương trực tiếp với việc thực hiện nghiên cứu thị trường.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_24e67151->ESCO_f14ff4b7": {
+    "ok": false,
+    "ly_do": "Liên lạc kiểm toán viên khác hành động chuyên môn với phối hợp nhà quản lý.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_8->IS2020_UID_3": {
+    "ok": true,
+    "ly_do": "Thiết kế giao diện di động là một phần trực tiếp của thiết kế tương tác người dùng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7369f779->ESCO_ab1e97ed": {
+    "ok": true,
+    "ly_do": "Vận hành hệ CSDL quan hệ thể hiện năng lực cốt lõi về hệ quản trị CSDL.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_86ffa56b->ESCO_15b7d066": {
+    "ok": false,
+    "ly_do": "Quản lý thời gian du lịch không tương đương với giám sát sắp xếp chuyến đi.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a322874->ESCO_7557f0f4": {
+    "ok": false,
+    "ly_do": "Phát triển kiểm thử tự động khác với việc nắm giữ công cụ kiểm thử tự động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_10->ESCO_f28617ad": {
+    "ok": false,
+    "ly_do": "Đặc tả kiến trúc hệ thống khác với phân tích đặc tả phần mềm chi tiết.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_913e7e83->ESCO_5d74614d": {
+    "ok": false,
+    "ly_do": "Thực hiện kiểm thử phần mềm khác biệt với việc lập kế hoạch kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_8->ESCO_b04f377b": {
+    "ok": true,
+    "ly_do": "Phân tích yêu cầu hệ thống tương đương với phân tích yêu cầu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_13->ESCO_ea412de3": {
+    "ok": true,
+    "ly_do": "Kiểm thử mã nguồn để đảm bảo thống nhất chính là thực hiện kiểm thử tích hợp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_6->IS2020_WD_7": {
+    "ok": false,
+    "ly_do": "Phát triển back-end chỉ là một phần, chưa đủ tạo ứng dụng web toàn diện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_22c3b4ff->ESCO_b679ef35": {
+    "ok": true,
+    "ly_do": "Hỗ trợ triển khai chiến dịch là một phần của phối hợp phát triển chiến lược marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_020918ef->ESCO_0b0335f3": {
+    "ok": false,
+    "ly_do": "Di chuyển dữ liệu hiện có khác với phát triển phương pháp chuyển đổi tự động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2daec0e6->ESCO_713fb616": {
+    "ok": false,
+    "ly_do": "Thiết lập quy trình dữ liệu chung chung không đồng nghĩa quy trình chất lượng dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ae6af2c6->ESCO_9c6e951f": {
+    "ok": false,
+    "ly_do": "Điều phối chiến dịch quảng cáo khác với lập kế hoạch chiến dịch marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_SAD_5->ESCO_fecf8a0d": {
+    "ok": true,
+    "ly_do": "Mô tả kỹ thuật mô hình hóa dữ liệu chính là nắm vững các mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_69f36674->ESCO_3c834f6e": {
+    "ok": true,
+    "ly_do": "Tư vấn chiến lược truyền thông là cốt lõi để phát triển chiến lược.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7ff2c668->ESCO_415abd43": {
+    "ok": false,
+    "ly_do": "Kỹ thuật giao tiếp chung không đồng nghĩa với sử dụng các kênh truyền thông cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_21d2f96d->ONET_2.B.3.e": {
+    "ok": true,
+    "ly_do": "Lập trình máy tính tương đương hoàn toàn với kỹ năng lập trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_913e7e83->ESCO_78a74fd1": {
+    "ok": false,
+    "ly_do": "Thực hiện kiểm thử khác với việc cung cấp tài liệu kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9ce670ec->ESCO_f28617ad": {
+    "ok": false,
+    "ly_do": "Đặc tả phần mềm khác với hành động phân tích đặc tả.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_04dfd9fb->ESCO_385479b7": {
+    "ok": false,
+    "ly_do": "Tài liệu kỹ thuật chung khác với tài liệu hướng dẫn người dùng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0ee94c0a->ESCO_27ed854c": {
+    "ok": true,
+    "ly_do": "Kỹ thuật yêu cầu kinh doanh là phần cốt lõi của phân tích kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e8dd9cc1->ESCO_b2f9eb81": {
+    "ok": true,
+    "ly_do": "Tạo hình ảnh động chính là tạo đối tượng hoạt hình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_89ba58e8->ESCO_71746a0b": {
+    "ok": false,
+    "ly_do": "Đo lường phản hồi khác với thu thập phản hồi ứng dụng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5785d5e2->ESCO_2111dff8": {
+    "ok": true,
+    "ly_do": "Sắp xếp nhu cầu sự kiện là một phần của điều phối sự kiện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_eb3aa8c1->ESCO_2522a6ce": {
+    "ok": true,
+    "ly_do": "Tái hiện lỗi phần mềm là bước cốt lõi để gỡ lỗi.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_3->ESCO_9d2e926f": {
+    "ok": false,
+    "ly_do": "Quản lý quy trình khác với quản lý cấu hình phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_64db87c7->ESCO_04dfd9fb": {
+    "ok": true,
+    "ly_do": "Tài liệu cơ sở dữ liệu là một loại tài liệu kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_71746a0b->ESCO_89ba58e8": {
+    "ok": false,
+    "ly_do": "Thu thập phản hồi khác với việc đo lường phản hồi.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_8->ESCO_3c834f6e": {
+    "ok": true,
+    "ly_do": "Kế hoạch quản lý truyền thông tương đương phát triển chiến lược truyền thông.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_79e29b8b->ESCO_46ec0033": {
+    "ok": false,
+    "ly_do": "Thu thập dữ liệu khác với tích hợp dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5330b70e->ESCO_7edc05fe": {
+    "ok": true,
+    "ly_do": "Quan hệ công chúng và thực hiện PR là một kỹ năng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0ee94c0a->ESCO_56042303": {
+    "ok": false,
+    "ly_do": "Kỹ thuật yêu cầu kinh doanh không trực tiếp là phân tích quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a4b7f1be->ESCO_2111dff8": {
+    "ok": true,
+    "ly_do": "Lập kế hoạch sự kiện là cốt lõi của điều phối sự kiện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fe39d4db->ESCO_0839eea4": {
+    "ok": true,
+    "ly_do": "Nghiên cứu thị trường là một dạng của nghiên cứu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e7219848->ESCO_b99aa3b8": {
+    "ok": false,
+    "ly_do": "Hiểu chiến lược bán hàng khác với triển khai chiến lược đó.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0e0c9c11->ESCO_a8797f21": {
+    "ok": true,
+    "ly_do": "Xác định yêu cầu khách hàng tương đương tương tác thu thập yêu cầu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_9->ESCO_2d6d4784": {
+    "ok": false,
+    "ly_do": "Truyền đạt yêu cầu khác với thiết kế trực quan giao diện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fecf8a0d->ESCO_fbafa41f": {
+    "ok": true,
+    "ly_do": "Kiến thức mô hình dữ liệu dẫn trực tiếp đến tạo mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_50b100ea->ESCO_713fb616": {
+    "ok": true,
+    "ly_do": "Làm sạch dữ liệu là cốt lõi của quy trình chất lượng dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_5->IS2020_BPM_7": {
+    "ok": false,
+    "ly_do": "Ước tính chi phí khác với đánh giá công cụ quy trình kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b679ef35->ESCO_90398aca": {
+    "ok": false,
+    "ly_do": "Phối hợp xây dựng chiến lược khác với điều phối hành động kế hoạch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2274827b->ESCO_08cdec3b": {
+    "ok": true,
+    "ly_do": "Quản lý phân phối tài liệu quảng bá tương đương phân phối thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_172020d1": {
+    "ok": false,
+    "ly_do": "Giải quyết bài toán thiết kế chung không phải là công cụ CASE cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a322874->ESCO_7961413f": {
+    "ok": false,
+    "ly_do": "Kiểm thử tự động là phạm vi rộng, không đồng nghĩa kiểm thử đơn vị.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7253d98c->ESCO_7557f0f4": {
+    "ok": false,
+    "ly_do": "Phát triển bộ kiểm thử khác với việc sử dụng công cụ tự động hóa.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_7->IS2020_WD_6": {
+    "ok": true,
+    "ly_do": "Tạo ứng dụng web đầy đủ bao gồm cả kỹ năng phát triển back-end.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_509909a2->ESCO_9242ad54": {
+    "ok": false,
+    "ly_do": "Marketing mạng xã hội là một phần, không phải toàn bộ marketing thương hiệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ed8de897->ESCO_ea412de3": {
+    "ok": true,
+    "ly_do": "Tích hợp thành phần hệ thống là nền tảng để kiểm thử tích hợp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_4->IS2020_UID_3": {
+    "ok": false,
+    "ly_do": "Đánh giá thuộc tính UX khác với trực tiếp thiết kế tương tác người dùng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_91306a20->ESCO_0e0c9c11": {
+    "ok": false,
+    "ly_do": "Quản lý khách hàng chung không đồng nghĩa xác định yêu cầu cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ea412de3->ESCO_7961413f": {
+    "ok": false,
+    "ly_do": "Kiểm thử tích hợp khác với kiểm thử đơn vị phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_SAD_5->ESCO_fbafa41f": {
+    "ok": true,
+    "ly_do": "Mô tả kỹ thuật mô hình dữ liệu tương đương tạo mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b679ef35->ESCO_aa7eac5f": {
+    "ok": false,
+    "ly_do": "Phối hợp xây dựng chiến lược khác với tích hợp vào chiến lược tổng thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_2->ESCO_9d0d89be": {
+    "ok": false,
+    "ly_do": "Chuyển đổi dữ liệu cơ bản khác với công cụ ETL chuyên dụng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_aa7eac5f->ESCO_b679ef35": {
+    "ok": false,
+    "ly_do": "Tích hợp chiến lược khác với phối hợp xây dựng chiến lược.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e2fb1ee4->ESCO_7253d98c": {
+    "ok": false,
+    "ly_do": "Kiểm thử truy vấn CNTT không đồng nghĩa phát triển bộ kịch bản kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_6->ESCO_cb5cccc9": {
+    "ok": false,
+    "ly_do": "Tuân thủ chính sách hệ thống khác với quản lý tiêu chuẩn trao đổi dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ONET_2.B.2.i": {
+    "ok": true,
+    "ly_do": "Giải quyết bài toán thiết kế bằng phát triển hệ thống chính là giải quyết vấn đề phức tạp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_29fb0fb5->ESCO_ab1e97ed": {
+    "ok": true,
+    "ly_do": "Quản trị cơ sở dữ liệu bao hàm hệ quản trị cơ sở dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ad28c970->ESCO_9f10e94b": {
+    "ok": true,
+    "ly_do": "Chiến lược tạo doanh thu là cốt lõi để tối đa hóa doanh thu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7ee9fb56->ESCO_d8f5acd1": {
+    "ok": true,
+    "ly_do": "Đàm phán giá là phần trực tiếp của đàm phán giá dịch vụ du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_913e7e83->ESCO_ea412de3": {
+    "ok": false,
+    "ly_do": "Thực hiện kiểm thử chung không đồng nghĩa với kiểm thử tích hợp cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a322874->ESCO_78a74fd1": {
+    "ok": false,
+    "ly_do": "Phát triển kiểm thử tự động khác với việc cung cấp tài liệu kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_3->ESCO_c4b1f326": {
+    "ok": false,
+    "ly_do": "Thiết kế tương tác người dùng chung không phải là triển khai front-end cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_3->ESCO_3bddfd7c": {
+    "ok": true,
+    "ly_do": "Thiết kế tương tác người dùng là một phần của thiết kế phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a536b36->ESCO_880c54f9": {
+    "ok": false,
+    "ly_do": "Kỹ thuật kiểm toán và kỹ thuật kế toán là hai lĩnh vực chuyên môn khác nhau.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9e06bac6->ESCO_6014921e": {
+    "ok": false,
+    "ly_do": "Giải quyết sự cố hệ thống khác với kỹ năng sử dụng công cụ gỡ lỗi.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_91306a20->ESCO_75dfe1ee": {
+    "ok": true,
+    "ly_do": "Quản lý khách hàng trực tiếp duy trì dịch vụ chăm sóc khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_8a43795b->ESCO_27ed854c": {
+    "ok": true,
+    "ly_do": "Phân tích tài chính doanh nghiệp là phần cốt lõi của phân tích kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_5->ESCO_27ed854c": {
+    "ok": true,
+    "ly_do": "Phân tích quy trình nghiệp vụ AS-IS là hoạt động cốt lõi của phân tích kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_614c627b->ESCO_8c4c49d4": {
+    "ok": true,
+    "ly_do": "Động não ý tưởng là phương pháp cốt lõi để phát triển ý tưởng sáng tạo.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_85c11255->ESCO_be48353d": {
+    "ok": false,
+    "ly_do": "Giải thích văn bản kỹ thuật chung không phải là diễn giải yêu cầu kỹ thuật cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_78a74fd1->ESCO_04dfd9fb": {
+    "ok": true,
+    "ly_do": "Tài liệu kiểm thử phần mềm là một phần của tài liệu kỹ thuật chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_be48353d->ESCO_04dfd9fb": {
+    "ok": false,
+    "ly_do": "Diễn giải yêu cầu kỹ thuật khác với việc cung cấp tài liệu kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_85f46538": {
+    "ok": true,
+    "ly_do": "Sử dụng công cụ kiểm thử bao gồm việc hiểu các cấp độ kiểm thử phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_4->ESCO_9d2e926f": {
+    "ok": true,
+    "ly_do": "Công cụ quản lý phiên bản mã nguồn chính là công cụ quản lý cấu hình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_585ed991->ESCO_eaa9727c": {
+    "ok": true,
+    "ly_do": "Nghiệp vụ bảng cân đối kế toán trực tiếp phục vụ việc lập bảng cân đối thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_633a3637->ESCO_27ed854c": {
+    "ok": true,
+    "ly_do": "Đây là hai mã định danh mô tả cùng một kỹ năng phân tích kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_II_7->ESCO_d0c6d77e": {
+    "ok": true,
+    "ly_do": "Khảo sát và đánh giá hạ tầng IT đòi hỏi sự hiểu biết về hạ tầng ICT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_172020d1": {
+    "ok": true,
+    "ly_do": "Công cụ kiểm thử là một loại công cụ kỹ nghệ phần mềm hỗ trợ bởi máy tính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_2->ESCO_09f2f811": {
+    "ok": true,
+    "ly_do": "Phương pháp luận phát triển hệ thống đồng nghĩa với vòng đời phát triển hệ thống.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_484df271->ESCO_8b94aa1e": {
+    "ok": true,
+    "ly_do": "Thư viện thành phần phần mềm là đối tượng được sử dụng trong việc dùng thư viện phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_8->ESCO_be48353d": {
+    "ok": true,
+    "ly_do": "Phân tích yêu cầu hệ thống trực tiếp tương đương với diễn giải yêu cầu kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DBA_4->ESCO_4216e465": {
+    "ok": true,
+    "ly_do": "Phân tích dữ liệu khám phá là bước cốt lõi trong thực hiện khai phá dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f4d3a8ff->ESCO_c753a3b5": {
+    "ok": false,
+    "ly_do": "Hồ sơ bán hàng khác biệt với hồ sơ thông tin khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fbafa41f->ESCO_fecf8a0d": {
+    "ok": true,
+    "ly_do": "Tạo mô hình dữ liệu chính là kiến thức và kỹ năng về mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2239694b->ESCO_13e93abd": {
+    "ok": true,
+    "ly_do": "Duy trì mối quan hệ khách hàng đảm bảo sự tập trung trực tiếp vào khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_2->ESCO_7ee4c2ea": {
+    "ok": true,
+    "ly_do": "Trực quan hóa dữ liệu số và tỷ lệ là nội dung cốt lõi của thống kê.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIM_1->ESCO_fecf8a0d": {
+    "ok": true,
+    "ly_do": "Truy vấn mô hình quan hệ là thao tác cốt lõi trên mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a8e9cfe->ESCO_35b8ed9a": {
+    "ok": true,
+    "ly_do": "Phát triển sản phẩm du lịch trực tiếp bao gồm việc thiết kế gói du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_90398aca->ESCO_9c6e951f": {
+    "ok": true,
+    "ly_do": "Điều phối kế hoạch marketing là một phần của việc lập kế hoạch chiến dịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_5->ESCO_a47d194d": {
+    "ok": false,
+    "ly_do": "Phân tích trường hợp kinh doanh khác với thiết kế hệ thống thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_5->ESCO_b99aa3b8": {
+    "ok": false,
+    "ly_do": "Chiến lược hệ thống thông tin khác với chiến lược bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_6->ESCO_fecf8a0d": {
+    "ok": true,
+    "ly_do": "Phát triển mô hình dữ liệu là cốt lõi của khái niệm mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4216e465->ESCO_062320e5": {
+    "ok": false,
+    "ly_do": "Khai phá dữ liệu không tương đương trực tiếp với phân tích dữ liệu trực tuyến.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_13->ESCO_5d74614d": {
+    "ok": false,
+    "ly_do": "Kiểm thử mã nguồn khác với việc lập kế hoạch kiểm thử phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7053c54a->ESCO_7edc05fe": {
+    "ok": true,
+    "ly_do": "Quan hệ với truyền thông là hoạt động cốt lõi của quan hệ công chúng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_31c69100->ESCO_382c11ed": {
+    "ok": false,
+    "ly_do": "Tính toán toán học chung không đồng nghĩa với kỹ thuật phân tích thống kê.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2b92a5b2->ESCO_382c11ed": {
+    "ok": false,
+    "ly_do": "Phân tích dữ liệu nói chung rộng hơn áp dụng kỹ thuật thống kê cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIM_4->ESCO_ab1e97ed": {
+    "ok": true,
+    "ly_do": "Bảo mật cơ sở dữ liệu là khía cạnh cốt lõi của hệ quản trị cơ sở dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a7792a9->ESCO_56042303": {
+    "ok": true,
+    "ly_do": "Xây dựng mô hình quy trình kinh doanh là cơ sở để phân tích quy trình đó.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_5d74614d": {
+    "ok": false,
+    "ly_do": "Sử dụng công cụ kiểm thử khác với việc lập kế hoạch kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_10->ESCO_86d2e2ea": {
+    "ok": true,
+    "ly_do": "Bảo mật website là việc áp dụng chính sách bảo mật thông tin cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.1.a.2->ONET_1.A.1.a.4": {
+    "ok": false,
+    "ly_do": "Hiểu văn bản viết và diễn đạt bằng văn bản là hai kỹ năng khác nhau.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_3->ESCO_56042303": {
+    "ok": true,
+    "ly_do": "Khám phá quy trình là một phần cốt lõi trực tiếp của phân tích quy trình kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a80fb090->ESCO_9ff9db9d": {
+    "ok": true,
+    "ly_do": "Quản lý hệ thống thu thập dữ liệu là một phần cốt lõi của quản lý dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_cd74c564->ESCO_f14ff4b7": {
+    "ok": false,
+    "ly_do": "Chính trị gia và nhà quản lý là hai đối tượng giao tiếp khác nhau.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c753a3b5->ESCO_75dfe1ee": {
+    "ok": false,
+    "ly_do": "Quản lý hồ sơ khách hàng không tương đương với toàn bộ dịch vụ khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_35b8ed9a->ESCO_15b7d066": {
+    "ok": false,
+    "ly_do": "Thiết kế gói du lịch khác với giám sát việc sắp xếp chuyến đi.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0dcbf7c5->ESCO_2d6d4784": {
+    "ok": false,
+    "ly_do": "Chuyển yêu cầu thành nội dung văn bản khác với thiết kế trực quan.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIM_1->ESCO_fbafa41f": {
+    "ok": false,
+    "ly_do": "Truy vấn dữ liệu khác với việc xây dựng mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_5->IS2020_ADP_12": {
+    "ok": false,
+    "ly_do": "Mô-đun hóa mã nguồn chưa đủ để thay thế việc hiện thực hóa toàn bộ kiến trúc hệ thống.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_SAD_2->ESCO_09f2f811": {
+    "ok": true,
+    "ly_do": "Hiểu các giai đoạn SDLC chính là kiến thức cốt lõi về vòng đời phát triển hệ thống.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_8->IS2020_MD_6": {
+    "ok": false,
+    "ly_do": "Thiết kế giao diện di động không bao gồm toàn bộ chức năng ứng dụng hoàn chỉnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_dade132a->ESCO_8c4c49d4": {
+    "ok": true,
+    "ly_do": "Phát triển ý tưởng thiết kế là một phần cốt lõi của phát triển ý tưởng sáng tạo.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_aba1f05b->ESCO_9242ad54": {
+    "ok": false,
+    "ly_do": "Kỹ thuật quảng cáo mang tính tổng quát, không đồng nhất với marketing thương hiệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_25f0ea33->ESCO_696e3b5b": {
+    "ok": true,
+    "ly_do": "Khai phá dữ liệu là một phương pháp trực tiếp để trích xuất thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5d74614d->ESCO_78a74fd1": {
+    "ok": false,
+    "ly_do": "Lập kế hoạch kiểm thử không tương đương với việc cung cấp tài liệu kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_7->ONET_2.B.3.a": {
+    "ok": false,
+    "ly_do": "Đánh giá công cụ quy trình kinh doanh khác với phân tích vận hành chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_707e9935->ESCO_2111dff8": {
+    "ok": true,
+    "ly_do": "Chỉ đạo chi tiết hành chính sự kiện là một phần cốt lõi của điều phối sự kiện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b9bf9e17->ESCO_83e97138": {
+    "ok": false,
+    "ly_do": "Xác định yêu cầu pháp lý khác với việc tuân thủ nghĩa vụ pháp lý.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b34e2ba1->ESCO_172020d1": {
+    "ok": false,
+    "ly_do": "Sử dụng phần mềm CAD không đồng nghĩa với công cụ kỹ nghệ phần mềm CASE.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_1->ESCO_6a7792a9": {
+    "ok": false,
+    "ly_do": "Giải thích đặc tính quy trình khác với việc trực tiếp xây dựng mô hình quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_91306a20->ESCO_13e93abd": {
+    "ok": false,
+    "ly_do": "Quản lý khách hàng mang tính hành chính, khác với đảm bảo tập trung vào khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3c1af34b->ESCO_1bc718b6": {
+    "ok": true,
+    "ly_do": "Phần mềm thiết kế chuyên dụng chính là phần mềm sáng tạo (creative suite).",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_11->ESCO_2522a6ce": {
+    "ok": true,
+    "ly_do": "Gỡ lỗi cú pháp và logic là thành phần cốt lõi của gỡ lỗi phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_3->ESCO_2d6d4784": {
+    "ok": false,
+    "ly_do": "Thiết kế tương tác người dùng khác với chuyển đổi yêu cầu thành thiết kế trực quan.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5f3025b4->ESCO_6a8e9cfe": {
+    "ok": false,
+    "ly_do": "Giám sát thiết kế ấn phẩm không đồng nghĩa với phát triển sản phẩm du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_27ed854c->ESCO_2dd6ecdf": {
+    "ok": false,
+    "ly_do": "Phân tích kinh doanh chung chung không đồng nghĩa với phân tích bán hàng cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a571ae14->ESCO_9ff9db9d": {
+    "ok": true,
+    "ly_do": "Kiểm tra dữ liệu là một nhiệm vụ cốt lõi trực tiếp trong quản lý dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ae6af2c6->ESCO_2111dff8": {
+    "ok": false,
+    "ly_do": "Điều phối chiến dịch quảng cáo không giống như điều phối sự kiện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f7b5d916->ESCO_6c870993": {
+    "ok": false,
+    "ly_do": "Thực hiện lập kế hoạch chiến lược khác với áp dụng tư duy chiến lược.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e2fb1ee4->ESCO_7557f0f4": {
+    "ok": false,
+    "ly_do": "Kiểm thử truy vấn khác với việc nắm vững công cụ kiểm thử tự động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7253d98c->ESCO_5d74614d": {
+    "ok": true,
+    "ly_do": "Phát triển bộ kịch bản kiểm thử là phần cốt lõi của lập kế hoạch kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_eee58e6d->ESCO_b2f9eb81": {
+    "ok": true,
+    "ly_do": "Phát triển hoạt ảnh tương đương với chuyển đổi thành đối tượng hoạt hình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c09bf6d4->ESCO_9f10e94b": {
+    "ok": false,
+    "ly_do": "Đạt mục tiêu doanh số là kết quả, khác với tối đa hóa doanh thu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fe0bd9ea->ESCO_f14ff4b7": {
+    "ok": true,
+    "ly_do": "Quản lý kênh phân phối là một dạng nhà quản lý cụ thể trong phối hợp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b5cb259e->ESCO_2ff405ec": {
+    "ok": false,
+    "ly_do": "Soạn thảo quy trình kế toán không giống như nắm quy định ghi sổ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c544a9f3->ESCO_561c2525": {
+    "ok": false,
+    "ly_do": "Báo cáo phân tích chung chung không đồng nghĩa với báo cáo kết quả kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_8a43795b->ESCO_5f1d1319": {
+    "ok": true,
+    "ly_do": "Phân tích hiệu quả tài chính doanh nghiệp chính là giải thích báo cáo tài chính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2b92a5b2->ESCO_062320e5": {
+    "ok": true,
+    "ly_do": "Phân tích dữ liệu bao gồm cả phân tích dữ liệu trực tuyến.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0e0c9c11->ESCO_0ee94c0a": {
+    "ok": true,
+    "ly_do": "Xác định yêu cầu khách hàng là nền tảng cốt lõi của yêu cầu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_90398aca->ESCO_b679ef35": {
+    "ok": true,
+    "ly_do": "Điều phối kế hoạch marketing là một phần của việc xây dựng chiến lược marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_78a74fd1": {
+    "ok": false,
+    "ly_do": "Sử dụng công cụ kiểm thử khác với việc cung cấp tài liệu kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_13e2378e->ESCO_9c6e951f": {
+    "ok": false,
+    "ly_do": "Triển khai chiến lược marketing khác với việc lập kế hoạch chiến dịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3497ebe1->ESCO_9ce670ec": {
+    "ok": false,
+    "ly_do": "Phần cứng CNTT hoàn toàn khác biệt chuyên môn so với phần mềm CNTT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7053c54a->ESCO_7378b8c3": {
+    "ok": false,
+    "ly_do": "Thiết lập quan hệ truyền thông khác với thích ứng với các loại hình truyền thông.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_5->ESCO_880c54f9": {
+    "ok": false,
+    "ly_do": "Ước tính và kiểm soát chi phí dự án khác với kỹ thuật kế toán tài chính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_8->IS2020_ADP_12": {
+    "ok": false,
+    "ly_do": "Phân tích yêu cầu hệ thống là bước đầu, khác với hiện thực hóa mã nguồn.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3f4dab51->ESCO_9cf681c7": {
+    "ok": true,
+    "ly_do": "XQuery là một ngôn ngữ truy vấn cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ae62a626->ESCO_c97ba966": {
+    "ok": false,
+    "ly_do": "Phát triển điểm đến khác với xây dựng mạng lưới nhà cung cấp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_II_3->ESCO_d0c6d77e": {
+    "ok": true,
+    "ly_do": "Kiến thức hạ tầng IT là phần cốt lõi của hạ tầng ICT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_047fcf0a->ESCO_faf8943c": {
+    "ok": true,
+    "ly_do": "Duy trì sổ sách pháp định là một phần hồ sơ tài chính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b9f16465->ONET_2.A.2.a": {
+    "ok": true,
+    "ly_do": "Giải quyết vấn đề bằng tư duy phản biện tương đương tư duy phản biện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0ee94c0a->ESCO_0839eea4": {
+    "ok": false,
+    "ly_do": "Kỹ thuật yêu cầu khác với nghiên cứu kinh doanh tổng thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2b92a5b2->ESCO_4216e465": {
+    "ok": false,
+    "ly_do": "Phân tích dữ liệu rộng hơn khai phá dữ liệu cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ae62a626->ESCO_35b8ed9a": {
+    "ok": false,
+    "ly_do": "Phát triển điểm đến du lịch khác với thiết kế gói du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3c1af34b->ESCO_3bddfd7c": {
+    "ok": false,
+    "ly_do": "Dùng phần mềm thiết kế chung không đồng nghĩa thiết kế phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_6->ESCO_713fb616": {
+    "ok": false,
+    "ly_do": "Kiểm soát thay đổi quy trình khác với triển khai chất lượng dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e1e94871->ESCO_dc72ad0a": {
+    "ok": false,
+    "ly_do": "Quan hệ quốc tế khác biệt với quan hệ kinh doanh thương mại.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_25f0ea33->ESCO_9d0d89be": {
+    "ok": false,
+    "ly_do": "Khai phá dữ liệu khác với công cụ ETL.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_1b2889c2->ESCO_b2f9eb81": {
+    "ok": true,
+    "ly_do": "Xây dựng cốt truyện hoạt hình là phần cốt lõi tạo đối tượng hoạt hình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_39e43f7c->ESCO_08371fe9": {
+    "ok": false,
+    "ly_do": "Quy trình tài chính không đồng nhất hoàn toàn với quy trình kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_afdb41dd->ESCO_2111dff8": {
+    "ok": false,
+    "ly_do": "Điều phối vận hành chung khác với điều phối sự kiện cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_5->ESCO_b04f377b": {
+    "ok": true,
+    "ly_do": "Phân tích giải pháp hệ thống tương đương phân tích yêu cầu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0ee94c0a->ESCO_0e0c9c11": {
+    "ok": false,
+    "ly_do": "Kỹ thuật yêu cầu kinh doanh khác xác định yêu cầu khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_13e2378e->ESCO_90398aca": {
+    "ok": false,
+    "ly_do": "Triển khai chiến lược khác với điều phối hành động kế hoạch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_13e2378e->ESCO_aa7eac5f": {
+    "ok": false,
+    "ly_do": "Triển khai chiến lược khác với tích hợp vào chiến lược tổng thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.1.a.1->ONET_2.A.1.a": {
+    "ok": false,
+    "ly_do": "Hiểu ngôn ngữ nói khác với kỹ năng đọc hiểu văn bản.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a571ae14->ESCO_1e77e42a": {
+    "ok": false,
+    "ly_do": "Kiểm tra dữ liệu khác với giải thích diễn giải dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_d6e78d9a->ESCO_2ff405ec": {
+    "ok": true,
+    "ly_do": "Tuân thủ nguyên tắc kế toán bao gồm quy định ghi sổ kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5f3025b4->ESCO_35b8ed9a": {
+    "ok": false,
+    "ly_do": "Giám sát ấn phẩm du lịch khác với thiết kế gói tour du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_12->ESCO_3bddfd7c": {
+    "ok": true,
+    "ly_do": "Hiện thực hóa kiến trúc qua mã nguồn chính là thiết kế phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6c08403c->ESCO_84f58e3d": {
+    "ok": true,
+    "ly_do": "Thiết kế lược đồ cơ sở dữ liệu tương đương tạo sơ đồ CSDL.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_8770350e->ESCO_fe39d4db": {
+    "ok": true,
+    "ly_do": "Nghiên cứu thị trường hoàn toàn đồng nghĩa với thực hiện nghiên cứu thị trường.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_43858b92->ESCO_720a8d7e": {
+    "ok": false,
+    "ly_do": "Hội ý nhân sự khác với giám sát quản lý nhân sự sự kiện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_9->ESCO_a8797f21": {
+    "ok": true,
+    "ly_do": "Truyền đạt yêu cầu cho các bên là cốt lõi tương tác thu thập yêu cầu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_7->ESCO_6a7792a9": {
+    "ok": false,
+    "ly_do": "Đánh giá công cụ quy trình khác với xây dựng mô hình quy trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4216e465->ESCO_9ff9db9d": {
+    "ok": true,
+    "ly_do": "Khai phá dữ liệu là một hoạt động quản lý dữ liệu chuyên sâu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3cd35f5d->ESCO_c97ba966": {
+    "ok": true,
+    "ly_do": "Duy trì quan hệ nhà cung cấp là phần cốt lõi xây dựng mạng lưới cung cấp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7d10fcb2->ESCO_172020d1": {
+    "ok": true,
+    "ly_do": "Lập trình tự động thuộc công cụ kỹ nghệ phần mềm CASE.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_2->ESCO_1e77e42a": {
+    "ok": true,
+    "ly_do": "Trực quan hóa dữ liệu số là cốt lõi để giải thích dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f162173b->ESCO_5f3025b4": {
+    "ok": false,
+    "ly_do": "Quản lý sản xuất tài liệu khác với giám sát thiết kế ấn phẩm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_56042303->ESCO_b04f377b": {
+    "ok": true,
+    "ly_do": "Phân tích quy trình kinh doanh là nền tảng phân tích yêu cầu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5d74614d->ESCO_85f46538": {
+    "ok": true,
+    "ly_do": "Lập kế hoạch kiểm thử bao gồm việc xác định các cấp độ kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7893605c->ESCO_b679ef35": {
+    "ok": false,
+    "ly_do": "Liên hệ đại lý quảng cáo khác với phối hợp xây dựng chiến lược marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4216e465->ESCO_1e77e42a": {
+    "ok": true,
+    "ly_do": "Khai phá dữ liệu là cơ sở để giải thích dữ liệu hiện tại.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_7253d98c": {
+    "ok": true,
+    "ly_do": "Sử dụng công cụ kiểm thử tương đương phát triển bộ kịch bản kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ad28c970->ESCO_b99aa3b8": {
+    "ok": false,
+    "ly_do": "Chiến lược doanh thu khác với triển khai chiến lược bán hàng cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_6->ESCO_9d0d89be": {
+    "ok": true,
+    "ly_do": "Phát triển mô hình biến đổi dữ liệu chính là công cụ ETL dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fd33c66c->IS2020_UID_3": {
+    "ok": true,
+    "ly_do": "Thiết kế giao diện người dùng tương đương thiết kế tương tác người dùng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9d0d89be->ESCO_696e3b5b": {
+    "ok": true,
+    "ly_do": "ETL dữ liệu bao gồm chức năng trích xuất thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_089bab26->ESCO_6c870993": {
+    "ok": true,
+    "ly_do": "Vận dụng nền tảng chiến lược tương đương áp dụng tư duy chiến lược.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IES_1->ESCO_a80fb090": {
+    "ok": false,
+    "ly_do": "Đạo đức thu thập dữ liệu khác với quản lý hệ thống thu thập dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_3->IS2020_MD_6": {
+    "ok": false,
+    "ly_do": "Thiết kế giao diện người dùng không bao hàm toàn bộ kỹ năng phát triển ứng dụng di động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a8244907->ESCO_13e93abd": {
+    "ok": true,
+    "ly_do": "Quyền riêng tư của khách hàng là cốt lõi trực tiếp của việc đảm bảo sự tập trung vào khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5f782745->ESCO_eee58e6d": {
+    "ok": false,
+    "ly_do": "Tạo hình ảnh kỹ thuật số chỉ là bước đệm chung, không đủ để phát triển hoạt ảnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_56042303->ESCO_0839eea4": {
+    "ok": false,
+    "ly_do": "Phân tích quy trình kinh doanh khác với việc thực hiện nghiên cứu kinh doanh tổng thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a8797f21->ESCO_0e0c9c11": {
+    "ok": true,
+    "ly_do": "Tương tác thu thập yêu cầu từ người dùng chính là xác định yêu cầu của khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2ff405ec->ESCO_880c54f9": {
+    "ok": false,
+    "ly_do": "Quy định ghi sổ kế toán chỉ liên quan chung, không đồng nghĩa với kỹ thuật kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIM_6->ESCO_fbafa41f": {
+    "ok": true,
+    "ly_do": "Phát triển mô hình phi quan hệ là một phần cốt lõi của việc xây dựng mô hình dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_4->ESCO_9d0d89be": {
+    "ok": false,
+    "ly_do": "Sử dụng R/Python xử lý dữ liệu khác với việc sử dụng công cụ ETL chuyên dụng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_11->IS2020_ADP_12": {
+    "ok": false,
+    "ly_do": "Xác định thành phần phụ thuộc khác với việc phát triển mã nguồn hiện thực hóa kiến trúc.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.1.a.3->ONET_2.A.1.d": {
+    "ok": true,
+    "ly_do": "Khả năng diễn đạt bằng lời nói là bản chất trực tiếp của kỹ năng nói.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_6->ONET_2.B.3.m": {
+    "ok": false,
+    "ly_do": "Quy trình kiểm soát thay đổi quản lý dự án khác với phân tích kiểm soát chất lượng kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b04f377b->ESCO_0e0c9c11": {
+    "ok": true,
+    "ly_do": "Phân tích yêu cầu kinh doanh chính là việc xác định các yêu cầu của khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_10dd298f->ESCO_5f3025b4": {
+    "ok": false,
+    "ly_do": "Sản xuất nội dung ấn phẩm khác với giám sát thiết kế ấn phẩm du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_4->ESCO_8b94aa1e": {
+    "ok": false,
+    "ly_do": "Quản lý phiên bản mã nguồn khác với việc sử dụng các thư viện phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7893605c->ESCO_90398aca": {
+    "ok": false,
+    "ly_do": "Liên hệ đại lý quảng cáo chỉ liên quan chung đến điều phối kế hoạch marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fa465db3->ESCO_0839eea4": {
+    "ok": false,
+    "ly_do": "Nghiên cứu định tính là phương pháp cụ thể, không tương đương toàn bộ nghiên cứu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_6->ESCO_9889b795": {
+    "ok": false,
+    "ly_do": "Công cụ giao tiếp khách hàng chung chung không tương đương phần mềm CRM chuyên dụng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6014921e->ESCO_7557f0f4": {
+    "ok": false,
+    "ly_do": "Công cụ gỡ lỗi khác biệt chuyên môn với công cụ kiểm thử tự động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_6->ESCO_83e97138": {
+    "ok": true,
+    "ly_do": "Đảm bảo tuân thủ chính sách và luật pháp chính là việc tuân thủ các nghĩa vụ pháp lý.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2daec0e6->ESCO_46ec0033": {
+    "ok": false,
+    "ly_do": "Thiết lập quy trình dữ liệu khác với việc tích hợp dữ liệu CNTT thực tế.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a322874->ESCO_7253d98c": {
+    "ok": true,
+    "ly_do": "Phát triển bài kiểm thử tự động chính là phát triển bộ kịch bản kiểm thử CNTT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_8->ESCO_415abd43": {
+    "ok": false,
+    "ly_do": "Kế hoạch quản lý truyền thông dự án rộng hơn việc sử dụng các kênh truyền thông.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9d0d89be->ESCO_46ec0033": {
+    "ok": true,
+    "ly_do": "Công cụ ETL (trích xuất, chuyển đổi, nạp) là cốt lõi của việc tích hợp dữ liệu CNTT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_4->ESCO_6c870993": {
+    "ok": false,
+    "ly_do": "Đề xuất kỹ thuật thông tin kinh doanh chỉ liên quan chung đến việc áp dụng tư duy chiến lược.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4b406514->ESCO_35b8ed9a": {
+    "ok": false,
+    "ly_do": "Bán chương trình du lịch khác với việc thiết kế và chuẩn bị các gói du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2daec0e6->ESCO_f9670490": {
+    "ok": false,
+    "ly_do": "Thiết lập quy trình dữ liệu khác với việc phát triển ứng dụng xử lý dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DISP_Inventive->ESCO_8c4c49d4": {
+    "ok": true,
+    "ly_do": "Sáng tạo và đổi mới là nền tảng trực tiếp để phát triển các ý tưởng sáng tạo.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4cfc7ef6->ESCO_9f10e94b": {
+    "ok": false,
+    "ly_do": "Quản lý khả năng sinh lời khác với mục tiêu tối đa hóa doanh thu bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_2.A.1.c->ONET_1.A.1.a.4": {
+    "ok": true,
+    "ly_do": "Kỹ năng viết tương đương trực tiếp với khả năng diễn đạt bằng văn bản.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_12->ESCO_797a4416": {
+    "ok": true,
+    "ly_do": "Phát triển mã nguồn hiện thực hóa thiết kế hệ thống chính là phát triển bản mẫu phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIM_2->ESCO_84f58e3d": {
+    "ok": true,
+    "ly_do": "Thiết kế cơ sở dữ liệu quan hệ chính là cốt lõi của việc tạo sơ đồ cơ sở dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a322874->ESCO_85f46538": {
+    "ok": false,
+    "ly_do": "Phát triển kiểm thử tự động không đồng nghĩa với việc am hiểu các cấp độ kiểm thử phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3bddfd7c->ESCO_797a4416": {
+    "ok": true,
+    "ly_do": "Tạo thiết kế phần mềm là cơ sở trực tiếp để phát triển bản mẫu phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0a43729f->ESCO_86d2e2ea": {
+    "ok": false,
+    "ly_do": "Áp dụng chính sách công ty chung chung không tương đương chính sách bảo mật thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_09f2f811": {
+    "ok": true,
+    "ly_do": "Giải quyết bài toán bằng phát triển hệ thống thông tin bao hàm vòng đời phát triển hệ thống.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9763c3d0->ESCO_35b8ed9a": {
+    "ok": false,
+    "ly_do": "Đàm phán mua trải nghiệm du lịch khác với việc thiết kế chuẩn bị gói chương trình du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_925463a7": {
+    "ok": false,
+    "ly_do": "Giải quyết bài toán thiết kế hệ thống thông tin không đồng nghĩa với công cụ IDE cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_713fb616->ESCO_cb5cccc9": {
+    "ok": false,
+    "ly_do": "Quy trình chất lượng dữ liệu khác với việc quản lý các tiêu chuẩn trao đổi dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_75ef4eed->ESCO_fe39d4db": {
+    "ok": false,
+    "ly_do": "Nghiên cứu internet chỉ là công cụ, không tương đương toàn bộ nghiên cứu thị trường.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5f782745->ESCO_b2f9eb81": {
+    "ok": false,
+    "ly_do": "Tạo hình ảnh kỹ thuật số tĩnh khác với việc chuyển đổi thành đối tượng hoạt hình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e5635e02->ESCO_fe39d4db": {
+    "ok": true,
+    "ly_do": "Xác định thị trường tiềm năng là một phần cốt lõi của việc thực hiện nghiên cứu thị trường.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_3bddfd7c": {
+    "ok": true,
+    "ly_do": "Giải quyết bài toán thiết kế hệ thống thông tin chính là tạo thiết kế phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_13->ESCO_85f46538": {
+    "ok": false,
+    "ly_do": "Kiểm thử mã nguồn không tương đương việc hiểu biết sâu về các cấp độ kiểm thử phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0839eea4->ESCO_fe39d4db": {
+    "ok": false,
+    "ly_do": "Nghiên cứu kinh doanh mang tính tổng quát, không đồng nghĩa trực tiếp với nghiên cứu thị trường.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2ff405ec->ESCO_99b163e8": {
+    "ok": false,
+    "ly_do": "Quy định ghi sổ kế toán khác với kỹ năng thực hiện định khoản kế toán cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_6->ONET_2.B.3.e": {
+    "ok": true,
+    "ly_do": "Phát triển Back-end trực tiếp bao gồm kỹ năng lập trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_6->ESCO_4216e465": {
+    "ok": true,
+    "ly_do": "Mô hình hóa và khám phá dữ liệu chính là khai phá dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ead58f22->ESCO_a9c205ef": {
+    "ok": false,
+    "ly_do": "Xây dựng kế hoạch khác với truyền đạt kế hoạch cho cộng tác viên.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_401d8d12->ESCO_f14ff4b7": {
+    "ok": false,
+    "ly_do": "Nhà tài trợ tài chính khác bản chất với nhà quản lý chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DI_6->ESCO_d207a30b": {
+    "ok": true,
+    "ly_do": "Hiện thực hóa mô hình kinh doanh số bao gồm xác định cơ hội mới.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.1.a.3->ONET_1.A.1.a.4": {
+    "ok": false,
+    "ly_do": "Diễn đạt bằng lời nói khác với diễn đạt bằng văn bản.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_5->ONET_2.B.3.m": {
+    "ok": false,
+    "ly_do": "Phân tích quy trình nghiệp vụ không phải là phân tích kiểm soát chất lượng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_13->ESCO_78a74fd1": {
+    "ok": false,
+    "ly_do": "Kiểm thử mã nguồn khác với việc cung cấp tài liệu kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_713fb616->ESCO_9ff9db9d": {
+    "ok": true,
+    "ly_do": "Quy trình chất lượng dữ liệu là một phần của quản lý dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.4.b.5->ONET_2.A.1.d": {
+    "ok": true,
+    "ly_do": "Độ rõ của lời nói là thành phần cốt lõi của kỹ năng nói.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_4->ESCO_143769cb": {
+    "ok": true,
+    "ly_do": "Sử dụng thông tin cho quyết định kinh doanh chính là trí tuệ kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_3->ESCO_a47d194d": {
+    "ok": false,
+    "ly_do": "Giải thích vai trò chuyên gia khác với thiết kế hệ thống thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_8c8d0196->ESCO_be48353d": {
+    "ok": false,
+    "ly_do": "Phân tích nhu cầu tài nguyên khác với giải thích yêu cầu kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c5b90c0c->ESCO_08371fe9": {
+    "ok": true,
+    "ly_do": "Kế toán chi phí là một quy trình cốt lõi của bộ phận kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_eee58e6d->ESCO_8afe68ff": {
+    "ok": true,
+    "ly_do": "Phát triển hoạt ảnh đồng nghĩa với đồ họa chuyển động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_22c3b4ff->ESCO_9c6e951f": {
+    "ok": false,
+    "ly_do": "Hỗ trợ triển khai khác với việc lập kế hoạch chiến dịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_6->ESCO_f9670490": {
+    "ok": false,
+    "ly_do": "Tạo ứng dụng di động chung chung khác với phát triển ứng dụng xử lý dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_4->ESCO_f9670490": {
+    "ok": false,
+    "ly_do": "Xử lý dữ liệu cơ bản bằng R/Python không đương đương phát triển ứng dụng dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b0565bd9->ESCO_2dd6ecdf": {
+    "ok": false,
+    "ly_do": "Lập báo cáo bán hàng khác với thực hiện phân tích bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a571ae14->ESCO_4216e465": {
+    "ok": false,
+    "ly_do": "Kiểm tra dữ liệu không phải là hành động khai phá dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c97ba966->ESCO_6a8e9cfe": {
+    "ok": false,
+    "ly_do": "Xây dựng mạng lưới nhà cung cấp khác với phát triển sản phẩm du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b679ef35->ESCO_9c6e951f": {
+    "ok": true,
+    "ly_do": "Phối hợp xây dựng chiến lược là thành phần của lập kế hoạch marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_5->ESCO_a9c205ef": {
+    "ok": false,
+    "ly_do": "Thực hiện kế hoạch hệ thống thông tin khác với truyền đạt kế hoạch kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4216e465->ESCO_f9670490": {
+    "ok": true,
+    "ly_do": "Khai phá dữ liệu là thành phần của phát triển ứng dụng xử lý dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_8ff015a0->ESCO_3bddfd7c": {
+    "ok": true,
+    "ly_do": "Phương pháp luận thiết kế là nền tảng cốt lõi để tạo thiết kế phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_13e2378e->ESCO_3c834f6e": {
+    "ok": false,
+    "ly_do": "Triển khai chiến lược marketing khác với phát triển chiến lược truyền thông.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_d0f2f8a7->ESCO_b0565bd9": {
+    "ok": false,
+    "ly_do": "Trình bày báo cáo chung chung khác với lập báo cáo bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fd4386c5->ESCO_d15ba5cb": {
+    "ok": true,
+    "ly_do": "Phát triển thiết kế sản phẩm gắn liền với lập kế hoạch sản phẩm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fecf8a0d->ESCO_9ff9db9d": {
+    "ok": true,
+    "ly_do": "Mô hình dữ liệu là thành phần cốt lõi của quản lý dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7893605c->ESCO_f14ff4b7": {
+    "ok": false,
+    "ly_do": "Liên hệ đại lý quảng cáo khác với phối hợp nhà quản lý.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fd446407->ESCO_7edc05fe": {
+    "ok": false,
+    "ly_do": "Thuyết trình trước công chúng khác với thực hiện quan hệ công chúng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_14->ESCO_9d2e926f": {
+    "ok": false,
+    "ly_do": "Bảo trì phần mềm khác với sử dụng công cụ quản lý cấu hình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f7b5d916->ESCO_b99aa3b8": {
+    "ok": false,
+    "ly_do": "Lập kế hoạch chiến lược chung khác với thực hiện chiến lược bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_12->ESCO_09f2f811": {
+    "ok": true,
+    "ly_do": "Hiện thực hóa mã nguồn là cốt lõi của vòng đời phát triển hệ thống.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_75dfe1ee->ESCO_13e93abd": {
+    "ok": true,
+    "ly_do": "Duy trì dịch vụ khách hàng đảm bảo sự tập trung vào khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_2->ESCO_31c69100": {
+    "ok": false,
+    "ly_do": "Chuyển đổi dữ liệu bằng toán tử không phải là tính toán toán học phân tích.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f162173b->ESCO_6a8e9cfe": {
+    "ok": true,
+    "ly_do": "Sản xuất tài liệu quảng bá điểm đến là phần của phát triển sản phẩm du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_bacbfc27->ESCO_797a4416": {
+    "ok": true,
+    "ly_do": "Thiết kế bản mẫu chính là phát triển bản mẫu phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ed1d8bd4->ESCO_bacbfc27": {
+    "ok": true,
+    "ly_do": "Phát triển theo mô hình Prototyping đồng nghĩa với thiết kế bản mẫu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_5->ESCO_143769cb": {
+    "ok": true,
+    "ly_do": "Phân tích giải pháp hệ thống cho kinh doanh chính là trí tuệ kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2274827b->ESCO_5f3025b4": {
+    "ok": false,
+    "ly_do": "Quản lý phân phối tài liệu khác với giám sát thiết kế ấn phẩm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_5->ESCO_6c870993": {
+    "ok": true,
+    "ly_do": "Thực hiện kế hoạch chiến lược đòi hỏi việc áp dụng tư duy chiến lược.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_5->ESCO_86d2e2ea": {
+    "ok": false,
+    "ly_do": "Thực hiện kế hoạch hệ thống không đương đương áp dụng chính sách bảo mật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_3->ESCO_8b94aa1e": {
+    "ok": false,
+    "ly_do": "Công cụ quản lý quy trình khác với sử dụng thư viện phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_696e3b5b->ESCO_9d0d89be": {
+    "ok": true,
+    "ly_do": "Trích xuất thông tin là bước cốt lõi trong quy trình ETL dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_12->ESCO_6a899482": {
+    "ok": true,
+    "ly_do": "Cùng kỹ năng quản lý dự án kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ecc18804->ESCO_faf8943c": {
+    "ok": true,
+    "ly_do": "Kế toán trực tiếp bao gồm duy trì hồ sơ tài chính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b0a3bb25->ESCO_062320e5": {
+    "ok": true,
+    "ly_do": "OLAP là cốt lõi của phân tích dữ liệu trực tuyến.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_OOP_3->ESCO_415abd43": {
+    "ok": false,
+    "ly_do": "Truyền thông nội bộ thực thể khác kênh truyền thông chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_7->ESCO_9d2e926f": {
+    "ok": false,
+    "ly_do": "Đánh giá công cụ quy trình khác quản lý cấu hình phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e345cf05->ESCO_c753a3b5": {
+    "ok": false,
+    "ly_do": "Sổ cổ đông và hồ sơ khách hàng là hai đối tượng khác nhau.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_2->ESCO_382c11ed": {
+    "ok": false,
+    "ly_do": "Trực quan hóa dữ liệu khác kỹ thuật phân tích thống kê.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_415abd43->ESCO_3c834f6e": {
+    "ok": false,
+    "ly_do": "Sử dụng kênh truyền thông khác phát triển chiến lược truyền thông.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_6->ESCO_713fb616": {
+    "ok": false,
+    "ly_do": "Cải tiến quy trình kinh doanh khác chất lượng dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_12->ESCO_925463a7": {
+    "ok": false,
+    "ly_do": "Viết mã nguồn khác phần mềm môi trường phát triển tích hợp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_8->ESCO_0ee94c0a": {
+    "ok": true,
+    "ly_do": "Phân tích yêu cầu hệ thống là kỹ thuật yêu cầu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_68698869->ESCO_13e93abd": {
+    "ok": true,
+    "ly_do": "Xác định nhu cầu khách hàng cốt lõi để tập trung vào khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ecc18804->ESCO_99b163e8": {
+    "ok": true,
+    "ly_do": "Kế toán trực tiếp bao gồm định khoản kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_6->ESCO_a47d194d": {
+    "ok": false,
+    "ly_do": "Tuân thủ chính sách khác thiết kế hệ thống thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_9->ESCO_f28617ad": {
+    "ok": true,
+    "ly_do": "Truyền đạt yêu cầu phần mềm chính là phân tích đặc tả.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_12->ONET_2.B.3.e": {
+    "ok": true,
+    "ly_do": "Phát triển mã nguồn là kỹ năng lập trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_4->ESCO_861313ba": {
+    "ok": false,
+    "ly_do": "Quản lý CNTT tổng thể khác quản lý hệ thống ICT cũ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2239694b->ESCO_c753a3b5": {
+    "ok": true,
+    "ly_do": "Duy trì quan hệ khách hàng bao gồm quản lý hồ sơ khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_2.C.4.a->ESCO_7ee4c2ea": {
+    "ok": false,
+    "ly_do": "Toán học là nền tảng chung, không phải thống kê.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ee3b1553->ESCO_9ce670ec": {
+    "ok": true,
+    "ly_do": "Xác minh đặc tả CNTT tương đương đặc tả phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9983816d->ONET_2.C.3.a": {
+    "ok": true,
+    "ly_do": "Thiết bị máy tính thuộc lĩnh vực máy tính và điện tử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f975091a->ESCO_8c4c49d4": {
+    "ok": true,
+    "ly_do": "Tìm kiếm đổi mới chính là phát triển ý tưởng sáng tạo.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_5->ONET_2.B.3.e": {
+    "ok": true,
+    "ly_do": "Mô-đun hóa mã lệnh là cốt lõi của lập trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_dd7c9dfd->ESCO_7d092d81": {
+    "ok": false,
+    "ly_do": "Lập báo cáo tài chính khác hoàn thành dự án trong ngân sách.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e9030465->ESCO_99b163e8": {
+    "ok": true,
+    "ly_do": "Đính kèm chứng từ là một phần của định khoản kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_89ff28d6->ESCO_faf8943c": {
+    "ok": true,
+    "ly_do": "Kiểm toán tài chính đòi hỏi duy trì hồ sơ tài chính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7e1f9657->ESCO_7253d98c": {
+    "ok": false,
+    "ly_do": "Kiểm toán CNTT khác phát triển kịch bản kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a800a15c->ESCO_eb2ae1c7": {
+    "ok": false,
+    "ly_do": "Kế hoạch cộng đồng trực tuyến khác kế hoạch kinh doanh bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_08e2ff26->ESCO_89ba58e8": {
+    "ok": true,
+    "ly_do": "Quản lý phản hồi tương đương đo lường phản hồi khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_d63f49de->ESCO_2dd6ecdf": {
+    "ok": true,
+    "ly_do": "Phân tích dữ liệu khách hàng là cốt lõi phân tích bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_3->ESCO_385479b7": {
+    "ok": false,
+    "ly_do": "Thiết kế tương tác người dùng khác cung cấp tài liệu hướng dẫn.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a9dc215e->ESCO_561c2525": {
+    "ok": true,
+    "ly_do": "Kiểm thử chuyển đổi bao gồm báo cáo kết quả kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_46ec0033": {
+    "ok": false,
+    "ly_do": "Phát triển hệ thống thông tin khác tích hợp dữ liệu CNTT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_4->ESCO_7a17d7ce": {
+    "ok": false,
+    "ly_do": "Cơ chế giám sát CNTT khác theo dõi xu hướng công nghệ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2239694b->ESCO_dc72ad0a": {
+    "ok": true,
+    "ly_do": "Duy trì quan hệ khách hàng tương đương xây dựng quan hệ kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_5->ONET_2.B.3.a": {
+    "ok": true,
+    "ly_do": "Phân tích quy trình nghiệp vụ hiện trạng là phân tích vận hành.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f8e7c608->ESCO_71746a0b": {
+    "ok": true,
+    "ly_do": "Xử lý yêu cầu người dùng tương đương thu thập phản hồi ứng dụng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_11->ESCO_2522a6ce": {
+    "ok": true,
+    "ly_do": "Gỡ lỗi cú pháp và logic chính là gỡ lỗi phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2de4572a->ESCO_415abd43": {
+    "ok": false,
+    "ly_do": "Nói nhiều ngôn ngữ khác sử dụng kênh truyền thông.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_6->ESCO_0b0335f3": {
+    "ok": false,
+    "ly_do": "Phát triển mô hình dữ liệu khác phương pháp chuyển đổi tự động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_0b0335f3": {
+    "ok": false,
+    "ly_do": "Giải quyết bài toán thiết kế khác phương pháp chuyển đổi dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_8b94aa1e": {
+    "ok": false,
+    "ly_do": "Sử dụng công cụ kiểm thử khác sử dụng thư viện phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f058bf62->ESCO_7fb699d9": {
+    "ok": true,
+    "ly_do": "Thiết kế hình ảnh đồ họa đồng nghĩa với thiết kế đồ họa.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_913e7e83->ESCO_85f46538": {
+    "ok": true,
+    "ly_do": "Thực hiện kiểm thử phần mềm bao gồm các cấp độ kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_9->ESCO_86d2e2ea": {
+    "ok": true,
+    "ly_do": "An ninh mạng di động là áp dụng chính sách bảo mật thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5cfd2ec5->ESCO_8bc75dce": {
+    "ok": false,
+    "ly_do": "Đánh giá cộng tác viên không đồng nghĩa với tư vấn cải thiện hiệu quả.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_51317990->ESCO_e7219848": {
+    "ok": false,
+    "ly_do": "Kỹ thuật trưng bày hàng hóa khác với chiến lược bán hàng tổng thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e345cf05->ESCO_faf8943c": {
+    "ok": true,
+    "ly_do": "Duy trì sổ cổ đông là một phần cốt lõi của duy trì hồ sơ tài chính.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_1->ESCO_09f2f811": {
+    "ok": true,
+    "ly_do": "Áp dụng SDLC chính là kỹ năng vòng đời phát triển hệ thống.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_2->ESCO_0b0335f3": {
+    "ok": false,
+    "ly_do": "Biến đổi dữ liệu cơ bản khác với phát triển phương pháp chuyển đổi tự động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7e1f9657->ESCO_46ec0033": {
+    "ok": false,
+    "ly_do": "Kiểm toán CNTT không phải là tích hợp dữ liệu CNTT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_382c11ed->ESCO_7ee4c2ea": {
+    "ok": true,
+    "ly_do": "Áp dụng phân tích thống kê tương đương với kỹ năng thống kê.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_79c36c91->ESCO_8bc75dce": {
+    "ok": false,
+    "ly_do": "Tư vấn tài chính khác với tư vấn cải thiện hiệu quả hoạt động chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_2->ESCO_f9670490": {
+    "ok": false,
+    "ly_do": "Chuyển đổi dữ liệu đơn giản khác với phát triển ứng dụng xử lý dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_64db87c7->ESCO_385479b7": {
+    "ok": false,
+    "ly_do": "Tài liệu cơ sở dữ liệu khác với tài liệu hướng dẫn người dùng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_cf22d572->ESCO_2dd6ecdf": {
+    "ok": false,
+    "ly_do": "Giám sát bán hàng không đồng nghĩa với thực hiện phân tích bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_172020d1->ESCO_8b94aa1e": {
+    "ok": false,
+    "ly_do": "Công cụ CASE khác với việc sử dụng các thư viện phần mềm cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b5cb259e->ESCO_08371fe9": {
+    "ok": true,
+    "ly_do": "Soạn thảo quy trình kế toán là cốt lõi của quy trình bộ phận kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_6->ESCO_1e77e42a": {
+    "ok": false,
+    "ly_do": "Phát triển mô hình dữ liệu khác với giải thích dữ liệu hiện tại.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_08371fe9->ESCO_99b163e8": {
+    "ok": false,
+    "ly_do": "Quy trình kế toán không đồng nghĩa với kỹ năng định khoản kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f47a1998->ESCO_9d2e926f": {
+    "ok": true,
+    "ly_do": "Jenkins là công cụ cụ thể thuộc nhóm công cụ quản lý cấu hình phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_31c69100": {
+    "ok": false,
+    "ly_do": "Phát triển hệ thống thông tin khác với tính toán toán học phân tích.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_72a74f69->ESCO_6a899482": {
+    "ok": false,
+    "ly_do": "Quy trình kỹ thuật khác với quản lý dự án kỹ thuật.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_13e2378e->ESCO_e7219848": {
+    "ok": false,
+    "ly_do": "Triển khai marketing không phải là chiến lược bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0c0488b3->ESCO_e7219848": {
+    "ok": false,
+    "ly_do": "Kỹ năng thuyết phục bán hàng không phải là chiến lược bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_6->ESCO_8bc75dce": {
+    "ok": true,
+    "ly_do": "Cải tiến quy trình kinh doanh là cốt lõi của tư vấn cải thiện hiệu quả.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a8e9cfe->ESCO_c97ba966": {
+    "ok": false,
+    "ly_do": "Phát triển sản phẩm du lịch khác với xây dựng mạng lưới nhà cung cấp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DBA_4->ESCO_2dd6ecdf": {
+    "ok": false,
+    "ly_do": "Phân tích dữ liệu khám phá khác với phân tích bán hàng chuyên môn.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_1->ESCO_a80fb090": {
+    "ok": false,
+    "ly_do": "Quản lý tổ chức HTTT khác với quản lý hệ thống thu thập dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_797a4416->ESCO_bacbfc27": {
+    "ok": true,
+    "ly_do": "Phát triển bản mẫu phần mềm tương đương với thiết kế các bản mẫu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_75ef4eed->ESCO_062320e5": {
+    "ok": false,
+    "ly_do": "Nghiên cứu internet không đồng nghĩa với phân tích dữ liệu trực tuyến.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_047fcf0a->ESCO_83e97138": {
+    "ok": true,
+    "ly_do": "Duy trì sổ sách pháp định là phần cốt lõi của tuân thủ nghĩa vụ pháp lý.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_1->ESCO_ab1e97ed": {
+    "ok": false,
+    "ly_do": "Quản lý tổ chức HTTT khác với hệ quản trị cơ sở dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c0156cdb->ESCO_c753a3b5": {
+    "ok": false,
+    "ly_do": "Hồ sơ sự kiện không phải là hồ sơ khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_378caeec->ESCO_b1272de4": {
+    "ok": false,
+    "ly_do": "Mua sắm điện tử khác với hệ thống thương mại điện tử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ccd0a1d9->ONET_2.B.3.e": {
+    "ok": true,
+    "ly_do": "Lập trình Python là một hình thức cụ thể của kỹ năng lập trình.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ONET_2.C.3.a": {
+    "ok": false,
+    "ly_do": "Giải quyết bài toán thiết kế HTTT không phải là kiến thức máy tính chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_d6e78d9a->ESCO_880c54f9": {
+    "ok": false,
+    "ly_do": "Tuân thủ nguyên tắc kế toán không phải là kỹ thuật kế toán.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DBA_4->ESCO_062320e5": {
+    "ok": true,
+    "ly_do": "Phân tích dữ liệu khám phá trực tuyến là một phần của phân tích dữ liệu trực tuyến.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_08e2ff26->ESCO_71746a0b": {
+    "ok": false,
+    "ly_do": "Quản lý phản hồi chung chung không phải là thu thập phản hồi ứng dụng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DI_6->ESCO_a9c205ef": {
+    "ok": false,
+    "ly_do": "Huy động nguồn lực kinh doanh số khác với truyền đạt kế hoạch kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_UID_3->IS2020_WD_7": {
+    "ok": false,
+    "ly_do": "Thiết kế tương tác người dùng khác với tạo ứng dụng web hoàn chỉnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4ce09e3d->ESCO_21c5790c": {
+    "ok": true,
+    "ly_do": "Cập nhật ngân sách là một phần cốt lõi của quản lý ngân sách.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0aa02c52->ESCO_6c870993": {
+    "ok": false,
+    "ly_do": "Nghiên cứu chiến lược khác với áp dụng tư duy chiến lược.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_925463a7": {
+    "ok": false,
+    "ly_do": "Sử dụng công cụ kiểm thử không phải là phần mềm IDE.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9763c3d0->ESCO_6a8e9cfe": {
+    "ok": false,
+    "ly_do": "Đàm phán mua dịch vụ du lịch khác với phát triển sản phẩm du lịch.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DI_6->ESCO_dc72ad0a": {
+    "ok": true,
+    "ly_do": "Huy động đối tác và nguồn lực là cốt lõi của xây dựng quan hệ kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a8797f21->ESCO_385479b7": {
+    "ok": false,
+    "ly_do": "Thu thập yêu cầu từ người dùng khác với cung cấp tài liệu người dùng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ET_1->ESCO_7a17d7ce": {
+    "ok": true,
+    "ly_do": "Nghiên cứu công nghệ mới nổi tương đương với theo dõi xu hướng công nghệ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_51317990->ESCO_9242ad54": {
+    "ok": false,
+    "ly_do": "Kỹ thuật trưng bày hàng hóa khác với marketing thương hiệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_SC_2->ESCO_cb5cccc9": {
+    "ok": false,
+    "ly_do": "Bảo mật dữ liệu khác với quản lý tiêu chuẩn trao đổi dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_e5635e02->ESCO_d207a30b": {
+    "ok": true,
+    "ly_do": "Xác định thị trường tiềm năng là phần cốt lõi của cơ hội kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_7557f0f4->ESCO_6014921e": {
+    "ok": false,
+    "ly_do": "Công cụ kiểm thử tự động khác với công cụ gỡ lỗi ICT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_10->ESCO_9ce670ec": {
+    "ok": true,
+    "ly_do": "Đặc tả kiến trúc hệ thống là phần cốt lõi của đặc tả phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_99207709->ESCO_9cf681c7": {
+    "ok": true,
+    "ly_do": "RDF query language là một dạng cụ thể của ngôn ngữ truy vấn.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_75dfe1ee->ESCO_c753a3b5": {
+    "ok": false,
+    "ly_do": "Duy trì dịch vụ khách hàng không tương đương duy trì hồ sơ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_5->ESCO_d15ba5cb": {
+    "ok": false,
+    "ly_do": "Thực hiện chiến lược hệ thống thông tin không phải lập kế hoạch sản phẩm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6556cbf1->ESCO_21c5790c": {
+    "ok": false,
+    "ly_do": "Đánh giá ngân sách chỉ là một phần, không phải quản lý toàn bộ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_d15ce60f->ONET_2.C.3.a": {
+    "ok": true,
+    "ly_do": "Kiến thức tin học cơ bản tương đương kiến thức máy tính và điện tử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fd4386c5->ESCO_2d6d4784": {
+    "ok": false,
+    "ly_do": "Phát triển thiết kế sản phẩm rộng hơn thiết kế trực quan giao diện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_4216e465->ESCO_696e3b5b": {
+    "ok": true,
+    "ly_do": "Khai phá dữ liệu là phương pháp cốt lõi để trích xuất thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fd4386c5->ESCO_acd11c45": {
+    "ok": false,
+    "ly_do": "Thiết kế sản phẩm chung chung không đồng nghĩa cung cấp sản phẩm tùy chỉnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_880c54f9->ESCO_99b163e8": {
+    "ok": false,
+    "ly_do": "Kỹ thuật kế toán là khái niệm rộng, không chỉ là định khoản.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_7->ESCO_0ee94c0a": {
+    "ok": false,
+    "ly_do": "Đánh giá công cụ quy trình khác với kỹ thuật xác định yêu cầu kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a571791c->ESCO_720a8d7e": {
+    "ok": false,
+    "ly_do": "Giám sát hoạt động sự kiện khác với quản lý nhân sự sự kiện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ad28c970->ESCO_e7219848": {
+    "ok": true,
+    "ly_do": "Chiến lược tạo doanh thu là cốt lõi của chiến lược bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_5->IS2020_MD_6": {
+    "ok": false,
+    "ly_do": "Phát triển Front-end web khác với tạo ứng dụng di động hoàn chỉnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_99571e68->ESCO_8a43795b": {
+    "ok": true,
+    "ly_do": "Phân tích tài chính chính là phân tích hiệu quả tài chính doanh nghiệp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_4->ONET_2.B.2.i": {
+    "ok": true,
+    "ly_do": "Giải quyết vấn đề bằng thuật toán là biểu hiện của giải quyết vấn đề phức tạp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_b04f377b->ESCO_0ee94c0a": {
+    "ok": true,
+    "ly_do": "Phân tích yêu cầu kinh doanh trực tiếp liên quan đến kỹ thuật yêu cầu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_bf9879fa->ESCO_561c2525": {
+    "ok": false,
+    "ly_do": "Báo cáo hoạt động chung không phải báo cáo kết quả kiểm thử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IP_7->ESCO_6014921e": {
+    "ok": false,
+    "ly_do": "Sử dụng công cụ kiểm thử không đồng nghĩa với công cụ gỡ lỗi.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9e06bac6->ONET_2.B.3.k": {
+    "ok": true,
+    "ly_do": "Giải quyết sự cố hệ thống ICT chính là kỹ năng khắc phục sự cố.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3c834f6e->ESCO_415abd43": {
+    "ok": false,
+    "ly_do": "Phát triển chiến lược truyền thông khác với việc sử dụng kênh truyền thông.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_13e93abd->ESCO_75dfe1ee": {
+    "ok": false,
+    "ly_do": "Tập trung vào khách hàng là tư duy, duy trì dịch vụ là hành động cụ thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3cd35f5d->ESCO_dc72ad0a": {
+    "ok": true,
+    "ly_do": "Duy trì quan hệ nhà cung cấp là phần cốt lõi của quan hệ kinh doanh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a8797f21->ESCO_71746a0b": {
+    "ok": false,
+    "ly_do": "Thu thập yêu cầu thiết kế hệ thống khác với thu thập phản hồi ứng dụng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c5d018ca->ESCO_89ba58e8": {
+    "ok": true,
+    "ly_do": "Phân tích khảo sát dịch vụ khách hàng là cách đo lường phản hồi.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_ff25cbf0->ESCO_eb3aa8c1": {
+    "ok": false,
+    "ly_do": "Kiểm thử phục hồi không tương đương với việc tái hiện lỗi của khách hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_be48353d->ESCO_f28617ad": {
+    "ok": true,
+    "ly_do": "Giải thích yêu cầu kỹ thuật là một phần của phân tích đặc tả phần mềm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.1.a.1->ONET_2.A.1.d": {
+    "ok": false,
+    "ly_do": "Hiểu ngôn ngữ nói là kỹ năng tiếp nhận, nói là kỹ năng truyền đạt.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_SAD_5->ESCO_84f58e3d": {
+    "ok": true,
+    "ly_do": "Mô hình hóa dữ liệu dẫn trực tiếp đến thiết kế sơ đồ cơ sở dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_a4b7f1be->ESCO_d15ba5cb": {
+    "ok": false,
+    "ly_do": "Lập kế hoạch sự kiện khác hoàn toàn với lập kế hoạch sản phẩm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9c6e951f->ESCO_736ef286": {
+    "ok": true,
+    "ly_do": "Lập kế hoạch chiến dịch marketing bao gồm lập kế hoạch digital marketing.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_f162173b->ESCO_08cdec3b": {
+    "ok": false,
+    "ly_do": "Quản lý sản xuất tài liệu khác với phân phối tài liệu thông tin.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_258d3de5->ESCO_8afe68ff": {
+    "ok": false,
+    "ly_do": "Bắt chuyển động (motion capture) khác với tạo đồ họa chuyển động.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_16->ESCO_cb5cccc9": {
+    "ok": false,
+    "ly_do": "Giao tiếp giữa các bên liên quan khác với quản lý tiêu chuẩn trao đổi dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2dd6ecdf->ESCO_b0565bd9": {
+    "ok": true,
+    "ly_do": "Phân tích bán hàng là cơ sở để lập các báo cáo bán hàng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_7->ESCO_d15ba5cb": {
+    "ok": false,
+    "ly_do": "Đánh giá công cụ quy trình không phải là lập kế hoạch sản phẩm.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_6a8e9cfe->ESCO_d8f5acd1": {
+    "ok": false,
+    "ly_do": "Phát triển sản phẩm du lịch không tương đương đàm phán giá dịch vụ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_5->IS2020_MD_6": {
+    "ok": false,
+    "ly_do": "Sử dụng framework di động chỉ là công cụ, chưa đủ để tạo ứng dụng hoàn chỉnh.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_6->ESCO_0b0335f3": {
+    "ok": false,
+    "ly_do": "Cải tiến quy trình kinh doanh khác với phát triển phương pháp chuyển đổi dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2522a6ce->ESCO_6014921e": {
+    "ok": true,
+    "ly_do": "Gỡ lỗi phần mềm sử dụng trực tiếp các công cụ gỡ lỗi ICT.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_78a74fd1->ESCO_385479b7": {
+    "ok": false,
+    "ly_do": "Tài liệu kiểm thử phần mềm khác với tài liệu hướng dẫn người dùng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_8157b8e0->ESCO_21c5790c": {
+    "ok": true,
+    "ly_do": "Lập ngân sách dự án nghệ thuật là một dạng của quản lý ngân sách.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_15->ESCO_6a899482": {
+    "ok": true,
+    "ly_do": "Lựa chọn phương pháp luận là phần cốt lõi của quản lý dự án.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_dc9a236c->ESCO_9889b795": {
+    "ok": false,
+    "ly_do": "Quản trị quan hệ khách hàng khác với việc sử dụng phần mềm CRM.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_SAD_2->ESCO_21fecc8a": {
+    "ok": true,
+    "ly_do": "Hiểu các giai đoạn SDLC trực tiếp hỗ trợ việc tạo đặc tả dự án.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IPM_9->ESCO_6a899482": {
+    "ok": true,
+    "ly_do": "Quản lý rủi ro dự án là nhiệm vụ cốt lõi của quản lý dự án.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_0d90f823->ESCO_7a17d7ce": {
+    "ok": true,
+    "ly_do": "Theo dõi công nghệ thiết kế tương đương với theo dõi xu hướng công nghệ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_1212ac42->ESCO_8bc75dce": {
+    "ok": false,
+    "ly_do": "Tư vấn nhân sự khác biệt so với tư vấn cải thiện hiệu quả tổng thể.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_56042303->ONET_2.B.3.a": {
+    "ok": true,
+    "ly_do": "Phân tích quy trình kinh doanh chính là phân tích vận hành.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_3497ebe1->ONET_2.C.3.a": {
+    "ok": false,
+    "ly_do": "Đặc tả phần cứng chỉ là một phần liên quan chung chung.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ESCO_84f58e3d": {
+    "ok": false,
+    "ly_do": "Giải quyết bài toán thiết kế chung không đồng nghĩa thiết kế cơ sở dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_8->ONET_2.B.3.a": {
+    "ok": false,
+    "ly_do": "Phân tích yêu cầu hệ thống khác với phân tích vận hành.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_2.B.3.h->ONET_2.B.3.a": {
+    "ok": false,
+    "ly_do": "Vận hành và điều khiển khác với phân tích vận hành.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_9ef0f3a0->ESCO_84f58e3d": {
+    "ok": true,
+    "ly_do": "Công cụ phát triển CSDL trực tiếp phục vụ việc tạo sơ đồ CSDL.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_eb3aa8c1->ONET_2.B.3.k": {
+    "ok": true,
+    "ly_do": "Tái hiện lỗi phần mềm là hành động cốt lõi của khắc phục sự cố.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_6->ESCO_ab1e97ed": {
+    "ok": false,
+    "ly_do": "Tuân thủ chính sách HTTT không tương đương hệ quản trị cơ sở dữ liệu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_c4b1f326->IS2020_WD_7": {
+    "ok": true,
+    "ly_do": "Thiết kế front-end là thành phần cốt lõi của ứng dụng web.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_5d34adde->ONET_2.B.3.m": {
+    "ok": true,
+    "ly_do": "Giám sát kiểm soát chất lượng chính là phân tích kiểm soát chất lượng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.4.b.4->ONET_2.A.1.d": {
+    "ok": false,
+    "ly_do": "Nhận diện lời nói không phải là kỹ năng nói của con người.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_03b9b491->ONET_2.B.2.i": {
+    "ok": false,
+    "ly_do": "Xây dựng giải pháp quá chung chung so với giải quyết vấn đề phức tạp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_8->ONET_2.B.2.i": {
+    "ok": false,
+    "ly_do": "Phân tích yêu cầu lập trình không tương đương giải quyết vấn đề phức tạp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_6->IS2020_WD_6": {
+    "ok": false,
+    "ly_do": "Phát triển ứng dụng di động khác với phát triển back-end web.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_713fb616->ONET_2.B.3.m": {
+    "ok": true,
+    "ly_do": "Triển khai quy trình chất lượng dữ liệu thuộc phân tích kiểm soát chất lượng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_2522a6ce->ONET_2.B.3.k": {
+    "ok": true,
+    "ly_do": "Gỡ lỗi phần mềm là hành động cốt lõi của khắc phục sự cố.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_BPM_7->ONET_2.B.3.m": {
+    "ok": false,
+    "ly_do": "Đánh giá công cụ quy trình không phải là phân tích kiểm soát chất lượng.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_31c69100->ONET_2.B.2.i": {
+    "ok": false,
+    "ly_do": "Tính toán toán học khác với giải quyết vấn đề phức tạp.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_IMS_1->ONET_2.C.3.a": {
+    "ok": false,
+    "ly_do": "Quản lý tổ chức HTTT không tương đương kiến thức máy tính và điện tử.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_aa56a80c->ONET_2.A.1.d": {
+    "ok": false,
+    "ly_do": "Thuật hùng biện chỉ là một phần bổ trợ cho kỹ năng nói.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_FIS_8->ONET_2.B.3.k": {
+    "ok": false,
+    "ly_do": "Giải quyết bài toán thiết kế không đồng nghĩa với khắc phục sự cố.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DI_1->ESCO_7a17d7ce": {
+    "ok": false,
+    "ly_do": "Phản ánh về công nghệ mới không phải là theo dõi xu hướng công nghệ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DI_1->ONET_2.A.2.a": {
+    "ok": true,
+    "ly_do": "Suy ngẫm phản biện chính là cốt lõi của tư duy phản biện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.1.a.4->ONET_2.A.1.a": {
+    "ok": false,
+    "ly_do": "Diễn đạt bằng văn bản khác với kỹ năng đọc hiểu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_3->ONET_1.A.1.a.4": {
+    "ok": true,
+    "ly_do": "Trình bày thông tin rõ ràng là thành phần của diễn đạt bằng văn bản.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_WD_1->IS2020_WD_6": {
+    "ok": false,
+    "ly_do": "Hiểu giao thức mạng không đồng nghĩa với phát triển back-end.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_2.B.3.l->ONET_2.B.3.k": {
+    "ok": true,
+    "ly_do": "Sửa chữa là một phần trực tiếp của khắc phục sự cố.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ET_2->ESCO_7a17d7ce": {
+    "ok": false,
+    "ly_do": "Đánh giá công nghệ theo kinh doanh khác với theo dõi xu hướng công nghệ.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_MD_4->IS2020_WD_6": {
+    "ok": false,
+    "ly_do": "Kỹ năng làm việc nhóm không tương đương phát triển back-end web.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_be48353d->ONET_2.A.1.a": {
+    "ok": true,
+    "ly_do": "Giải thích yêu cầu kỹ thuật đòi hỏi kỹ năng đọc hiểu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_ADP_9->ONET_1.A.1.a.4": {
+    "ok": true,
+    "ly_do": "Truyền đạt yêu cầu bằng văn bản chính là diễn đạt bằng văn bản.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "IS2020_DIV_3->ONET_2.A.1.a": {
+    "ok": false,
+    "ly_do": "Trình bày thông tin khác với kỹ năng đọc hiểu.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ONET_1.A.1.b.4->ONET_2.A.2.a": {
+    "ok": true,
+    "ly_do": "Lý luận diễn dịch là nền tảng cốt lõi của tư duy phản biện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_8c4c49d4->ONET_2.A.2.a": {
+    "ok": false,
+    "ly_do": "Phát triển ý tưởng sáng tạo khác với tư duy phản biện.",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "ESCO_fa465db3->ONET_2.A.2.a": {
+    "ok": false,
+    "ly_do": "Nghiên cứu định tính khác với tư duy phản biện.",
+    "model": "gemini-3.5-flash-lite"
   }
 }

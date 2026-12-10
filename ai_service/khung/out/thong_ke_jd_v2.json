@@ -1,0 +1,705 @@
+{
+  "params": {
+    "E5_URL": "http://127.0.0.1:8090",
+    "QUERY_TASK": "Given a job requirement sentence, retrieve the skill, knowledge or competence it requires",
+    "EMBED_BATCH": 64,
+    "MIN_SENT_LEN": 12,
+    "MAX_SENT_LEN": 360,
+    "COS_CANDIDATE_MIN": 0.86,
+    "MAX_SKILLS_PER_SENT": 3,
+    "COS_UNVERIFIED_FALLBACK": 0.9,
+    "DEFAULT_UNVERIFIED_LEVEL": 2,
+    "GEMINI_BATCH_SIZE": 45,
+    "GEMINI_TIMEOUT_SEC": 60,
+    "GEMINI_MIN_INTERVAL_SEC": 1.0,
+    "GEMINI_MODELS": [
+      "gemini-3.5-flash-lite",
+      "gemini-3-flash-preview",
+      "gemini-3.8-flash",
+      "gemini-3.5-flash",
+      "gemini-3.1-flash-lite",
+      "gemini-flash-latest"
+    ]
+  },
+  "totalJds": 397,
+  "jdsByRole": {
+    "web_dev": 148,
+    "sys_product": 6,
+    "it_ba": 42,
+    "data_analyst": 46,
+    "data_eng": 18,
+    "software_eng": 27,
+    "qa_tester": 67,
+    "mobile_dev": 43
+  },
+  "totalSentencesExtracted": 6868,
+  "uniqueSentences": 6166,
+  "candidateOccurrences": 15577,
+  "uniqueCandidatePairs": 14067,
+  "geminiKept": 10959,
+  "geminiRejected": 4617,
+  "unverifiedKeptGe90": 0,
+  "unverifiedDroppedLt90": 1,
+  "geminiQuotaStopped": false,
+  "oldChoDuyetMerged": 150,
+  "totalRowsInJdKsaV2": 11109,
+  "jdsWithAtLeastOneSkill": 397,
+  "top10ByRole": {
+    "web_dev": [
+      {
+        "skillId": "IS2020_WD_7",
+        "nameVi": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio",
+        "nameEn": "Create a functioning web application suitable for portfolio presentation including but not limited to skills shown using front-end, back-end, SQL, and current web development tools",
+        "jdHits": 125,
+        "jdTotal": 148,
+        "jdPct": 84.5
+      },
+      {
+        "skillId": "IS2020_ADP_12",
+        "nameVi": "Phát triển mã nguồn hiện thực hóa kiến trúc và thiết kế hệ thống",
+        "nameEn": "Develop the programming code implementation that realizes the system architecture and design",
+        "jdHits": 107,
+        "jdTotal": 148,
+        "jdPct": 72.3
+      },
+      {
+        "skillId": "IS2020_WD_6",
+        "nameVi": "Thể hiện kỹ năng phát triển Back-end sử dụng ngôn ngữ lập trình phía máy chủ",
+        "nameEn": "Demonstrate skills in server-side (back-end) web application development technologies using a back-end programming language (i.e., Node/Express, Python/Django, etc.)",
+        "jdHits": 101,
+        "jdTotal": 148,
+        "jdPct": 68.2
+      },
+      {
+        "skillId": "IS2020_WD_5",
+        "nameVi": "Thể hiện kỹ năng phát triển Front-end gồm HTML, CSS, JavaScript và thư viện",
+        "nameEn": "Demonstrate skills in client-side (Front-end) web application development technologies including HTML, CSS, JavaScript, and JavaScript libraries.",
+        "jdHits": 92,
+        "jdTotal": 148,
+        "jdPct": 62.2
+      },
+      {
+        "skillId": "IS2020_FIS_8",
+        "nameVi": "Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp",
+        "nameEn": "Demonstrate an ability to solve basic computational and design problems using IS development with appropriate methodologies, software tools and innovative methods for improving processes and organizational change",
+        "jdHits": 86,
+        "jdTotal": 148,
+        "jdPct": 58.1
+      },
+      {
+        "skillId": "ESCO_d15ce60f",
+        "nameVi": "có kiến thức tin học cơ bản",
+        "nameEn": "have computer literacy",
+        "jdHits": 76,
+        "jdTotal": 148,
+        "jdPct": 51.4
+      },
+      {
+        "skillId": "IS2020_MD_4",
+        "nameVi": "Thể hiện tinh thần đồng đội, kỹ năng giao tiếp nhóm và phát triển phần mềm theo nhóm",
+        "nameEn": "Demonstrate teamwork, interpersonal group skills, and team software development",
+        "jdHits": 67,
+        "jdTotal": 148,
+        "jdPct": 45.3
+      },
+      {
+        "skillId": "ESCO_ab1e97ed",
+        "nameVi": "Hệ quản trị cơ sở dữ liệu",
+        "nameEn": "database management systems",
+        "jdHits": 59,
+        "jdTotal": 148,
+        "jdPct": 39.9
+      },
+      {
+        "skillId": "ESCO_7369f779",
+        "nameVi": "Vận hành hệ quản trị cơ sở dữ liệu quan hệ",
+        "nameEn": "operate relational database management system",
+        "jdHits": 53,
+        "jdTotal": 148,
+        "jdPct": 35.8
+      },
+      {
+        "skillId": "IS2020_WD_4",
+        "nameVi": "Thể hiện tinh thần đồng đội, kỹ năng giao tiếp và phát triển phần mềm nhóm",
+        "nameEn": "Demonstrate teamwork, interpersonal group skills, and team software development",
+        "jdHits": 51,
+        "jdTotal": 148,
+        "jdPct": 34.5
+      }
+    ],
+    "sys_product": [
+      {
+        "skillId": "ESCO_d15ba5cb",
+        "nameVi": "Thực hiện lập kế hoạch sản phẩm",
+        "nameEn": "perform product planning",
+        "jdHits": 5,
+        "jdTotal": 6,
+        "jdPct": 83.3
+      },
+      {
+        "skillId": "ESCO_d6d3fee7",
+        "nameVi": "Sự am hiểu về sản phẩm",
+        "nameEn": "product comprehension",
+        "jdHits": 5,
+        "jdTotal": 6,
+        "jdPct": 83.3
+      },
+      {
+        "skillId": "ESCO_fd4386c5",
+        "nameVi": "Phát triển thiết kế sản phẩm",
+        "nameEn": "develop product design",
+        "jdHits": 5,
+        "jdTotal": 6,
+        "jdPct": 83.3
+      },
+      {
+        "skillId": "IS2020_BPM_7",
+        "nameVi": "Đánh giá công cụ hỗ trợ lập kế hoạch, thiết kế, phân tích, vận hành và giám sát quy trình",
+        "nameEn": "Evaluate techniques and tools that support the planning, design, analysis, operation, and monitoring of business processes",
+        "jdHits": 4,
+        "jdTotal": 6,
+        "jdPct": 66.7
+      },
+      {
+        "skillId": "IS2020_DI_6",
+        "nameVi": "Huy động nguồn lực, quy trình và đối tác để hiện thực hóa mô hình kinh doanh số",
+        "nameEn": "Identify and assemble the required resources, processes, and partners to bring a digital business model to fruition.",
+        "jdHits": 4,
+        "jdTotal": 6,
+        "jdPct": 66.7
+      },
+      {
+        "skillId": "IS2020_IPM_9",
+        "nameVi": "Dự báo và quản lý rủi ro dự án bằng công cụ và quy trình chuẩn",
+        "nameEn": "Predict and manage project risk through the use of tools, techniques, and processes",
+        "jdHits": 4,
+        "jdTotal": 6,
+        "jdPct": 66.7
+      },
+      {
+        "skillId": "ONET_2.A.1.d",
+        "nameVi": "Kỹ năng nói",
+        "nameEn": "Speaking",
+        "jdHits": 4,
+        "jdTotal": 6,
+        "jdPct": 66.7
+      },
+      {
+        "skillId": "ONET_2.C.1.c",
+        "nameVi": "Kinh tế và Kế toán",
+        "nameEn": "Economics and Accounting",
+        "jdHits": 4,
+        "jdTotal": 6,
+        "jdPct": 66.7
+      },
+      {
+        "skillId": "ESCO_0ee94c0a",
+        "nameVi": "Các kỹ thuật xác định yêu cầu kinh doanh",
+        "nameEn": "business requirements techniques",
+        "jdHits": 3,
+        "jdTotal": 6,
+        "jdPct": 50.0
+      },
+      {
+        "skillId": "ESCO_29fb886c",
+        "nameVi": "Lập kế hoạch quản lý sản phẩm",
+        "nameEn": "plan product management",
+        "jdHits": 3,
+        "jdTotal": 6,
+        "jdPct": 50.0
+      }
+    ],
+    "it_ba": [
+      {
+        "skillId": "IS2020_BPM_7",
+        "nameVi": "Đánh giá công cụ hỗ trợ lập kế hoạch, thiết kế, phân tích, vận hành và giám sát quy trình",
+        "nameEn": "Evaluate techniques and tools that support the planning, design, analysis, operation, and monitoring of business processes",
+        "jdHits": 32,
+        "jdTotal": 42,
+        "jdPct": 76.2
+      },
+      {
+        "skillId": "ESCO_0ee94c0a",
+        "nameVi": "Các kỹ thuật xác định yêu cầu kinh doanh",
+        "nameEn": "business requirements techniques",
+        "jdHits": 22,
+        "jdTotal": 42,
+        "jdPct": 52.4
+      },
+      {
+        "skillId": "IS2020_FIS_8",
+        "nameVi": "Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp",
+        "nameEn": "Demonstrate an ability to solve basic computational and design problems using IS development with appropriate methodologies, software tools and innovative methods for improving processes and organizational change",
+        "jdHits": 22,
+        "jdTotal": 42,
+        "jdPct": 52.4
+      },
+      {
+        "skillId": "ESCO_d15ce60f",
+        "nameVi": "có kiến thức tin học cơ bản",
+        "nameEn": "have computer literacy",
+        "jdHits": 21,
+        "jdTotal": 42,
+        "jdPct": 50.0
+      },
+      {
+        "skillId": "IS2020_ADP_8",
+        "nameVi": "Thực hiện phân tích yêu cầu hệ thống để giải quyết vấn đề hoặc đạt mục tiêu",
+        "nameEn": "Conduct a systematic requirements analysis to determine the basic facts used to organize the application of programming effort to solve a problem or reach a goal",
+        "jdHits": 21,
+        "jdTotal": 42,
+        "jdPct": 50.0
+      },
+      {
+        "skillId": "ESCO_a8797f21",
+        "nameVi": "Tương tác với người dùng để thu thập yêu cầu",
+        "nameEn": "interact with users to gather requirements",
+        "jdHits": 20,
+        "jdTotal": 42,
+        "jdPct": 47.6
+      },
+      {
+        "skillId": "IS2020_UID_3",
+        "nameVi": "Thiết kế và tạo tương tác người dùng hiệu quả lấy con người làm trung tâm",
+        "nameEn": "Design and create effective user-centered user interaction with an application",
+        "jdHits": 20,
+        "jdTotal": 42,
+        "jdPct": 47.6
+      },
+      {
+        "skillId": "ESCO_be48353d",
+        "nameVi": "Giải thích các yêu cầu kỹ thuật",
+        "nameEn": "interpret technical requirements",
+        "jdHits": 19,
+        "jdTotal": 42,
+        "jdPct": 45.2
+      },
+      {
+        "skillId": "ONET_2.A.1.d",
+        "nameVi": "Kỹ năng nói",
+        "nameEn": "Speaking",
+        "jdHits": 18,
+        "jdTotal": 42,
+        "jdPct": 42.9
+      },
+      {
+        "skillId": "ONET_2.A.1.c",
+        "nameVi": "Kỹ năng viết",
+        "nameEn": "Writing",
+        "jdHits": 17,
+        "jdTotal": 42,
+        "jdPct": 40.5
+      }
+    ],
+    "data_analyst": [
+      {
+        "skillId": "ESCO_4216e465",
+        "nameVi": "Thực hiện khai phá dữ liệu",
+        "nameEn": "perform data mining",
+        "jdHits": 39,
+        "jdTotal": 46,
+        "jdPct": 84.8
+      },
+      {
+        "skillId": "ESCO_a571ae14",
+        "nameVi": "Kiểm tra và giám sát dữ liệu",
+        "nameEn": "inspect data",
+        "jdHits": 35,
+        "jdTotal": 46,
+        "jdPct": 76.1
+      },
+      {
+        "skillId": "ONET_2.A.1.d",
+        "nameVi": "Kỹ năng nói",
+        "nameEn": "Speaking",
+        "jdHits": 22,
+        "jdTotal": 46,
+        "jdPct": 47.8
+      },
+      {
+        "skillId": "ESCO_25f0ea33",
+        "nameVi": "Khai phá dữ liệu",
+        "nameEn": "data mining",
+        "jdHits": 21,
+        "jdTotal": 46,
+        "jdPct": 45.7
+      },
+      {
+        "skillId": "ESCO_2b92a5b2",
+        "nameVi": "Thực hiện phân tích dữ liệu",
+        "nameEn": "perform data analysis",
+        "jdHits": 20,
+        "jdTotal": 46,
+        "jdPct": 43.5
+      },
+      {
+        "skillId": "ESCO_d15ce60f",
+        "nameVi": "có kiến thức tin học cơ bản",
+        "nameEn": "have computer literacy",
+        "jdHits": 18,
+        "jdTotal": 46,
+        "jdPct": 39.1
+      },
+      {
+        "skillId": "IS2020_BPM_7",
+        "nameVi": "Đánh giá công cụ hỗ trợ lập kế hoạch, thiết kế, phân tích, vận hành và giám sát quy trình",
+        "nameEn": "Evaluate techniques and tools that support the planning, design, analysis, operation, and monitoring of business processes",
+        "jdHits": 18,
+        "jdTotal": 46,
+        "jdPct": 39.1
+      },
+      {
+        "skillId": "IS2020_FIS_8",
+        "nameVi": "Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp",
+        "nameEn": "Demonstrate an ability to solve basic computational and design problems using IS development with appropriate methodologies, software tools and innovative methods for improving processes and organizational change",
+        "jdHits": 18,
+        "jdTotal": 46,
+        "jdPct": 39.1
+      },
+      {
+        "skillId": "ESCO_50b100ea",
+        "nameVi": "Thực hiện làm sạch dữ liệu",
+        "nameEn": "perform data cleansing",
+        "jdHits": 17,
+        "jdTotal": 46,
+        "jdPct": 37.0
+      },
+      {
+        "skillId": "ESCO_713fb616",
+        "nameVi": "Triển khai quy trình chất lượng dữ liệu",
+        "nameEn": "implement data quality processes",
+        "jdHits": 17,
+        "jdTotal": 46,
+        "jdPct": 37.0
+      }
+    ],
+    "data_eng": [
+      {
+        "skillId": "ESCO_4216e465",
+        "nameVi": "Thực hiện khai phá dữ liệu",
+        "nameEn": "perform data mining",
+        "jdHits": 16,
+        "jdTotal": 18,
+        "jdPct": 88.9
+      },
+      {
+        "skillId": "ESCO_713fb616",
+        "nameVi": "Triển khai quy trình chất lượng dữ liệu",
+        "nameEn": "implement data quality processes",
+        "jdHits": 15,
+        "jdTotal": 18,
+        "jdPct": 83.3
+      },
+      {
+        "skillId": "IS2020_FIS_8",
+        "nameVi": "Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp",
+        "nameEn": "Demonstrate an ability to solve basic computational and design problems using IS development with appropriate methodologies, software tools and innovative methods for improving processes and organizational change",
+        "jdHits": 15,
+        "jdTotal": 18,
+        "jdPct": 83.3
+      },
+      {
+        "skillId": "ESCO_9d0d89be",
+        "nameVi": "Công cụ trích xuất, chuyển đổi và nạp dữ liệu",
+        "nameEn": "data extraction, transformation and loading tools",
+        "jdHits": 14,
+        "jdTotal": 18,
+        "jdPct": 77.8
+      },
+      {
+        "skillId": "ESCO_a571ae14",
+        "nameVi": "Kiểm tra và giám sát dữ liệu",
+        "nameEn": "inspect data",
+        "jdHits": 11,
+        "jdTotal": 18,
+        "jdPct": 61.1
+      },
+      {
+        "skillId": "ESCO_ab1e97ed",
+        "nameVi": "Hệ quản trị cơ sở dữ liệu",
+        "nameEn": "database management systems",
+        "jdHits": 11,
+        "jdTotal": 18,
+        "jdPct": 61.1
+      },
+      {
+        "skillId": "ESCO_25f0ea33",
+        "nameVi": "Khai phá dữ liệu",
+        "nameEn": "data mining",
+        "jdHits": 10,
+        "jdTotal": 18,
+        "jdPct": 55.6
+      },
+      {
+        "skillId": "ESCO_47a49cd6",
+        "nameVi": "Phân tích dữ liệu lớn (Big Data)",
+        "nameEn": "analyse big data",
+        "jdHits": 9,
+        "jdTotal": 18,
+        "jdPct": 50.0
+      },
+      {
+        "skillId": "ESCO_7369f779",
+        "nameVi": "Vận hành hệ quản trị cơ sở dữ liệu quan hệ",
+        "nameEn": "operate relational database management system",
+        "jdHits": 9,
+        "jdTotal": 18,
+        "jdPct": 50.0
+      },
+      {
+        "skillId": "IS2020_DIM_3",
+        "nameVi": "Lập trình hệ thống cơ sở dữ liệu sử dụng hàm và trigger",
+        "nameEn": "Program database systems using functions and triggers",
+        "jdHits": 9,
+        "jdTotal": 18,
+        "jdPct": 50.0
+      }
+    ],
+    "software_eng": [
+      {
+        "skillId": "IS2020_ADP_12",
+        "nameVi": "Phát triển mã nguồn hiện thực hóa kiến trúc và thiết kế hệ thống",
+        "nameEn": "Develop the programming code implementation that realizes the system architecture and design",
+        "jdHits": 22,
+        "jdTotal": 27,
+        "jdPct": 81.5
+      },
+      {
+        "skillId": "IS2020_WD_6",
+        "nameVi": "Thể hiện kỹ năng phát triển Back-end sử dụng ngôn ngữ lập trình phía máy chủ",
+        "nameEn": "Demonstrate skills in server-side (back-end) web application development technologies using a back-end programming language (i.e., Node/Express, Python/Django, etc.)",
+        "jdHits": 19,
+        "jdTotal": 27,
+        "jdPct": 70.4
+      },
+      {
+        "skillId": "IS2020_WD_7",
+        "nameVi": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio",
+        "nameEn": "Create a functioning web application suitable for portfolio presentation including but not limited to skills shown using front-end, back-end, SQL, and current web development tools",
+        "jdHits": 14,
+        "jdTotal": 27,
+        "jdPct": 51.9
+      },
+      {
+        "skillId": "ESCO_d15ce60f",
+        "nameVi": "có kiến thức tin học cơ bản",
+        "nameEn": "have computer literacy",
+        "jdHits": 13,
+        "jdTotal": 27,
+        "jdPct": 48.1
+      },
+      {
+        "skillId": "IS2020_MD_4",
+        "nameVi": "Thể hiện tinh thần đồng đội, kỹ năng giao tiếp nhóm và phát triển phần mềm theo nhóm",
+        "nameEn": "Demonstrate teamwork, interpersonal group skills, and team software development",
+        "jdHits": 13,
+        "jdTotal": 27,
+        "jdPct": 48.1
+      },
+      {
+        "skillId": "IS2020_WD_5",
+        "nameVi": "Thể hiện kỹ năng phát triển Front-end gồm HTML, CSS, JavaScript và thư viện",
+        "nameEn": "Demonstrate skills in client-side (Front-end) web application development technologies including HTML, CSS, JavaScript, and JavaScript libraries.",
+        "jdHits": 13,
+        "jdTotal": 27,
+        "jdPct": 48.1
+      },
+      {
+        "skillId": "IS2020_ADP_14",
+        "nameVi": "Bảo trì phần mềm trong suốt quá trình triển khai và sử dụng",
+        "nameEn": "Maintain software throughout deployment and utilization such that extant or new intentions and requirements are accommodated such that the intended purpose will function",
+        "jdHits": 12,
+        "jdTotal": 27,
+        "jdPct": 44.4
+      },
+      {
+        "skillId": "ONET_2.B.3.e",
+        "nameVi": "Lập trình",
+        "nameEn": "Programming",
+        "jdHits": 12,
+        "jdTotal": 27,
+        "jdPct": 44.4
+      },
+      {
+        "skillId": "ESCO_3bddfd7c",
+        "nameVi": "Thiết kế phần mềm",
+        "nameEn": "create software design",
+        "jdHits": 11,
+        "jdTotal": 27,
+        "jdPct": 40.7
+      },
+      {
+        "skillId": "IS2020_FIS_8",
+        "nameVi": "Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp",
+        "nameEn": "Demonstrate an ability to solve basic computational and design problems using IS development with appropriate methodologies, software tools and innovative methods for improving processes and organizational change",
+        "jdHits": 11,
+        "jdTotal": 27,
+        "jdPct": 40.7
+      }
+    ],
+    "qa_tester": [
+      {
+        "skillId": "ESCO_5d74614d",
+        "nameVi": "Lập kế hoạch kiểm thử phần mềm",
+        "nameEn": "plan software testing",
+        "jdHits": 57,
+        "jdTotal": 67,
+        "jdPct": 85.1
+      },
+      {
+        "skillId": "ESCO_7253d98c",
+        "nameVi": "Phát triển bộ kịch bản kiểm thử CNTT",
+        "nameEn": "develop ICT test suite",
+        "jdHits": 50,
+        "jdTotal": 67,
+        "jdPct": 74.6
+      },
+      {
+        "skillId": "ESCO_913e7e83",
+        "nameVi": "Thực hiện kiểm thử phần mềm",
+        "nameEn": "execute software tests",
+        "jdHits": 50,
+        "jdTotal": 67,
+        "jdPct": 74.6
+      },
+      {
+        "skillId": "IS2020_IP_7",
+        "nameVi": "Sử dụng công cụ kiểm thử đơn vị, kiểm thử tích hợp và nghiệm thu",
+        "nameEn": "Utilize tools for testing (unit, integration, acceptance)",
+        "jdHits": 44,
+        "jdTotal": 67,
+        "jdPct": 65.7
+      },
+      {
+        "skillId": "ESCO_d15ce60f",
+        "nameVi": "có kiến thức tin học cơ bản",
+        "nameEn": "have computer literacy",
+        "jdHits": 38,
+        "jdTotal": 67,
+        "jdPct": 56.7
+      },
+      {
+        "skillId": "ESCO_6a322874",
+        "nameVi": "Phát triển các bài kiểm thử phần mềm tự động",
+        "nameEn": "develop automated software tests",
+        "jdHits": 34,
+        "jdTotal": 67,
+        "jdPct": 50.7
+      },
+      {
+        "skillId": "ONET_2.B.3.k",
+        "nameVi": "Khắc phục sự cố",
+        "nameEn": "Troubleshooting",
+        "jdHits": 33,
+        "jdTotal": 67,
+        "jdPct": 49.3
+      },
+      {
+        "skillId": "ESCO_ea412de3",
+        "nameVi": "Thực hiện kiểm thử tích hợp",
+        "nameEn": "execute integration testing",
+        "jdHits": 32,
+        "jdTotal": 67,
+        "jdPct": 47.8
+      },
+      {
+        "skillId": "ESCO_eb3aa8c1",
+        "nameVi": "Tái hiện các lỗi phần mềm từ khách hàng",
+        "nameEn": "replicate customer software issues",
+        "jdHits": 32,
+        "jdTotal": 67,
+        "jdPct": 47.8
+      },
+      {
+        "skillId": "ESCO_2522a6ce",
+        "nameVi": "Gỡ lỗi phần mềm",
+        "nameEn": "debug software",
+        "jdHits": 30,
+        "jdTotal": 67,
+        "jdPct": 44.8
+      }
+    ],
+    "mobile_dev": [
+      {
+        "skillId": "IS2020_MD_6",
+        "nameVi": "Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danhportfolio bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",
+        "nameEn": "Create a functioning mobile application suitable for portfolio presentation including but not limited to skills shown using database management, hardware interaction, APIs, cross platform development and current mobile development tools",
+        "jdHits": 38,
+        "jdTotal": 43,
+        "jdPct": 88.4
+      },
+      {
+        "skillId": "IS2020_ADP_12",
+        "nameVi": "Phát triển mã nguồn hiện thực hóa kiến trúc và thiết kế hệ thống",
+        "nameEn": "Develop the programming code implementation that realizes the system architecture and design",
+        "jdHits": 29,
+        "jdTotal": 43,
+        "jdPct": 67.4
+      },
+      {
+        "skillId": "IS2020_UID_3",
+        "nameVi": "Thiết kế và tạo tương tác người dùng hiệu quả lấy con người làm trung tâm",
+        "nameEn": "Design and create effective user-centered user interaction with an application",
+        "jdHits": 29,
+        "jdTotal": 43,
+        "jdPct": 67.4
+      },
+      {
+        "skillId": "IS2020_MD_8",
+        "nameVi": "Thể hiện thiết kế giao diện người dùng di động và trải nghiệm người dùng",
+        "nameEn": "Demonstrate mobile user interface design and the user experience",
+        "jdHits": 23,
+        "jdTotal": 43,
+        "jdPct": 53.5
+      },
+      {
+        "skillId": "IS2020_WD_7",
+        "nameVi": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio",
+        "nameEn": "Create a functioning web application suitable for portfolio presentation including but not limited to skills shown using front-end, back-end, SQL, and current web development tools",
+        "jdHits": 20,
+        "jdTotal": 43,
+        "jdPct": 46.5
+      },
+      {
+        "skillId": "IS2020_FIS_8",
+        "nameVi": "Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp",
+        "nameEn": "Demonstrate an ability to solve basic computational and design problems using IS development with appropriate methodologies, software tools and innovative methods for improving processes and organizational change",
+        "jdHits": 17,
+        "jdTotal": 43,
+        "jdPct": 39.5
+      },
+      {
+        "skillId": "IS2020_MD_4",
+        "nameVi": "Thể hiện tinh thần đồng đội, kỹ năng giao tiếp nhóm và phát triển phần mềm theo nhóm",
+        "nameEn": "Demonstrate teamwork, interpersonal group skills, and team software development",
+        "jdHits": 17,
+        "jdTotal": 43,
+        "jdPct": 39.5
+      },
+      {
+        "skillId": "ESCO_fd4386c5",
+        "nameVi": "Phát triển thiết kế sản phẩm",
+        "nameEn": "develop product design",
+        "jdHits": 16,
+        "jdTotal": 43,
+        "jdPct": 37.2
+      },
+      {
+        "skillId": "IS2020_WD_4",
+        "nameVi": "Thể hiện tinh thần đồng đội, kỹ năng giao tiếp và phát triển phần mềm nhóm",
+        "nameEn": "Demonstrate teamwork, interpersonal group skills, and team software development",
+        "jdHits": 16,
+        "jdTotal": 43,
+        "jdPct": 37.2
+      },
+      {
+        "skillId": "ESCO_d15ce60f",
+        "nameVi": "có kiến thức tin học cơ bản",
+        "nameEn": "have computer literacy",
+        "jdHits": 15,
+        "jdTotal": 43,
+        "jdPct": 34.9
+      }
+    ]
+  }
+}
