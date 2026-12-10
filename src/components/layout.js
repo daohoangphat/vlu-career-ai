@@ -326,9 +326,17 @@ export function renderTopbar(user, currentRoute, badges = {}, theme = 'light') {
           </button>
         ` : ''}
         ${user.role === 'admin' ? `
+          <button type="button" class="badge ${badges.e5Health?.ok ? 'badge-emerald' : 'badge-slate'}" style="cursor:pointer;" data-nav="admin/config" title="Trạng thái Service Embedding e5 (cổng 8090)">
+            ${svgIcon('layers', 12)} ${badges.e5Health?.ok ? `E5 Hybrid (${badges.e5Health.chunks || 0})` : 'E5: Đang tắt'}
+          </button>
           <button type="button" class="badge ${badges.aiLive ? 'badge-emerald' : 'badge-slate'}" style="cursor:pointer;" data-nav="admin/config" title="Cấu hình Google Gemini API">
             ${svgIcon('cpu', 12)} ${badges.aiLive ? 'Gemini API: Đang bật' : 'Chế độ Local RAG'}
           </button>
+        ` : ''}
+        ${user.role === 'expert' && badges.e5Health?.ok ? `
+          <span class="badge badge-emerald" title="Service Embedding e5 đang hoạt động hỗ trợ đề xuất CLO">
+            ${svgIcon('layers', 12)} E5 Hybrid: Sẵn sàng
+          </span>
         ` : ''}
         <span class="role-pill ${roleMeta.cls}">${escapeHtml(roleMeta.text)}</span>
         ${renderThemeToggle(theme)}

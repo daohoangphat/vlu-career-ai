@@ -4,17 +4,35 @@
 import { hasLiveAIConfigured, callGeminiChat } from '../llm/gemini_client.js';
 import { buildStrictChatSystemPrompt } from '../llm/prompts.js';
 import { normalizeRagText, retrieveEvidenceHybrid } from './vector_store.js';
-import { isE5Available } from './e5_client.js';
 import { generateJobExplanation } from './xai_explainer.js';
 import { RAG_RETRIEVAL_CONFIG, ROLE_INTENT_KEYWORDS } from '../data/rag_knowledge_config.js';
+
+function appendRetrievedEvidenceLines(lines, retrieved, limit = 3) {
+  if (!Array.isArray(retrieved) || retrieved.length === 0) return;
+  const modeLabel = retrieved.mode === 'hybrid' ? 'Hybrid BM25 + e5' : 'BM25';
+  lines.push(`\n**Bằng chứng RAG truy xuất trực tiếp (${modeLabel}):**`);
+  for (const ev of retrieved.slice(0, limit)) {
+    const cosTxt = ev.cosineScore != null ? ` · cosine e5: ${ev.cosineScore}` : '';
+    const snippet = String(ev.content || '').slice(0, 140);
+    lines.push(`• **${ev.title}** [${ev.tag}]${cosTxt}: ${snippet}${String(ev.content || '').length > 140 ? '…' : ''}`);
+  }
+}
 
 export async function askCareerChatbot(question, context) {
   const { jobRecs, profileMap, transcriptSummary, resources, registry, config, chatHistory = [] } = context;
 
-  // 1. Nếu Admin đã cấu hình Google Gemini API -> truy xuất lai BM25 + e5 và gọi Gemini Multi-turn RAG
+  // Luôn truy xuất bằng chứng lai Hybrid BM25 + E5 một lần duy nhất cho mọi nhánh (Gemini lẫn cục bộ)
+  const retrieved = await retrieveEvidenceHybrid(
+    question,
+    registry,
+    Math.max(RAG_RETRIEVAL_CONFIG.chatTopK, RAG_RETRIEVAL_CONFIG.guardrailCheckTopK, 6),
+    config
+  );
+  const retrievalMode = retrieved.mode || 'bm25';
+
+  // 1. Nếu Admin đã cấu hình Google Gemini API -> gọi Gemini Multi-turn RAG với bằng chứng Hybrid BM25 + E5
   let geminiFallback = false;
   if (hasLiveAIConfigured(config)) {
-    const retrieved = await retrieveEvidenceHybrid(question, registry, RAG_RETRIEVAL_CONFIG.chatTopK, config);
     const systemInstruction = buildStrictChatSystemPrompt(jobRecs, profileMap, transcriptSummary, resources, retrieved);
     const recentTurns = chatHistory
       .filter(m => m && (m.role === 'user' || m.role === 'ai') && m.text)
@@ -31,19 +49,20 @@ export async function askCareerChatbot(question, context) {
         text: live.text,
         provider: live.provider,
         retrievedCount: retrieved.length,
-        retrievalMode: retrieved.mode || 'bm25'
+        retrievalMode
       };
     }
     geminiFallback = true;
     console.warn('Live Gemini chat failed, falling back to Local RAG Engine:', live.error);
   }
 
-  // Kiểm tra nhanh trạng thái e5 (đọc từ cache 30s) để báo đúng chế độ truy xuất trên giao diện
-  const e5Ready = await isE5Available();
-  const localRetrievalMode = e5Ready ? 'hybrid' : 'bm25';
   const localProvider = geminiFallback
-    ? 'Local RAG Engine (Gemini hết lượt/quá thời gian, đã dùng chế độ cục bộ)'
-    : 'Local RAG Engine (Deterministic XAI)';
+    ? (retrievalMode === 'hybrid'
+      ? 'Local RAG + Hybrid e5 (Gemini tạm gián đoạn)'
+      : 'Local RAG Engine (Gemini hết lượt/quá thời gian)')
+    : (retrievalMode === 'hybrid'
+      ? 'Local XAI + Hybrid BM25 & e5'
+      : 'Local RAG Engine (Deterministic XAI)');
 
   // 2. Bộ định tuyến ngữ nghĩa cục bộ (Local Deterministic RAG Router — hỗ trợ mọi Khoa/Ngành VLU)
   const q = normalizeRagText(question);
@@ -82,7 +101,8 @@ export async function askCareerChatbot(question, context) {
       gB ? `• Khoảng trống lớn nhất: **${gB.skill.nameVi}** (thiếu ${gB.gap} mức, tăng +${gB.fitGainIfClosed}% nếu bù đắp) [KSA:${gB.skillId}].` : '',
       `\n**Khuyến nghị:** Hiện tại **${rA.fitScore >= rB.fitScore ? rA.role.shortTitle : rB.role.shortTitle}** có lợi thế cao hơn **${Math.abs(rA.fitScore - rB.fitScore).toFixed(1)}%** nhờ điểm học phần thực tế tốt hơn.`
     ].filter(Boolean);
-    return { text: lines.join('\n'), provider: localProvider, retrievedCount: 5, retrievalMode: localRetrievalMode };
+    appendRetrievedEvidenceLines(lines, retrieved, 2);
+    return { text: lines.join('\n'), provider: localProvider, retrievedCount: retrieved.length, retrievalMode };
   }
 
   // Ý định 2: Lộ trình học bù kỹ năng thiếu
@@ -106,7 +126,8 @@ export async function askCareerChatbot(question, context) {
         lines.push(`• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên ${g.requiredLevel}/3.0.`);
       }
     });
-    return { text: lines.join('\n'), provider: localProvider, retrievedCount: topGaps.length + 2, retrievalMode: localRetrievalMode };
+    appendRetrievedEvidenceLines(lines, retrieved, 2);
+    return { text: lines.join('\n'), provider: localProvider, retrievedCount: retrieved.length || topGaps.length, retrievalMode };
   }
 
   // Ý định 3: Đóng góp của học phần / bảng điểm
@@ -116,7 +137,7 @@ export async function askCareerChatbot(question, context) {
         text: `Hiện tại tài khoản của bạn **chưa có bảng điểm đã xác nhận** trong hệ thống.\n\nHãy vào mục **Bảng điểm PDF**, tải lên file PDF bảng điểm rồi bấm **Xác nhận**, sau đó quay lại hỏi tôi để truy vết chi tiết từng môn học và mã CLO nhé!`,
         provider: localProvider,
         retrievedCount: 0,
-        retrievalMode: localRetrievalMode
+        retrievalMode
       };
     }
     const gradedRows = transcriptSummary.rows.filter(r => r.grade !== null && r.grade !== undefined);
@@ -142,15 +163,21 @@ export async function askCareerChatbot(question, context) {
         });
       }
     }
-    return { text: lines.join('\n'), provider: localProvider, retrievedCount: rowsToExplain.length * 2, retrievalMode: localRetrievalMode };
+    appendRetrievedEvidenceLines(lines, retrieved, 2);
+    return { text: lines.join('\n'), provider: localProvider, retrievedCount: retrieved.length || rowsToExplain.length, retrievalMode };
   }
 
   // Ý định 3B: Hỏi về nghề KHÔNG PHÙ HỢP & Căn cứ
   if (q.includes('khong phu hop') || q.includes('khong hop') || q.includes('chua phu hop') || q.includes('yeu nhat') || q.includes('dua vao dau') || q.includes('can cu')) {
     const bottom2 = jobRecs.slice(-2).reverse();
     if (mentionedRole) {
-      const exp = await generateJobExplanation(mentionedRole, profileMap, registry, { geminiApiKey: '' });
-      return { text: exp.text, provider: geminiFallback ? localProvider : exp.provider, retrievedCount: 6, retrievalMode: localRetrievalMode };
+      const exp = await generateJobExplanation(mentionedRole, profileMap, registry, { ...config, geminiApiKey: '', aiProvider: 'local' });
+      return {
+        text: exp.text,
+        provider: geminiFallback ? localProvider : exp.provider,
+        retrievedCount: exp.retrievedCount ?? retrieved.length,
+        retrievalMode: exp.retrievalMode || retrievalMode
+      };
     }
     const lines = [
       `**Các vị trí CHƯA PHÙ HỢP nhất với bảng điểm PDF của bạn & lý do cụ thể:**`
@@ -165,16 +192,32 @@ export async function askCareerChatbot(question, context) {
       }
     }
     lines.push(`\n**Hệ thống dựa vào đâu để kết luận?** Toàn bộ đánh giá dựa trên 3 căn cứ kiểm chứng được: (1) điểm từng học phần trong file bảng điểm PDF của bạn, (2) chuẩn đầu ra [CLO] của đề cương đa ngành VLU theo thang Bloom, và (3) tần suất yêu cầu thực tế từ **${totalJdsCount} tin tuyển dụng** thuộc **${jobRecs.length} nhóm nghề** chuẩn hóa theo ESCO/O*NET/IS2020.`);
-    return { text: lines.join('\n'), provider: localProvider, retrievedCount: 6, retrievalMode: localRetrievalMode };
+    appendRetrievedEvidenceLines(lines, retrieved, 2);
+    return { text: lines.join('\n'), provider: localProvider, retrievedCount: retrieved.length || 6, retrievalMode };
   }
 
   // Ý định 4: Hỏi đích danh 1 nghề cụ thể
   if (mentionedRole) {
-    const exp = await generateJobExplanation(mentionedRole, profileMap, registry, { geminiApiKey: '' });
-    return { text: exp.text, provider: geminiFallback ? localProvider : exp.provider, retrievedCount: 5, retrievalMode: localRetrievalMode };
+    const exp = await generateJobExplanation(mentionedRole, profileMap, registry, { ...config, geminiApiKey: '', aiProvider: 'local' });
+    return {
+      text: exp.text,
+      provider: geminiFallback ? localProvider : exp.provider,
+      retrievedCount: exp.retrievedCount ?? retrieved.length,
+      retrievalMode: exp.retrievalMode || retrievalMode
+    };
   }
 
-  // Ý định 5 (Mặc định): Gợi ý Top 3 nghề phù hợp nhất
+  // Guardrail kiểm soát phạm vi câu hỏi ngoài dữ liệu bằng truy xuất lai BM25 + E5
+  if (!q.includes('phu hop') && !q.includes('nghe') && !q.includes('viec') && !q.includes('vi sao') && retrieved.length === 0) {
+    return {
+      text: `Xin lỗi, câu hỏi của bạn nằm ngoài phạm vi dữ liệu bảng điểm, chuẩn đầu ra CLO và **${totalJdsCount} tin tuyển dụng đa ngành** hiện có trong hệ thống.\n\nTôi có thể hỗ trợ chính xác và có trích dẫn nguồn cho các câu hỏi về:\n• Vị trí việc làm phù hợp nhất dựa trên bảng điểm PDF của bạn\n• Điểm mạnh, khoảng trống kỹ năng và truy vết từng học phần/CLO\n• So sánh độ phù hợp giữa **${jobRecs.length} nhóm nghề đa ngành** của toàn trường\n• Gợi ý lộ trình học kỳ tới theo tài nguyên giảng viên duyệt.`,
+      provider: geminiFallback ? localProvider : 'Local RAG Engine (Guardrail Active)',
+      retrievedCount: 0,
+      retrievalMode
+    };
+  }
+
+  // Ý định 5 (Mặc định): Gợi ý Top 3 nghề phù hợp nhất + Bằng chứng Hybrid BM25 + E5
   const topStrengths = top1.strengths.slice(0, 3);
   const lines = [
     `**Kết quả định hướng nghề nghiệp dựa trên bảng điểm đã xác nhận của bạn:**`,
@@ -197,36 +240,12 @@ export async function askCareerChatbot(question, context) {
     lines.push(`\n**Điểm cần bổ sung sớm nhất:** Kỹ năng **${g.skill.nameVi}** (bạn đang ở mức ${g.currentLevel}/3.0, thị trường cần ${g.requiredLevel}/3.0 — xuất hiện ở ${g.prevalence}% JD) [KSA:${g.skillId}].`);
   }
 
-  // Guardrail kiểm soát phạm vi câu hỏi ngoài dữ liệu bằng truy xuất lai BM25 + e5
-  const retrieved = await retrieveEvidenceHybrid(
-    question,
-    registry,
-    Math.max(RAG_RETRIEVAL_CONFIG.guardrailCheckTopK, 5),
-    config
-  );
-  if (!q.includes('phu hop') && !q.includes('nghe') && !q.includes('viec') && !q.includes('vi sao') && retrieved.length === 0) {
-    return {
-      text: `Xin lỗi, câu hỏi của bạn nằm ngoài phạm vi dữ liệu bảng điểm, chuẩn đầu ra CLO và **${totalJdsCount} tin tuyển dụng đa ngành** hiện có trong hệ thống.\n\nTôi có thể hỗ trợ chính xác và có trích dẫn nguồn cho các câu hỏi về:\n• Vị trí việc làm phù hợp nhất dựa trên bảng điểm PDF của bạn\n• Điểm mạnh, khoảng trống kỹ năng và truy vết từng học phần/CLO\n• So sánh độ phù hợp giữa **${jobRecs.length} nhóm nghề đa ngành** của toàn trường\n• Gợi ý lộ trình học kỳ tới theo tài nguyên giảng viên duyệt.`,
-      provider: geminiFallback ? localProvider : 'Local RAG Engine (Guardrail Active)',
-      retrievedCount: 0,
-      retrievalMode: retrieved.mode || localRetrievalMode
-    };
-  }
-
-  // Đính kèm top 3 mảnh bằng chứng truy xuất được để người dùng bấm đối chiếu nguồn ngay trong câu trả lời
-  if (retrieved.length > 0) {
-    lines.push(`\n**Bằng chứng liên quan truy xuất được:**`);
-    for (const ev of retrieved.slice(0, 3)) {
-      const cosTxt = ev.cosineScore != null ? ` · cosine ${ev.cosineScore}` : '';
-      const snippet = String(ev.content || '').slice(0, 140);
-      lines.push(`• **${ev.title}** [${ev.tag}]${cosTxt}: ${snippet}${String(ev.content || '').length > 140 ? '…' : ''}`);
-    }
-  }
+  appendRetrievedEvidenceLines(lines, retrieved, 3);
 
   return {
     text: lines.join('\n'),
     provider: localProvider,
     retrievedCount: retrieved.length > 0 ? retrieved.length : 4,
-    retrievalMode: retrieved.mode || localRetrievalMode
+    retrievalMode
   };
 }

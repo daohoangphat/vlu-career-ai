@@ -1278,6 +1278,7 @@ export function renderStudentJobDetail(ctx, roleId) {
               ${formatGroundedMarkdown(aiExp.text)}
               <div class="text-xs text-muted mt-2" style="padding-top:8px;border-top:1px dashed var(--border);">
                 Nguồn: <strong>${escapeHtml(aiExp.provider)}</strong>
+                ${aiExp.retrievalMode ? ` · Truy xuất: <strong>${aiExp.retrievalMode === 'hybrid' ? `Hybrid BM25 + e5 (${aiExp.retrievedCount || 0} mảnh)` : `BM25 (${aiExp.retrievedCount || 0} mảnh)`}</strong>` : ''}
               </div>
             </div>
             <button class="btn btn-sm mt-2" style="width:100%;" data-action="explain-job" data-role-id="${rec.role.id}">
@@ -1460,6 +1461,11 @@ export function renderStudentChatbot(ctx) {
         <p class="page-subtitle">Trao đổi nhiều lượt về độ phù hợp nghề nghiệp, khoảng trống kỹ năng và kế hoạch học tập. Bấm vào các thẻ <code class="mono">[CLO]</code> <code class="mono">[KSA]</code> <code class="mono">[JD]</code> để kiểm chứng nguồn gốc.</p>
       </div>
       <div class="toolbar">
+        ${uiState.e5Health?.ok ? `
+          <span class="badge badge-emerald" title="Truy xuất ngữ nghĩa kết hợp BM25 và vector multilingual-e5">
+            ${svgIcon('layers', 12)} Hybrid BM25 + e5
+          </span>
+        ` : ''}
         <span class="badge ${isLiveAI ? 'badge-emerald' : 'badge-blue'}" title="Kết nối mô hình Google Gemini được Quản trị viên vận hành tập trung">
           ${svgIcon('cpu', 12)} ${isLiveAI ? escapeHtml(activeProviderLabel) : 'Chế độ RAG Cục bộ'}
         </span>

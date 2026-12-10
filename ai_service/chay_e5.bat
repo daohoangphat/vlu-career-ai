@@ -28,6 +28,10 @@ if not defined HF_HOME (
   set "HF_HOME=%AI_DIR%\hf_cache"
 )
 
+REM Tu dong dung tien trinh e5_service.py cu dang chiem cong 8090 (tranh loi WinError 10048 khi mo lai)
+powershell -NoProfile -Command "$conns = Get-NetTCPConnection -LocalPort 8090 -State Listen -ErrorAction SilentlyContinue; foreach ($c in $conns) { $p = Get-CimInstance Win32_Process -Filter ('ProcessId = ' + $c.OwningProcess) -ErrorAction SilentlyContinue; if ($p -and $p.CommandLine -match 'e5_service\.py') { Write-Host ('[Thong bao] Dang tat Service e5 cu (PID ' + $p.ProcessId + ') tren cong 8090 de khoi dong ban moi...') -ForegroundColor Yellow; Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue } }"
+timeout /t 1 /nobreak >nul
+
 echo ============================================================
 echo   VLU CareerAI - Service Embedding e5 (Cong 8090)
 echo   Python : %VENV_PY%

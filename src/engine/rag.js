@@ -39,7 +39,8 @@ export {
   e5Reindex,
   e5RebuildEquivalences,
   e5SuggestCloSkills,
-  e5SuggestCloSkillsBatch
+  e5SuggestCloSkillsBatch,
+  e5SuggestJdSkillsBatch
 } from '../rag/e5_client.js';
 
 export {

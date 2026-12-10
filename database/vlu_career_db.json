@@ -421,7 +421,7 @@
       "major": "Hệ thống thông tin (Chuyển đổi số)",
       "cohort": "Khóa 29 (2023 – 2027)",
       "profileTag": "Đã phân tích · Phân tích Hệ thống / PO",
-      "targetRoleId": "software_eng",
+      "targetRoleId": "web_dev",
       "transcriptHistory": [
         {
           "id": "TR_1795609470647",
@@ -4855,8 +4855,8 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "15:48:02 10/12/2026",
-  "_updatedAtTs": 1796892482754,
+  "lastUpdatedAt": "16:31:53 10/12/2026",
+  "_updatedAtTs": 1796895113262,
   "majors": [
     {
       "id": "cntt_httt",
