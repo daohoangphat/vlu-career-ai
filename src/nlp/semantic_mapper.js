@@ -176,7 +176,7 @@ export async function extractSkillsFromJdAI({ jdText, jobTitle, majorId = 'ALL',
     const newId = `ESCO_${majorId.slice(0, 4).toUpperCase()}_${String(Date.now() + newlyCreatedSkills.length).slice(-4)}`;
     const newSkill = {
       id: newId,
-      majorId: majorId === 'ALL' ? 'nn_luat_khac' : majorId,
+      majorId: majorId === 'ALL' ? 'ALL' : majorId,
       framework: 'ESCO',
       domain: guessDomainFromText(item.clause),
       nameVi: shortClean.charAt(0).toUpperCase() + shortClean.slice(1),
@@ -254,7 +254,7 @@ async function tryGeminiJdExtraction(jdText, jobTitle, majorId, existingSkills, 
         const newId = `ESCO_${majorId.slice(0, 4).toUpperCase()}_${String(Date.now() + newlyCreatedSkills.length).slice(-4)}`;
         skill = {
           id: newId,
-          majorId: majorId === 'ALL' ? 'nn_luat_khac' : majorId,
+          majorId: majorId === 'ALL' ? 'ALL' : majorId,
           framework: 'ESCO',
           domain: item.domain || guessDomainFromText(item.newSkillNameVi),
           nameVi: String(item.newSkillNameVi).trim(),

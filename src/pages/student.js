@@ -7,7 +7,7 @@
 // 6. Cố vấn AI (Chatbot RAG — sử dụng Google Gemini do Admin cấu hình tập trung)
 // 7. Tài khoản sinh viên
 
-import { escapeHtml, formatGroundedMarkdown, svgIcon } from '../components/layout.js';
+import { escapeHtml, formatGroundedMarkdown, svgIcon, renderMajorOptgroups } from '../components/layout.js';
 import { renderRadarChart, renderSkillRequirementBar } from '../components/charts.js';
 import { hasLiveAIConfigured, getActiveAIProviderLabel } from '../engine/rag.js';
 import { VLU_COURSE_CODE_ALIASES, isConditionalVluCourse } from '../engine/parser.js';
@@ -81,7 +81,7 @@ export function renderStudentOverview(ctx) {
       <div>
         <div class="page-eyebrow">
           ${svgIcon('graduationCap', 14)}
-          <span>${escapeHtml(user.faculty || majorObj?.faculty || 'Đại học Văn Lang')} · ${escapeHtml(user.className || '')} · MSSV ${escapeHtml(user.mssv || '')}</span>
+          <span>${escapeHtml(user.faculty || majorObj?.faculty || 'Đại học Văn Lang')}${majorObj?.majorCode ? ` · Mã ngành ${escapeHtml(majorObj.majorCode)}` : ''} · ${escapeHtml(user.className || '')} · MSSV ${escapeHtml(user.mssv || '')}</span>
         </div>
         <h1 class="page-title">Xin chào, ${escapeHtml(user.name)}</h1>
         <p class="page-subtitle">
@@ -232,8 +232,8 @@ export function renderStudentOverview(ctx) {
         </div>
         <div class="stack-sm">
           ${bottom2.map(rec => {
-            const topCon = rec.nonSuitabilityReasons?.[0];
-            return `
+    const topCon = rec.nonSuitabilityReasons?.[0];
+    return `
               <div class="card card-compact card-soft" style="border-left:3px solid var(--vlu-red);cursor:pointer;" data-open-job="${rec.role.id}">
                 <div class="flex-between mb-1">
                   <strong class="text-sm">${escapeHtml(rec.role.title)}</strong>
@@ -243,7 +243,7 @@ export function renderStudentOverview(ctx) {
                 ${topCon ? `<div class="text-xs text-crimson mt-1"><strong>Thiếu hụt lớn:</strong> ${escapeHtml(topCon.reasonTitle)} (${topCon.prevalence}% JD yêu cầu)</div>` : ''}
               </div>
             `;
-          }).join('')}
+  }).join('')}
         </div>
       </div>
     </div>
@@ -397,8 +397,8 @@ export function renderStudentTranscript(ctx) {
               <div class="flex-center flex-wrap" style="gap:8px;">
                 <h3 style="margin:0;font-size:16.5px;font-weight:800;color:var(--heading);">${escapeHtml(draftName || 'BangDiem.pdf')}</h3>
                 ${isDirty
-                  ? `<span class="badge badge-amber">Chờ xác nhận</span>`
-                  : `<span class="badge badge-emerald">${svgIcon('check', 12)} Đã xác nhận</span>`}
+      ? `<span class="badge badge-amber">Chờ xác nhận</span>`
+      : `<span class="badge badge-emerald">${svgIcon('check', 12)} Đã xác nhận</span>`}
               </div>
               <div class="text-xs text-muted mt-1">
                 Tổng <strong>${draftRows.length} môn học</strong> (${gradedRowsCount} đã có điểm · ${ungradedRowsCount} đang học / MT / VT) · <strong>${matchedCount}</strong> khớp CLO trực tiếp${needsReviewCount > 0 ? ` · <strong class="text-amber">${needsReviewCount} dòng cần rà soát</strong>` : ''}
@@ -434,16 +434,16 @@ export function renderStudentTranscript(ctx) {
               </thead>
               <tbody>
                 ${draftRows.map((row, idx) => {
-                  const matchedCourse = resolveCourse(row.code);
-                  const rowStatus = row.rowStatus || ((row.grade === null || row.grade === undefined || row.grade === '') ? 'in_progress' : 'graded');
-                  const isSpecialUngraded = rowStatus === 'in_progress' || rowStatus === 'exempt' || rowStatus === 'absent';
-                  const isCond = isConditionalVluCourse(row.code, row.name, row.credits);
-                  const inferredSkills = !matchedCourse && !isCond && !isSpecialUngraded && row.grade !== null
-                    ? inferContributionsFromCourseName(row, state.skills || [], user.majorId)
-                    : [];
-                  const gradeDisplayVal = row.grade === null || row.grade === undefined ? '' : row.grade;
-                  const gradePlaceholder = rowStatus === 'exempt' ? 'MT' : rowStatus === 'absent' ? 'VT' : 'Đang học';
-                  return `
+        const matchedCourse = resolveCourse(row.code);
+        const rowStatus = row.rowStatus || ((row.grade === null || row.grade === undefined || row.grade === '') ? 'in_progress' : 'graded');
+        const isSpecialUngraded = rowStatus === 'in_progress' || rowStatus === 'exempt' || rowStatus === 'absent';
+        const isCond = isConditionalVluCourse(row.code, row.name, row.credits);
+        const inferredSkills = !matchedCourse && !isCond && !isSpecialUngraded && row.grade !== null
+          ? inferContributionsFromCourseName(row, state.skills || [], user.majorId)
+          : [];
+        const gradeDisplayVal = row.grade === null || row.grade === undefined ? '' : row.grade;
+        const gradePlaceholder = rowStatus === 'exempt' ? 'MT' : rowStatus === 'absent' ? 'VT' : 'Đang học';
+        return `
                     <tr class="${row.needsReview ? 'row-warning' : ''}">
                       <td>
                         <input class="input input-sm mono" data-tr-field="code" data-tr-idx="${idx}" value="${escapeHtml(row.code)}" list="vlu-courses-datalist" />
@@ -460,25 +460,29 @@ export function renderStudentTranscript(ctx) {
                       </td>
                       <td>
                         ${rowStatus === 'exempt'
-                          ? `<span class="badge badge-slate" title="Môn được miễn trừ trên bảng điểm VLU">Miễn trừ (MT)</span>`
-                          : rowStatus === 'absent'
-                            ? `<span class="badge badge-amber" title="Vắng thi trên bảng điểm VLU">Vắng thi (VT)</span>`
-                            : rowStatus === 'in_progress'
-                              ? `<span class="badge badge-purple" title="Học phần đang học, chưa có điểm tổng kết">Đang học</span>`
-                              : matchedCourse
-                                ? `<span class="badge badge-emerald">${matchedCourse.clos.length} CLO chuẩn</span>`
-                                : isCond
-                                  ? `<span class="badge badge-slate" title="Môn điều kiện không tính GPA tích lũy">Môn ĐK (*)</span>`
-                                  : inferredSkills.length > 0
-                                    ? `<span class="badge badge-blue" title="AI ánh xạ ngữ nghĩa sang ${inferredSkills.length} kỹ năng chuẩn">+${inferredSkills.length} Kỹ năng</span>`
-                                    : `<span class="badge badge-slate">Môn đại cương</span>`}
+            ? `<span class="badge badge-slate" title="Môn được miễn trừ trên bảng điểm VLU">Miễn trừ (MT)</span>`
+            : rowStatus === 'absent'
+              ? `<span class="badge badge-amber" title="Vắng thi trên bảng điểm VLU">Vắng thi (VT)</span>`
+              : rowStatus === 'in_progress'
+                ? `<span class="badge badge-purple" title="Học phần đang học, chưa có điểm tổng kết">Đang học</span>`
+                : matchedCourse && isCond
+                  ? `<span class="badge badge-slate" title="Môn điều kiện Thể chất bắt buộc toàn trường · Không tính GPA tích lũy">Thể chất ĐK (*) · ${matchedCourse.clos.length} CLO</span>`
+                  : matchedCourse && matchedCourse.majorId === 'ALL'
+                    ? `<span class="badge badge-emerald" title="Học phần bắt buộc toàn trường VLU (${escapeHtml(matchedCourse.group || 'Môn chung')})">Toàn trường · ${matchedCourse.clos.length} CLO</span>`
+                    : matchedCourse
+                      ? `<span class="badge badge-emerald">${matchedCourse.clos.length} CLO chuẩn</span>`
+                      : isCond
+                        ? `<span class="badge badge-slate" title="Môn điều kiện không tính GPA tích lũy">Môn ĐK (*)</span>`
+                    : inferredSkills.length > 0
+                      ? `<span class="badge badge-blue" title="AI ánh xạ ngữ nghĩa sang ${inferredSkills.length} kỹ năng chuẩn">+${inferredSkills.length} Kỹ năng</span>`
+                      : `<span class="badge badge-slate">Môn đại cương</span>`}
                       </td>
                       <td>
                         <button class="btn btn-xs btn-ghost" data-delete-tr-row="${idx}" title="Xóa dòng">${svgIcon('x', 13)}</button>
                       </td>
                     </tr>
                   `;
-                }).join('')}
+      }).join('')}
               </tbody>
             </table>
           </div>
@@ -596,11 +600,11 @@ export function renderStudentProfile(ctx) {
         <div class="flex-between flex-wrap" style="gap:12px;">
           <div class="tabs">
             ${[
-              { id: 'ALL', label: `Tất cả (${activeGroupCount} nhóm đạt điểm)` },
-              { id: 'ESCO', label: 'ESCO' },
-              { id: 'IS2020', label: 'IS2020' },
-              { id: 'O*NET', label: 'O*NET' }
-            ].map(t => `<button class="tab-btn ${fwFilter === t.id ? 'active' : ''}" data-profile-fw="${t.id}">${t.label}</button>`).join('')}
+        { id: 'ALL', label: `Tất cả (${activeGroupCount} nhóm đạt điểm)` },
+        { id: 'ESCO', label: 'ESCO' },
+        { id: 'IS2020', label: 'IS2020' },
+        { id: 'O*NET', label: 'O*NET' }
+      ].map(t => `<button class="tab-btn ${fwFilter === t.id ? 'active' : ''}" data-profile-fw="${t.id}">${t.label}</button>`).join('')}
           </div>
           <div class="toolbar">
             <input class="input input-sm" style="width:230px;" placeholder="Tìm nhóm, kỹ năng thật hoặc mã..." value="${escapeHtml(uiState.profileSearch || '')}" id="profile-search-input" />
@@ -671,8 +675,8 @@ export function renderStudentProfile(ctx) {
                   <div class="flex-center flex-wrap mt-1" style="gap:6px;">
                     <button class="cite-chip cite-ksa" data-cite="KSA:${escapeHtml(m.skillId)}">[KSA:${escapeHtml(m.skillId)}]</button>
                     ${m.skill.uri
-                      ? `<a href="${escapeHtml(m.skill.uri)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue">URI chuẩn gốc ↗</a>`
-                      : `<span class="text-xs text-muted">URI: chưa có</span>`}
+          ? `<a href="${escapeHtml(m.skill.uri)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue">URI chuẩn gốc ↗</a>`
+          : `<span class="text-xs text-muted">URI: chưa có</span>`}
                   </div>
                   ${m.sources.length > 0 ? `
                     <div class="mt-2 stack-sm" style="gap:4px;">
@@ -731,11 +735,11 @@ export function renderStudentProfile(ctx) {
       <div class="flex-between flex-wrap" style="gap:12px;">
         <div class="tabs">
           ${[
-            { id: 'ALL', label: `Tất cả (${competency.acquiredSkills.length})` },
-            { id: 'ESCO', label: 'ESCO' },
-            { id: 'IS2020', label: 'IS2020' },
-            { id: 'O*NET', label: 'O*NET' }
-          ].map(t => `<button class="tab-btn ${fwFilter === t.id ? 'active' : ''}" data-profile-fw="${t.id}">${t.label}</button>`).join('')}
+      { id: 'ALL', label: `Tất cả (${competency.acquiredSkills.length})` },
+      { id: 'ESCO', label: 'ESCO' },
+      { id: 'IS2020', label: 'IS2020' },
+      { id: 'O*NET', label: 'O*NET' }
+    ].map(t => `<button class="tab-btn ${fwFilter === t.id ? 'active' : ''}" data-profile-fw="${t.id}">${t.label}</button>`).join('')}
         </div>
         <div class="toolbar">
           <input class="input input-sm" style="width:220px;" placeholder="Tìm tên kỹ năng hoặc mã..." value="${escapeHtml(uiState.profileSearch || '')}" id="profile-search-input" />
@@ -812,8 +816,8 @@ export function renderStudentProfile(ctx) {
                     <span class="badge badge-slate">Bloom: ${escapeHtml(src.bloom)} (×${src.bloomWeight})</span>
                     <span class="badge badge-slate">Mức CLO: ${src.mappingLevel}/3</span>
                     ${src.mappingStatus === 'approved'
-                      ? `<span class="badge badge-emerald">Đã duyệt HITL</span>`
-                      : `<span class="badge badge-amber">AI đề xuất</span>`}
+        ? `<span class="badge badge-emerald">Đã duyệt HITL</span>`
+        : `<span class="badge badge-amber">AI đề xuất</span>`}
                   </div>
                   <p class="text-xs text-secondary" style="margin:5px 0;">"${escapeHtml(src.cloText)}"</p>
                   <div class="text-xs mono text-muted">
@@ -858,7 +862,13 @@ export function renderStudentJobs(ctx) {
     const same = jobRecs.filter(j => j.isSameMajor);
     if (same.length > 0) scopedRecs = same;
   } else if (majorScope !== 'ALL') {
-    scopedRecs = jobRecs.filter(j => j.role.majorId === majorScope || j.role.majorId === 'ALL');
+    const selectedMaj = majorById[majorScope];
+    const seedId = selectedMaj?.seedGroupId;
+    scopedRecs = jobRecs.filter(j =>
+      j.role.majorId === majorScope ||
+      (seedId && j.role.majorId === seedId) ||
+      j.role.majorId === 'ALL'
+    );
   }
 
   const countSuitable = scopedRecs.filter(j => j.verdict.status === 'suitable').length;
@@ -914,8 +924,8 @@ export function renderStudentJobs(ctx) {
           <div class="card card-compact glass-subcard">
             <div class="text-xs font-bold text-emerald mb-1">KỸ NĂNG TRONG JD ĐÃ ĐÁP ỨNG</div>
             ${customMatch.evalItem.suitabilityReasons.length === 0
-              ? `<div class="text-xs text-muted">Chưa có kỹ năng nào trong bảng điểm đạt ngưỡng cao với JD này.</div>`
-              : customMatch.evalItem.suitabilityReasons.map(s => `
+        ? `<div class="text-xs text-muted">Chưa có kỹ năng nào trong bảng điểm đạt ngưỡng cao với JD này.</div>`
+        : customMatch.evalItem.suitabilityReasons.map(s => `
                   <div class="text-xs mb-1">
                     <strong>• ${escapeHtml(s.skillName)}</strong> (+${s.fitContributionPct}% Fit · ${s.currentLevel}/${s.requiredLevel}): ${escapeHtml(s.basisTranscript)}
                   </div>
@@ -924,8 +934,8 @@ export function renderStudentJobs(ctx) {
           <div class="card card-compact glass-subcard">
             <div class="text-xs font-bold text-crimson mb-1">KỸ NĂNG TRONG JD CÒN THIẾU</div>
             ${customMatch.evalItem.nonSuitabilityReasons.length === 0
-              ? `<div class="text-xs text-emerald font-bold">Bạn đáp ứng hầu hết yêu cầu trong JD này.</div>`
-              : customMatch.evalItem.nonSuitabilityReasons.map(g => `
+        ? `<div class="text-xs text-emerald font-bold">Bạn đáp ứng hầu hết yêu cầu trong JD này.</div>`
+        : customMatch.evalItem.nonSuitabilityReasons.map(g => `
                   <div class="text-xs mb-1">
                     <strong>• ${escapeHtml(g.skillName)}</strong> (${g.failureLabel} · -${g.fitPenaltyPct}% Fit · YC ${g.requiredLevel}/3.0)
                   </div>
@@ -944,10 +954,10 @@ export function renderStudentJobs(ctx) {
           <button class="tab-btn ${verdictFilter === 'not_suitable' ? 'active' : ''}" data-job-verdict="not_suitable">Chưa phù hợp (${countNotSuitable})</button>
         </div>
         <div class="toolbar">
-          <select class="select select-sm" style="min-width:210px;" id="job-major-scope">
+          <select class="select select-sm" style="min-width:225px;" id="job-major-scope">
             <option value="MY_MAJOR" ${majorScope === 'MY_MAJOR' ? 'selected' : ''}>Ngành của tôi (${escapeHtml(majorById[user.majorId]?.shortName || user.major)})</option>
             <option value="ALL" ${majorScope === 'ALL' ? 'selected' : ''}>Toàn trường (${jobRecs.length} vị trí)</option>
-            ${majors.map(m => `<option value="${m.id}" ${majorScope === m.id ? 'selected' : ''}>Khoa: ${escapeHtml(m.shortName)}</option>`).join('')}
+            ${renderMajorOptgroups(majors, majorScope)}
           </select>
           <input class="input input-sm" style="width:175px;" id="job-search-input" placeholder="Tìm nghề / kỹ năng..." value="${escapeHtml(uiState.jobSearch || '')}" />
           <select class="select select-sm" style="width:120px;" id="job-level-filter">
@@ -991,14 +1001,14 @@ export function renderStudentJobs(ctx) {
                 <div class="card card-compact" style="padding:8px 10px;background:var(--emerald-soft);border-color:var(--emerald-border);">
                   <strong class="text-emerald">Điểm cộng:</strong>
                   ${topPro
-                    ? `${escapeHtml(topPro.skillName)} (+${topPro.fitContributionPct}% Fit · ${topPro.currentLevel}/${topPro.requiredLevel})`
-                    : `<span class="text-muted">Chưa có kỹ năng vượt ngưỡng trong PDF.</span>`}
+              ? `${escapeHtml(topPro.skillName)} (+${topPro.fitContributionPct}% Fit · ${topPro.currentLevel}/${topPro.requiredLevel})`
+              : `<span class="text-muted">Chưa có kỹ năng vượt ngưỡng trong PDF.</span>`}
                 </div>
                 <div class="card card-compact" style="padding:8px 10px;background:var(--vlu-red-soft);border-color:var(--vlu-red-border);">
                   <strong class="text-crimson">Cần bù đắp:</strong>
                   ${topCon
-                    ? `${escapeHtml(topCon.skillName)} (-${topCon.fitPenaltyPct}% Fit · ${topCon.prevalence}% JD)`
-                    : `<span class="text-emerald">Không có rào cản cốt lõi.</span>`}
+              ? `${escapeHtml(topCon.skillName)} (-${topCon.fitPenaltyPct}% Fit · ${topCon.prevalence}% JD)`
+              : `<span class="text-emerald">Không có rào cản cốt lõi.</span>`}
                 </div>
               </div>
 
@@ -1194,10 +1204,10 @@ export function renderStudentJobDetail(ctx, roleId) {
               </thead>
               <tbody>
                 ${rec.skillComparisons.map(sc => {
-                  const eqSource = (sc.sources || []).find(s => s.viaEquivalent);
-                  const eqMeta = eqSource?.viaEquivalent || null;
-                  const cosText = eqMeta ? Number(eqMeta.cos).toFixed(2).replace('.', ',') : '';
-                  return `
+    const eqSource = (sc.sources || []).find(s => s.viaEquivalent);
+    const eqMeta = eqSource?.viaEquivalent || null;
+    const cosText = eqMeta ? Number(eqMeta.cos).toFixed(2).replace('.', ',') : '';
+    return `
                   <tr>
                     <td>
                       <div class="flex-center flex-wrap" style="gap:5px;">
@@ -1224,15 +1234,15 @@ export function renderStudentJobDetail(ctx, roleId) {
                       <div class="flex-between text-xs mt-1">
                         <span class="mono"><strong>${sc.currentLevel.toFixed(1)}</strong> / ${sc.requiredLevel.toFixed(1)}</span>
                         ${sc.status === 'met'
-                          ? `<span class="text-emerald font-bold">Đạt</span>`
-                          : sc.status === 'missing_course'
-                            ? `<span class="text-crimson font-bold">Thiếu</span>`
-                            : `<span class="text-crimson font-bold">Hụt ${sc.gap.toFixed(1)}</span>`}
+        ? `<span class="text-emerald font-bold">Đạt</span>`
+        : sc.status === 'missing_course'
+          ? `<span class="text-crimson font-bold">Thiếu</span>`
+          : `<span class="text-crimson font-bold">Hụt ${sc.gap.toFixed(1)}</span>`}
                       </div>
                     </td>
                   </tr>
                 `;
-                }).join('')}
+  }).join('')}
               </tbody>
             </table>
           </div>
@@ -1296,8 +1306,8 @@ export function renderStudentJobDetail(ctx, roleId) {
           <h3 class="section-title">Bước tiếp theo</h3>
           <p class="text-xs text-secondary" style="margin:0 0 12px;">
             ${rec.gaps.length > 0
-              ? `Hoàn thiện <strong>${Math.min(3, rec.gaps.length)} kỹ năng ưu tiên</strong> sẽ nâng độ phù hợp từ <strong>${rec.fitScore}%</strong> lên khoảng <strong class="text-emerald">${projectedTop3Fit}%</strong>.`
-              : `Hồ sơ của bạn đã sẵn sàng cho vị trí này.`}
+      ? `Hoàn thiện <strong>${Math.min(3, rec.gaps.length)} kỹ năng ưu tiên</strong> sẽ nâng độ phù hợp từ <strong>${rec.fitScore}%</strong> lên khoảng <strong class="text-emerald">${projectedTop3Fit}%</strong>.`
+      : `Hồ sơ của bạn đã sẵn sàng cho vị trí này.`}
           </p>
           <div class="stack-sm">
             <button class="btn btn-crimson" style="width:100%;" data-goto-roadmap="${rec.role.id}">
@@ -1497,8 +1507,8 @@ export function renderStudentChatbot(ctx) {
                 </div>
                 <div class="text-xs text-muted" style="margin-top:3px;opacity:0.85;">
                   ${m.retrievalMode === 'hybrid'
-                    ? `Truy xuất: Hybrid BM25 + e5 (${m.retrievedCount || 0} mảnh)`
-                    : `Truy xuất: BM25 (e5 chưa bật)`}
+        ? `Truy xuất: Hybrid BM25 + e5 (${m.retrievedCount || 0} mảnh)`
+        : `Truy xuất: BM25 (e5 chưa bật)`}
                 </div>
               ` : ''}
             </div>
@@ -1562,9 +1572,9 @@ export function renderStudentAccount(ctx) {
             </div>
           </div>
           <div class="field">
-            <label>Khoa / Khối ngành</label>
+            <label>Ngành đào tạo chính thức VLU (64 ngành · 9 khối ngành)</label>
             <select class="select" name="majorId">
-              ${majors.map(m => `<option value="${m.id}" ${user.majorId === m.id ? 'selected' : ''}>${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+              ${renderMajorOptgroups(majors, user.majorId)}
             </select>
           </div>
           <div class="field">
@@ -1590,6 +1600,13 @@ export function renderStudentAccount(ctx) {
             </div>
           ` : `
             <div class="stack-sm text-sm">
+              ${(() => {
+      const mObj = majors.find(m => m.id === user.majorId);
+      return mObj ? `
+                  <div class="flex-between"><span>Khối ngành</span><strong>${escapeHtml(mObj.block || '')}</strong></div>
+                  <div class="flex-between"><span>Mã ngành · Tên ngành</span><strong><span class="mono">${escapeHtml(mObj.majorCode || '')}</span> · ${escapeHtml(mObj.name)}</strong></div>
+                ` : '';
+    })()}
               <div class="flex-between"><span>Khoa đào tạo</span><strong>${escapeHtml(user.faculty)}</strong></div>
               <div class="flex-between"><span>GPA tích lũy</span><strong class="tabular-nums">${transcriptSummary.gpa10}/10 (Hệ 4: ${transcriptSummary.gpa4})</strong></div>
               <div class="flex-between"><span>Kỹ năng chuẩn đạt được</span><strong class="tabular-nums">${competency.acquiredSkills.length} kỹ năng</strong></div>

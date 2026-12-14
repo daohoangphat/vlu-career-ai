@@ -11,6 +11,26 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * Render danh sách <optgroup> theo 9 Khối ngành VLU kèm Mã ngành 7 số cho tất cả <select> chọn ngành
+ */
+export function renderMajorOptgroups(majors = [], selectedId = '') {
+  const groups = new Map();
+  for (const m of (majors || [])) {
+    const blockLabel = m.block || m.faculty || 'Khối ngành khác';
+    if (!groups.has(blockLabel)) groups.set(blockLabel, []);
+    groups.get(blockLabel).push(m);
+  }
+  return Array.from(groups.entries()).map(([blockLabel, items]) => `
+    <optgroup label="${escapeHtml(blockLabel)} (${items.length})">
+      ${items.map(m => {
+        const codePart = m.majorCode ? `${m.majorCode} · ` : '';
+        return `<option value="${escapeHtml(m.id)}" ${m.id === selectedId ? 'selected' : ''}>${escapeHtml(codePart + m.name)}</option>`;
+      }).join('')}
+    </optgroup>
+  `).join('');
+}
+
 const ICON_PATHS = {
   dashboard: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
   file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',

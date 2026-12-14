@@ -1,5 +1,5 @@
 {
-  "currentUserId": "SV107",
+  "currentUserId": null,
   "users": [
     {
       "id": "SV101",
@@ -421,7 +421,7 @@
       "major": "Hệ thống thông tin (Chuyển đổi số)",
       "cohort": "Khóa 29 (2023 – 2027)",
       "profileTag": "Đã phân tích · Phân tích Hệ thống / PO",
-      "targetRoleId": "software_eng",
+      "targetRoleId": "it_ba",
       "transcriptHistory": [
         {
           "id": "TR_1795609470647",
@@ -2380,12 +2380,12 @@
       ]
     },
     {
-      "majorId": "cntt_httt",
+      "majorId": "ALL",
       "code": "71ENG210023",
       "name": "Anh văn 2 (AV2)",
       "credits": 3,
       "semester": "HK5",
-      "group": "Đại cương",
+      "group": "Anh văn · Bắt buộc toàn trường",
       "clos": [
         {
           "id": "71ENG210023.CLO1",
@@ -2585,12 +2585,12 @@
       ]
     },
     {
-      "majorId": "cntt_httt",
+      "majorId": "ALL",
       "code": "71PESW10042",
       "name": "Bơi lội (*)",
       "credits": 2,
       "semester": "HK4",
-      "group": "Điều kiện (*)",
+      "group": "Thể chất · Bắt buộc toàn trường (*)",
       "clos": [
         {
           "id": "71PESW10042.CLO1",
@@ -2783,8 +2783,9 @@
       "level": 2,
       "confidence": 0.835,
       "model": "e5+gemini (datn-ai)",
-      "status": "pending",
-      "reason": "Sinh viên vận dụng các kiến thức cơ bản về HTML, CSS, JS để xây dựng và phát triển giao diện phía client."
+      "status": "approved",
+      "reason": "Sinh viên vận dụng các kiến thức cơ bản về HTML, CSS, JS để xây dựng và phát triển giao diện phía client.",
+      "reviewedAt": "14:36:23 11/12/2026"
     },
     {
       "id": "MREAL_DATN_017",
@@ -2793,8 +2794,9 @@
       "level": 2,
       "confidence": 0.814,
       "model": "e5+gemini (datn-ai)",
-      "status": "pending",
-      "reason": "Sinh viên áp dụng các mô hình và nguyên tắc truyền nhận dữ liệu để thiết kế công nghệ phục vụ người dùng."
+      "status": "approved",
+      "reason": "Sinh viên áp dụng các mô hình và nguyên tắc truyền nhận dữ liệu để thiết kế công nghệ phục vụ người dùng.",
+      "reviewedAt": "14:36:32 11/12/2026"
     },
     {
       "id": "MREAL_DATN_018",
@@ -8106,6 +8108,10 @@
     "SV101": {
       "web_dev:ESCO_git001": "in_progress",
       "software_eng:IS2020_ALG01": "not_started"
+    },
+    "SV106": {
+      "it_ba:ESCO_f14ff4b7": "done",
+      "it_ba:IS2020_BPM_7": "done"
     }
   },
   "chatHistory": {
@@ -8113,57 +8119,15 @@
       {
         "role": "user",
         "text": "Tôi phù hợp với nghề gì nhất và vì sao?",
-        "time": "14:23"
+        "time": "14:40"
       },
       {
         "role": "ai",
-        "text": "Chào bạn! Rất vui được đồng hành cùng bạn trong buổi tư vấn hướng nghiệp hôm nay tại Trường Đại học Văn Lang. \n\nDựa trên phân tích kỹ lưỡng bảng điểm học tập tích lũy của bạn (với GPA hệ 10 là **7.53**, GPA hệ 4 là **3.01** qua 31 tín chỉ) đối chiếu với hàng trăm tin tuyển dụng thực tế trên thị trường, vị trí nghề nghiệp **phù hợp nhất** với bạn hiện tại là:\n\n### 🏆 1. Lập trình viên Web (Backend / Frontend / Fullstack)\n* **Độ phù hợp (Fit Score):** **98.5%** *(Xếp hạng #1)*\n* **Mức lương tham khảo:** 10 – 22 triệu VNĐ\n* **Đánh giá:** Phù hợp cao (*Essential met: 6/6*).\n\n---\n\n### 💡 Vì sao bạn lại cực kỳ phù hợp với vị trí này?\n\nSự phù hợp này không phải ngẫu nhiên mà được minh chứng rõ ràng qua các học phần bạn đã tích xuất sắc trong chương trình học tại trường:\n1. **Phát triển ứng dụng Web Full-stack & Front-end:** Bạn đã hoàn thành rất xuất sắc học phần **71ITSE30503 — Lập trình ứng dụng Web** với điểm số **9.5/10** (đạt mức Bloom \"Vận dụng\" và chuẩn CLO 3/3), đóng góp điểm năng lực rất cao (`CLO:71ITSE30503.CLO3`, `CLO:71ITSE30503.CLO2`) [KSA:ESCO_92f1a104, KSA:ESCO_71c8b210].\n2. **Quản lý mã nguồn & Quy trình CI/CD:** Cũng từ học phần **Lập trình ứng dụng Web** (đạt 9.5/10, mức Bloom \"Sáng tạo\", CLO 2/3) kết hợp cùng học phần **Các nền tảng phát triển phần mềm** (đạt **9/10**), bạn sở hữu nền tảng vững chắc về quản trị mã nguồn (`CLO:71ITSE30503.CLO5`) [KSA:ESCO_git001] – kỹ năng cực kỳ quan trọng mà các nhà tuyển dụng Web Developer luôn săn đón [JD:TOPDEV_012].\n\n---\n\n### ⚠️ Một số điểm cần lưu ý để hoàn thiện hơn:\nDù đứng đầu bảng xếp hạng, bạn vẫn còn một khoảng trống nhỏ ở kỹ năng **Công nghệ Điện toán đám mây (AWS / Azure / GCP)** [`KSA:ESCO_cld01`]. Lý do là học phần liên quan nhất trong bảng điểm của bạn là **71ISBC30103 — Nhập môn hệ thống thông tin** đạt 7.5/10 (mức Bloom \"Hiểu\", CLO 2/3), quy đổi đạt 1.17/3.0 trong khi thị trường thường yêu cầu tối thiểu 1.8/3.0. \n\n**Gợi ý hành động từ thầy/cô:** \nBạn có thể đăng ký học phần tự chọn **71ISDT41603 · Điện toán đám mây ứng dụng** hoặc tham gia khóa học ngắn hạn về *AWS Cloud Practitioner & Docker* trong khoảng 5 tuần để san lấp khoảng trống này, giúp CV của bạn \"ghi điểm tuyệt đối\" trong mắt nhà tuyển dụng nhé!\n\nNgoài Lập trình viên Web, các vị trí như **Kỹ sư Phần mềm** (94.1%) hay **Kỹ sư Kiểm thử Phần mềm - QA/QC** (92.7%) cũng là những hướng đi rất sáng giá dựa trên nền tảng điểm số các môn chuyên ngành cốt lõi của bạn.\n\nBạn có muốn chúng ta cùng mổ xẻ chi tiết hơn về lộ trình làm đồ án hoặc cách chuẩn bị CV Fresher cho nhóm ngành Lập trình Web không? Cứ trao đổi thoải mái với mình nhé!",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "time": "14:24"
-      },
-      {
-        "role": "user",
-        "text": "tôi muốn làm phân tích dữ liệu thì cần học thêm gì",
-        "time": "14:24"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Chuyên viên Phân tích Dữ liệu (Data Analyst / BI) là một định hướng **rất tiềm năng và hoàn toàn khả thi** đối với bạn. \n\nDựa trên hệ thống phân tích, vị trí **Chuyên viên Phân tích Dữ liệu (Data Analyst / BI)** đang xếp thứ **#4** trong danh sách nghề nghiệp của bạn với độ phù hợp cao **90.4%** và mức lương hấp dẫn từ **11 – 23 triệu VNĐ** [JD:VIETJOBS_089]. \n\n### 🔍 Nền tảng hiện tại của bạn đã có gì?\nBạn đã có sẵn những \"bệ phóng\" rất tốt từ bảng điểm:\n* **Truy vấn SQL:** Học phần **71ITIS30203 — Hệ quản trị cơ sở dữ liệu** đạt **8/10** (mức Bloom \"Phân tích\", CLO 3/3) giúp bạn nắm vững việc phân tích kế hoạch thực thi và tối ưu hiệu năng truy vấn SQL [`CLO:71ITIS30203.CLO3`] [KSA:ESCO_sql202].\n* **Thống kê & Xử lý dữ liệu cơ bản:** Học phần **71ISDT40703 — Phân tích dữ liệu** đạt **7/10** cung cấp cho bạn nền tảng về thu thập, làm sạch và xử lý dữ liệu thực tế bằng Python (`CLO:71ISDT40703.CLO1`) cũng như trực quan hóa dữ liệu (`CLO:71ISDT40703.CLO3`) [KSA:ESCO_da303].\n\n---\n\n### 🚀 Bạn cần học thêm gì để lấp đầy khoảng trống?\nTuy nhiên, để tự tin ứng tuyển vào các tập đoàn lớn hoặc các vị trí Data Analyst chuyên sâu, dữ liệu chỉ ra rằng bạn đang còn một số khoảng trống cần khắc phục (do điểm các học phần hiện tại chưa chạm tới ngưỡng tối thiểu mà thị trường đòi hỏi khắt khe):\n\n1. **Kỹ năng Trực quan hóa dữ liệu nâng cao (Power BI / Tableau):** \n   * *Khoảng trống:* Học phần Phân tích dữ liệu của bạn đạt 7/10 (quy đổi đạt 1.89/3.0), trong khi các mô tả tuyển dụng (JD) đòi hỏi mức năng lực tối thiểu là 2.4/3.0 [JD:VIETJOBS_089] (`KSA:ESCO_da303`).\n   * *Cần học:* Thành thạo việc xây dựng Dashboard quản trị trực quan và kỹ thuật kể chuyện bằng dữ liệu (Data Storytelling).\n2. **Kinh doanh thông minh (Business Intelligence) & Data Warehouse:**\n   * *Khoảng trống:* Học phần 71ISDT40703 đạt 7/10 ở mức CLO 2/3 (quy đổi 1.46/3.0 so với yêu cầu tối thiểu 2.0/3.0 của thị trường) (`KSA:ESCO_bi404`).\n   * *Cần học:* Hiểu về mô hình Kho dữ liệu (Data Warehouse), cách xây dựng hệ thống báo cáo BI phục vụ chiến lược kinh doanh.\n3. **Lập trình Python ứng dụng cho Data:**\n   * *Khoảng trống:* Năng lực xử lý Python chuyên sâu đạt 1.89/3.0 so với yêu cầu thị trường là 2.2/3.0 (`KSA:ESCO_58e0c442`).\n\n---\n\n### 📚 Lộ trình đề xuất dành riêng cho bạn:\nĐể bù đắp các khoảng trống trên, bạn có thể tận dụng ngay các nguồn lực đào tạo sau:\n* **Học phần tại trường:** Đăng ký học phần tự chọn **71ISDT41403 · Kho dữ liệu và Khai phá dữ liệu**.\n* **Chứng chỉ / Khóa học ngắn hạn:** \n  * Khóa học **Microsoft Power BI Data Analyst (PL-300) & Data Storytelling** (Thời lượng khoảng 5 tuần) để giải quyết dứt điểm kỹ năng trực quan hóa [`KSA:ESCO_da303`].\n  * Luyện tập thêm các bài toán thực tế trên Pandas/NumPy để nâng cao tay nghề lập trình Python ứng dụng [`KSA:ESCO_58e0c442`].\n\nVới nền tảng tư duy logic sẵn có (GPA tổng thể 3.01/4.0), nếu bạn đầu tư thêm khoảng 1-2 tháng luyện tập các công cụ BI và thực hiện 1-2 Dashboard cá nhân làm portfolio, bạn hoàn toàn có thể tự tin đi phỏng vấn vị trí Junior Data Analyst. \n\nBạn có muốn mình gợi ý một chủ đề đồ án phân tích dữ liệu cụ thể để bạn bổ sung vào CV ngay không?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "time": "14:24"
-      },
-      {
-        "role": "user",
-        "text": "tôi giỏi phân tích nghiệp vụ, hợp nghề nào?",
-        "time": "15:27"
-      },
-      {
-        "role": "user",
-        "text": "Tôi phù hợp với nghề gì nhất và vì sao?",
-        "time": "15:35"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Nếu bạn thấy mình có thế mạnh về **phân tích nghiệp vụ** (tư duy logic, biết cách nhìn nhận vấn đề, xâu chuỗi quy trình và làm việc với các bên liên quan), thì đây là một nhóm kỹ năng cực kỳ giá trị và đang được thị trường lao động săn đón nồng nhiệt.\n\nDựa trên bảng điểm tích lũy của bạn (GPA hệ 4 là **3.01**, các môn về quy trình nghiệp vụ và lấy yêu cầu có điểm số ghi nhận), hệ thống gợi ý cho bạn **3 nhóm nghề nghiệp cực kỳ phù hợp** với thế mạnh này:\n\n---\n\n### 🏆 1. Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst - IT BA)\n* **Độ phù hợp:** **84.6%** *(Xếp hạng #5 tổng thể)*\n* **Mức lương tham khảo:** 11 – 24 triệu VNĐ [JD:TOPDEV_031]\n* **Vì sao bạn phù hợp?**\n  * Bạn có thế mạnh về kỹ thuật đặc tả yêu cầu: Học phần **71ITSE41103 — Kỹ thuật lấy yêu cầu** đạt **6.5/10** (mức Bloom \"Phân tích\", CLO 3/3), giúp bạn nắm vững cách làm việc với user để lấy yêu cầu, viết tài liệu SRS và User Story (`CLO:71ITSE41103.CLO3`) [KSA:IS2020_BA01].\n  * Bạn có năng lực quản trị quy trình và giao tiếp kỹ thuật: Học phần **71ISDT40203 — Quản lý quy trình nghiệp vụ** đạt **6/10** (mức Bloom \"Đánh giá\" và \"Phân tích\", CLO 3/3) giúp bạn rèn luyện tư duy phản biện (`CLO:71ISDT40203.CLO3`) và kỹ năng trình bày giải pháp hiệu quả (`CLO:71ISDT40203.CLO5`) [KSA:ONET_2A1B].\n* ⚠️ *Cần cải thiện:* Khoảng trống lớn nhất của bạn ở vị trí này là kỹ năng *Phân tích & Thiết kế Hệ thống Thông tin (UML/DFD)* và *Thiết kế Wireframe/Figma* (`KSA:IS2020_SA02`, `KSA:ESCO_ux01`). Bạn có thể học bù qua học phần tự chọn **71ITSE31203 · Tương tác người - máy (HCI)** hoặc tự luyện vẽ sơ đồ luồng nghiệp vụ.\n\n---\n\n### 🥈 2. Chuyên viên Phân hệ / Phân tích Hệ thống / Product Owner (SA / PO)\n* **Độ phù hợp:** **68.2%** *(Xếp hạng #8 tổng thể)*\n* **Mức lương tham khảo:** 13 – 25 triệu VNĐ [JD:VIETJOBS_368]\n* **Vì sao bạn phù hợp?**\n  * Nền tảng từ học phần **71ITSE41103** (Kỹ thuật lấy yêu cầu) ở mức Bloom \"Đánh giá\" (CLO 3/3) giúp bạn có khả năng quản lý sản phẩm và xác định nhu cầu khách hàng (`CLO:71ITSE41103.CLO5`) [KSA:IS2020_PM04].\n  * Học phần **71ISDT40203** (Quản lý quy trình nghiệp vụ) ở mức Bloom \"Sáng tạo\" (CLO 3/3) hỗ trợ bạn rất tốt trong việc tạo mô hình và tối ưu quy trình theo chuẩn BPMN 2.0 (`CLO:71ISDT40203.CLO4`) [KSA:ESCO_bpm01].\n* ⚠️ *Cần cải thiện:* Vị trí này đòi hỏi tầm nhìn hệ thống tổng thể hơn (`KSA:IS2020_FND01`), bạn có thể bổ sung kiến thức về kiến trúc phần mềm và hệ thống ERP doanh nghiệp.\n\n---\n\n### 🥉 3. Kỹ sư Kiểm thử Phần mềm (QA / QC / Automation Tester)\n* **Độ phù hợp:** **92.7%** *(Xếp hạng #3 tổng thể)*\n* **Mức lương tham khảo:** 9 – 19 triệu VNĐ [JD:VIETJOBS_302]\n* **Vì sao bạn phù hợp?**\n  * Một QC/Tester giỏi bắt buộc phải có tư duy phân tích nghiệp vụ sắc bén để đọc hiểu tài liệu yêu cầu, từ đó viết ra các kịch bản kiểm thử (Test Case). Bạn đã có sẵn điểm cộng lớn từ học phần **71ITSE41103** (Kỹ thuật lấy yêu cầu) giúp bạn phân tích SRS cực tốt (`CLO:71ITSE41103.CLO3`) [KSA:IS2020_BA01].\n  * Bên cạnh đó, nền tảng cơ sở dữ liệu vững chắc (Hệ quản trị CSDL đạt **8/10**) giúp bạn dễ dàng kiểm tra dữ liệu dưới database khi test (`CLO:71ITIS30203.CLO3`) [KSA:ESCO_sql202].\n\n---\n\n### 💡 Lời khuyên dành cho bạn:\nNếu bạn thực sự yêu thích công việc làm cầu nối giữa khách hàng/doanh nghiệp và đội ngũ kỹ thuật, **IT Business Analyst (IT BA)** chính là con đường \"đo ni đóng giày\" cho bạn. Để chuẩn bị tốt nhất cho hướng đi này, bạn nên:\n1. Thực hành viết một bản tài liệu yêu cầu phần mềm (SRS) hoàn chỉnh cho một dự án giả định.\n2. Học cách sử dụng **Figma** để vẽ giao diện mẫu (Wireframe) và công cụ **BPMN / Visio** để vẽ sơ đồ quy trình nghiệp vụ.\n\nBạn có muốn mình chia sẻ thêm các tài nguyên học tập hoặc cách viết CV tập trung vào mảng Phân tích nghiệp vụ (BA) không?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
+        "text": "**Kết quả định hướng nghề nghiệp dựa trên bảng điểm đã xác nhận của bạn:**\n\n**Top 3 vị trí phù hợp nhất:**\n1. **Kỹ sư Phần mềm (Software Engineer)** — Độ phù hợp **33.1%** (dựa trên 27 tin tuyển dụng) [JD:topdev_2138248]\n2. **Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst)** — Độ phù hợp **30.9%** (42 tin tuyển dụng)\n3. **Kỹ sư Dữ liệu (Data Engineer)** — Độ phù hợp **22.3%** (18 tin tuyển dụng)\n\n**Vì sao Kỹ sư Phần mềm xếp hạng #1?**\n• Học phần **Các nền tảng phát triển phần mềm** đạt **9/10 điểm**, hình thành năng lực **Giải thích các yêu cầu kỹ thuật** ở mức **1.96/3.0** (P = 0.65) [CLO:71ITDS30103.CLO3] [KSA:ESCO_be48353d].\n• Học phần **Các nền tảng phát triển phần mềm** đạt **9/10 điểm**, hình thành năng lực **Phân tích đặc tả phần mềm** ở mức **1.58/3.0** (P = 0.53) [CLO:71ITDS30103.CLO3] [KSA:ESCO_f28617ad].\n• Học phần **Các nền tảng phát triển phần mềm** đạt **9/10 điểm**, hình thành năng lực **Lập trình** ở mức **1.62/3.0** (P = 0.54) [CLO:71ITDS30103.CLO4] [KSA:ONET_2.B.3.e].\n\n**Điểm cần bổ sung sớm nhất:** Kỹ năng **Gỡ lỗi phần mềm** (bạn đang ở mức 0/3.0, thị trường cần 2.2/3.0 — xuất hiện ở 53.3% JD) [KSA:ESCO_2522a6ce].\n\n**Bằng chứng RAG truy xuất trực tiếp (Hybrid BM25 + e5):**\n• **Người kiểm tra thủ công (QA/QC)** [JD:vietjobs_17431] · cosine e5: 0.858: Có ít nhất 3 năm kinh nghiệm trong lĩnh vực kiểm thử phần mềm, đặc biệt tập trung vào tự động hóa kiểm thử. Có kinh nghiệm rộng rãi với các …\n• **Nhân Viên Phân Tích Dữ Liệu AI** [JD:vietjobs_1602] · cosine e5: 0.846: Kinh nghiệm: Ít nhất 1–2 năm kinh nghiệm làm việc trong lĩnh vực phân tích dữ liệu hoặc tương tự. Ưu tiên đã từng làm trong startup, công ty…\n• **Data Engineer** [JD:vietjobs_17577]: Tốt nghiệp chuyên ngành Công nghệ thông tin, Hệ thống thông tin, Khoa học máy tính hoặc tương đương. Tối thiểu 3 năm kinh nghiệm vững vàng t…",
+        "provider": "Local XAI + Hybrid BM25 & e5",
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
-        "time": "15:35"
-      },
-      {
-        "role": "user",
-        "text": "tôi giỏi phân tích nghiệp vụ, hợp nghề nào?",
-        "time": "15:37"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Với thế mạnh về **phân tích nghiệp vụ** (tư duy logic, khả năng xâu chuỗi vấn đề, làm việc với dữ liệu và hiểu cách vận hành hệ thống), đây là một bệ phóng cực kỳ tuyệt vời. \n\nDựa trên bảng điểm và năng lực thực tế của bạn, nhóm nghề **phù hợp nhất và chuẩn xác nhất** với thế mạnh này chính là:\n\n### 🏆 1. Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst - IT BA)\n* **Độ phù hợp (Fit Score):** **84.6%** *(Xếp hạng #5 tổng thể)*\n* **Mức lương tham khảo:** 11 – 24 triệu VNĐ [JD:TOPDEV_031]\n* **Vì sao bạn lại rất hợp nghề này?**\n  * **Năng lực lấy và đặc tả yêu cầu:** Bạn đã hoàn thành học phần **71ITSE41103 — Kỹ thuật lấy yêu cầu** với điểm số 6.5/10 (mức Bloom \"Phân tích\", CLO 3/3), giúp bạn nắm vững cách khai thác yêu cầu từ khách hàng và chuyển hóa thành tài liệu đặc tả (SRS/User Story) (`CLO:71ITSE41103.CLO3`) [KSA:IS2020_BA01].\n  * **Tư duy quy trình & Giải quyết vấn đề:** Học phần **71ISDT40203 — Quản lý quy trình nghiệp vụ** (đạt 6/10, mức Bloom \"Phân tích\" và \"Đánh giá\", CLO 3/3) đã rèn cho bạn tư duy phản biện (`CLO:71ISDT40203.CLO3`) và kỹ năng giao tiếp, trình bày giải pháp kỹ thuật (`CLO:71ISDT40203.CLO5`) [KSA:ONET_2A1B] – những tố chất sống còn của một BA chuyên nghiệp.\n\n---\n\n### 🥈 2. Các hướng đi mở rộng cực kỳ tiềm năng khác:\nBên cạnh IT BA, năng lực phân tích nghiệp vụ của bạn cũng là \"chìa khóa vàng\" cho các vị trí sau:\n* **Chuyên viên Phân tích Dữ liệu (Data Analyst / BI - Xếp hạng #4, độ phù hợp 90.4%):** Dùng tư duy phân tích để bóc tách các con số, tìm rainsight kinh doanh từ dữ liệu dựa trên nền tảng SQL (`CLO:71ITIS30203.CLO3`) và Phân tích dữ liệu (`CLO:71ISDT40703.CLO3`) [KSA:ESCO_da303].\n* **Product Owner / Phân tích Hệ thống (SA/PO - Xếp hạng #8, độ phù hợp 68.2%):** Nâng tầm hơn của BA, nơi bạn quản lý toàn bộ sản phẩm và định hình luồng nghiệp vụ chuẩn BPMN 2.0 (`CLO:71ISDT40203.CLO4`) [KSA:ESCO_bpm01].\n\n---\n\n### ⚠️ Khoảng trống cần bù đắp nếu chọn làm IT BA:\nDù rất có tố chất, dữ liệu bảng điểm cho thấy bạn vẫn còn một vài điểm cần bồi đắp thêm để hoàn thiện hồ sơ ứng tuyển BA Fresher:\n* Chưa có học phần chính quy rèn sâu về *Phân tích & Thiết kế hệ thống thông tin (UML/DFD)* (`KSA:IS2020_SA02`).\n* Kỹ năng *Thiết kế Wireframe/Figma* (`KSA:ESCO_ux01`) cần được luyện tập thêm qua học phần tự chọn **71ITSE31203 · Tương tác người - máy (HCI)** hoặc các khóa học ngắn hạn khoảng 3 tuần.\n\nBạn có muốn mình chia sẻ cách tự học nhanh các kỹ năng vẽ sơ đồ UML và dựng Wireframe để bổ sung ngay vào Portfolio làm BA không?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "retrievalMode": "bm25",
-        "time": "15:37"
+        "time": "14:40"
       }
     ],
     "SV201": [
@@ -8192,44 +8156,7 @@
         "time": "17:31"
       }
     ],
-    "SV106": [
-      {
-        "role": "user",
-        "text": "với điểm số hiện tại của tôi thì tôi phù hợp với nghề gì",
-        "time": "16:31"
-      },
-      {
-        "role": "ai",
-        "text": "**Kết quả định hướng nghề nghiệp dựa trên bảng điểm đã xác nhận của bạn:**\n\n**Top 3 vị trí phù hợp nhất:**\n1. **Phân tích Hệ thống / Product Owner (SA / PO)** — Độ phù hợp **100%** (dựa trên 17 tin tuyển dụng) [JD:VIETJOBS_368]\n2. **Lập trình viên Web (Backend / Frontend / Fullstack)** — Độ phù hợp **98.8%** (149 tin tuyển dụng)\n3. **Kỹ sư Phần mềm (Software Engineer)** — Độ phù hợp **97.2%** (38 tin tuyển dụng)\n\n**Vì sao Phân tích Hệ thống / PO xếp hạng #1?**\n• Học phần **Phân tích và thiết kế hệ thống** đạt **7.9/10 điểm**, hình thành năng lực **Phân tích & Thiết kế Hệ thống Thông tin (UML/DFD)** ở mức **2.86/3.0** (P = 0.95) [CLO:71ITSE30803.CLO1] [KSA:IS2020_SA02].\n• Học phần **Lý thuyết hệ thống thông tin và thực tiễn** đạt **9.2/10 điểm**, hình thành năng lực **Kiến trúc & Thiết kế Hệ thống Thông tin tổng thể** ở mức **3/3.0** (P = 1.00) [CLO:71ISDT40503.AUTO] [KSA:IS2020_FND01].\n• Học phần **Quản lý dự án hệ thống thông tin** đạt **6.9/10 điểm**, hình thành năng lực **Quản lý sản phẩm & Xác định nhu cầu khách hàng** ở mức **2.66/3.0** (P = 0.89) [CLO:71ISDT40603.AUTO] [KSA:IS2020_PM04].",
-        "provider": "Local RAG Engine (Deterministic XAI)",
-        "retrievedCount": 4,
-        "time": "16:32"
-      },
-      {
-        "role": "user",
-        "text": "Vì sao tôi lại phù hợp với Phân tích hệ thống",
-        "time": "16:33"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn, đây là một câu hỏi rất hay! Việc bạn đạt độ phù hợp **100%** cho vị trí **Phân tích Hệ thống (System Analyst - SA)** không phải ngẫu nhiên, mà dựa trên sự hội tụ của ba nhóm năng lực cốt lõi trong bảng điểm của bạn:\n\n### 1. Năng lực thiết kế \"xương sống\" cho hệ thống (Trọng số cao nhất)\nĐể làm SA, bạn cần biết cách chuyển hóa yêu cầu kinh doanh thành sơ đồ kỹ thuật. \n*   **Bằng chứng:** Bạn đạt **7.9/10** môn *Phân tích và thiết kế hệ thống* (71ISBC30203). Điểm số này chứng minh bạn đã nắm vững cách xây dựng bộ sơ đồ UML chuẩn (Use Case, Sequence, Class Diagram) để đặc tả hành vi hệ thống [CLO:71ITSE30803.CLO2].\n*   **Tầm quan trọng:** Đây là kỹ năng \"sống còn\" để đội ngũ lập trình hiểu họ cần phải xây dựng cái gì [KSA:IS2020_SA02].\n\n### 2. Tư duy hệ thống tổng thể (Điểm số ấn tượng nhất)\nMột SA giỏi không chỉ nhìn vào code mà phải nhìn vào bức tranh lớn: con người, quy trình và dữ liệu phối hợp thế nào.\n*   **Bằng chứng:** Bạn đạt điểm gần như tuyệt đối **9.2/10** môn *Lý thuyết hệ thống thông tin và thực tiễn* (71ISDT40503). \n*   **Ý nghĩa:** Con số này cho thấy bạn có khả năng hiểu sâu sắc về kiến trúc hệ thống thông tin doanh nghiệp, từ phần cứng đến phần mềm và cách chúng tương tác để tạo ra giá trị [KSA:IS2020_FND01].\n\n### 3. Khả năng quản lý quy trình và dự án\nSA thường đóng vai trò điều phối giữa các bên liên quan (Stakeholders).\n*   **Bằng chứng:** Bạn có nền tảng tốt ở các môn:\n    *   *Quản lý quy trình nghiệp vụ* (71ISDT40203): **7.9/10** – Giúp bạn phân tích được các nút thắt trong vận hành doanh nghiệp [CLO:71ISDT40203.CLO3].\n    *   *Quản lý dự án hệ thống thông tin* (71ISDT40603): **6.9/10** – Đảm bảo bạn hiểu cách vận hành một dự án theo tiến độ và nguồn lực [CLO:71ISDT40603.AUTO].\n*   **Thực tế:** Điểm **9.5/10** môn *Đồ án thực tập* (71ISIN40104) là minh chứng cuối cùng cho thấy bạn có khả năng phối hợp nhóm và giải quyết bài toán thực tế rất tốt [CLO:71ISIN40104.AUTO].\n\n### 4. Sự phù hợp với nhu cầu thị trường\nTheo dữ liệu từ các tin tuyển dụng như [JD:VIETJOBS_368], vị trí SA/Junior ERP Consultant đòi hỏi khả năng phân tích Fit-Gap (so khớp nhu cầu và giải pháp). Với điểm số cao ở các môn về **ERP (6.8)** và **Chuyển đổi số (6.2)**, bạn đang có lợi thế rất lớn để tham gia vào các dự án triển khai phần mềm quản trị cho doanh nghiệp.\n\n**Lời khuyên từ cố vấn:** \nDù điểm chuyên môn rất cao, nhưng môn *Kỹ thuật lấy yêu cầu* của bạn đang ở mức **5.7**. Để trở thành một SA xuất sắc, bạn nên rèn luyện thêm kỹ năng giao tiếp và đặt câu hỏi để khai thác thông tin từ khách hàng tốt hơn. \n\nBạn có muốn thầy gợi ý thêm về một vài chứng chỉ quốc tế hoặc phần mềm (như Jira, Draw.io, Figma) để làm đẹp thêm CV cho vị trí SA này không?",
-        "provider": "Google Gemini (gemini-3-flash-preview)",
-        "retrievedCount": 8,
-        "time": "16:35"
-      },
-      {
-        "role": "user",
-        "text": "Tôi có thể hỏi bao nhiều lần nữa",
-        "time": "16:37"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn, bạn có thể hỏi mình **bao nhiêu lần tùy thích** nhé! \n\nLà Cố vấn Hướng nghiệp của Đại học Văn Lang, mình luôn sẵn sàng đồng hành cùng bạn trong suốt quá trình định hướng, từ lúc phân tích bảng điểm cho đến khi bạn chuẩn bị hồ sơ ứng tuyển. Chúng ta có thể trò chuyện qua nhiều lượt để làm rõ mọi khía cạnh, ví dụ như:\n\n1.  **So sánh các hướng đi:** Nếu bạn đang phân vân giữa làm *Phân tích hệ thống (SA)* và *Lập trình viên Web*, mình sẽ giúp bạn so sánh dựa trên điểm mạnh thực tế của bạn.\n2.  **Lên kế hoạch \"vượt rào\":** Với những kỹ năng bạn còn thiếu hoặc điểm chưa cao (như mảng *Cloud* hay *UI/UX*), mình sẽ gợi ý các khóa học hoặc học phần tự chọn tại Văn Lang để bạn cải thiện [KSA:ESCO_cld01].\n3.  **Tư vấn CV & Đồ án:** Mình có thể gợi ý bạn nên đưa những môn học điểm cao nào (như môn *Lý thuyết hệ thống thông tin* đạt 9.2) vào CV để gây ấn tượng với nhà tuyển dụng.\n4.  **Giải đáp về thị trường:** Bạn có thể hỏi thêm về mức lương, môi trường làm việc của các vị trí mà mình đã gợi ý.\n\nMục tiêu của mình là giúp bạn tận dụng tối đa những gì bạn đã học được tại trường. Vậy nên, đừng ngần ngại nhé! \n\n**Bạn có muốn mình phân tích sâu hơn về vị trí xếp thứ 2 là \"Lập trình viên Web\" (độ phù hợp 98.8%) để bạn có thêm phương án dự phòng không?**",
-        "provider": "Google Gemini (gemini-3-flash-preview)",
-        "retrievedCount": 8,
-        "time": "16:37"
-      }
-    ],
+    "SV106": [],
     "SV301": [
       {
         "role": "user",
@@ -8256,98 +8183,7 @@
         "time": "10:26"
       }
     ],
-    "SV107": [
-      {
-        "role": "user",
-        "text": "giờ muốn làm thiết kế web thì cần cải thiện gì và học gì",
-        "time": "14:29"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Với định hướng sang mảng **Lập trình viên Web (Backend / Frontend / Fullstack)**, hệ thống ghi nhận hồ sơ hiện tại của bạn đang đạt mức độ phù hợp **15.4%** (`rank: 9`) [JD:TOPDEV_012]. \n\nDù nền tảng học tập của bạn rất vững chắc ở các môn quản trị và kinh doanh quốc tế (như *Đạo đức kinh doanh* đạt 9.4/10, *Quản trị dự án đầu tư quốc tế* đạt 9/10), nhưng đối với vị trí kỹ thuật như Web Developer, các kỹ năng lập trình chuyên sâu của bạn vẫn còn là khoảng trống lớn do chưa có học phần tích lũy tương ứng trong bảng điểm PDF. \n\nTuy nhiên, đừng lo lắng! Cố vấn AI Văn Lang đã vạch sẵn cho bạn lộ trình cụ thể cần cải thiện và học tập như sau:\n\n### 1. Khoảng trống cần cải thiện (Dựa trên yêu cầu tuyển dụng Web Dev)\nCác nhà tuyển dụng vị trí Web Developer (`rank: 9`) hiện nay đòi hỏi khắt khe các kỹ năng kỹ thuật cốt lõi mà hồ sơ của bạn chưa tích lũy học phần trên hệ thống:\n* **Lập trình Front-end cơ bản & nâng cao** [KSA:ESCO_71c8b210]: Chưa có học phần rèn luyện trong PDF (thiếu hụt -13.7% điểm phù hợp, thị trường đòi hỏi 84%).\n* **Quản lý mã nguồn & Quy trình CI/CD** [KSA:ESCO_git001]: Chưa tích lũy (thiếu hụt -13.2%, thị trường đòi hỏi 81%).\n* **Quản trị CSDL SQL Server / PostgreSQL & Truy vấn SQL** [KSA:ESCO_sql202]: Chưa tích lũy (thiếu hụt -12.7%, thị trường đòi hỏi 78%).\n\n*(Mặc dù bạn đã có một điểm sáng nhẹ là học phần **71MISS30023 — Thương mại điện tử** đạt 8.3/10 đóng góp vào kỹ năng Phát triển ứng dụng Web Full-stack [CLO:71MISS30023.AUTO], bạn vẫn cần bồi đắp thêm rất nhiều về mặt kỹ thuật lập trình).*\n\n---\n\n### 2. Gợi ý lộ trình học tập & Môn tự chọn nên rèn luyện\nĐể thu hẹp khoảng cách và sẵn sàng bước chân vào lĩnh vực Web Development, bạn có thể tham khảo các gợi ý tài nguyên và học phần tự chọn sau:\n\n* **Học phần đề xuất:** \n  * Tham gia khóa học/tự chọn kỹ thuật như **Full Stack Open — React, Node.js, REST API & PostgreSQL** tương ứng với gợi ý học phần *71ITSE41203 · Công nghệ Web nâng cao* trong chương trình [KSA:ESCO_92f1a104].\n  * Bổ sung kỹ năng quản lý mã nguồn qua thực hành nhóm hoặc qua định hướng đồ án chuyên ngành với **Git Workflow chuyên nghiệp, GitHub Actions & CI/CD cơ bản** [KSA:ESCO_git001].\n* **Kỹ năng cần tập trung tự học ngay:**\n  1. **Frontend:** Thành thạo HTML5, CSS3, JavaScript (ES6+) và framework phổ biến hiện nay như **React.js** hoặc **Vue.js**.\n  2. **Backend & Database:** Làm quen với Node.js / Express hoặc Python (FastAPI/Django), kết hợp với cơ sở dữ liệu quan hệ như PostgreSQL hoặc MySQL [KSA:ESCO_sql202].\n  3. **Làm việc nhóm:** Rèn luyện thêm tư duy phối hợp Agile [KSA:ONET_2B2C] để dễ dàng hòa nhập vào môi trường team kỹ thuật.\n\nBạn có muốn thầy/cô hỗ trợ gợi ý thêm ý tưởng làm đồ án cá nhân kết hợp giữa thế mạnh quản trị kinh doanh sẵn có và lập trình Web (ví dụ: xây dựng một Website thương mại điện tử hoàn chỉnh) để đưa vào CV ứng tuyển vị trí Fresher không?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "time": "14:29"
-      },
-      {
-        "role": "user",
-        "text": "với bảng điểm này tôi phù hợp với ngành gì",
-        "time": "17:24"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Dựa trên bảng điểm chính thức với **GPA hệ 10 là 7.23** (tương đương hệ 4 là **2.89**) và tổng số **117 tín chỉ** đã tích lũy của bạn, hệ thống RAG Career Advisor đã phân tích toàn diện 13 nhóm ngành nghề trên thị trường lao động. \n\nHồ sơ của bạn thực chất cực kỳ sáng giá và **phù hợp cao (Fit Score từ 95.6% đến 100%)** với nhóm ngành **Phân tích Hệ thống, Quản lý sản phẩm, Phân tích nghiệp vụ IT và Phát triển phần mềm/Web** [it_ba, sys_product, web_dev]. \n\nCụ thể, các vị trí bạn **phù hợp nhất và có lợi thế cạnh tranh mạnh** bao gồm:\n\n### 🏆 Top các vị trí phù hợp cao nhất với bạn:\n\n1. **Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst - BA)** *(Độ phù hợp: **100%**)* [it_ba]\n   * **Mức lương tham khảo:** 11 – 24 triệu VNĐ.\n   * **Vì sao phù hợp:** Bạn có điểm số rất tốt ở các môn thuộc tư duy hệ thống và quy trình. Điển hình là học phần **71ISGR40303 — Chuyên đề Hệ thống thông tin Y tế** đạt **8.2/10** giúp bạn nắm vững kỹ thuật lấy và đặc tả yêu cầu phần mềm [CLO:71ISGR40303.CLO2]; học phần **71ISDT40203 — Quản lý quy trình nghiệp vụ** đạt **8.1/10** rèn luyện tư duy phản biện và giao tiếp giải pháp [CLO:71ISDT40203.CLO3, CLO:71ISDT40203.CLO5].\n\n2. **Phân tích Hệ thống / Product Owner (SA / PO)** *(Độ phù hợp: **100%**)* [sys_product]\n   * **Mức lương tham khảo:** 13 – 25 triệu VNĐ.\n   * **Vì sao phù hợp:** Bạn sở hữu năng lực phân tích thiết kế hệ thống xuất sắc, minh chứng qua điểm số học phần **71ISBC30203 — Phân tích và thiết kế hệ thống** đạt **8.2/10** [CLO:71ITSE30803.CLO1] và học phần **71ISDT40503 — Lý thuyết hệ thống thông tin và thực tiễn** đạt tới **9.2/10** [CLO:71ISDT40503.AUTO]. \n\n3. **Lập trình viên Web (Backend / Frontend / Fullstack)** *(Độ phù hợp: **99.4%**)* [web_dev]\n   * **Mức lương tham khảo:** 10 – 22 triệu VNĐ.\n   * **Vì sao phù hợp:** Mặc dù vừa hỏi về định hướng web, thực tế bảng điểm của bạn đã ghi nhận năng lực kỹ thuật rất ấn tượng với học phần **71ITSE30503 — Lập trình ứng dụng Web** đạt điểm số xuất sắc **9.3/10** [CLO:71ITSE30503.CLO3], kết hợp cùng học phần **71ITDS30103 — Các nền tảng phát triển phần mềm** đạt **8.9/10**.\n\n4. **Kỹ sư Phần mềm (Software Engineer)** *(Độ phù hợp: **98.7%**)* [software_eng]\n   * **Mức lương tham khảo:** 13 – 26 triệu VNĐ.\n   * **Vì sao phù hợp:** Nhờ nền tảng tốt từ các môn kiến trúc phần mềm, lập trình hướng đối tượng và đồ án thực tập (**71ISIN40104** đạt **9.4/10**), bạn hoàn toàn có năng lực thiết kế và tích hợp hệ thống [CLO:71ITDS30103.CLO2, CLO:71ITDS30103.CLO3].\n\n5. **Chuyên viên Kiểm thử Phần mềm (QA / QC / Automation Tester)** *(Độ phù hợp: **97.1%**)* [qa_tester]\n   * **Mức lương tham khảo:** 9 – 19 triệu VNĐ.\n   * **Vì sao phù hợp:** Bạn có khả năng đọc hiểu quy trình, phân tích yêu cầu SRS [CLO:71ISGR40303.CLO2] và kiến thức nền tảng về cơ sở dữ liệu nâng cao [CLO:71ISDT40303.CLO1].\n\n6. **Chuyên viên Phân tích Dữ liệu (Data Analyst / BI)** *(Độ phù hợp: **95.6%**)* [data_analyst]\n   * **Mức lương tham khảo:** 11 – 23 triệu VNĐ.\n   * **Vì sao phù hợp:** Bạn đã tích lũy tốt học phần **71ISDT40703 — Phân tích dữ liệu** đạt **7.4/10**, giúp hình thành kỹ năng trực quan hóa và thống kê phân tích [CLO:71ISDT40703.CLO2, CLO:71ISDT40703.CLO3].\n\n---\n\n### ⚠️ Các nhóm ngành chưa phù hợp hiện tại:\nNgược lại, các nhóm ngành ngoài khối công nghệ như *Kế toán - Tài chính* (8.7%), *Digital Marketing* (22.9%), *Thiết kế đồ họa* (26.8%) hay *Du lịch - Sự kiện* (30.1%) hiện có độ phù hợp rất thấp do bảng điểm của bạn hoàn toàn tập trung vào khối ngành Hệ thống thông tin và Công nghệ [fin_accountant, digital_marketing, graphic_multimedia, tour_pr_event].\n\nBạn có muốn chúng ta đi sâu vào mảng **IT Business Analyst (BA)** hoặc **Phát triển Web** để xem cách viết CV Fresher dựa trên các điểm số cao sẵn có trong bảng điểm không?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "retrievalMode": "bm25",
-        "time": "17:25"
-      },
-      {
-        "role": "user",
-        "text": "bây giờ tôi muốn làm giáo viên tiếng anh được ko",
-        "time": "17:25"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Đây là một ngã rẽ khá thú vị. Nếu bạn muốn chuyển hướng sang làm **Giáo viên Tiếng Anh**, chúng ta hãy cùng phân tích xem năng lực hiện tại của bạn đang đứng ở đâu và cần bù đắp những gì nhé.\n\nDựa trên bảng điểm chính thức của bạn, hành trình học tập tiếng Anh tại trường đã trải qua một lộ trình gồm các học phần sau:\n* **Kiểm tra tiếng Anh đầu khóa:** Đạt **5/10** [CLO:71ENG010000.AUTO]\n* **Anh văn 1 (AV1):** Đạt **6.7/10**\n* **Anh văn 2 (AV2):** Đạt **7/10** [CLO:71ENG210023.CLO1]\n* **Anh văn 3 (AV3):** Đạt **6.8/10**\n* **Anh văn 4 (AV4):** Đạt **6.7/10**\n* **Anh văn 5 (AV5):** Đạt **7/10**\n* **Anh văn 6 (AV6):** Đạt **5.7/10**\n\n### 🔍 Đánh giá nhanh khả năng làm Giáo viên Tiếng Anh:\n1. **Điểm tựa (Điểm mạnh):** \n   * Bạn đã hoàn thành đầy đủ 6 cấp độ Anh văn trường với mức điểm dao động từ khá đến trung bình (dao động từ 5.7 đến 7.0). Điều này cho thấy bạn có một nền tảng tiếng Anh giao tiếp và học thuật nhất định để đọc hiểu tài liệu, viết email [KSA:ONET_eng01].\n   * Ngoài ra, bạn còn có kỹ năng giao tiếp và truyền đạt giải pháp khá tốt minh chứng qua các môn chuyên ngành [KSA:ONET_2A1B].\n\n2. **Khoảng trống lớn (Thách thức):**\n   * **Chứng chỉ chuyên môn:** Bảng điểm của trường đại học chỉ phản ánh các học phần tiếng Anh tổng quát (General English) trong chương trình đào tạo, **chưa đủ điều kiện pháp lý và chuyên môn** để đứng lớp giảng dạy. Thị trường tuyển dụng giáo viên tiếng Anh (tại các trung tâm ngoại ngữ, trường học) hiện nay bắt buộc yêu cầu các chứng chỉ quốc tế uy tín như **IELTS từ 7.0+** (hoặc TOEIC 850+/TOEFL) và **chứng chỉ nghiệp vụ sư phạm** (hoặc chứng chỉ giảng dạy quốc tế như TESOL/CELTA).\n   * **Phương pháp giảng dạy (Pedagogy):** Bạn chưa có các học phần rèn luyện về phương pháp sư phạm, tâm lý học lứa tuổi, cách thiết kế giáo án (Lesson Plan) hay quản lý lớp học trong bảng điểm chuyên ngành CNTT/Hệ thống thông tin của mình.\n\n---\n\n### 🚀 Lộ trình nếu bạn vẫn quyết tâm theo đuổi nghề Giáo viên Tiếng Anh:\n\nNếu bạn thực sự đam mê truyền đạt kiến thức ngôn ngữ, bạn hoàn toàn có thể rẽ hướng nhưng cần chuẩn bị một \"kế hoạch dài hơi\":\n\n1. **Nâng cấp chứng chỉ năng lực ngoại ngữ (Cấp bách):** \n   * Hãy đầu tư tự học hoặc luyện thi để đạt chứng chỉ **IELTS 7.0 - 7.5+** (với điểm kỹ năng Speaking và Listening từ 7.5 trở lên).\n2. **Học chứng chỉ nghiệp vụ Sư phạm / TESOL:** \n   * Đăng ký một khóa đào tạo giáo viên ngắn hạn (như TESOL hoặc CELTA) để học cách đứng lớp, thiết kế hoạt động tương tác và quản lý học viên.\n3. **Tận dụng lợi thế \"Đặc biệt\" của bạn:**\n   * Vì bạn có nền tảng vững chắc về **Công nghệ thông tin / Hệ thống thông tin** (với các môn Lập trình Web, Phân tích dữ liệu, Quản lý dự án...), bạn có thể chọn ngách rất hot hiện nay: **Giáo viên Tiếng Anh chuyên ngành IT (IT English Trainer)** cho các kỹ sư, lập trình viên muốn nâng cao tiếng Anh kỹ thuật. Đây là lợi thế cạnh tranh độc quyền mà các giáo viên tốt nghiệp chuyên ngành Ngôn ngữ Anh thuần túy khó có được!\n\nBạn nghĩ sao về hướng đi kết hợp giữa Tiếng Anh và Công nghệ này? Hay bạn muốn thử sức với việc dạy tiếng Anh tổng quát trước?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "retrievalMode": "bm25",
-        "time": "17:25"
-      },
-      {
-        "role": "user",
-        "text": "còn nếu tôi muốn làm luật sư thì sao",
-        "time": "17:38"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Lại là một ngã rẽ rất bất ngờ và thú vị nữa. Để trả lời câu hỏi *\"Bây giờ tôi muốn làm luật sư thì sao?\"*, chúng ta hãy cùng chiếu theo các tiêu chuẩn pháp lý thực tế tại Việt Nam và đối chiếu trực tiếp với bảng điểm đại học của bạn nhé.\n\nDựa trên hồ sơ học tập hiện tại, hệ thống ghi nhận bạn đã tích lũy một học phần nền tảng rất quan trọng thuộc khối kiến thức chung:\n* **Pháp luật đại cương:** Đạt điểm số xuất sắc **9.1/10** [CLO:71LAWG10012.AUTO].\n\n### ⚖️ Đánh giá khả năng chuyển hướng sang nghề Luật sư:\n\n1. **Điểm tựa (Lợi thế nhỏ):** \n   * Điểm số **9.1/10** môn *Pháp luật đại cương* cho thấy bạn có khả năng tiếp thu các văn bản quy phạm pháp luật, tư duy logic và ghi nhớ các quy tắc pháp lý rất tốt. \n   * Ngoài ra, với tư duy phân tích hệ thống và giải quyết vấn đề (rèn luyện qua các môn như *Quản lý quy trình nghiệp vụ* đạt 8.1/10 [CLO:71ISDT40203.CLO3]), bạn có tư duy logic sắc bén — một tố chất rất cần thiết cho một luật sư.\n\n2. **Khoảng trống cực kỳ lớn (Thách thức pháp lý & chuyên môn):**\n   * **Bằng cấp chuyên môn (Yêu cầu bắt buộc từ Bộ Tư pháp):** Theo Luật Luật sư tại Việt Nam, để trở thành Luật sư, điều kiện kiên quyết đầu tiên là bạn **phải có Bằng Cử nhân Luật**. Bảng điểm hiện tại của bạn thuộc khối ngành Công nghệ/Hệ thống thông tin, hoàn toàn chưa có chuyên môn sâu về Luật Dân sự, Luật Hình sự, Luật Thương mại, Luật Kinh tế... Do đó, bạn không đủ điều kiện để nộp hồ sơ học lớp đào tạo nghề luật sư.\n   * **Chứng chỉ & Quá trình hành nghề:** Sau khi có bằng Cử nhân Luật, bạn phải tham gia khóa đào tạo nghề luật sư tại Học viện Tư pháp (12 tháng), tiếp tục trải qua thời gian tập sự hành nghề luật sư (12 tháng) tại các văn phòng/công ty luật, và cuối cùng là vượt qua kỳ thi sát hạch toàn quốc để được cấp Chứng chỉ hành nghề luật sư.\n\n---\n\n### 🚀 Lộ trình nếu bạn thực sự muốn theo đuổi ngành Luật:\n\nNếu bạn có niềm đam mê lớn với công lý và luật pháp, bạn hoàn toàn có thể bắt đầu lại, nhưng cần xác định đây là một chặng đường dài:\n\n1. **Học văn bằng 2 hoặc Chuyển hướng đào tạo:**\n   * Bạn có thể đăng ký học **Văn bằng 2 ngành Luật** hoặc **Cử nhân Luật kinh tế** tại các trường đại học có đào tạo luật uy tín (như Đại học Luật TP.HCM, Đại học Kinh tế - Luật ĐHQG, v.v.).\n2. **Tận dụng lợi thế \"Đặc biệt\" (Hướng đi ngách thông minh):**\n   * Thay vì làm luật sư tranh tụng truyền thống (hình sự, dân sự), với nền tảng sẵn có là **117 tín chỉ ngành Công nghệ / Hệ thống thông tin**, bạn có thể trở thành một **Luật sư chuyên về Luật Công nghệ thông tin / Luật Sở hữu trí tuệ / An toàn thông tin / Thương mại điện tử (Tech Lawyer / IP Lawyer)**. \n   * Hiện nay, các tập đoàn công nghệ, công ty Fintech, startup và các hãng luật lớn đang \"săn lùng\" các chuyên gia pháp lý vừa hiểu luật, vừa am hiểu sâu sắc về công nghệ, lập trình, dữ liệu và hệ thống số. Đây là ngách cực kỳ tiềm năng và có mức thu nhập rất cao!\n\nBạn có cảm thấy hứng thú với hướng đi kết hợp giữa **Luật và Công nghệ (Tech Law)** này không, hay bạn muốn thảo luận thêm về các vị trí IT thuần túy mà bảng điểm của bạn đang đạt độ phù hợp 100% (như IT Business Analyst hay Product Owner)?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "retrievalMode": "bm25",
-        "time": "17:38"
-      },
-      {
-        "role": "user",
-        "text": "Tôi muốn cải thiện kỹ năng Quản trị & Bảo mật dữ liệu doanh nghiệp cho nghề Kỹ sư Dữ liệu (DE) thì nên học lộ trình ra sao?",
-        "time": "17:45"
-      },
-      {
-        "role": "ai",
-        "text": "**Phân tích khoảng trống & Lộ trình đề xuất cho nghề Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst):**\nHiện tại bạn đạt **100%** phù hợp (dựa trên 54 JD). Nếu bù đắp **0 kỹ năng ưu tiên** dưới đây, độ phù hợp dự kiến sẽ tăng lên khoảng **98%**:",
-        "provider": "Local RAG Engine (Gemini hết lượt/quá thời gian, đã dùng chế độ cục bộ)",
-        "retrievedCount": 2,
-        "retrievalMode": "bm25",
-        "time": "17:45"
-      },
-      {
-        "role": "user",
-        "text": "Tôi muốn cải thiện kỹ năng Quản trị & Bảo mật dữ liệu doanh nghiệp cho nghề Kỹ sư Dữ liệu (DE) thì nên học lộ trình ra sao?",
-        "time": "17:46"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Rất tuyệt vời khi bạn đã nhắm đến vị trí **Kỹ sư Dữ liệu (Data Engineer - DE)**. Mặc dù độ phù hợp hiện tại của bạn với vị trí này là **73.9%** (do thiếu một số kỹ năng chuyên sâu như đường ống dữ liệu - ETL và điện toán đám mây) [data_eng], việc bạn chủ động muốn củng cố kỹ năng **Quản trị & Bảo mật dữ liệu doanh nghiệp** [KSA:IS2020_DM02] sẽ là một bước đi cực kỳ chiến lược để tạo lợi thế cạnh tranh khi đi phỏng vấn.\n\nTrong hệ thống dữ liệu doanh nghiệp hiện đại, một Kỹ sư Dữ liệu giỏi không chỉ biết kéo/đẩy dữ liệu mà còn phải đảm bảo dữ liệu đó an toàn, sạch sẽ và tuân thủ các tiêu chuẩn bảo mật. \n\nĐể giúp bạn nắm vững kỹ năng này và bù đắp khoảng trống cho vị trí Kỹ sư Dữ liệu, đây là **lộ trình học tập chi tiết** dành riêng cho bạn:\n\n---\n\n### 🗺️ Lộ trình cải thiện kỹ năng Quản trị & Bảo mật dữ liệu doanh nghiệp (Data Governance & Security)\n\n#### Bước 1: Ôn tập và củng cố nền tảng CSDL sẵn có từ trường\nTrước khi học các công cụ bảo mật nâng cao, bạn cần nắm chắc các khái niệm về phân quyền và tối ưu truy vấn mà bạn đã từng học:\n* Ôn lại cách lập trình Stored Procedure, Function và cấu hình phân quyền bảo mật trong CSDL từ học phần **71ITIS30203 — Hệ quản trị cơ sở dữ liệu** (đặc biệt là các chuẩn phân quyền RBAC và thiết lập chính sách Backup/Restore) [CLO:71ITIS30203.CLO2, CLO:71ITIS30203.CLO4].\n* Nắm vững các kỹ thuật tối ưu hiệu năng truy vấn và chỉ mục (Index) để tránh nghẽn cổ chai khi xử lý dữ liệu lớn [CLO:71ITIS30203.CLO3].\n\n#### Bước 2: Học về An toàn & Bảo mật Hệ thống Thông tin (Security & Compliance)\n* **Nội dung trọng tâm:** Nhận diện các lỗ hổng bảo mật phổ biến trên Web và CSDL (như OWASP Top 10, SQL Injection, XSS), cách mã hóa dữ liệu nhạy cảm (Data Encryption at rest & in transit) và tuân thủ các quy định bảo mật dữ liệu doanh nghiệp [KSA:IS2020_SEC01].\n* **Gợi ý học tập:** Tìm hiểu về các tiêu chuẩn bảo mật dữ liệu quốc tế như GDPR, HIPAA hoặc các nguyên tắc phân loại dữ liệu (Data Classification).\n\n#### Bước 3: Thực hành Quản trị dữ liệu (Data Governance) trong các nền tảng Data Pipeline\n* **Nội dung trọng tâm:** Đảm bảo chất lượng dữ liệu (Data Quality), quản lý vòng đời dữ liệu (Data Lifecycle Management) và thiết lập cơ chế kiểm soát truy cập trên các kho dữ liệu (Data Warehouse / Data Lake).\n* **Ứng dụng thực tế:** Khi xây dựng các luồng ETL (như trong các mô tả công việc Kỹ sư Dữ liệu thực tế **JD:TOPDEV_046**), bạn phải tích hợp các bước kiểm tra tính hợp lệ của dữ liệu (Data Validation) ngay trong pipeline bằng Python hoặc SQL [JD:TOPDEV_046].\n\n#### Bước 4: Làm quen với Điện toán đám mây & Bảo mật Cloud (Cloud Security)\n* Vì phần lớn các hệ thống dữ liệu hiện nay đều chạy trên Cloud (AWS, GCP, Azure), bạn nên tìm hiểu thêm về cách phân quyền bảo mật trên môi trường đám mây (ví dụ: AWS IAM, Security Groups) để hoàn thiện mảnh ghép còn thiếu về Cloud mà hệ thống đã đánh giá ở vị trí DE [data_eng].\n\n---\n\n### 💡 Gợi ý hành động ngay:\n1. **Làm đồ án/Project cá nhân:** Khi làm đồ án hoặc bài tập lớn liên quan đến dữ liệu, hãy chủ động thêm một module **\"Phân quyền người dùng (Admin/User/Guest) và Mã hóa mật khẩu/dữ liệu nhạy cảm\"** vào hệ thống của bạn.\n2. **Bổ sung vào CV:** Sau khi hoàn thiện, bạn có thể tự tin ghi vào CV mục kỹ năng: *\"Hiểu biết về Quản trị & Bảo mật dữ liệu doanh nghiệp (Data Governance, RBAC, Data Encryption)\"* [KSA:IS2020_DM02, KSA:IS2020_SEC01].\n\nBạn có muốn tôi chia sẻ thêm về cách kết hợp Python và SQL để xây dựng một luồng ETL cơ bản có tích hợp kiểm tra bảo mật dữ liệu không?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "retrievalMode": "bm25",
-        "time": "17:46"
-      },
-      {
-        "role": "user",
-        "text": "Tôi phù hợp với nghề gì nhất và vì sao?",
-        "time": "15:03"
-      },
-      {
-        "role": "ai",
-        "text": "Dựa trên toàn bộ dữ liệu bảng điểm học tập tích lũy được (117 tín chỉ, GPA 7.23/10) [transcriptOverview] và hệ thống phân tích năng lực chuẩn RAG so với thị trường việc làm, vị trí công việc hiện tại **phù hợp nhất** với bạn là:\n\n🏆 **Phân tích Hệ thống / Product Owner (SA / PO)**\n* **Độ phù hợp (Fit Score):** **68.9%** (Xếp hạng #1 trong tổng số các vị trí được quét) [allJobEvaluations]\n* **Mức lương tham khảo trên thị trường:** 13 – 25 triệu VNĐ [allJobEvaluations]\n* **Trạng thái:** Phù hợp một phần (Cần bổ sung một số kỹ năng để đạt tối đa) [allJobEvaluations]\n\n---\n\n### 🔍 Vì sao bạn lại phù hợp nhất với vị trí Phân tích Hệ thống / Product Owner (SA / PO)?\n\nSự phù hợp này không phải ngẫu nhiên mà được minh chứng trực tiếp bằng các con số và học phần cụ thể trong bảng điểm chính thức của bạn:\n\n1. **Nền tảng kỹ thuật và lập trình ứng dụng vững chắc (Điểm mạnh cốt lõi):**\n   * Bạn đã hoàn thành xuất sắc học phần **71ITSE30503 — Lập trình ứng dụng Web** với điểm số rất cao **9.3/10** (đóng góp tích cực vào kỹ năng hợp tác và phát triển giải pháp) [basis:71ITSE30503]. \n   * Các môn học liên quan đến quy trình hệ thống như **Hoạch định nguồn lực doanh nghiệp (ERP)** đạt **7.4/10** [basis:71ISDT40403] và **Nhập môn Hệ thống thông tin** đạt **7.5/10** [basis:71ISBC30103] giúp bạn có tư duy tổng quan về cách một hệ thống phần mềm vận hành để phục vụ cho các nghiệp vụ kinh doanh của doanh nghiệp.\n\n2. **Khả năng làm cầu nối giữa kinh doanh và kỹ thuật:**\n   * Vị trí SA/PO đòi hỏi sự kết hợp giữa tư duy công nghệ (hiểu cách làm phần mềm) và tư duy kinh doanh (hiểu quy trình doanh nghiệp, quản lý tính năng sản phẩm). Bảng điểm của bạn có sự cân đối rất tốt giữa nhóm môn lập trình, cơ sở dữ liệu và nhóm môn quản lý quy trình (như *Quản lý quy trình nghiệp vụ* đạt **8.1/10**) [basis:71ISDT40203].\n\n---\n\n### ⚠️ Khoảng trống cần bù đắp để tiến tới mức độ hoàn hảo cho vị trí này:\n\nMặc dù đứng vị trí số 1, hệ thống cũng chỉ ra một số điểm bạn cần cải thiện để đáp ứng trọn vẹn yêu cầu khắt khe từ các nhà tuyển dụng (JD) cho vị trí SA/PO:\n* **Kỹ năng sáng tạo, đổi mới và kỹ năng giao tiếp/thuyết trình nâng cao:** Một số học phần nền tảng lý thuyết hoặc ngoại ngữ giao tiếp (như Anh văn 2 đạt 7.0/10) [basis:71ENG210023] cần được trau dồi thêm để đạt mức độ chuyên sâu phục vụ cho việc đàm phán yêu cầu với khách hàng và stakeholders.\n\nBạn có muốn chúng ta đi sâu vào phân tích mô tả công việc thực tế (Sample JD) của vị trí **Product Owner / System Analyst** này để xem các nhà tuyển dụng đang yêu cầu cụ thể những công cụ gì (như Jira, vẽ sơ đồ UML, viết tài liệu SRS) không?",
-        "provider": "Google Gemini (gemini-3.5-flash-lite)",
-        "retrievedCount": 8,
-        "retrievalMode": "bm25",
-        "time": "15:04"
-      }
-    ]
+    "SV107": []
   },
   "feedbacks": [
     {
@@ -8378,45 +8214,638 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "15:19:42 10/12/2026",
-  "_updatedAtTs": 1796890782326,
+  "lastUpdatedAt": "15:13:57 14/12/2026",
+  "_updatedAtTs": 1797236037399,
   "majors": [
     {
-      "id": "cntt_httt",
-      "faculty": "Khoa Công nghệ Thông tin",
-      "name": "Hệ thống thông tin & Công nghệ thông tin",
-      "shortName": "CNTT / HTTT",
-      "codePrefix": "71IT",
+      "id": "vlu_7210205",
+      "majorCode": "7210205",
+      "block": "Khối ngành Nghệ thuật",
+      "blockId": "nghe_thuat",
+      "faculty": "Khoa Nghệ thuật Ứng dụng",
+      "name": "Thanh nhạc",
+      "shortName": "Thanh nhạc",
+      "codePrefix": "71MU",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/thanh-nhac",
       "domainLabels": {
-        "web_dev": "Web & Phần mềm",
-        "data_db": "Dữ liệu & CSDL",
-        "ba_process": "BA & Quy trình",
-        "sys_cloud": "Hệ thống & Cloud",
-        "math_analytics": "Toán & Phân tích",
-        "soft_skills": "Kỹ năng mềm"
+        "web_dev": "Biểu diễn & Sáng tác",
+        "data_db": "Kỹ thuật Thanh/Nhạc/Diễn",
+        "ba_process": "Dàn dựng & Kịch bản",
+        "sys_cloud": "Công cụ Sân khấu & Phòng thu",
+        "math_analytics": "Cảm thụ & Phê bình Nghệ thuật",
+        "soft_skills": "Giao tiếp & Biểu cảm Sân khấu"
+      }
+    },
+    {
+      "id": "vlu_7210208",
+      "majorCode": "7210208",
+      "block": "Khối ngành Nghệ thuật",
+      "blockId": "nghe_thuat",
+      "faculty": "Khoa Nghệ thuật Ứng dụng",
+      "name": "Piano",
+      "shortName": "Piano",
+      "codePrefix": "71MU",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/piano_vn",
+      "domainLabels": {
+        "web_dev": "Biểu diễn & Sáng tác",
+        "data_db": "Kỹ thuật Thanh/Nhạc/Diễn",
+        "ba_process": "Dàn dựng & Kịch bản",
+        "sys_cloud": "Công cụ Sân khấu & Phòng thu",
+        "math_analytics": "Cảm thụ & Phê bình Nghệ thuật",
+        "soft_skills": "Giao tiếp & Biểu cảm Sân khấu"
+      }
+    },
+    {
+      "id": "vlu_7210234",
+      "majorCode": "7210234",
+      "block": "Khối ngành Nghệ thuật",
+      "blockId": "nghe_thuat",
+      "faculty": "Khoa Nghệ thuật Sân khấu & Điện ảnh",
+      "name": "Diễn viên Kịch, Điện ảnh - Truyền hình",
+      "shortName": "Diễn viên Kịch, Điện ảnh - T…",
+      "codePrefix": "71TH",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/dien-vien-kich-dien-anh-truyen-hinh",
+      "domainLabels": {
+        "web_dev": "Biểu diễn & Sáng tác",
+        "data_db": "Kỹ thuật Thanh/Nhạc/Diễn",
+        "ba_process": "Dàn dựng & Kịch bản",
+        "sys_cloud": "Công cụ Sân khấu & Phòng thu",
+        "math_analytics": "Cảm thụ & Phê bình Nghệ thuật",
+        "soft_skills": "Giao tiếp & Biểu cảm Sân khấu"
+      }
+    },
+    {
+      "id": "vlu_7210235",
+      "majorCode": "7210235",
+      "block": "Khối ngành Nghệ thuật",
+      "blockId": "nghe_thuat",
+      "faculty": "Khoa Nghệ thuật Sân khấu & Điện ảnh",
+      "name": "Đạo diễn Điện ảnh, Truyền hình",
+      "shortName": "Đạo diễn Điện ảnh, Truyền hình",
+      "codePrefix": "71TH",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/dao-dien-dien-anh-truyen-hinh",
+      "domainLabels": {
+        "web_dev": "Biểu diễn & Sáng tác",
+        "data_db": "Kỹ thuật Thanh/Nhạc/Diễn",
+        "ba_process": "Dàn dựng & Kịch bản",
+        "sys_cloud": "Công cụ Sân khấu & Phòng thu",
+        "math_analytics": "Cảm thụ & Phê bình Nghệ thuật",
+        "soft_skills": "Giao tiếp & Biểu cảm Sân khấu"
+      }
+    },
+    {
+      "id": "vlu_7210402",
+      "majorCode": "7210402",
+      "block": "Khối ngành Thiết kế",
+      "blockId": "thiet_ke",
+      "faculty": "Khoa Mỹ thuật và Thiết kế",
+      "name": "Thiết kế Công nghiệp",
+      "shortName": "Thiết kế Công nghiệp",
+      "codePrefix": "71DE",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/thiet-ke-cong-nghiep",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Nhận diện Thị giác",
+        "data_db": "Nghiên cứu & Trải nghiệm",
+        "ba_process": "Quy trình Sản phẩm & UI/UX",
+        "sys_cloud": "Công cụ Adobe / Figma / 3D",
+        "math_analytics": "Thẩm mỹ, Bố cục & Màu sắc",
+        "soft_skills": "Thuyết trình Sáng tạo"
+      }
+    },
+    {
+      "id": "tk_nt",
+      "majorCode": "7210403",
+      "block": "Khối ngành Thiết kế",
+      "blockId": "thiet_ke",
+      "faculty": "Khoa Mỹ thuật và Thiết kế",
+      "name": "Thiết kế Đồ họa",
+      "shortName": "Thiết kế Đồ họa",
+      "codePrefix": "71DE",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/thiet-ke-do-hoa",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Nhận diện Thị giác",
+        "data_db": "Nghiên cứu & Trải nghiệm",
+        "ba_process": "Quy trình Sản phẩm & UI/UX",
+        "sys_cloud": "Công cụ Adobe / Figma / 3D",
+        "math_analytics": "Thẩm mỹ, Bố cục & Màu sắc",
+        "soft_skills": "Thuyết trình Sáng tạo"
+      }
+    },
+    {
+      "id": "vlu_7210404",
+      "majorCode": "7210404",
+      "block": "Khối ngành Thiết kế",
+      "blockId": "thiet_ke",
+      "faculty": "Khoa Mỹ thuật và Thiết kế",
+      "name": "Thiết kế Thời trang",
+      "shortName": "Thiết kế Thời trang",
+      "codePrefix": "71DE",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/thiet-ke-thoi-trang",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Nhận diện Thị giác",
+        "data_db": "Nghiên cứu & Trải nghiệm",
+        "ba_process": "Quy trình Sản phẩm & UI/UX",
+        "sys_cloud": "Công cụ Adobe / Figma / 3D",
+        "math_analytics": "Thẩm mỹ, Bố cục & Màu sắc",
+        "soft_skills": "Thuyết trình Sáng tạo"
+      }
+    },
+    {
+      "id": "vlu_7210409",
+      "majorCode": "7210409",
+      "block": "Khối ngành Thiết kế",
+      "blockId": "thiet_ke",
+      "faculty": "Khoa Mỹ thuật và Thiết kế",
+      "name": "Thiết kế Mỹ thuật số",
+      "shortName": "Thiết kế Mỹ thuật số",
+      "codePrefix": "71DE",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/thiet-ke-my-thuat-so",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Nhận diện Thị giác",
+        "data_db": "Nghiên cứu & Trải nghiệm",
+        "ba_process": "Quy trình Sản phẩm & UI/UX",
+        "sys_cloud": "Công cụ Adobe / Figma / 3D",
+        "math_analytics": "Thẩm mỹ, Bố cục & Màu sắc",
+        "soft_skills": "Thuyết trình Sáng tạo"
+      }
+    },
+    {
+      "id": "vlu_7580108",
+      "majorCode": "7580108",
+      "block": "Khối ngành Thiết kế",
+      "blockId": "thiet_ke",
+      "faculty": "Khoa Mỹ thuật và Thiết kế",
+      "name": "Thiết kế Nội thất",
+      "shortName": "Thiết kế Nội thất",
+      "codePrefix": "71DE",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/thiet-ke-noi-that",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Nhận diện Thị giác",
+        "data_db": "Nghiên cứu & Trải nghiệm",
+        "ba_process": "Quy trình Sản phẩm & UI/UX",
+        "sys_cloud": "Công cụ Adobe / Figma / 3D",
+        "math_analytics": "Thẩm mỹ, Bố cục & Màu sắc",
+        "soft_skills": "Thuyết trình Sáng tạo"
+      }
+    },
+    {
+      "id": "vlu_7220201",
+      "majorCode": "7220201",
+      "block": "Khối ngành Xã hội Nhân văn - Ngôn ngữ",
+      "blockId": "xhnv_ngon_ngu",
+      "faculty": "Khoa Ngoại ngữ",
+      "name": "Ngôn ngữ Anh",
+      "shortName": "Ngôn ngữ Anh",
+      "codePrefix": "71EN",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/nganh-ngon-ngu-anh",
+      "domainLabels": {
+        "web_dev": "Năng lực Ngôn ngữ & Chuyên môn",
+        "data_db": "Nghiên cứu Xã hội & Dữ liệu",
+        "ba_process": "Biên phiên dịch & Ứng dụng",
+        "sys_cloud": "Công cụ Số & Tra cứu Học thuật",
+        "math_analytics": "Tư duy Phản biện & Văn hóa",
+        "soft_skills": "Giao tiếp Đa văn hóa"
+      }
+    },
+    {
+      "id": "vlu_7220204",
+      "majorCode": "7220204",
+      "block": "Khối ngành Xã hội Nhân văn - Ngôn ngữ",
+      "blockId": "xhnv_ngon_ngu",
+      "faculty": "Khoa Ngôn ngữ và Văn hóa phương Đông",
+      "name": "Ngôn ngữ Trung Quốc",
+      "shortName": "Ngôn ngữ Trung Quốc",
+      "codePrefix": "71CN",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ngon-ngu-trung-quoc",
+      "domainLabels": {
+        "web_dev": "Năng lực Ngôn ngữ & Chuyên môn",
+        "data_db": "Nghiên cứu Xã hội & Dữ liệu",
+        "ba_process": "Biên phiên dịch & Ứng dụng",
+        "sys_cloud": "Công cụ Số & Tra cứu Học thuật",
+        "math_analytics": "Tư duy Phản biện & Văn hóa",
+        "soft_skills": "Giao tiếp Đa văn hóa"
+      }
+    },
+    {
+      "id": "vlu_7220210",
+      "majorCode": "7220210",
+      "block": "Khối ngành Xã hội Nhân văn - Ngôn ngữ",
+      "blockId": "xhnv_ngon_ngu",
+      "faculty": "Khoa Ngôn ngữ và Văn hóa Hàn Quốc",
+      "name": "Ngôn ngữ Hàn Quốc",
+      "shortName": "Ngôn ngữ Hàn Quốc",
+      "codePrefix": "71KR",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ngon-ngu-han-quoc",
+      "domainLabels": {
+        "web_dev": "Năng lực Ngôn ngữ & Chuyên môn",
+        "data_db": "Nghiên cứu Xã hội & Dữ liệu",
+        "ba_process": "Biên phiên dịch & Ứng dụng",
+        "sys_cloud": "Công cụ Số & Tra cứu Học thuật",
+        "math_analytics": "Tư duy Phản biện & Văn hóa",
+        "soft_skills": "Giao tiếp Đa văn hóa"
+      }
+    },
+    {
+      "id": "vlu_7229030",
+      "majorCode": "7229030",
+      "block": "Khối ngành Xã hội Nhân văn - Ngôn ngữ",
+      "blockId": "xhnv_ngon_ngu",
+      "faculty": "Khoa Xã hội và Nhân văn",
+      "name": "Văn học Ứng dụng",
+      "shortName": "Văn học Ứng dụng",
+      "codePrefix": "71LI",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/van-hoc",
+      "domainLabels": {
+        "web_dev": "Năng lực Ngôn ngữ & Chuyên môn",
+        "data_db": "Nghiên cứu Xã hội & Dữ liệu",
+        "ba_process": "Biên phiên dịch & Ứng dụng",
+        "sys_cloud": "Công cụ Số & Tra cứu Học thuật",
+        "math_analytics": "Tư duy Phản biện & Văn hóa",
+        "soft_skills": "Giao tiếp Đa văn hóa"
+      }
+    },
+    {
+      "id": "vlu_7310608",
+      "majorCode": "7310608",
+      "block": "Khối ngành Xã hội Nhân văn - Ngôn ngữ",
+      "blockId": "xhnv_ngon_ngu",
+      "faculty": "Khoa Xã hội và Nhân văn",
+      "name": "Đông phương học",
+      "shortName": "Đông phương học",
+      "codePrefix": "71OR",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/dong-phuong-hoc",
+      "domainLabels": {
+        "web_dev": "Năng lực Ngôn ngữ & Chuyên môn",
+        "data_db": "Nghiên cứu Xã hội & Dữ liệu",
+        "ba_process": "Biên phiên dịch & Ứng dụng",
+        "sys_cloud": "Công cụ Số & Tra cứu Học thuật",
+        "math_analytics": "Tư duy Phản biện & Văn hóa",
+        "soft_skills": "Giao tiếp Đa văn hóa"
+      }
+    },
+    {
+      "id": "vlu_7310401",
+      "majorCode": "7310401",
+      "block": "Khối ngành Xã hội Nhân văn - Ngôn ngữ",
+      "blockId": "xhnv_ngon_ngu",
+      "faculty": "Khoa Xã hội và Nhân văn",
+      "name": "Tâm lý học",
+      "shortName": "Tâm lý học",
+      "codePrefix": "71PS",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/tam-ly-hoc",
+      "domainLabels": {
+        "web_dev": "Năng lực Ngôn ngữ & Chuyên môn",
+        "data_db": "Nghiên cứu Xã hội & Dữ liệu",
+        "ba_process": "Biên phiên dịch & Ứng dụng",
+        "sys_cloud": "Công cụ Số & Tra cứu Học thuật",
+        "math_analytics": "Tư duy Phản biện & Văn hóa",
+        "soft_skills": "Giao tiếp Đa văn hóa"
+      }
+    },
+    {
+      "id": "vlu_7320104",
+      "majorCode": "7320104",
+      "block": "Khối ngành Truyền thông",
+      "blockId": "truyen_thong",
+      "faculty": "Khoa Quan hệ Công chúng - Truyền thông",
+      "name": "Truyền thông Đa phương tiện",
+      "shortName": "Truyền thông Đa phương tiện",
+      "codePrefix": "71PR",
+      "seedGroupId": "dl_tt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/truyen-thong-da-phuong-tien",
+      "domainLabels": {
+        "web_dev": "Truyền thông & Quan hệ Công chúng",
+        "data_db": "Sản xuất Nội dung & Media",
+        "ba_process": "Chiến dịch & Tổ chức Sự kiện",
+        "sys_cloud": "Công nghệ Truyền thông & Studio",
+        "math_analytics": "Phân tích Công chúng & Khủng hoảng",
+        "soft_skills": "Kể chuyện & Thuyết phục"
+      }
+    },
+    {
+      "id": "vlu_7320108",
+      "majorCode": "7320108",
+      "block": "Khối ngành Truyền thông",
+      "blockId": "truyen_thong",
+      "faculty": "Khoa Quan hệ Công chúng - Truyền thông",
+      "name": "Quan hệ Công chúng",
+      "shortName": "Quan hệ Công chúng",
+      "codePrefix": "71PR",
+      "seedGroupId": "dl_tt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/quan-he-cong-chung",
+      "domainLabels": {
+        "web_dev": "Truyền thông & Quan hệ Công chúng",
+        "data_db": "Sản xuất Nội dung & Media",
+        "ba_process": "Chiến dịch & Tổ chức Sự kiện",
+        "sys_cloud": "Công nghệ Truyền thông & Studio",
+        "math_analytics": "Phân tích Công chúng & Khủng hoảng",
+        "soft_skills": "Kể chuyện & Thuyết phục"
+      }
+    },
+    {
+      "id": "vlu_7320106",
+      "majorCode": "7320106",
+      "block": "Khối ngành Truyền thông",
+      "blockId": "truyen_thong",
+      "faculty": "Khoa Quan hệ Công chúng - Truyền thông",
+      "name": "Công nghệ Truyền thông",
+      "shortName": "Công nghệ Truyền thông",
+      "codePrefix": "71PR",
+      "seedGroupId": "dl_tt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-truyen-thong-vn",
+      "domainLabels": {
+        "web_dev": "Truyền thông & Quan hệ Công chúng",
+        "data_db": "Sản xuất Nội dung & Media",
+        "ba_process": "Chiến dịch & Tổ chức Sự kiện",
+        "sys_cloud": "Công nghệ Truyền thông & Studio",
+        "math_analytics": "Phân tích Công chúng & Khủng hoảng",
+        "soft_skills": "Kể chuyện & Thuyết phục"
+      }
+    },
+    {
+      "id": "vlu_7210302",
+      "majorCode": "7210302",
+      "block": "Khối ngành Truyền thông",
+      "blockId": "truyen_thong",
+      "faculty": "Khoa Nghệ thuật Sân khấu & Điện ảnh",
+      "name": "Công nghệ Điện ảnh - Truyền hình",
+      "shortName": "Công nghệ Điện ảnh - Truyền…",
+      "codePrefix": "71FI",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-dien-anh-truyen-hinh",
+      "domainLabels": {
+        "web_dev": "Truyền thông & Quan hệ Công chúng",
+        "data_db": "Sản xuất Nội dung & Media",
+        "ba_process": "Chiến dịch & Tổ chức Sự kiện",
+        "sys_cloud": "Công nghệ Truyền thông & Studio",
+        "math_analytics": "Phân tích Công chúng & Khủng hoảng",
+        "soft_skills": "Kể chuyện & Thuyết phục"
+      }
+    },
+    {
+      "id": "vlu_7210303",
+      "majorCode": "7210303",
+      "block": "Khối ngành Truyền thông",
+      "blockId": "truyen_thong",
+      "faculty": "Khoa Nghệ thuật Sân khấu & Điện ảnh",
+      "name": "Thiết kế âm thanh, ánh sáng",
+      "shortName": "Thiết kế âm thanh, ánh sáng",
+      "codePrefix": "71FI",
+      "seedGroupId": "tk_nt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/thiet-ke-am-thanh-anh-sang",
+      "domainLabels": {
+        "web_dev": "Truyền thông & Quan hệ Công chúng",
+        "data_db": "Sản xuất Nội dung & Media",
+        "ba_process": "Chiến dịch & Tổ chức Sự kiện",
+        "sys_cloud": "Công nghệ Truyền thông & Studio",
+        "math_analytics": "Phân tích Công chúng & Khủng hoảng",
+        "soft_skills": "Kể chuyện & Thuyết phục"
+      }
+    },
+    {
+      "id": "vlu_7320105",
+      "majorCode": "7320105",
+      "block": "Khối ngành Truyền thông",
+      "blockId": "truyen_thong",
+      "faculty": "Khoa Quan hệ Công chúng - Truyền thông",
+      "name": "Truyền thông Đại chúng",
+      "shortName": "Truyền thông Đại chúng",
+      "codePrefix": "71PR",
+      "seedGroupId": "dl_tt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/truyen-thong-dai-chung",
+      "domainLabels": {
+        "web_dev": "Truyền thông & Quan hệ Công chúng",
+        "data_db": "Sản xuất Nội dung & Media",
+        "ba_process": "Chiến dịch & Tổ chức Sự kiện",
+        "sys_cloud": "Công nghệ Truyền thông & Studio",
+        "math_analytics": "Phân tích Công chúng & Khủng hoảng",
+        "soft_skills": "Kể chuyện & Thuyết phục"
+      }
+    },
+    {
+      "id": "vlu_7310106",
+      "majorCode": "7310106",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Thương mại",
+      "name": "Kinh tế Quốc tế",
+      "shortName": "Kinh tế Quốc tế",
+      "codePrefix": "71EC",
+      "seedGroupId": "qtkd_mkt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/kinh-te-quoc-te",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
       }
     },
     {
       "id": "qtkd_mkt",
-      "faculty": "Khoa Quản trị Kinh doanh & Thương mại",
-      "name": "Quản trị Kinh doanh & Digital Marketing",
-      "shortName": "QTKD & Marketing",
-      "codePrefix": "71MK",
+      "majorCode": "7340101",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Quản trị Kinh doanh",
+      "name": "Quản trị Kinh doanh",
+      "shortName": "Quản trị Kinh doanh",
+      "codePrefix": "71BA",
+      "seedGroupId": "qtkd_mkt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/quan-tri-kinh-doanh",
       "domainLabels": {
-        "web_dev": "Digital Marketing",
-        "data_db": "Nghiên cứu & Dữ liệu TT",
-        "ba_process": "Bán hàng & CRM",
-        "sys_cloud": "Công cụ Martech & TMĐT",
-        "math_analytics": "Chiến lược Kinh doanh",
-        "soft_skills": "Giao tiếp & Đàm phán"
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
+      }
+    },
+    {
+      "id": "vlu_7340115",
+      "majorCode": "7340115",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Quản trị Kinh doanh",
+      "name": "Marketing",
+      "shortName": "Marketing",
+      "codePrefix": "71MK",
+      "seedGroupId": "qtkd_mkt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/maketingvie",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
+      }
+    },
+    {
+      "id": "vlu_7340116",
+      "majorCode": "7340116",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Quản trị Kinh doanh",
+      "name": "Bất động sản",
+      "shortName": "Bất động sản",
+      "codePrefix": "71RE",
+      "seedGroupId": "qtkd_mkt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/bat-dong-san",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
+      }
+    },
+    {
+      "id": "vlu_7340120",
+      "majorCode": "7340120",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Thương mại",
+      "name": "Kinh doanh Quốc tế",
+      "shortName": "Kinh doanh Quốc tế",
+      "codePrefix": "71IB",
+      "seedGroupId": "qtkd_mkt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/kinh-doanh-quoc-te",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
+      }
+    },
+    {
+      "id": "vlu_7340121",
+      "majorCode": "7340121",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Thương mại",
+      "name": "Kinh doanh Thương mại",
+      "shortName": "Kinh doanh Thương mại",
+      "codePrefix": "71CO",
+      "seedGroupId": "qtkd_mkt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/kinh-doanh-thuong-mai",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
+      }
+    },
+    {
+      "id": "vlu_7340122",
+      "majorCode": "7340122",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Thương mại",
+      "name": "Thương mại Điện tử",
+      "shortName": "Thương mại Điện tử",
+      "codePrefix": "71EC",
+      "seedGroupId": "qtkd_mkt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/thuong-mai-dien-tu",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
       }
     },
     {
       "id": "tc_kt",
-      "faculty": "Khoa Tài chính – Ngân hàng & Kế toán",
-      "name": "Tài chính – Ngân hàng & Kế toán – Kiểm toán",
-      "shortName": "Tài chính & Kế toán",
+      "majorCode": "7340201",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Tài chính - Ngân hàng",
+      "name": "Tài chính - Ngân hàng",
+      "shortName": "Tài chính - Ngân hàng",
       "codePrefix": "71FI",
+      "seedGroupId": "tc_kt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/tai-chinh-ngan-hang",
       "domainLabels": {
         "web_dev": "Kế toán & Báo cáo TC",
         "data_db": "Phân tích Tài chính",
@@ -8427,48 +8856,773 @@
       }
     },
     {
-      "id": "dl_tt",
-      "faculty": "Khoa Du lịch & Quan hệ Công chúng – Truyền thông",
-      "name": "Quản trị Du lịch – Nhà hàng – Khách sạn & PR",
-      "shortName": "Du lịch & Truyền thông",
-      "codePrefix": "71TR",
+      "id": "vlu_7340205",
+      "majorCode": "7340205",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Tài chính - Ngân hàng",
+      "name": "Công nghệ Tài chính",
+      "shortName": "Công nghệ Tài chính",
+      "codePrefix": "71FI",
+      "seedGroupId": "tc_kt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-tai-chinh",
       "domainLabels": {
-        "web_dev": "Truyền thông & PR",
-        "data_db": "Tổ chức Sự kiện & Media",
-        "ba_process": "Điều hành Tour & Lữ hành",
-        "sys_cloud": "Quản trị Khách sạn & OTA",
-        "math_analytics": "Văn hóa & Trải nghiệm KH",
-        "soft_skills": "Ngoại ngữ & Dịch vụ"
+        "web_dev": "Kế toán & Báo cáo TC",
+        "data_db": "Phân tích Tài chính",
+        "ba_process": "Thuế & Kiểm soát nội bộ",
+        "sys_cloud": "Phần mềm Kế toán / ERP",
+        "math_analytics": "Định giá & Quản trị rủi ro",
+        "soft_skills": "Đạo đức nghề & Giao tiếp"
       }
     },
     {
-      "id": "tk_nt",
-      "faculty": "Khoa Thiết kế & Nghệ thuật",
-      "name": "Thiết kế Đồ họa & Truyền thông Đa phương tiện",
-      "shortName": "Thiết kế & Sáng tạo",
+      "id": "vlu_7340301",
+      "majorCode": "7340301",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Kế toán - Kiểm toán",
+      "name": "Kế toán",
+      "shortName": "Kế toán",
+      "codePrefix": "71AC",
+      "seedGroupId": "tc_kt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/ke-toan",
+      "domainLabels": {
+        "web_dev": "Kế toán & Báo cáo TC",
+        "data_db": "Phân tích Tài chính",
+        "ba_process": "Thuế & Kiểm soát nội bộ",
+        "sys_cloud": "Phần mềm Kế toán / ERP",
+        "math_analytics": "Định giá & Quản trị rủi ro",
+        "soft_skills": "Đạo đức nghề & Giao tiếp"
+      }
+    },
+    {
+      "id": "vlu_7380101",
+      "majorCode": "7380101",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Luật",
+      "name": "Luật",
+      "shortName": "Luật",
+      "codePrefix": "71LA",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/luat",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
+      }
+    },
+    {
+      "id": "vlu_7380107",
+      "majorCode": "7380107",
+      "block": "Khối ngành Kinh doanh - Quản lý",
+      "blockId": "kinh_doanh_quan_ly",
+      "faculty": "Khoa Luật",
+      "name": "Luật Kinh tế",
+      "shortName": "Luật Kinh tế",
+      "codePrefix": "71LA",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/luat-kinh-te",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Kinh doanh & Quản trị",
+        "data_db": "Phân tích Thị trường & Tài chính",
+        "ba_process": "Vận hành, Pháp lý & CRM",
+        "sys_cloud": "Công cụ ERP / Martech / TMĐT",
+        "math_analytics": "Chiến lược & Quản trị Rủi ro",
+        "soft_skills": "Đàm phán & Lãnh đạo"
+      }
+    },
+    {
+      "id": "vlu_7420201",
+      "majorCode": "7420201",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Ứng dụng",
+      "name": "Công nghệ Sinh học",
+      "shortName": "Công nghệ Sinh học",
+      "codePrefix": "71BT",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-sinh-hoc",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7420207",
+      "majorCode": "7420207",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Ứng dụng",
+      "name": "Công nghệ Thẩm mỹ",
+      "shortName": "Công nghệ Thẩm mỹ",
+      "codePrefix": "71BT",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-tham-my",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7540101",
+      "majorCode": "7540101",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Ứng dụng",
+      "name": "Công nghệ Thực phẩm",
+      "shortName": "Công nghệ Thực phẩm",
+      "codePrefix": "71FT",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-thuc-pham",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7460108",
+      "majorCode": "7460108",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "name": "Khoa học Dữ liệu",
+      "shortName": "Khoa học Dữ liệu",
+      "codePrefix": "71IT",
+      "seedGroupId": "cntt_httt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/khoa-hoc-du-lieu",
+      "domainLabels": {
+        "web_dev": "Web & Phần mềm",
+        "data_db": "Dữ liệu & CSDL",
+        "ba_process": "BA & Quy trình",
+        "sys_cloud": "Hệ thống & Cloud",
+        "math_analytics": "Toán & Phân tích",
+        "soft_skills": "Kỹ năng mềm"
+      }
+    },
+    {
+      "id": "cntt_httt",
+      "majorCode": "7480104",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "name": "Hệ thống Thông tin",
+      "shortName": "Hệ thống Thông tin",
+      "codePrefix": "71IT",
+      "seedGroupId": "cntt_httt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/he-thong-thong-tin",
+      "domainLabels": {
+        "web_dev": "Web & Phần mềm",
+        "data_db": "Dữ liệu & CSDL",
+        "ba_process": "BA & Quy trình",
+        "sys_cloud": "Hệ thống & Cloud",
+        "math_analytics": "Toán & Phân tích",
+        "soft_skills": "Kỹ năng mềm"
+      }
+    },
+    {
+      "id": "vlu_7480103",
+      "majorCode": "7480103",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "name": "Kỹ thuật Phần mềm",
+      "shortName": "Kỹ thuật Phần mềm",
+      "codePrefix": "71IT",
+      "seedGroupId": "cntt_httt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ky-thuat-phan-mem",
+      "domainLabels": {
+        "web_dev": "Web & Phần mềm",
+        "data_db": "Dữ liệu & CSDL",
+        "ba_process": "BA & Quy trình",
+        "sys_cloud": "Hệ thống & Cloud",
+        "math_analytics": "Toán & Phân tích",
+        "soft_skills": "Kỹ năng mềm"
+      }
+    },
+    {
+      "id": "vlu_7480201",
+      "majorCode": "7480201",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "name": "Công nghệ Thông tin",
+      "shortName": "Công nghệ Thông tin",
+      "codePrefix": "71IT",
+      "seedGroupId": "cntt_httt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-thong-tin",
+      "domainLabels": {
+        "web_dev": "Web & Phần mềm",
+        "data_db": "Dữ liệu & CSDL",
+        "ba_process": "BA & Quy trình",
+        "sys_cloud": "Hệ thống & Cloud",
+        "math_analytics": "Toán & Phân tích",
+        "soft_skills": "Kỹ năng mềm"
+      }
+    },
+    {
+      "id": "vlu_7480102",
+      "majorCode": "7480102",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "name": "Mạng máy tính và Truyền thông dữ liệu",
+      "shortName": "Mạng máy tính và Truyền thôn…",
+      "codePrefix": "71IT",
+      "seedGroupId": "cntt_httt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/mang-may-tinh-va-truyen-thong-du-lieu",
+      "domainLabels": {
+        "web_dev": "Web & Phần mềm",
+        "data_db": "Dữ liệu & CSDL",
+        "ba_process": "BA & Quy trình",
+        "sys_cloud": "Hệ thống & Cloud",
+        "math_analytics": "Toán & Phân tích",
+        "soft_skills": "Kỹ năng mềm"
+      }
+    },
+    {
+      "id": "vlu_7480107",
+      "majorCode": "7480107",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Công nghệ Thông tin",
+      "name": "Trí tuệ Nhân tạo",
+      "shortName": "Trí tuệ Nhân tạo",
+      "codePrefix": "71IT",
+      "seedGroupId": "cntt_httt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/tri-tue-nhan-tao",
+      "domainLabels": {
+        "web_dev": "Web & Phần mềm",
+        "data_db": "Dữ liệu & CSDL",
+        "ba_process": "BA & Quy trình",
+        "sys_cloud": "Hệ thống & Cloud",
+        "math_analytics": "Toán & Phân tích",
+        "soft_skills": "Kỹ năng mềm"
+      }
+    },
+    {
+      "id": "vlu_7510605",
+      "majorCode": "7510605",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Kỹ thuật Cơ - Điện và Máy tính",
+      "name": "Logistics và Quản lý chuỗi cung ứng",
+      "shortName": "Logistics và Quản lý chuỗi c…",
+      "codePrefix": "71LO",
+      "seedGroupId": "qtkd_mkt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/logistics-va-quan-ly-chuoi-cung-ung",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7520118",
+      "majorCode": "7520118",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Kỹ thuật Cơ - Điện và Máy tính",
+      "name": "Kỹ thuật Hệ thống Công nghiệp",
+      "shortName": "Kỹ thuật Hệ thống Công nghiệp",
+      "codePrefix": "71IE",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ky-thuat-he-thong-cong-nghiep",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7510205",
+      "majorCode": "7510205",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Kỹ thuật Ô tô",
+      "name": "Công nghệ Kỹ thuật Ô tô",
+      "shortName": "Công nghệ Kỹ thuật Ô tô",
+      "codePrefix": "71AU",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-ky-thuat-o-to",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7510301",
+      "majorCode": "7510301",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Kỹ thuật Cơ - Điện và Máy tính",
+      "name": "Công nghệ Kỹ thuật điện, Điện tử",
+      "shortName": "Công nghệ Kỹ thuật điện, Điệ…",
+      "codePrefix": "71EE",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-ky-thuat-dien-dien-tu",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7520114",
+      "majorCode": "7520114",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Kỹ thuật Cơ - Điện và Máy tính",
+      "name": "Kỹ thuật Cơ điện tử",
+      "shortName": "Kỹ thuật Cơ điện tử",
+      "codePrefix": "71ME",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ky-thuat-co-dien-tu",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7520115",
+      "majorCode": "7520115",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Kỹ thuật Cơ - Điện và Máy tính",
+      "name": "Kỹ thuật Nhiệt",
+      "shortName": "Kỹ thuật Nhiệt",
+      "codePrefix": "71TE",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ky-thuat-nhiet",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7520120",
+      "majorCode": "7520120",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Kỹ thuật Cơ - Điện và Máy tính",
+      "name": "Kỹ thuật Hàng không",
+      "shortName": "Kỹ thuật Hàng không",
+      "codePrefix": "71AE",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ky-thuat-hang-khong",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7580201",
+      "majorCode": "7580201",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Xây dựng",
+      "name": "Kỹ thuật Xây dựng",
+      "shortName": "Kỹ thuật Xây dựng",
+      "codePrefix": "71CE",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ky-thuat-xay-dung",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7580302",
+      "majorCode": "7580302",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Xây dựng",
+      "name": "Quản lý Xây dựng",
+      "shortName": "Quản lý Xây dựng",
+      "codePrefix": "71CM",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/quan-ly-xay-dung",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7580205",
+      "majorCode": "7580205",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Xây dựng",
+      "name": "Kỹ thuật xây dựng công trình giao thông",
+      "shortName": "Kỹ thuật xây dựng công trình…",
+      "codePrefix": "71CE",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ky-thuat-xay-dung-cong-trinh-giao-thong",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7510406",
+      "majorCode": "7510406",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Môi trường",
+      "name": "Công nghệ Kỹ thuật Môi trường",
+      "shortName": "Công nghệ Kỹ thuật Môi trường",
+      "codePrefix": "71EV",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/cong-nghe-ky-thuat-moi-truong",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7850101",
+      "majorCode": "7850101",
+      "block": "Khối ngành Công nghệ - Kỹ thuật",
+      "blockId": "cong_nghe_ky_thuat",
+      "faculty": "Khoa Môi trường",
+      "name": "Quản lý Tài nguyên & Môi trường",
+      "shortName": "Quản lý Tài nguyên & Môi trư…",
+      "codePrefix": "71EV",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/quan-ly-tai-nguyen-va-moi-truong",
+      "domainLabels": {
+        "web_dev": "Thiết kế & Phát triển Kỹ thuật",
+        "data_db": "Dữ liệu & Đo lường Kỹ thuật",
+        "ba_process": "Quy trình & Quản trị Hệ thống",
+        "sys_cloud": "Công nghệ & Công cụ Chuyên ngành",
+        "math_analytics": "Toán Ứng dụng & Phân tích",
+        "soft_skills": "Làm việc nhóm & Dự án"
+      }
+    },
+    {
+      "id": "vlu_7580101",
+      "majorCode": "7580101",
+      "block": "Khối ngành Kiến trúc",
+      "blockId": "kien_truc",
+      "faculty": "Khoa Kiến trúc",
+      "name": "Kiến trúc",
+      "shortName": "Kiến trúc",
+      "codePrefix": "71AR",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/kien-truc",
+      "domainLabels": {
+        "web_dev": "Thiết kế Kiến trúc & Đô thị",
+        "data_db": "Kết cấu, Vật liệu & Môi trường",
+        "ba_process": "Hồ sơ Kỹ thuật & Pháp lý XD",
+        "sys_cloud": "AutoCAD / Revit / BIM / 3D",
+        "math_analytics": "Tư duy Không gian & Thẩm mỹ",
+        "soft_skills": "Thuyết trình Đồ án & Phối hợp"
+      }
+    },
+    {
+      "id": "vlu_7720201",
+      "majorCode": "7720201",
+      "block": "Khối ngành Khoa học Sức khỏe",
+      "blockId": "khoa_hoc_suc_khoe",
+      "faculty": "Khoa Dược",
+      "name": "Dược học",
+      "shortName": "Dược học",
+      "codePrefix": "71PH",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/duoc-hoc",
+      "domainLabels": {
+        "web_dev": "Chuyên môn Lâm sàng & Y Dược",
+        "data_db": "Chẩn đoán, Xét nghiệm & Dữ liệu Y sinh",
+        "ba_process": "Quy trình An toàn & Chăm sóc",
+        "sys_cloud": "Thiết bị Y tế & Hệ thống HIS",
+        "math_analytics": "Nghiên cứu Y học Thực chứng",
+        "soft_skills": "Y đức & Giao tiếp Bệnh nhân"
+      }
+    },
+    {
+      "id": "vlu_7720301",
+      "majorCode": "7720301",
+      "block": "Khối ngành Khoa học Sức khỏe",
+      "blockId": "khoa_hoc_suc_khoe",
+      "faculty": "Khoa Điều dưỡng - Kỹ thuật Y học",
+      "name": "Điều dưỡng",
+      "shortName": "Điều dưỡng",
+      "codePrefix": "71NU",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/dieu-duong",
+      "domainLabels": {
+        "web_dev": "Chuyên môn Lâm sàng & Y Dược",
+        "data_db": "Chẩn đoán, Xét nghiệm & Dữ liệu Y sinh",
+        "ba_process": "Quy trình An toàn & Chăm sóc",
+        "sys_cloud": "Thiết bị Y tế & Hệ thống HIS",
+        "math_analytics": "Nghiên cứu Y học Thực chứng",
+        "soft_skills": "Y đức & Giao tiếp Bệnh nhân"
+      }
+    },
+    {
+      "id": "vlu_7720501",
+      "majorCode": "7720501",
+      "block": "Khối ngành Khoa học Sức khỏe",
+      "blockId": "khoa_hoc_suc_khoe",
+      "faculty": "Khoa Răng - Hàm - Mặt",
+      "name": "Răng - Hàm - Mặt",
+      "shortName": "Răng - Hàm - Mặt",
       "codePrefix": "71DE",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/bac-si-rang-ham-mat",
       "domainLabels": {
-        "web_dev": "Thiết kế Đồ họa & Nhận diện",
-        "data_db": "Motion & Video dựng phim",
-        "ba_process": "UI/UX & Sản phẩm số",
-        "sys_cloud": "Công cụ Adobe / Figma / 3D",
-        "math_analytics": "Thẩm mỹ, Bố cục & Màu sắc",
-        "soft_skills": "Thuyết trình Sáng tạo"
+        "web_dev": "Chuyên môn Lâm sàng & Y Dược",
+        "data_db": "Chẩn đoán, Xét nghiệm & Dữ liệu Y sinh",
+        "ba_process": "Quy trình An toàn & Chăm sóc",
+        "sys_cloud": "Thiết bị Y tế & Hệ thống HIS",
+        "math_analytics": "Nghiên cứu Y học Thực chứng",
+        "soft_skills": "Y đức & Giao tiếp Bệnh nhân"
       }
     },
     {
-      "id": "nn_luat_khac",
-      "faculty": "Các Khoa Ngôn ngữ, Luật, Sức khỏe & Kỹ thuật",
-      "name": "Ngôn ngữ Anh / Luật Kinh tế / Dược / Kỹ thuật (Đa ngành mở rộng)",
-      "shortName": "Đa ngành mở rộng",
-      "codePrefix": "71VL",
+      "id": "vlu_7720101",
+      "majorCode": "7720101",
+      "block": "Khối ngành Khoa học Sức khỏe",
+      "blockId": "khoa_hoc_suc_khoe",
+      "faculty": "Khoa Y",
+      "name": "Y Khoa",
+      "shortName": "Y Khoa",
+      "codePrefix": "71MD",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/bac-sy-y-khoa",
       "domainLabels": {
-        "web_dev": "Nghiệp vụ Chuyên môn",
-        "data_db": "Phân tích & Tra cứu",
-        "ba_process": "Quy trình & Pháp chế",
-        "sys_cloud": "Công cụ & Công nghệ ngành",
-        "math_analytics": "Tư duy Phản biện & Nghiên cứu",
-        "soft_skills": "Ngoại ngữ & Giao tiếp"
+        "web_dev": "Chuyên môn Lâm sàng & Y Dược",
+        "data_db": "Chẩn đoán, Xét nghiệm & Dữ liệu Y sinh",
+        "ba_process": "Quy trình An toàn & Chăm sóc",
+        "sys_cloud": "Thiết bị Y tế & Hệ thống HIS",
+        "math_analytics": "Nghiên cứu Y học Thực chứng",
+        "soft_skills": "Y đức & Giao tiếp Bệnh nhân"
+      }
+    },
+    {
+      "id": "vlu_7720601",
+      "majorCode": "7720601",
+      "block": "Khối ngành Khoa học Sức khỏe",
+      "blockId": "khoa_hoc_suc_khoe",
+      "faculty": "Khoa Điều dưỡng - Kỹ thuật Y học",
+      "name": "Kỹ thuật Xét nghiệm Y học",
+      "shortName": "Kỹ thuật Xét nghiệm Y học",
+      "codePrefix": "71ML",
+      "seedGroupId": null,
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/ky-thuat-xet-nghiem-y-hoc",
+      "domainLabels": {
+        "web_dev": "Chuyên môn Lâm sàng & Y Dược",
+        "data_db": "Chẩn đoán, Xét nghiệm & Dữ liệu Y sinh",
+        "ba_process": "Quy trình An toàn & Chăm sóc",
+        "sys_cloud": "Thiết bị Y tế & Hệ thống HIS",
+        "math_analytics": "Nghiên cứu Y học Thực chứng",
+        "soft_skills": "Y đức & Giao tiếp Bệnh nhân"
+      }
+    },
+    {
+      "id": "vlu_7810101",
+      "majorCode": "7810101",
+      "block": "Khối ngành Du lịch",
+      "blockId": "du_lich",
+      "faculty": "Khoa Du lịch",
+      "name": "Du lịch",
+      "shortName": "Du lịch",
+      "codePrefix": "71TR",
+      "seedGroupId": "dl_tt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/du-lich",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Du lịch & Khách sạn",
+        "data_db": "Thiết kế Tour & Trải nghiệm KH",
+        "ba_process": "Điều hành Lữ hành & F&B",
+        "sys_cloud": "Quản trị Khách sạn (PMS) & OTA",
+        "math_analytics": "Văn hóa Điểm đến & Chất lượng",
+        "soft_skills": "Ngoại ngữ & Dịch vụ Chuyên nghiệp"
+      }
+    },
+    {
+      "id": "dl_tt",
+      "majorCode": "7810103",
+      "block": "Khối ngành Du lịch",
+      "blockId": "du_lich",
+      "faculty": "Khoa Du lịch",
+      "name": "Quản trị Dịch vụ Du lịch & Lữ hành",
+      "shortName": "Quản trị Dịch vụ Du lịch & L…",
+      "codePrefix": "71TR",
+      "seedGroupId": "dl_tt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/quan-tri-dich-vu-du-lich-and-lu-hanh",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Du lịch & Khách sạn",
+        "data_db": "Thiết kế Tour & Trải nghiệm KH",
+        "ba_process": "Điều hành Lữ hành & F&B",
+        "sys_cloud": "Quản trị Khách sạn (PMS) & OTA",
+        "math_analytics": "Văn hóa Điểm đến & Chất lượng",
+        "soft_skills": "Ngoại ngữ & Dịch vụ Chuyên nghiệp"
+      }
+    },
+    {
+      "id": "vlu_7810201",
+      "majorCode": "7810201",
+      "block": "Khối ngành Du lịch",
+      "blockId": "du_lich",
+      "faculty": "Khoa Du lịch",
+      "name": "Quản trị Khách sạn",
+      "shortName": "Quản trị Khách sạn",
+      "codePrefix": "71TR",
+      "seedGroupId": "dl_tt",
+      "standardProgram": true,
+      "specialProgram": true,
+      "url": "https://www.vlu.edu.vn/academics/majors/quan-tri-khach-san",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Du lịch & Khách sạn",
+        "data_db": "Thiết kế Tour & Trải nghiệm KH",
+        "ba_process": "Điều hành Lữ hành & F&B",
+        "sys_cloud": "Quản trị Khách sạn (PMS) & OTA",
+        "math_analytics": "Văn hóa Điểm đến & Chất lượng",
+        "soft_skills": "Ngoại ngữ & Dịch vụ Chuyên nghiệp"
+      }
+    },
+    {
+      "id": "vlu_7810202",
+      "majorCode": "7810202",
+      "block": "Khối ngành Du lịch",
+      "blockId": "du_lich",
+      "faculty": "Khoa Du lịch",
+      "name": "Quản trị Nhà hàng và Dịch vụ Ăn uống",
+      "shortName": "Quản trị Nhà hàng và Dịch vụ…",
+      "codePrefix": "71TR",
+      "seedGroupId": "dl_tt",
+      "standardProgram": true,
+      "specialProgram": false,
+      "url": "https://www.vlu.edu.vn/academics/majors/quan-tri-nha-hang-and-dich-vu-an-uong",
+      "domainLabels": {
+        "web_dev": "Nghiệp vụ Du lịch & Khách sạn",
+        "data_db": "Thiết kế Tour & Trải nghiệm KH",
+        "ba_process": "Điều hành Lữ hành & F&B",
+        "sys_cloud": "Quản trị Khách sạn (PMS) & OTA",
+        "math_analytics": "Văn hóa Điểm đến & Chất lượng",
+        "soft_skills": "Ngoại ngữ & Dịch vụ Chuyên nghiệp"
       }
     }
   ],

@@ -2,6 +2,7 @@
 // Liên kết trực tiếp kho dữ liệu .csv trong thư mục src/data/csv/ (CLOs, JDs, Skills, Mappings, Resources) với ứng dụng.
 
 export const CSV_DATASET_PATHS = {
+  vluMajors: './src/data/csv/vlu_majors.csv',
   closCurriculum: './src/data/csv/clos_curriculum.csv',
   cloSkillMappings: './src/data/csv/clo_skill_mappings.csv',
   jobDescriptions: './src/data/csv/job_descriptions_jds.csv',

@@ -559,7 +559,7 @@ export function computeRoadmap(jobRec, resources, progressMap = {}) {
  * Thống kê quản trị: So sánh Chương trình đào tạo (CTĐT) với nhu cầu thị trường tuyển dụng (397 JD)
  */
 export function computeCurriculumAnalytics(courses, cloMappings, jobRoles = JOB_ROLES, allSkills = SKILLS, majorFilter = 'ALL') {
-  const filteredCourses = majorFilter === 'ALL' ? courses : courses.filter(c => c.majorId === majorFilter);
+  const filteredCourses = majorFilter === 'ALL' ? courses : courses.filter(c => c.majorId === majorFilter || c.majorId === 'ALL');
   const filteredRoles = majorFilter === 'ALL' ? jobRoles : jobRoles.filter(r => r.majorId === majorFilter || r.majorId === 'ALL');
   const filteredSkills = majorFilter === 'ALL'
     ? allSkills

@@ -38,7 +38,8 @@ import {
   openEvidenceDrawer,
   openModal,
   closeModal,
-  escapeHtml
+  escapeHtml,
+  renderMajorOptgroups
 } from './components/layout.js';
 
 import { renderLoginPage } from './pages/login.js';
@@ -109,6 +110,8 @@ const uiState = {
   expEqSearch: '',
   adminMajorFilter: 'ALL',
   adminDataMajorFilter: 'ALL',
+  adminMajorBlockFilter: 'ALL',
+  adminMajorSearch: '',
   adminDataTab: 'jobs',
   adminSkillFwFilter: 'ALL',
   adminSkillSearch: '',
@@ -156,18 +159,33 @@ function buildContext() {
   const allSkills = state.skills || [];
   // Lọc bỏ ánh xạ lỗi thời (status === 'deprecated', trỏ tới 53 mã tự đặt cũ) trước khi tính điểm — KHÔNG sửa công thức scoring.js
   const activeCloMappings = (state.cloMappings || []).filter(m => m.status !== 'deprecated');
+  const selectedAdminMajor = (state.majors || []).find(m => m.id === uiState.adminMajorFilter);
+  const adminHasDirectData = selectedAdminMajor && (
+    state.courses.some(c => c.majorId === selectedAdminMajor.id) ||
+    state.jobRoles.some(r => r.majorId === selectedAdminMajor.id)
+  );
+  const effectiveAdminMajorFilter = (uiState.adminMajorFilter && uiState.adminMajorFilter !== 'ALL' && !adminHasDirectData && selectedAdminMajor?.seedGroupId)
+    ? selectedAdminMajor.seedGroupId
+    : (uiState.adminMajorFilter || 'ALL');
+
   const analytics = computeCurriculumAnalytics(
     state.courses,
     activeCloMappings,
     state.jobRoles,
     allSkills,
-    uiState.adminMajorFilter || 'ALL'
+    effectiveAdminMajorFilter
   );
   const hasConfirmedTranscript = user?.role === 'student' ? store.hasConfirmedTranscript(user) : true;
 
-  // Dữ liệu tính toán cho sinh viên theo đúng Khoa / Ngành của sinh viên đó
+  // Dữ liệu tính toán cho sinh viên theo đúng Khoa / Ngành của sinh viên đó (liên kết seedGroupId cho 64 ngành)
   const activeStudent = user?.role === 'student' ? user : state.users.find(u => u.role === 'student');
-  const studentMajorObj = (state.majors || []).find(m => m.id === activeStudent?.majorId) || (state.majors || [])[0];
+  const studentMajorObj = (state.majors || []).find(m => m.id === activeStudent?.majorId)
+    || (state.majors || []).find(m => m.id === 'cntt_httt')
+    || (state.majors || [])[0];
+  const studentHasDirectJobs = studentMajorObj && state.jobRoles.some(r => r.majorId === studentMajorObj.id);
+  const effectiveStudentMajorId = (!studentHasDirectJobs && studentMajorObj?.seedGroupId)
+    ? studentMajorObj.seedGroupId
+    : (activeStudent?.majorId || 'cntt_httt');
   const activeTr = store.getActiveTranscript(activeStudent);
   const rowsToScore = (user?.role === 'student' && uiState.transcriptDraft) ? uiState.transcriptDraft : (activeTr?.rows || []);
   const confirmedRows = hasConfirmedTranscript ? (activeTr?.rows || []) : [];
@@ -180,7 +198,7 @@ function buildContext() {
     activeCloMappings,
     state.config,
     allSkills,
-    activeStudent?.majorId
+    effectiveStudentMajorId
   );
   // Bước chuẩn bị trước khi chấm nghề (không sửa scoring.js): quy đổi một bước S -> T theo bảng kỹ năng tương đương
   applyEquivalences(competency.profileMap, state.skillEquivalences || [], state.jobRoles);
@@ -191,7 +209,7 @@ function buildContext() {
     state.jobRoles,
     state.config,
     allSkills,
-    activeStudent?.majorId
+    effectiveStudentMajorId
   );
 
   const sameMajorRecs = jobRecs.filter(r => r.isSameMajor);
@@ -626,6 +644,19 @@ function bindPageListeners(ctx) {
   const admDataMajor = document.getElementById('admin-data-major-filter');
   if (admDataMajor) {
     admDataMajor.addEventListener('change', (e) => { uiState.adminDataMajorFilter = e.target.value; render(); });
+  }
+  const admMajorBlock = document.getElementById('admin-major-block-filter');
+  if (admMajorBlock) {
+    admMajorBlock.addEventListener('change', (e) => { uiState.adminMajorBlockFilter = e.target.value; render(); });
+  }
+  const admMajorSearch = document.getElementById('admin-major-search');
+  if (admMajorSearch) {
+    admMajorSearch.addEventListener('input', (e) => {
+      uiState.adminMajorSearch = e.target.value;
+      render();
+      const inp = document.getElementById('admin-major-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
   }
   const admSkillFw = document.getElementById('admin-skill-fw-filter');
   if (admSkillFw) {
@@ -1453,28 +1484,49 @@ function openFeedbackModal(user, target) {
 
 function openAddMajorModal() {
   const root = openModal(
-    'Thêm Khoa & Ngành đào tạo mới vào Hệ thống',
+    'Thêm Khối ngành / Ngành đào tạo mới vào Hệ thống',
     `
       <form id="modal-add-major" class="stack-sm">
-        <div class="field">
-          <label>Tên Khoa quản lý *</label>
-          <input class="input" name="faculty" required placeholder="Ví dụ: Khoa Dược / Khoa Luật / Khoa Kiến trúc" />
+        <div class="grid-2">
+          <div class="field">
+            <label>Khối ngành *</label>
+            <input class="input" name="block" required placeholder="VD: Khối ngành Công nghệ - Kỹ thuật" list="vlu-blocks-datalist" />
+            <datalist id="vlu-blocks-datalist">
+              <option value="Khối ngành Nghệ thuật"></option>
+              <option value="Khối ngành Thiết kế"></option>
+              <option value="Khối ngành Xã hội Nhân văn - Ngôn ngữ"></option>
+              <option value="Khối ngành Truyền thông"></option>
+              <option value="Khối ngành Kinh doanh - Quản lý"></option>
+              <option value="Khối ngành Công nghệ - Kỹ thuật"></option>
+              <option value="Khối ngành Kiến trúc"></option>
+              <option value="Khối ngành Khoa học Sức khỏe"></option>
+              <option value="Khối ngành Du lịch"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label>Mã ngành (7 chữ số) *</label>
+            <input class="input mono" name="majorCode" required placeholder="VD: 7480201" />
+          </div>
         </div>
         <div class="field">
           <label>Tên Ngành đào tạo *</label>
-          <input class="input" name="name" required placeholder="Ví dụ: Dược học / Luật Kinh tế / Kiến trúc Nội thất" />
+          <input class="input" name="name" required placeholder="VD: Công nghệ Thông tin / Dược học / Luật Kinh tế" />
+        </div>
+        <div class="field">
+          <label>Tên Khoa quản lý *</label>
+          <input class="input" name="faculty" required placeholder="VD: Khoa Công nghệ Thông tin / Khoa Dược / Khoa Luật" />
         </div>
         <div class="grid-2">
           <div class="field">
             <label>Tên hiển thị ngắn</label>
-            <input class="input" name="shortName" placeholder="Ví dụ: Luật Kinh tế" />
+            <input class="input" name="shortName" placeholder="VD: Luật Kinh tế" />
           </div>
           <div class="field">
             <label>Tiền tố Mã học phần</label>
-            <input class="input mono" name="codePrefix" value="71LA" placeholder="71LA" />
+            <input class="input mono" name="codePrefix" value="71VL" placeholder="71LA" />
           </div>
         </div>
-        <button type="submit" class="btn btn-crimson">+ Tạo Khoa / Ngành mới</button>
+        <button type="submit" class="btn btn-crimson">+ Tạo Ngành đào tạo mới</button>
       </form>
     `
   );
@@ -1482,6 +1534,8 @@ function openAddMajorModal() {
     e.preventDefault();
     const fd = new FormData(e.target);
     const res = store.addMajor({
+      block: fd.get('block'),
+      majorCode: fd.get('majorCode'),
       faculty: fd.get('faculty'),
       name: fd.get('name'),
       shortName: fd.get('shortName'),
@@ -1494,7 +1548,7 @@ function openAddMajorModal() {
     closeModal();
     uiState.adminDataTab = 'majors';
     render();
-    showToast(`Đã tạo thành công ngành "${res.major.name}" (${res.major.faculty})!`, 'success');
+    showToast(`Đã tạo thành công ngành ${res.major.majorCode ? res.major.majorCode + ' · ' : ''}"${res.major.name}"!`, 'success');
   });
 }
 
@@ -1505,9 +1559,10 @@ function openAddCourseModal(state) {
     `
       <form id="modal-add-course" class="stack-sm">
         <div class="field">
-          <label>Thuộc Khoa / Khối ngành đào tạo *</label>
+          <label>Phạm vi áp dụng (Toàn trường hoặc Khoa / Ngành cụ thể) *</label>
           <select class="select" name="majorId">
-            ${majors.map(m => `<option value="${m.id}">${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+            <option value="ALL">Toàn trường — Môn bắt buộc chung (Thể chất, Anh văn, Đại cương)</option>
+            ${renderMajorOptgroups(majors, 'cntt_httt')}
           </select>
         </div>
         <div class="grid-2">
@@ -1601,7 +1656,7 @@ function openAddCourseModal(state) {
         name: courseName,
         credits: Number(fd.get('credits')) || 3,
         semester: fd.get('semester') || 'HK5',
-        group: 'Chuyên ngành',
+        group: majorId === 'ALL' ? 'Bắt buộc toàn trường' : 'Chuyên ngành',
         clos: [{ id: cloId, bloom: fd.get('bloom'), text: cloText }]
       },
       proposedMappings,
@@ -1625,9 +1680,9 @@ function openAddJdModal(state) {
 
         <div class="grid-2">
           <div class="field" style="margin-bottom:6px;">
-            <label>Thuộc Khoa / Khối ngành *</label>
+            <label>Thuộc Khối ngành &amp; Ngành đào tạo *</label>
             <select class="select select-sm" name="majorId" id="jd-modal-major">
-              ${majors.map(m => `<option value="${m.id}">${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+              ${renderMajorOptgroups(majors, 'cntt_httt')}
             </select>
           </div>
           <div class="field" style="margin-bottom:6px;">
@@ -1843,9 +1898,9 @@ function openAddUserModal(state) {
         </div>
         <div class="field"><label>Họ và tên</label><input class="input" name="name" required placeholder="Nguyễn Văn A" /></div>
         <div class="field">
-          <label>Thuộc Khoa / Khối ngành</label>
+          <label>Thuộc Khối ngành &amp; Ngành đào tạo</label>
           <select class="select" name="majorId">
-            ${majors.map(m => `<option value="${m.id}">${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+            ${renderMajorOptgroups(majors, 'cntt_httt')}
           </select>
         </div>
         <div class="grid-2">

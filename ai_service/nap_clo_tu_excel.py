@@ -135,6 +135,34 @@ def chuan_hoa_hoc_ky(hk_str):
     return "HK5"
 
 
+def bo_dau_tieng_viet(s):
+    txt = unicodedata.normalize("NFD", nfc(s).lower())
+    txt = "".join(ch for ch in txt if unicodedata.category(ch) != "Mn")
+    txt = txt.replace("đ", "d")
+    txt = re.sub(r"[^a-z0-9\s]", " ", txt)
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def xac_dinh_pham_vi_hoc_phan(code, name, khoi, nhom):
+    """Phân biệt học phần bắt buộc toàn trường (Thể chất / Anh văn -> majorId='ALL') với học phần thuộc ngành HTTT."""
+    c = nfc(code).upper()
+    norm_name = bo_dau_tieng_viet(name)
+
+    if re.match(r"^\d{2}PE[A-Z]{0,2}\d+", c) or re.search(
+        r"\b(boi loi|giao duc the chat|the chat|futsal|bong chuyen|bong ro|cau long|co vua|vo thuat|aerobic)\b",
+        norm_name,
+    ):
+        return "ALL", "Thể chất · Bắt buộc toàn trường (*)"
+
+    if re.match(r"^\d{2}ENG\d+", c) or re.search(
+        r"\b(anh van|kiem tra tieng anh dau khoa|tieng anh khong chuyen|tieng anh dai cuong)\b",
+        norm_name,
+    ):
+        return "ALL", "Anh văn · Bắt buộc toàn trường"
+
+    return "cntt_httt", chuan_hoa_nhom_kien_thuc(khoi, nhom)
+
+
 def chuan_hoa_nhom_kien_thuc(khoi, nhom):
     """Ánh xạ cột 'Khối kiến thức' sang nhãn ngắn gọn đồng bộ với courses hiện có."""
     k = nfc(khoi).lower()
@@ -197,14 +225,21 @@ def doc_excel(excel_path, aliases):
                 credits = int(tc_val) if tc_val is not None and str(tc_val).strip() != "" else 3
             except ValueError:
                 credits = 3
+            course_name = nfc(meta.get("Tên học phần") or row.get("Tên học phần"))
+            major_id, course_group = xac_dinh_pham_vi_hoc_phan(
+                canonical_code,
+                course_name,
+                meta.get("Khối kiến thức"),
+                meta.get("Nhóm") or row.get("Nhóm"),
+            )
             grouped[canonical_code] = {
-                "majorId": "cntt_httt",
+                "majorId": major_id,
                 "code": canonical_code,
                 "sourceCode": raw_code,
-                "name": nfc(meta.get("Tên học phần") or row.get("Tên học phần")),
+                "name": course_name,
                 "credits": credits,
                 "semester": chuan_hoa_hoc_ky(meta.get("Bạn đã học (HK)")),
-                "group": chuan_hoa_nhom_kien_thuc(meta.get("Khối kiến thức"), meta.get("Nhóm") or row.get("Nhóm")),
+                "group": course_group,
                 "clos": []
             }
 
@@ -261,6 +296,9 @@ def gop_vao_courses(existing_courses, excel_courses):
         code = ec["code"].upper()
         if code in by_code:
             target = by_code[code]
+            if clean_course["majorId"] == "ALL":
+                target["majorId"] = "ALL"
+                target["group"] = clean_course["group"]
             existing_clo_ids = {cl["id"].upper() for cl in target.get("clos", [])}
             added_here = []
             for cl in clean_course["clos"]:

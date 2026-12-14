@@ -14,8 +14,8 @@ MREAL_DATN_012,71ISBC30103.CLO2,ESCO_143769cb,2,0.829,e5+gemini (datn-ai),pendin
 MREAL_DATN_013,71ISBC30103.CLO3,ESCO_be48353d,2,0.817,e5+gemini (datn-ai),pending,Sinh viên vận dụng hệ thống thông tin cơ bản để nắm bắt quá trình xử lý và truyền tải dữ liệu.
 MREAL_DATN_014,71ISBC30103.CLO4,ONET_2.B.4.g,3,0.818,e5+gemini (datn-ai),pending,Sinh viên phân tích mối quan hệ giữa các modules để hiểu cách hệ thống thông tin vận hành.
 MREAL_DATN_015,71ISBC30103.CLO5,IS2020_DISP_Proactive,2,0.861,e5+gemini (datn-ai),pending,CLO tập trung phát triển thái độ chủ động học hỏi và tự nâng cao năng lực bản thân.
-MREAL_DATN_016,71ITSE30503.CLO1,IS2020_WD_5,2,0.835,e5+gemini (datn-ai),pending,"Sinh viên vận dụng các kiến thức cơ bản về HTML, CSS, JS để xây dựng và phát triển giao diện phía client."
-MREAL_DATN_017,71ITSE30503.CLO2,ONET_2.B.3.b,2,0.814,e5+gemini (datn-ai),pending,Sinh viên áp dụng các mô hình và nguyên tắc truyền nhận dữ liệu để thiết kế công nghệ phục vụ người dùng.
+MREAL_DATN_016,71ITSE30503.CLO1,IS2020_WD_5,2,0.835,e5+gemini (datn-ai),approved,"Sinh viên vận dụng các kiến thức cơ bản về HTML, CSS, JS để xây dựng và phát triển giao diện phía client."
+MREAL_DATN_017,71ITSE30503.CLO2,ONET_2.B.3.b,2,0.814,e5+gemini (datn-ai),approved,Sinh viên áp dụng các mô hình và nguyên tắc truyền nhận dữ liệu để thiết kế công nghệ phục vụ người dùng.
 MREAL_DATN_018,71ITSE30503.CLO3,ESCO_4350c38d,3,0.831,e5+gemini (datn-ai),pending,Sinh viên sử dụng thành thạo ngôn ngữ PHP và cơ sở dữ liệu MySQL để lập trình phát triển website.
 MREAL_DATN_019,71ITSE30503.CLO4,IS2020_DISP_Collaborative,3,0.873,e5+gemini (datn-ai),pending,CLO nhấn mạnh thái độ hợp tác và làm việc nhóm để hoàn thành các mục tiêu chung của cá nhân và tập thể.
 MREAL_DATN_020,71ITSE30503.CLO5,IS2020_DISP_Adaptable,1,0.872,e5+gemini (datn-ai),pending,CLO thể hiện thái độ sẵn sàng trao đổi và linh hoạt học hỏi từ những người xung quanh.

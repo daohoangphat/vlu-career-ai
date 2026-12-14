@@ -62,12 +62,68 @@ function mergeByKey(targetArr, additions, keyField) {
   return out;
 }
 
-function ensureMultiMajorState(stateObj) {
-  stateObj.majors = mergeByKey(stateObj.majors || [], INITIAL_MAJORS, 'id');
+function normalizeTextSimple(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
-  // Gắn majorId mặc định cho dữ liệu CNTT cũ rồi gộp dữ liệu đa ngành mới
-  stateObj.courses = (stateObj.courses || []).map(c => ({ majorId: c.majorId || 'cntt_httt', ...c }));
-  stateObj.courses = mergeByKey(stateObj.courses, EXTRA_MAJOR_COURSES, 'code');
+/**
+ * Phân loại các học phần bắt buộc chung cho tất cả khối ngành VLU (Giáo dục Thể chất & Anh văn không chuyên).
+ * Không gắn vào riêng ngành CNTT / Hệ thống Thông tin.
+ */
+export function normalizeCourseScope(course) {
+  if (!course) return course;
+  const code = String(course.code || '').trim().toUpperCase();
+  const normName = normalizeTextSimple(course.name || '');
+
+  const isPeCourse =
+    /^\d{2}PE[A-Z]{0,2}\d+/i.test(code) ||
+    /\b(boi loi|giao duc the chat|the chat|futsal|bong chuyen|bong ro|cau long|co vua|vo thuat|aerobic)\b/.test(normName);
+
+  if (isPeCourse) {
+    return {
+      ...course,
+      majorId: 'ALL',
+      group: 'Thể chất · Bắt buộc toàn trường (*)'
+    };
+  }
+
+  const isGeneralEnglishCourse =
+    /^\d{2}ENG\d+/i.test(code) ||
+    /\b(anh van|kiem tra tieng anh dau khoa|tieng anh khong chuyen|tieng anh dai cuong)\b/.test(normName);
+
+  if (isGeneralEnglishCourse) {
+    return {
+      ...course,
+      majorId: 'ALL',
+      group: 'Anh văn · Bắt buộc toàn trường'
+    };
+  }
+
+  return {
+    majorId: course.majorId || 'cntt_httt',
+    ...course
+  };
+}
+
+function ensureMultiMajorState(stateObj) {
+  // Đồng bộ toàn bộ 64 ngành chính thức VLU (cập nhật đủ majorCode, block, faculty, url) và bảo toàn ngành tùy biến (maj_*)
+  const officialIds = new Set(INITIAL_MAJORS.map(m => String(m.id).toUpperCase()));
+  const existingCustom = (stateObj.majors || []).filter(m => {
+    const k = String(m?.id || '').toUpperCase();
+    return k && k !== 'NN_LUAT_KHAC' && !officialIds.has(k);
+  });
+  stateObj.majors = [...clone(INITIAL_MAJORS), ...existingCustom];
+
+  // Chuẩn hóa phạm vi học phần: tách riêng Thể chất (Bơi lội, ...) & Anh văn sang bắt buộc toàn trường ('ALL'), còn lại giữ theo ngành
+  stateObj.courses = (stateObj.courses || []).map(c => normalizeCourseScope(c));
+  stateObj.courses = mergeByKey(stateObj.courses, EXTRA_MAJOR_COURSES, 'code').map(c => normalizeCourseScope(c));
 
   const seedSkills = buildDefaultSkills();
   // Nếu CSDL đã chuyển sang khung năng lực thật (có state.skillGroups), KHÔNG gộp 53 kỹ năng mã tự đặt vào skills nữa
@@ -554,16 +610,28 @@ class Store {
   addMajor(majorPayload) {
     const name = String(majorPayload.name || '').trim();
     const faculty = String(majorPayload.faculty || '').trim();
+    const block = String(majorPayload.block || '').trim() || 'Khối ngành mở rộng';
+    const majorCode = String(majorPayload.majorCode || '').trim();
     if (!name || !faculty) return { ok: false, error: 'Vui lòng nhập đầy đủ Tên Khoa và Tên Ngành.' };
-    const id = 'maj_' + String(Date.now()).slice(-5);
-    const shortName = String(majorPayload.shortName || name).trim().slice(0, 26);
+    if (majorCode && this.state.majors.some(m => String(m.majorCode || '') === majorCode)) {
+      return { ok: false, error: `Mã ngành ${majorCode} đã tồn tại trong hệ thống.` };
+    }
+    const id = 'maj_' + (majorCode || String(Date.now()).slice(-5));
+    const shortName = String(majorPayload.shortName || name).trim().slice(0, 28);
     const codePrefix = String(majorPayload.codePrefix || '71VL').trim().toUpperCase();
     const newMajor = {
       id,
+      majorCode: majorCode || '',
+      block,
+      blockId: block.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
       faculty,
       name,
       shortName,
       codePrefix,
+      seedGroupId: null,
+      standardProgram: true,
+      specialProgram: false,
+      url: 'https://www.vlu.edu.vn/dynamic/nganh-dao-tao',
       domainLabels: {
         web_dev: 'Nghiệp vụ Cốt lõi',
         data_db: 'Phân tích & Dữ liệu',
@@ -584,7 +652,7 @@ class Store {
         this.state.skills.push(ns);
       }
     }
-    this.state.courses.push(courseObj);
+    this.state.courses.push(normalizeCourseScope(courseObj));
     for (const pm of proposedMappings) {
       this.state.cloMappings.push(pm);
     }

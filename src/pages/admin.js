@@ -5,7 +5,7 @@
 // 4. Cấu hình Mô hình Google Gemini AI (Dành riêng cho Admin) & Trọng số Công thức xác định
 // 5. Quản lý Người dùng & Phân quyền 3 vai trò
 
-import { escapeHtml, svgIcon, getInitials } from '../components/layout.js';
+import { escapeHtml, svgIcon, getInitials, renderMajorOptgroups } from '../components/layout.js';
 import { TAXONOMY_STATS } from '../data/skills.js';
 import { INITIAL_USERS } from '../data/users.js';
 import { store } from '../engine/store.js';
@@ -16,6 +16,8 @@ export function renderAdminOverview(ctx) {
   const { state, analytics } = ctx;
   const totalClos = state.courses.reduce((s, c) => s + c.clos.length, 0);
   const majorsCount = (state.majors || []).length;
+  const blocksCount = new Set((state.majors || []).map(m => m.block || m.faculty).filter(Boolean)).size;
+  const facultiesCount = new Set((state.majors || []).map(m => m.faculty).filter(Boolean)).size;
   const cloApproved = state.cloMappings.filter(m => m.status === 'approved').length;
   const cloPending = state.cloMappings.filter(m => m.status === 'pending').length;
   const jdApproved = state.jdMappings.filter(m => m.status === 'approved').length;
@@ -50,7 +52,7 @@ export function renderAdminOverview(ctx) {
           <span class="kpi-icon crimson">${svgIcon('building', 15)}</span>
         </div>
         <div class="kpi-value crimson">${majorsCount} <span style="font-size:14px;color:var(--text-muted);font-weight:600;">ngành</span></div>
-        <div class="kpi-meta">${state.courses.length} học phần · ${totalClos} chuẩn đầu ra CLO</div>
+        <div class="kpi-meta">${blocksCount} khối ngành · ${facultiesCount} khoa · ${state.courses.length} HP (${totalClos} CLO)</div>
       </div>
 
       <div class="kpi-card">
@@ -213,7 +215,7 @@ export function renderAdminAnalytics(ctx) {
       <div class="toolbar">
         <select class="select select-sm" style="min-width:255px;" id="admin-major-filter">
           <option value="ALL" ${majorFilter === 'ALL' ? 'selected' : ''}>Tất cả Khoa &amp; Ngành (${majors.length} ngành)</option>
-          ${majors.map(m => `<option value="${m.id}" ${majorFilter === m.id ? 'selected' : ''}>${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+          ${renderMajorOptgroups(majors, majorFilter)}
         </select>
         <button class="btn btn-primary btn-sm" data-action="export-analytics-csv">
           ${svgIcon('download', 14)}
@@ -348,10 +350,19 @@ export function renderAdminData(ctx) {
   const majors = state.majors || [];
   const majorById = Object.fromEntries(majors.map(m => [m.id, m]));
   const majorFilter = uiState.adminDataMajorFilter || 'ALL';
+  const selectedFilterMajor = majorById[majorFilter] || null;
+  const matchMajorItem = (itemMajorId, allowAll = false) => {
+    if (majorFilter === 'ALL') return true;
+    if (majorFilter === 'COMMON') return itemMajorId === 'ALL';
+    if (allowAll && itemMajorId === 'ALL') return true;
+    if (itemMajorId === majorFilter) return true;
+    return Boolean(selectedFilterMajor?.seedGroupId && itemMajorId === selectedFilterMajor.seedGroupId);
+  };
 
-  const filteredCourses = majorFilter === 'ALL' ? state.courses : state.courses.filter(c => c.majorId === majorFilter);
-  const filteredSkills = majorFilter === 'ALL' ? state.skills : state.skills.filter(s => s.majorId === majorFilter || s.majorId === 'ALL');
-  const filteredJobs = majorFilter === 'ALL' ? state.jobRoles : state.jobRoles.filter(r => r.majorId === majorFilter || r.majorId === 'ALL');
+  const filteredCourses = state.courses.filter(c => matchMajorItem(c.majorId, true));
+  const commonCoursesCount = state.courses.filter(c => c.majorId === 'ALL').length;
+  const filteredSkills = state.skills.filter(s => matchMajorItem(s.majorId, true));
+  const filteredJobs = state.jobRoles.filter(r => matchMajorItem(r.majorId, true));
   const jdReport = uiState.lastJdMappingReport || null;
 
   return `
@@ -359,7 +370,7 @@ export function renderAdminData(ctx) {
       <div>
         <div class="page-eyebrow">${svgIcon('database', 14)}<span>Quản trị Kho tri thức &amp; Dữ liệu Đa ngành</span></div>
         <h1 class="page-title">Kho Dữ liệu Đa ngành &amp; Nạp JD</h1>
-        <p class="page-subtitle">Quản lý Khoa/Ngành, Đề cương học phần, Khung kỹ năng, Kho JD tuyển dụng và CSDL hệ thống (tự động đồng bộ JSON &amp; 8 tệp CSV).</p>
+        <p class="page-subtitle">Quản lý đầy đủ ${majors.length} ngành thuộc 9 khối ngành VLU, Đề cương học phần, Khung kỹ năng, Kho JD tuyển dụng và CSDL hệ thống (đồng bộ JSON &amp; 9 tệp CSV).</p>
       </div>
       <div class="toolbar">
         <button class="btn btn-sm" data-action="open-add-major-modal">${svgIcon('plus', 14)} Khoa / Ngành</button>
@@ -380,47 +391,135 @@ export function renderAdminData(ctx) {
           <button class="tab-btn ${tab === 'database' ? 'active' : ''}" data-admin-datatab="database">${svgIcon('database', 13)} CSDL (JSON/CSV)</button>
         </div>
         ${tab !== 'majors' && tab !== 'database' ? `
-          <select class="select select-sm" style="min-width:240px;" id="admin-data-major-filter">
-            <option value="ALL" ${majorFilter === 'ALL' ? 'selected' : ''}>Tất cả khối ngành (${majors.length})</option>
-            ${majors.map(m => `<option value="${m.id}" ${majorFilter === m.id ? 'selected' : ''}>${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+          <select class="select select-sm" style="min-width:270px;" id="admin-data-major-filter">
+            <option value="ALL" ${majorFilter === 'ALL' ? 'selected' : ''}>Tất cả khối ngành (${majors.length} ngành)</option>
+            <option value="COMMON" ${majorFilter === 'COMMON' ? 'selected' : ''}>Môn / Kỹ năng bắt buộc toàn trường (${commonCoursesCount} HP)</option>
+            ${renderMajorOptgroups(majors, majorFilter)}
           </select>
         ` : ''}
       </div>
     </div>
 
-    ${tab === 'majors' ? `
-      <div class="grid-3">
-        ${majors.map(m => {
-          const cCount = state.courses.filter(c => c.majorId === m.id).length;
-          const sCount = state.skills.filter(s => s.majorId === m.id).length;
-          const jCount = state.jobRoles.filter(j => j.majorId === m.id).length;
-          const uCount = state.users.filter(u => u.role === 'student' && u.majorId === m.id).length;
-          return `
-            <div class="card">
-              <div class="flex-between mb-1">
-                <span class="badge badge-crimson mono">${escapeHtml(m.codePrefix || 'VLU')}</span>
-                <span class="badge badge-slate tabular-nums">${uCount} SV</span>
+    ${tab === 'majors' ? (() => {
+      const blockFilter = uiState.adminMajorBlockFilter || 'ALL';
+      const majorSearch = (uiState.adminMajorSearch || '').trim().toLowerCase();
+      const allBlocks = [];
+      const seenB = new Set();
+      for (const m of majors) {
+        const b = m.block || m.faculty || 'Khối ngành khác';
+        if (!seenB.has(b)) { seenB.add(b); allBlocks.push(b); }
+      }
+      const shownMajors = majors.filter(m => {
+        const b = m.block || m.faculty || 'Khối ngành khác';
+        if (blockFilter !== 'ALL' && b !== blockFilter) return false;
+        if (majorSearch) {
+          const hay = `${m.majorCode || ''} ${m.name || ''} ${m.faculty || ''} ${b} ${m.codePrefix || ''}`.toLowerCase();
+          if (!hay.includes(majorSearch)) return false;
+        }
+        return true;
+      });
+      const grouped = new Map();
+      for (const m of shownMajors) {
+        const b = m.block || m.faculty || 'Khối ngành khác';
+        if (!grouped.has(b)) grouped.set(b, []);
+        grouped.get(b).push(m);
+      }
+      return `
+        <div class="card card-compact mb-3">
+          <div class="toolbar">
+            <select class="select select-sm" id="admin-major-block-filter" style="min-width:280px;">
+              <option value="ALL" ${blockFilter === 'ALL' ? 'selected' : ''}>Tất cả ${allBlocks.length} khối ngành (${majors.length} ngành)</option>
+              ${allBlocks.map(b => `<option value="${escapeHtml(b)}" ${blockFilter === b ? 'selected' : ''}>${escapeHtml(b)} (${majors.filter(m => (m.block || m.faculty) === b).length})</option>`).join('')}
+            </select>
+            <input class="input input-sm" id="admin-major-search" style="width:270px;" placeholder="Tìm mã ngành (7480201), tên ngành, khoa..." value="${escapeHtml(uiState.adminMajorSearch || '')}" />
+            <span class="badge badge-emerald tabular-nums" title="Thể chất (Bơi lội) & Anh văn bắt buộc cho mọi khối ngành">+${commonCoursesCount} HP bắt buộc toàn trường</span>
+            <span class="badge badge-slate tabular-nums" style="margin-left:auto;">Hiển thị ${shownMajors.length} / ${majors.length} ngành VLU</span>
+          </div>
+        </div>
+
+        ${shownMajors.length === 0 ? `
+          <div class="card" style="text-align:center;padding:36px;">
+            <div class="text-muted">Không tìm thấy ngành đào tạo khớp từ khóa lọc.</div>
+          </div>
+        ` : `
+          <div class="stack-md">
+            ${Array.from(grouped.entries()).map(([blockName, items]) => `
+              <div class="card">
+                <div class="section-header" style="margin-bottom:10px;">
+                  <div class="flex-center flex-wrap" style="gap:8px;">
+                    <h3 class="section-title" style="margin:0;">${escapeHtml(blockName)}</h3>
+                    <span class="badge badge-crimson tabular-nums">${items.length} ngành</span>
+                  </div>
+                  <span class="text-xs text-muted">Nguồn chính thức: vlu.edu.vn (2026)</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th style="width:105px;">Mã ngành</th>
+                        <th>Tên ngành đào tạo</th>
+                        <th>Khoa quản lý</th>
+                        <th style="width:155px;">Chương trình</th>
+                        <th style="width:165px;">Dữ liệu (HP · JD · SV)</th>
+                        <th style="width:82px;">VLU</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${items.map(m => {
+                        const cCount = state.courses.filter(c => c.majorId === m.id).length;
+                        const jCount = state.jobRoles.filter(j => j.majorId === m.id).length;
+                        const uCount = state.users.filter(u => u.role === 'student' && u.majorId === m.id).length;
+                        return `
+                          <tr>
+                            <td class="mono font-bold text-crimson">${escapeHtml(m.majorCode || m.codePrefix || '—')}</td>
+                            <td>
+                              <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(m.name)}</div>
+                              ${m.seedGroupId && m.seedGroupId !== m.id ? `<div class="text-xs text-muted">Liên kết nhóm dữ liệu: <span class="mono">${escapeHtml(m.seedGroupId)}</span></div>` : ''}
+                            </td>
+                            <td class="text-xs text-secondary">${escapeHtml(m.faculty)}</td>
+                            <td>
+                              <div class="flex-center flex-wrap" style="gap:4px;">
+                                ${m.standardProgram !== false ? `<span class="badge badge-slate" style="font-size:10.5px;">Tiêu chuẩn</span>` : ''}
+                                ${m.specialProgram ? `<span class="badge badge-purple" style="font-size:10.5px;">Đặc biệt</span>` : ''}
+                              </div>
+                            </td>
+                            <td class="text-xs tabular-nums">
+                              <span class="badge ${cCount > 0 ? 'badge-blue' : 'badge-slate'}" style="font-size:10.5px;">${cCount} HP</span>
+                              <span class="badge ${jCount > 0 ? 'badge-emerald' : 'badge-slate'}" style="font-size:10.5px;">${jCount} JD</span>
+                              <span class="badge badge-slate" style="font-size:10.5px;">${uCount} SV</span>
+                            </td>
+                            <td>
+                              ${m.url ? `<a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs">Xem ↗</a>` : '<span class="text-xs text-muted">—</span>'}
+                            </td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <div class="text-xs font-bold text-muted mt-1" style="text-transform:uppercase;letter-spacing:0.04em;">${escapeHtml(m.faculty)}</div>
-              <h3 style="margin:4px 0 12px;font-size:15.5px;font-weight:800;color:var(--heading);">${escapeHtml(m.name)}</h3>
-              <div class="text-xs text-secondary stack-sm" style="gap:4px;">
-                <div class="flex-between"><span>Đề cương học phần</span><strong class="tabular-nums">${cCount}</strong></div>
-                <div class="flex-between"><span>Kỹ năng chuyên ngành</span><strong class="tabular-nums">${sCount}</strong></div>
-                <div class="flex-between"><span>Nhóm vị trí tuyển dụng</span><strong class="tabular-nums">${jCount}</strong></div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    ` : tab === 'courses' ? `
+            `).join('')}
+          </div>
+        `}
+      `;
+    })() : tab === 'courses' ? (() => {
+      const majorSpecificCount = filteredCourses.filter(c => c.majorId !== 'ALL').length;
+      const mandatoryAllCount = filteredCourses.filter(c => c.majorId === 'ALL').length;
+      return `
       <div class="card">
+        <div class="flex-between flex-wrap mb-2" style="gap:8px;">
+          <div class="text-xs text-secondary">
+            Hiển thị <strong>${filteredCourses.length}</strong> học phần (${majorSpecificCount} học phần thuộc Khoa/Ngành · <strong>${mandatoryAllCount}</strong> học phần bắt buộc toàn trường như Thể chất &amp; Anh văn).
+          </div>
+          <span class="badge badge-emerald">Thể chất &amp; Anh văn áp dụng cho tất cả ${majors.length} ngành</span>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Mã HP</th>
                 <th>Tên học phần</th>
-                <th>Khoa / Ngành</th>
+                <th>Phạm vi / Khoa ngành</th>
                 <th>Học kỳ</th>
                 <th>TC</th>
                 <th>CLO &amp; Ánh xạ</th>
@@ -429,13 +528,21 @@ export function renderAdminData(ctx) {
             <tbody>
               ${filteredCourses.map(c => {
                 const cloIds = new Set(c.clos.map(x => x.id));
-                const mapCount = state.cloMappings.filter(m => cloIds.has(m.cloId) && m.status !== 'rejected').length;
+                const mapCount = state.cloMappings.filter(m => cloIds.has(m.cloId) && m.status !== 'rejected' && m.status !== 'deprecated').length;
+                const isAll = c.majorId === 'ALL';
                 const mj = majorById[c.majorId];
                 return `
                   <tr>
                     <td class="mono font-bold">${escapeHtml(c.code)}</td>
-                    <td class="font-bold" style="color:var(--heading);">${escapeHtml(c.name)}</td>
-                    <td><span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Đa ngành')}</span></td>
+                    <td>
+                      <div class="font-bold" style="color:var(--heading);">${escapeHtml(c.name)}</div>
+                      ${c.group ? `<div class="text-xs text-muted mt-1">${escapeHtml(c.group)}</div>` : ''}
+                    </td>
+                    <td>
+                      ${isAll
+                        ? `<span class="badge badge-emerald" title="Học phần bắt buộc chung cho tất cả khối ngành trong trường">Toàn trường (Bắt buộc)</span>`
+                        : `<span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Đa ngành')}</span>`}
+                    </td>
                     <td><span class="badge badge-slate">${escapeHtml(c.semester)}</span></td>
                     <td>${c.credits}</td>
                     <td><span class="badge badge-blue">${c.clos.length} CLO → ${mapCount} kỹ năng</span></td>
@@ -446,7 +553,8 @@ export function renderAdminData(ctx) {
           </table>
         </div>
       </div>
-    ` : tab === 'skills' ? (() => {
+    `;
+    })() : tab === 'skills' ? (() => {
       const fwFilter = uiState.adminSkillFwFilter || 'ALL';
       const skSearch = (uiState.adminSkillSearch || '').trim().toLowerCase();
       const groupById = Object.fromEntries((state.skillGroups || []).map(g => [g.id, g]));

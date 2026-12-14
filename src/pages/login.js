@@ -1,14 +1,15 @@
 // Màn hình Đăng nhập & Tạo tài khoản mới — Phân quyền 3 vai trò: Sinh viên · Giảng viên · Quản trị viên
-import { escapeHtml, svgIcon } from '../components/layout.js';
+import { escapeHtml, svgIcon, renderMajorOptgroups } from '../components/layout.js';
 
 export function renderLoginPage(state, uiState = {}) {
   const students = state.users.filter(u => u.role === 'student');
   const majors = state.majors || [];
+  const blockCount = new Set(majors.map(m => m.block || m.faculty).filter(Boolean)).size;
   const totalJds = (state.jobRoles || []).reduce((s, r) => s + (r.jdCount || 0), 0);
   const totalClos = (state.courses || []).reduce((s, c) => s + (c.clos?.length || 0), 0);
   const authTab = uiState.authTab === 'register' ? 'register' : 'login';
   const regRole = uiState.regRole || 'student';
-  const regMajorId = uiState.regMajorId || majors[0]?.id || 'cntt_httt';
+  const regMajorId = uiState.regMajorId || 'cntt_httt';
   const selectedMajorObj = majors.find(m => m.id === regMajorId) || majors[0];
   const loginEmail = uiState.authEmailDraft !== undefined && uiState.authEmailDraft !== ''
     ? uiState.authEmailDraft
@@ -33,8 +34,8 @@ export function renderLoginPage(state, uiState = {}) {
 
           <div class="login-stats-strip">
             <div class="login-stat-box">
-              <div class="login-stat-val">${majors.length}</div>
-              <div class="login-stat-lbl">Khoa &amp; Khối ngành</div>
+              <div class="login-stat-val">${majors.length} ngành</div>
+              <div class="login-stat-lbl">${blockCount} khối ngành đào tạo VLU</div>
             </div>
             <div class="login-stat-box">
               <div class="login-stat-val">${state.courses.length} HP · ${totalClos}</div>
@@ -130,9 +131,9 @@ export function renderLoginPage(state, uiState = {}) {
               </div>
 
               <div class="field" style="margin-bottom:4px;">
-                <label for="reg-major-id">Khoa / Khối ngành đào tạo *</label>
+                <label for="reg-major-id">Khối ngành &amp; Ngành đào tạo VLU (${majors.length} ngành) *</label>
                 <select id="reg-major-id" class="select select-sm" name="majorId">
-                  ${majors.map(m => `<option value="${m.id}" ${m.id === regMajorId ? 'selected' : ''}>${escapeHtml(m.faculty)} — ${escapeHtml(m.shortName)}</option>`).join('')}
+                  ${renderMajorOptgroups(majors, regMajorId)}
                 </select>
               </div>
 

@@ -106,16 +106,24 @@ export function renderExpertOverview(ctx) {
           </thead>
           <tbody>
             ${state.courses.map(c => {
-              const ids = new Set(c.clos.map(x => x.id));
-              const maps = state.cloMappings.filter(m => ids.has(m.cloId));
-              const app = maps.filter(m => m.status === 'approved').length;
-              const pen = maps.filter(m => m.status === 'pending').length;
-              const mj = majorById[c.majorId];
-              return `
+    const ids = new Set(c.clos.map(x => x.id));
+    const maps = state.cloMappings.filter(m => ids.has(m.cloId) && m.status !== 'deprecated');
+    const app = maps.filter(m => m.status === 'approved').length;
+    const pen = maps.filter(m => m.status === 'pending').length;
+    const isAll = c.majorId === 'ALL';
+    const mj = majorById[c.majorId];
+    return `
                 <tr>
                   <td class="mono font-bold">${escapeHtml(c.code)}</td>
-                  <td class="font-bold" style="color:var(--heading);">${escapeHtml(c.name)}</td>
-                  <td><span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Đa ngành')}</span></td>
+                  <td>
+                    <div class="font-bold" style="color:var(--heading);">${escapeHtml(c.name)}</div>
+                    ${c.group ? `<div class="text-xs text-muted mt-1">${escapeHtml(c.group)}</div>` : ''}
+                  </td>
+                  <td>
+                    ${isAll
+                      ? `<span class="badge badge-emerald" title="Học phần bắt buộc chung cho tất cả khối ngành trong trường">Toàn trường (Bắt buộc)</span>`
+                      : `<span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Đa ngành')}</span>`}
+                  </td>
                   <td>${c.clos.length}</td>
                   <td><span class="badge badge-emerald">${app}</span></td>
                   <td>${pen > 0 ? `<span class="badge badge-amber">${pen} chờ</span>` : `<span class="text-xs text-muted">Hoàn tất</span>`}</td>
@@ -124,7 +132,7 @@ export function renderExpertOverview(ctx) {
                   </td>
                 </tr>
               `;
-            }).join('')}
+  }).join('')}
           </tbody>
         </table>
       </div>
@@ -158,7 +166,7 @@ export function renderExpertCloReview(ctx) {
             : activeMaps.some(m => m.status === statusFilter);
       const matchesConf = !lowConfOnly || mappings.some(m => m.confidence < 0.82);
       if (matchesStatus && matchesConf) {
-        allClos.push({ ...clo, courseCode: c.code, courseName: c.name, mappings });
+        allClos.push({ ...clo, courseCode: c.code, courseName: c.name, courseMajorId: c.majorId, courseGroup: c.group || '', mappings });
       }
     }
   }
@@ -230,7 +238,12 @@ export function renderExpertCloReview(ctx) {
             </div>
           </div>
 
-          <div class="text-xs text-muted font-bold mt-2">${escapeHtml(currentClo.courseName)} (${escapeHtml(currentClo.courseCode)})</div>
+          <div class="flex-center flex-wrap mt-2" style="gap:6px;">
+            <span class="text-xs text-muted font-bold">${escapeHtml(currentClo.courseName)} (${escapeHtml(currentClo.courseCode)})</span>
+            ${currentClo.courseMajorId === 'ALL'
+              ? `<span class="badge badge-emerald" style="font-size:10.5px;">Toàn trường (Bắt buộc)</span>`
+              : ''}
+          </div>
           <div class="mono font-bold text-blue mt-1" style="font-size:15px;">${escapeHtml(currentClo.id)}</div>
 
           <div class="card card-compact card-soft mt-2" style="border-left:3.5px solid var(--vlu-red);">
@@ -263,15 +276,15 @@ export function renderExpertCloReview(ctx) {
           </div>
 
           ${currentClo.mappings.map(m => {
-            const skill = skillsById[m.skillId] || (state.skillGroups || []).find(g => g.id === m.skillId);
-            const statusBadge = m.status === 'approved'
-              ? `<span class="badge badge-emerald">Đã duyệt</span>`
-              : m.status === 'rejected'
-                ? `<span class="badge badge-crimson">Đã từ chối</span>`
-                : m.status === 'deprecated'
-                  ? `<span class="badge badge-slate">Đã lỗi thời (mã cũ)</span>`
-                  : `<span class="badge badge-amber">Chờ duyệt</span>`;
-            return `
+    const skill = skillsById[m.skillId] || (state.skillGroups || []).find(g => g.id === m.skillId);
+    const statusBadge = m.status === 'approved'
+      ? `<span class="badge badge-emerald">Đã duyệt</span>`
+      : m.status === 'rejected'
+        ? `<span class="badge badge-crimson">Đã từ chối</span>`
+        : m.status === 'deprecated'
+          ? `<span class="badge badge-slate">Đã lỗi thời (mã cũ)</span>`
+          : `<span class="badge badge-amber">Chờ duyệt</span>`;
+    return `
               <div class="card" style="border-color:${m.status === 'approved' ? 'var(--emerald-border)' : m.status === 'rejected' ? 'var(--vlu-red-border)' : m.status === 'deprecated' ? 'var(--border)' : 'var(--amber-border)'};">
                 <div class="flex-between mb-1">
                   <div>
@@ -302,7 +315,7 @@ export function renderExpertCloReview(ctx) {
                 </div>
               </div>
             `;
-          }).join('')}
+  }).join('')}
         </div>
       </div>
     `}
@@ -327,14 +340,14 @@ export function renderExpertJdReview(ctx) {
 
     <div class="stack-md">
       ${state.jdMappings.map(m => {
-        const skill = skillsById[m.skillId];
-        const statusBadge = m.status === 'approved'
-          ? `<span class="badge badge-emerald">Đã duyệt</span>`
-          : m.status === 'rejected'
-            ? `<span class="badge badge-crimson">Đã loại nhiễu</span>`
-            : `<span class="badge badge-amber">Chờ kiểm định</span>`;
-        const isLow = m.confidence < 0.75;
-        return `
+    const skill = skillsById[m.skillId];
+    const statusBadge = m.status === 'approved'
+      ? `<span class="badge badge-emerald">Đã duyệt</span>`
+      : m.status === 'rejected'
+        ? `<span class="badge badge-crimson">Đã loại nhiễu</span>`
+        : `<span class="badge badge-amber">Chờ kiểm định</span>`;
+    const isLow = m.confidence < 0.75;
+    return `
           <div class="card" style="${isLow && m.status === 'pending' ? 'border-color:var(--vlu-red-border);background:var(--vlu-red-soft);' : ''}">
             <div class="flex-between flex-wrap mb-2">
               <div class="flex-center flex-wrap" style="gap:7px;">
@@ -342,8 +355,8 @@ export function renderExpertJdReview(ctx) {
                 <span class="mono font-bold text-xs">${escapeHtml(m.jdId)}</span>
                 <strong style="color:var(--heading);">${escapeHtml(m.jobTitle)}</strong>
                 ${isLow
-                  ? `<span class="badge badge-crimson">Cảnh báo nhiễu · ${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'} = ${m.confidence}</span>`
-                  : `<span class="badge badge-slate tabular-nums">${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'} = ${m.confidence}</span>`}
+        ? `<span class="badge badge-crimson">Cảnh báo nhiễu · ${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'} = ${m.confidence}</span>`
+        : `<span class="badge badge-slate tabular-nums">${String(m.model || '').startsWith('e5') ? 'e5' : 'Tin cậy'} = ${m.confidence}</span>`}
               </div>
               ${statusBadge}
             </div>
@@ -370,7 +383,7 @@ export function renderExpertJdReview(ctx) {
             </div>
           </div>
         `;
-      }).join('')}
+  }).join('')}
     </div>
   `;
 }
@@ -460,10 +473,10 @@ export function renderExpertEquivalences(ctx) {
             </thead>
             <tbody>
               ${filtered.slice(0, cap).map(eq => {
-                const isRej = eq.status === 'rejected';
-                const sEn = skillsById[eq.sourceId]?.nameEn || '';
-                const tEn = skillsById[eq.targetId]?.nameEn || '';
-                return `
+    const isRej = eq.status === 'rejected';
+    const sEn = skillsById[eq.sourceId]?.nameEn || '';
+    const tEn = skillsById[eq.targetId]?.nameEn || '';
+    return `
                   <tr style="${isRej ? 'opacity:0.65;background:var(--vlu-red-soft);' : ''}">
                     <td>
                       <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(eq.sourceName || eq.sourceId)}</div>
@@ -483,8 +496,8 @@ export function renderExpertEquivalences(ctx) {
                     </td>
                     <td>
                       ${isRej
-                        ? `<span class="badge badge-crimson">Đã loại bỏ</span>`
-                        : `<span class="badge badge-emerald">Đang dùng</span>`}
+        ? `<span class="badge badge-crimson">Đã loại bỏ</span>`
+        : `<span class="badge badge-emerald">Đang dùng</span>`}
                     </td>
                     <td>
                       ${isRej ? `
@@ -499,7 +512,7 @@ export function renderExpertEquivalences(ctx) {
                     </td>
                   </tr>
                 `;
-              }).join('')}
+  }).join('')}
             </tbody>
           </table>
         </div>
@@ -540,8 +553,8 @@ export function renderExpertResources(ctx) {
           </thead>
           <tbody>
             ${state.resources.map(res => {
-              const skill = skillsById[res.skillId];
-              return `
+    const skill = skillsById[res.skillId];
+    return `
                 <tr>
                   <td>
                     <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(skill?.nameVi || res.skillId)}</div>
@@ -559,7 +572,7 @@ export function renderExpertResources(ctx) {
                   </td>
                 </tr>
               `;
-            }).join('')}
+  }).join('')}
           </tbody>
         </table>
       </div>

@@ -310,6 +310,27 @@ function Sync-CsvDatasetsFromJson([string]$jsonStr) {
     }
 
     Write-CsvDataset (Join-Path $csvDir "rag_chunks.csv") @("chunk_id","collection","citation_tag","parent_doc_id","major_id","chunk_index","chunk_strategy","char_length","est_tokens","contextual_header","chunk_text") $chunkRows
+
+    # 9. vlu_majors.csv (Danh mục 64 Ngành đào tạo & 9 Khối ngành chính thức VLU)
+    if ($st.majors) {
+      $mjRows = New-Object 'System.Collections.Generic.List[object[]]'
+      foreach ($m in $st.majors) {
+        $mjRows.Add(@(
+          $m.id,
+          $(if ($m.majorCode) { $m.majorCode } else { "" }),
+          $(if ($m.block) { $m.block } else { $m.faculty }),
+          $m.faculty,
+          $m.name,
+          $m.shortName,
+          $(if ($m.codePrefix) { $m.codePrefix } else { "" }),
+          $(if ($m.seedGroupId) { $m.seedGroupId } else { "" }),
+          $(if ($m.standardProgram) { "true" } else { "false" }),
+          $(if ($m.specialProgram) { "true" } else { "false" }),
+          $(if ($m.url) { $m.url } else { "" })
+        ))
+      }
+      Write-CsvDataset (Join-Path $csvDir "vlu_majors.csv") @("major_id","major_code","block","faculty","major_name","short_name","code_prefix","seed_group_id","standard_program","special_program","url") $mjRows
+    }
   } catch {
     # Giữ an toàn luồng HTTP nếu JSON không đầy đủ
   }

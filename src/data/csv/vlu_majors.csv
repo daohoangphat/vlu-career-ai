@@ -1,0 +1,65 @@
+﻿major_id,major_code,block,faculty,major_name,short_name,code_prefix,seed_group_id,standard_program,special_program,url
+vlu_7210205,7210205,Khối ngành Nghệ thuật,Khoa Nghệ thuật Ứng dụng,Thanh nhạc,Thanh nhạc,71MU,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/thanh-nhac
+vlu_7210208,7210208,Khối ngành Nghệ thuật,Khoa Nghệ thuật Ứng dụng,Piano,Piano,71MU,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/piano_vn
+vlu_7210234,7210234,Khối ngành Nghệ thuật,Khoa Nghệ thuật Sân khấu & Điện ảnh,"Diễn viên Kịch, Điện ảnh - Truyền hình","Diễn viên Kịch, Điện ảnh - T…",71TH,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/dien-vien-kich-dien-anh-truyen-hinh
+vlu_7210235,7210235,Khối ngành Nghệ thuật,Khoa Nghệ thuật Sân khấu & Điện ảnh,"Đạo diễn Điện ảnh, Truyền hình","Đạo diễn Điện ảnh, Truyền hình",71TH,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/dao-dien-dien-anh-truyen-hinh
+vlu_7210402,7210402,Khối ngành Thiết kế,Khoa Mỹ thuật và Thiết kế,Thiết kế Công nghiệp,Thiết kế Công nghiệp,71DE,tk_nt,true,true,https://www.vlu.edu.vn/academics/majors/thiet-ke-cong-nghiep
+tk_nt,7210403,Khối ngành Thiết kế,Khoa Mỹ thuật và Thiết kế,Thiết kế Đồ họa,Thiết kế Đồ họa,71DE,tk_nt,true,true,https://www.vlu.edu.vn/academics/majors/thiet-ke-do-hoa
+vlu_7210404,7210404,Khối ngành Thiết kế,Khoa Mỹ thuật và Thiết kế,Thiết kế Thời trang,Thiết kế Thời trang,71DE,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/thiet-ke-thoi-trang
+vlu_7210409,7210409,Khối ngành Thiết kế,Khoa Mỹ thuật và Thiết kế,Thiết kế Mỹ thuật số,Thiết kế Mỹ thuật số,71DE,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/thiet-ke-my-thuat-so
+vlu_7580108,7580108,Khối ngành Thiết kế,Khoa Mỹ thuật và Thiết kế,Thiết kế Nội thất,Thiết kế Nội thất,71DE,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/thiet-ke-noi-that
+vlu_7220201,7220201,Khối ngành Xã hội Nhân văn - Ngôn ngữ,Khoa Ngoại ngữ,Ngôn ngữ Anh,Ngôn ngữ Anh,71EN,,true,true,https://www.vlu.edu.vn/academics/majors/nganh-ngon-ngu-anh
+vlu_7220204,7220204,Khối ngành Xã hội Nhân văn - Ngôn ngữ,Khoa Ngôn ngữ và Văn hóa phương Đông,Ngôn ngữ Trung Quốc,Ngôn ngữ Trung Quốc,71CN,,true,false,https://www.vlu.edu.vn/academics/majors/ngon-ngu-trung-quoc
+vlu_7220210,7220210,Khối ngành Xã hội Nhân văn - Ngôn ngữ,Khoa Ngôn ngữ và Văn hóa Hàn Quốc,Ngôn ngữ Hàn Quốc,Ngôn ngữ Hàn Quốc,71KR,,true,false,https://www.vlu.edu.vn/academics/majors/ngon-ngu-han-quoc
+vlu_7229030,7229030,Khối ngành Xã hội Nhân văn - Ngôn ngữ,Khoa Xã hội và Nhân văn,Văn học Ứng dụng,Văn học Ứng dụng,71LI,,true,false,https://www.vlu.edu.vn/academics/majors/van-hoc
+vlu_7310608,7310608,Khối ngành Xã hội Nhân văn - Ngôn ngữ,Khoa Xã hội và Nhân văn,Đông phương học,Đông phương học,71OR,,true,false,https://www.vlu.edu.vn/academics/majors/dong-phuong-hoc
+vlu_7310401,7310401,Khối ngành Xã hội Nhân văn - Ngôn ngữ,Khoa Xã hội và Nhân văn,Tâm lý học,Tâm lý học,71PS,,true,true,https://www.vlu.edu.vn/academics/majors/tam-ly-hoc
+vlu_7320104,7320104,Khối ngành Truyền thông,Khoa Quan hệ Công chúng - Truyền thông,Truyền thông Đa phương tiện,Truyền thông Đa phương tiện,71PR,dl_tt,true,true,https://www.vlu.edu.vn/academics/majors/truyen-thong-da-phuong-tien
+vlu_7320108,7320108,Khối ngành Truyền thông,Khoa Quan hệ Công chúng - Truyền thông,Quan hệ Công chúng,Quan hệ Công chúng,71PR,dl_tt,true,true,https://www.vlu.edu.vn/academics/majors/quan-he-cong-chung
+vlu_7320106,7320106,Khối ngành Truyền thông,Khoa Quan hệ Công chúng - Truyền thông,Công nghệ Truyền thông,Công nghệ Truyền thông,71PR,dl_tt,true,false,https://www.vlu.edu.vn/academics/majors/cong-nghe-truyen-thong-vn
+vlu_7210302,7210302,Khối ngành Truyền thông,Khoa Nghệ thuật Sân khấu & Điện ảnh,Công nghệ Điện ảnh - Truyền hình,Công nghệ Điện ảnh - Truyền…,71FI,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/cong-nghe-dien-anh-truyen-hinh
+vlu_7210303,7210303,Khối ngành Truyền thông,Khoa Nghệ thuật Sân khấu & Điện ảnh,"Thiết kế âm thanh, ánh sáng","Thiết kế âm thanh, ánh sáng",71FI,tk_nt,true,false,https://www.vlu.edu.vn/academics/majors/thiet-ke-am-thanh-anh-sang
+vlu_7320105,7320105,Khối ngành Truyền thông,Khoa Quan hệ Công chúng - Truyền thông,Truyền thông Đại chúng,Truyền thông Đại chúng,71PR,dl_tt,true,false,https://www.vlu.edu.vn/academics/majors/truyen-thong-dai-chung
+vlu_7310106,7310106,Khối ngành Kinh doanh - Quản lý,Khoa Thương mại,Kinh tế Quốc tế,Kinh tế Quốc tế,71EC,qtkd_mkt,true,false,https://www.vlu.edu.vn/academics/majors/kinh-te-quoc-te
+qtkd_mkt,7340101,Khối ngành Kinh doanh - Quản lý,Khoa Quản trị Kinh doanh,Quản trị Kinh doanh,Quản trị Kinh doanh,71BA,qtkd_mkt,true,true,https://www.vlu.edu.vn/academics/majors/quan-tri-kinh-doanh
+vlu_7340115,7340115,Khối ngành Kinh doanh - Quản lý,Khoa Quản trị Kinh doanh,Marketing,Marketing,71MK,qtkd_mkt,true,true,https://www.vlu.edu.vn/academics/majors/maketingvie
+vlu_7340116,7340116,Khối ngành Kinh doanh - Quản lý,Khoa Quản trị Kinh doanh,Bất động sản,Bất động sản,71RE,qtkd_mkt,true,false,https://www.vlu.edu.vn/academics/majors/bat-dong-san
+vlu_7340120,7340120,Khối ngành Kinh doanh - Quản lý,Khoa Thương mại,Kinh doanh Quốc tế,Kinh doanh Quốc tế,71IB,qtkd_mkt,true,false,https://www.vlu.edu.vn/academics/majors/kinh-doanh-quoc-te
+vlu_7340121,7340121,Khối ngành Kinh doanh - Quản lý,Khoa Thương mại,Kinh doanh Thương mại,Kinh doanh Thương mại,71CO,qtkd_mkt,true,false,https://www.vlu.edu.vn/academics/majors/kinh-doanh-thuong-mai
+vlu_7340122,7340122,Khối ngành Kinh doanh - Quản lý,Khoa Thương mại,Thương mại Điện tử,Thương mại Điện tử,71EC,qtkd_mkt,true,false,https://www.vlu.edu.vn/academics/majors/thuong-mai-dien-tu
+tc_kt,7340201,Khối ngành Kinh doanh - Quản lý,Khoa Tài chính - Ngân hàng,Tài chính - Ngân hàng,Tài chính - Ngân hàng,71FI,tc_kt,true,true,https://www.vlu.edu.vn/academics/majors/tai-chinh-ngan-hang
+vlu_7340205,7340205,Khối ngành Kinh doanh - Quản lý,Khoa Tài chính - Ngân hàng,Công nghệ Tài chính,Công nghệ Tài chính,71FI,tc_kt,true,false,https://www.vlu.edu.vn/academics/majors/cong-nghe-tai-chinh
+vlu_7340301,7340301,Khối ngành Kinh doanh - Quản lý,Khoa Kế toán - Kiểm toán,Kế toán,Kế toán,71AC,tc_kt,true,true,https://www.vlu.edu.vn/academics/majors/ke-toan
+vlu_7380101,7380101,Khối ngành Kinh doanh - Quản lý,Khoa Luật,Luật,Luật,71LA,,true,false,https://www.vlu.edu.vn/academics/majors/luat
+vlu_7380107,7380107,Khối ngành Kinh doanh - Quản lý,Khoa Luật,Luật Kinh tế,Luật Kinh tế,71LA,,true,false,https://www.vlu.edu.vn/academics/majors/luat-kinh-te
+vlu_7420201,7420201,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Ứng dụng,Công nghệ Sinh học,Công nghệ Sinh học,71BT,,true,false,https://www.vlu.edu.vn/academics/majors/cong-nghe-sinh-hoc
+vlu_7420207,7420207,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Ứng dụng,Công nghệ Thẩm mỹ,Công nghệ Thẩm mỹ,71BT,,true,false,https://www.vlu.edu.vn/academics/majors/cong-nghe-tham-my
+vlu_7540101,7540101,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Ứng dụng,Công nghệ Thực phẩm,Công nghệ Thực phẩm,71FT,,true,false,https://www.vlu.edu.vn/academics/majors/cong-nghe-thuc-pham
+vlu_7460108,7460108,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Thông tin,Khoa học Dữ liệu,Khoa học Dữ liệu,71IT,cntt_httt,true,false,https://www.vlu.edu.vn/academics/majors/khoa-hoc-du-lieu
+cntt_httt,7480104,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Thông tin,Hệ thống Thông tin,Hệ thống Thông tin,71IT,cntt_httt,true,false,https://www.vlu.edu.vn/academics/majors/he-thong-thong-tin
+vlu_7480103,7480103,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Thông tin,Kỹ thuật Phần mềm,Kỹ thuật Phần mềm,71IT,cntt_httt,true,false,https://www.vlu.edu.vn/academics/majors/ky-thuat-phan-mem
+vlu_7480201,7480201,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Thông tin,Công nghệ Thông tin,Công nghệ Thông tin,71IT,cntt_httt,true,true,https://www.vlu.edu.vn/academics/majors/cong-nghe-thong-tin
+vlu_7480102,7480102,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Thông tin,Mạng máy tính và Truyền thông dữ liệu,Mạng máy tính và Truyền thôn…,71IT,cntt_httt,true,false,https://www.vlu.edu.vn/academics/majors/mang-may-tinh-va-truyen-thong-du-lieu
+vlu_7480107,7480107,Khối ngành Công nghệ - Kỹ thuật,Khoa Công nghệ Thông tin,Trí tuệ Nhân tạo,Trí tuệ Nhân tạo,71IT,cntt_httt,true,false,https://www.vlu.edu.vn/academics/majors/tri-tue-nhan-tao
+vlu_7510605,7510605,Khối ngành Công nghệ - Kỹ thuật,Khoa Kỹ thuật Cơ - Điện và Máy tính,Logistics và Quản lý chuỗi cung ứng,Logistics và Quản lý chuỗi c…,71LO,qtkd_mkt,true,true,https://www.vlu.edu.vn/academics/majors/logistics-va-quan-ly-chuoi-cung-ung
+vlu_7520118,7520118,Khối ngành Công nghệ - Kỹ thuật,Khoa Kỹ thuật Cơ - Điện và Máy tính,Kỹ thuật Hệ thống Công nghiệp,Kỹ thuật Hệ thống Công nghiệp,71IE,,true,false,https://www.vlu.edu.vn/academics/majors/ky-thuat-he-thong-cong-nghiep
+vlu_7510205,7510205,Khối ngành Công nghệ - Kỹ thuật,Khoa Kỹ thuật Ô tô,Công nghệ Kỹ thuật Ô tô,Công nghệ Kỹ thuật Ô tô,71AU,,true,true,https://www.vlu.edu.vn/academics/majors/cong-nghe-ky-thuat-o-to
+vlu_7510301,7510301,Khối ngành Công nghệ - Kỹ thuật,Khoa Kỹ thuật Cơ - Điện và Máy tính,"Công nghệ Kỹ thuật điện, Điện tử","Công nghệ Kỹ thuật điện, Điệ…",71EE,,true,false,https://www.vlu.edu.vn/academics/majors/cong-nghe-ky-thuat-dien-dien-tu
+vlu_7520114,7520114,Khối ngành Công nghệ - Kỹ thuật,Khoa Kỹ thuật Cơ - Điện và Máy tính,Kỹ thuật Cơ điện tử,Kỹ thuật Cơ điện tử,71ME,,true,false,https://www.vlu.edu.vn/academics/majors/ky-thuat-co-dien-tu
+vlu_7520115,7520115,Khối ngành Công nghệ - Kỹ thuật,Khoa Kỹ thuật Cơ - Điện và Máy tính,Kỹ thuật Nhiệt,Kỹ thuật Nhiệt,71TE,,true,false,https://www.vlu.edu.vn/academics/majors/ky-thuat-nhiet
+vlu_7520120,7520120,Khối ngành Công nghệ - Kỹ thuật,Khoa Kỹ thuật Cơ - Điện và Máy tính,Kỹ thuật Hàng không,Kỹ thuật Hàng không,71AE,,true,false,https://www.vlu.edu.vn/academics/majors/ky-thuat-hang-khong
+vlu_7580201,7580201,Khối ngành Công nghệ - Kỹ thuật,Khoa Xây dựng,Kỹ thuật Xây dựng,Kỹ thuật Xây dựng,71CE,,true,false,https://www.vlu.edu.vn/academics/majors/ky-thuat-xay-dung
+vlu_7580302,7580302,Khối ngành Công nghệ - Kỹ thuật,Khoa Xây dựng,Quản lý Xây dựng,Quản lý Xây dựng,71CM,,true,false,https://www.vlu.edu.vn/academics/majors/quan-ly-xay-dung
+vlu_7580205,7580205,Khối ngành Công nghệ - Kỹ thuật,Khoa Xây dựng,Kỹ thuật xây dựng công trình giao thông,Kỹ thuật xây dựng công trình…,71CE,,true,false,https://www.vlu.edu.vn/academics/majors/ky-thuat-xay-dung-cong-trinh-giao-thong
+vlu_7510406,7510406,Khối ngành Công nghệ - Kỹ thuật,Khoa Môi trường,Công nghệ Kỹ thuật Môi trường,Công nghệ Kỹ thuật Môi trường,71EV,,true,false,https://www.vlu.edu.vn/academics/majors/cong-nghe-ky-thuat-moi-truong
+vlu_7850101,7850101,Khối ngành Công nghệ - Kỹ thuật,Khoa Môi trường,Quản lý Tài nguyên & Môi trường,Quản lý Tài nguyên & Môi trư…,71EV,,true,false,https://www.vlu.edu.vn/academics/majors/quan-ly-tai-nguyen-va-moi-truong
+vlu_7580101,7580101,Khối ngành Kiến trúc,Khoa Kiến trúc,Kiến trúc,Kiến trúc,71AR,,true,true,https://www.vlu.edu.vn/academics/majors/kien-truc
+vlu_7720201,7720201,Khối ngành Khoa học Sức khỏe,Khoa Dược,Dược học,Dược học,71PH,,true,false,https://www.vlu.edu.vn/academics/majors/duoc-hoc
+vlu_7720301,7720301,Khối ngành Khoa học Sức khỏe,Khoa Điều dưỡng - Kỹ thuật Y học,Điều dưỡng,Điều dưỡng,71NU,,true,false,https://www.vlu.edu.vn/academics/majors/dieu-duong
+vlu_7720501,7720501,Khối ngành Khoa học Sức khỏe,Khoa Răng - Hàm - Mặt,Răng - Hàm - Mặt,Răng - Hàm - Mặt,71DE,,true,false,https://www.vlu.edu.vn/academics/majors/bac-si-rang-ham-mat
+vlu_7720101,7720101,Khối ngành Khoa học Sức khỏe,Khoa Y,Y Khoa,Y Khoa,71MD,,true,false,https://www.vlu.edu.vn/academics/majors/bac-sy-y-khoa
+vlu_7720601,7720601,Khối ngành Khoa học Sức khỏe,Khoa Điều dưỡng - Kỹ thuật Y học,Kỹ thuật Xét nghiệm Y học,Kỹ thuật Xét nghiệm Y học,71ML,,true,false,https://www.vlu.edu.vn/academics/majors/ky-thuat-xet-nghiem-y-hoc
+vlu_7810101,7810101,Khối ngành Du lịch,Khoa Du lịch,Du lịch,Du lịch,71TR,dl_tt,true,false,https://www.vlu.edu.vn/academics/majors/du-lich
+dl_tt,7810103,Khối ngành Du lịch,Khoa Du lịch,Quản trị Dịch vụ Du lịch & Lữ hành,Quản trị Dịch vụ Du lịch & L…,71TR,dl_tt,true,true,https://www.vlu.edu.vn/academics/majors/quan-tri-dich-vu-du-lich-and-lu-hanh
+vlu_7810201,7810201,Khối ngành Du lịch,Khoa Du lịch,Quản trị Khách sạn,Quản trị Khách sạn,71TR,dl_tt,true,true,https://www.vlu.edu.vn/academics/majors/quan-tri-khach-san
+vlu_7810202,7810202,Khối ngành Du lịch,Khoa Du lịch,Quản trị Nhà hàng và Dịch vụ Ăn uống,Quản trị Nhà hàng và Dịch vụ…,71TR,dl_tt,true,false,https://www.vlu.edu.vn/academics/majors/quan-tri-nha-hang-and-dich-vu-an-uong
