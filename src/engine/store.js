@@ -804,7 +804,7 @@ class Store {
 
   importFullDatabase(parsed) {
     if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.courses) || !Array.isArray(parsed.jobRoles)) {
-      return { ok: false, error: 'File JSON không đúng cấu trúc CSDL của hệ thống NăngLực Nghề.' };
+      return { ok: false, error: 'File JSON không đúng cấu trúc CSDL của hệ thống Năng Lực Nghề.' };
     }
     const currentId = this.state.currentUserId;
     parsed.config = normalizeConfig(parsed.config);

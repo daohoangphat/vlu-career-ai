@@ -36,7 +36,7 @@ for ($attempt = 0; $attempt -lt $maxAttempts; $attempt++) {
 }
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  VLU CareerAI - NangLuc Nghe (Dai hoc Van Lang)" -ForegroundColor Yellow
+Write-Host "  VLU CareerAI - Nang Luc Nghe (Dai hoc Van Lang)" -ForegroundColor Yellow
 Write-Host "  Server running at: $prefix" -ForegroundColor Green
 Write-Host "  Press Ctrl+C to stop." -ForegroundColor Gray
 Write-Host "============================================================" -ForegroundColor Cyan

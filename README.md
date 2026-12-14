@@ -1,4 +1,4 @@
-# NăngLực Nghề · VLU CareerAI (Trường Đại học Văn Lang)
+# Năng Lực Nghề · VLU CareerAI (Trường Đại học Văn Lang)
 
 Hệ thống web gợi ý vị trí việc làm ứng dụng Trí tuệ nhân tạo (**e5 Embedding**, **Hybrid RAG BM25 + e5** và **Google Gemini**) dựa trên hồ sơ năng lực học tập của sinh viên — xây dựng theo nội dung **Đồ án Tốt nghiệp Ngành Hệ thống thông tin (K29HTTT), Khoa Công nghệ Thông tin, Trường Đại học Văn Lang**.
 

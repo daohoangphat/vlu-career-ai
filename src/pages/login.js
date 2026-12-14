@@ -26,7 +26,7 @@ export function renderLoginPage(state, uiState = {}) {
             <span>Trường Đại học Văn Lang · Hệ sinh thái Đa ngành</span>
           </div>
 
-          <h1>Hệ thống <span>NăngLực Nghề</span> — Định hướng Việc làm Chuẩn dữ liệu</h1>
+          <h1>Hệ thống <span>Năng Lực Nghề</span> — Định hướng Việc làm Chuẩn dữ liệu</h1>
 
           <p class="text-secondary" style="font-size:15px;margin:0;line-height:1.68;max-width:560px;">
             Đối chiếu <strong>Bảng điểm học tập (PDF)</strong> của sinh viên với Chuẩn đầu ra (CLO), khung năng lực quốc tế (ESCO · O*NET · IS2020) và nhu cầu tuyển dụng thực tế — giải thích minh bạch từng căn cứ bằng trí tuệ nhân tạo.

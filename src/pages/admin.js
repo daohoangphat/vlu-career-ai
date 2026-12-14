@@ -432,7 +432,6 @@ export function renderAdminData(ctx) {
               ${allBlocks.map(b => `<option value="${escapeHtml(b)}" ${blockFilter === b ? 'selected' : ''}>${escapeHtml(b)} (${majors.filter(m => (m.block || m.faculty) === b).length})</option>`).join('')}
             </select>
             <input class="input input-sm" id="admin-major-search" style="width:270px;" placeholder="Tìm mã ngành (7480201), tên ngành, khoa..." value="${escapeHtml(uiState.adminMajorSearch || '')}" />
-            <span class="badge badge-emerald tabular-nums" title="Thể chất (Bơi lội) & Anh văn bắt buộc cho mọi khối ngành">+${commonCoursesCount} HP bắt buộc toàn trường</span>
             <span class="badge badge-slate tabular-nums" style="margin-left:auto;">Hiển thị ${shownMajors.length} / ${majors.length} ngành VLU</span>
           </div>
         </div>
@@ -474,7 +473,6 @@ export function renderAdminData(ctx) {
                             <td class="mono font-bold text-crimson">${escapeHtml(m.majorCode || m.codePrefix || '—')}</td>
                             <td>
                               <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(m.name)}</div>
-                              ${m.seedGroupId && m.seedGroupId !== m.id ? `<div class="text-xs text-muted">Liên kết nhóm dữ liệu: <span class="mono">${escapeHtml(m.seedGroupId)}</span></div>` : ''}
                             </td>
                             <td class="text-xs text-secondary">${escapeHtml(m.faculty)}</td>
                             <td>

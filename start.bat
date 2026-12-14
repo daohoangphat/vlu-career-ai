@@ -1,6 +1,6 @@
 @echo off
-title VLU CareerAI - NangLuc Nghe (Dai hoc Van Lang)
-echo Dang khoi dong he thong web NangLuc Nghe ...
+title VLU CareerAI - Nang Luc Nghe (Dai hoc Van Lang)
+echo Dang khoi dong he thong web Nang Luc Nghe ...
 
 REM Khoi dong Service e5 (Python, cong 8090) o cua so rieng neu may co Python hoac venv e5.
 REM Neu khong co Python, chi in canh bao va van chay web binh thuong (tu quay ve BM25).

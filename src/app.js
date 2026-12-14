@@ -1,4 +1,4 @@
-// Bộ điều phối chính của Ứng dụng Web NăngLực Nghề — Trường Đại học Văn Lang (SPA Router + Reactive State + Event Wiring)
+// Bộ điều phối chính của Ứng dụng Web Năng Lực Nghề — Trường Đại học Văn Lang (SPA Router + Reactive State + Event Wiring)
 
 import { store, downloadCSV } from './engine/store.js';
 import {

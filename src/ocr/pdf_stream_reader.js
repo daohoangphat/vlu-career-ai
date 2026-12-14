@@ -129,7 +129,7 @@ export function generateSampleTranscriptPDF(profileType = 'cntt_web', student = 
   addLine(45, 795, 12.5, chosen.facultyHeader, true);
   addLine(45, 775, 11, chosen.title, true);
   addLine(45, 755, 9.5, studentLine, false);
-  addLine(45, 738, 9, `${chosen.majorHeader} - He thong NangLuc Nghe Da Nganh VLU`, false);
+  addLine(45, 738, 9, `${chosen.majorHeader} - He thong Nang Luc Nghe Da Nganh VLU`, false);
 
   ops.push('0.8 w 45 724 m 550 724 l S');
   addLine(48, 708, 9.5, 'MA HP', true);

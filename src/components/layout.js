@@ -250,7 +250,7 @@ export function renderAppSidebar(user, currentRoute, badges = {}) {
       <div class="sidebar-brand" data-nav="${homeRoute}">
         ${vluLogoSvg(32)}
         <div style="min-width:0;">
-          <div class="brand-title">NăngLực Nghề</div>
+          <div class="brand-title">Năng Lực Nghề</div>
           <div class="brand-sub">Đại học Văn Lang</div>
         </div>
       </div>
@@ -308,7 +308,7 @@ export function renderTopbar(user, currentRoute, badges = {}, theme = 'light') {
           <div class="brand" data-nav="login">
             ${vluLogoSvg(32)}
             <div>
-              <div class="brand-title">NăngLực Nghề</div>
+              <div class="brand-title">Năng Lực Nghề</div>
               <div class="brand-sub">Trường Đại học Văn Lang</div>
             </div>
           </div>
@@ -370,7 +370,7 @@ export function renderFooter() {
     <footer class="footer">
       <div class="footer-inner">
         <div>
-          <strong style="color:var(--heading);">NăngLực Nghề · Đại học Văn Lang</strong>
+          <strong style="color:var(--heading);">Năng Lực Nghề · Đại học Văn Lang</strong>
           <span> · Nền tảng đối chiếu Hồ sơ năng lực &amp; Tuyển dụng Đa ngành (ESCO · O*NET · IS2020 · RAG)</span>
         </div>
         <div>
