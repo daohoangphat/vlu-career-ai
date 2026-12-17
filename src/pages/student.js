@@ -12,6 +12,10 @@ import { renderRadarChart, renderSkillRequirementBar } from '../components/chart
 import { hasLiveAIConfigured, getActiveAIProviderLabel } from '../engine/rag.js';
 import { VLU_COURSE_CODE_ALIASES, isConditionalVluCourse } from '../engine/parser.js';
 import { inferContributionsFromCourseName } from '../engine/jd_mapper.js';
+import {
+  normalizeStudentMemory,
+  buildProactiveCompanionBrief
+} from '../engine/memory.js';
 
 /**
  * Màn hình cổng yêu cầu tải Bảng điểm PDF cho tài khoản sinh viên mới
@@ -69,7 +73,7 @@ export function renderStudentOverview(ctx) {
   const sameMajorJobs = jobRecs.filter(r => r.isSameMajor);
   const primaryPool = sameMajorJobs.length > 0 ? sameMajorJobs : jobRecs;
   const top1 = primaryPool[0] || jobRecs[0];
-  const top3 = primaryPool.slice(0, 3);
+  const top5 = primaryPool.slice(0, 5);
   const bottom2 = primaryPool.slice(-2).reverse();
   const suitableCount = primaryPool.filter(r => r.verdict.status === 'suitable').length;
   const notSuitableCount = primaryPool.filter(r => r.verdict.status === 'not_suitable').length;
@@ -100,150 +104,151 @@ export function renderStudentOverview(ctx) {
       </div>
     </div>
 
-    <!-- 4 KPI Cards tinh gọn -->
+    <!-- 4 KPI Cards tinh gọn (bấm trực tiếp để mở trang chi tiết) -->
     <div class="grid-4 mb-3">
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="student/transcript">
         <div class="kpi-top">
           <span class="kpi-label">GPA Tích lũy</span>
           <span class="kpi-icon">${svgIcon('award', 15)}</span>
         </div>
         <div class="kpi-value">${transcriptSummary.gpa10}<span style="font-size:14px;color:var(--text-muted);font-weight:600;"> / 10</span></div>
         <div class="kpi-meta">Hệ 4: <strong>${transcriptSummary.gpa4}</strong> · ${transcriptSummary.totalCredits} tín chỉ</div>
-      </div>
+        <span class="kpi-link-cue">Xem bảng điểm PDF ${svgIcon('arrowRight', 12)}</span>
+      </button>
 
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="student/transcript">
         <div class="kpi-top">
           <span class="kpi-label">Học phần đối chiếu</span>
           <span class="kpi-icon blue">${svgIcon('file', 15)}</span>
         </div>
         <div class="kpi-value blue">${transcriptSummary.totalCourses} <span style="font-size:14px;color:var(--text-muted);font-weight:600;">môn</span></div>
         <div class="kpi-meta">${transcriptSummary.matchedCoursesCount} môn khớp đề cương CLO</div>
-      </div>
+        <span class="kpi-link-cue">Xem chi tiết các môn ${svgIcon('arrowRight', 12)}</span>
+      </button>
 
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="student/profile">
         <div class="kpi-top">
           <span class="kpi-label">Kỹ năng tích lũy</span>
           <span class="kpi-icon emerald">${svgIcon('layers', 15)}</span>
         </div>
         <div class="kpi-value emerald">${competency.acquiredSkills.length}</div>
         <div class="kpi-meta"><strong>${competency.strongSkills.length}</strong> kỹ năng mức mạnh (≥ 2.0/3)</div>
-      </div>
+        <span class="kpi-link-cue">Mở hồ sơ năng lực ${svgIcon('arrowRight', 12)}</span>
+      </button>
 
-      <div class="kpi-card kpi-card-highlight">
+      <button type="button" class="kpi-card kpi-card-highlight kpi-card-link" ${top1 ? `data-open-job="${escapeHtml(top1.role.id)}"` : `data-nav="student/jobs"`}>
         <div class="kpi-top">
           <span class="kpi-label">Vị trí phù hợp #1</span>
           <span class="kpi-icon crimson">${svgIcon('briefcase', 15)}</span>
         </div>
         <div class="kpi-value crimson">${top1 ? top1.fitRounded : 0}%</div>
         <div class="kpi-meta"><strong>${suitableCount}</strong> phù hợp cao · <strong>${notSuitableCount}</strong> chưa phù hợp</div>
-      </div>
+        <span class="kpi-link-cue">${top1 ? `Phân tích ${escapeHtml(top1.role.shortTitle || 'vị trí #1')}` : 'Xem gợi ý nghề'} ${svgIcon('arrowRight', 12)}</span>
+      </button>
     </div>
 
-    <div class="grid-split-equal mb-3">
+    <div class="grid-split-equal mb-3" style="align-items:stretch;">
       <!-- Biểu đồ Radar 6 miền năng lực -->
-      <div class="card">
+      <div class="card" style="display:flex;flex-direction:column;">
         <div class="section-header">
           <div>
-            <h3 class="section-title" style="margin:0;">Bản đồ 6 miền năng lực</h3>
+            <h2 class="section-title" style="margin:0;">Bản đồ 6 miền năng lực</h2>
             <div class="text-xs text-muted mt-1">So sánh với chuẩn nghề: <strong>${escapeHtml(roadmap?.role?.shortTitle || top1?.role?.shortTitle || '')}</strong></div>
           </div>
           <button class="btn btn-xs" data-nav="student/profile">Truy vết CLO</button>
         </div>
-        ${renderRadarChart(domainScores, 316)}
-      </div>
-
-      <!-- Top 3 Nghề phù hợp + Card Lộ trình mục tiêu -->
-      <div class="stack-md">
-        <div class="card">
-          <div class="section-header">
-            <h3 class="section-title" style="margin:0;">Vị trí đề xuất hàng đầu</h3>
-            <button class="btn btn-xs" data-nav="student/jobs">Xem tất cả ${svgIcon('arrowRight', 12)}</button>
-          </div>
-          <div class="stack-sm">
-            ${top3.map(rec => `
-              <div class="card card-compact card-soft flex-between" style="cursor:pointer;" data-open-job="${rec.role.id}">
-                <div style="min-width:0;">
-                  <div class="flex-center flex-wrap" style="gap:6px;">
-                    <span class="badge badge-slate tabular-nums">#${rec.rank}</span>
-                    <strong style="font-size:13.5px;color:var(--heading);">${escapeHtml(rec.role.title)}</strong>
-                  </div>
-                  <div class="text-xs text-muted mt-1">
-                    Đạt <strong>${rec.essentialMetCount}/${rec.essentialTotal}</strong> kỹ năng cốt lõi · ${rec.role.jdCount} JD
-                  </div>
-                </div>
-                <div style="text-align:right;flex-shrink:0;">
-                  <div class="tabular-nums" style="font-size:21px;font-weight:800;color:${rec.verdict.accent};line-height:1.1;">${rec.fitRounded}%</div>
-                  <span class="badge ${rec.verdict.cls}" style="font-size:10.5px;margin-top:3px;">${rec.verdict.shortLabel}</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
+        <div style="margin:auto 0;">
+          ${renderRadarChart(domainScores, 316)}
         </div>
-
-        ${roadmap ? `
-          <div class="card card-crimson">
-            <div class="flex-between flex-wrap" style="gap:12px;">
-              <div>
-                <div class="text-xs font-bold text-crimson" style="text-transform:uppercase;letter-spacing:0.05em;">Lộ trình nghề mục tiêu</div>
-                <div style="font-size:15.5px;font-weight:800;color:var(--heading);margin-top:3px;">${escapeHtml(roadmap.role.title)}</div>
-                <div class="text-xs text-secondary mt-1">
-                  Độ phù hợp <strong class="tabular-nums">${roadmap.effectiveFitNow}%</strong> → Dự kiến <strong class="text-emerald tabular-nums">${roadmap.projectedFitAfter}%</strong>
-                  (${roadmap.doneCount}/${roadmap.steps.length} bước hoàn thành)
-                </div>
-              </div>
-              <button class="btn btn-crimson btn-sm" data-nav="student/roadmap">Mở lộ trình</button>
-            </div>
-          </div>
-        ` : ''}
       </div>
-    </div>
 
-    <!-- Phân tích 2 chiều: Phù hợp nhất vs Chưa phù hợp nhất -->
-    <div class="grid-2 mb-3">
-      <div class="card">
+      <!-- Top 5 Nghề phù hợp (cân bằng chiều cao với ô Bản đồ 6 miền năng lực) -->
+      <div class="card" style="display:flex;flex-direction:column;">
         <div class="section-header">
-          <h3 class="section-title" style="margin:0;color:var(--emerald);">
-            ${svgIcon('check', 16)}
-            <span>Điểm mạnh với ${escapeHtml(top1?.role?.shortTitle || '')}</span>
-          </h3>
-          <button class="btn btn-xs" data-open-job="${top1?.role?.id || ''}">Chi tiết</button>
+          <h2 class="section-title" style="margin:0;">Vị trí đề xuất hàng đầu</h2>
+          <button class="btn btn-xs" data-nav="student/jobs">Xem tất cả ${svgIcon('arrowRight', 12)}</button>
         </div>
-        <p class="text-xs text-secondary" style="margin:0 0 12px;">${escapeHtml(top1?.verdictSummary || '')}</p>
-        <div class="stack-sm">
-          ${(top1?.suitabilityReasons || []).slice(0, 3).map(r => `
-            <div class="card card-compact card-soft" style="border-left:3px solid var(--emerald);">
-              <div class="flex-between">
-                <strong class="text-sm">${escapeHtml(r.skillName)}</strong>
-                <span class="badge badge-emerald tabular-nums">+${r.fitContributionPct}% Fit</span>
+        <div class="list-divided">
+          ${top5.map((rec, idx) => `
+            <div class="list-row list-row-interactive flex-between" data-open-job="${rec.role.id}" style="padding:10px 4px;">
+              <div style="min-width:0;">
+                <div class="flex-center flex-wrap" style="gap:6px;">
+                  <span class="badge badge-slate tabular-nums">#${idx + 1}</span>
+                  <strong style="font-size:13.5px;color:var(--heading);">${escapeHtml(rec.role.title)}</strong>
+                </div>
+                <div class="text-xs text-muted mt-1">
+                  Đạt <strong>${rec.essentialMetCount}/${rec.essentialTotal}</strong> kỹ năng cốt lõi · ${rec.role.jdCount} JD
+                </div>
               </div>
-              <div class="text-xs text-muted mt-1">${escapeHtml(r.basisTranscript)}</div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div class="tabular-nums" style="font-size:20px;font-weight:800;color:${rec.verdict.accent};line-height:1.1;">${rec.fitRounded}%</div>
+                <span class="badge ${rec.verdict.cls}" style="margin-top:4px;">${rec.verdict.shortLabel}</span>
+              </div>
             </div>
           `).join('')}
         </div>
       </div>
+    </div>
+
+    <!-- Phân tích 2 chiều gọn gàng: Phù hợp nhất vs Chưa phù hợp nhất -->
+    <div class="grid-2 mb-3">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title" style="margin:0;color:var(--emerald);">
+            ${svgIcon('check', 16)}
+            <span>Điểm mạnh với ${escapeHtml(top1?.role?.shortTitle || '')}</span>
+          </h2>
+          <button class="btn btn-xs" data-open-job="${top1?.role?.id || ''}">Chi tiết</button>
+        </div>
+        ${top1 ? `
+          <div class="text-xs text-secondary mb-2">
+            Đạt <strong>${top1.essentialMetCount}/${top1.essentialTotal}</strong> kỹ năng cốt lõi (${top1.essentialCoveragePct}%) · Phù hợp <strong class="text-emerald tabular-nums">${top1.fitRounded}%</strong>
+          </div>
+        ` : ''}
+        <div class="list-divided">
+          ${(top1?.strengths || []).slice(0, 3).map(st => {
+            const topSrc = st.sources?.[0] || null;
+            const uniqueCourses = new Set((st.sources || []).map(s => s.courseCode).filter(Boolean)).size;
+            const extraCount = Math.max(0, uniqueCourses - 1);
+            return `
+              <div class="list-row">
+                <div class="flex-between" style="gap:8px;">
+                  <strong class="text-sm">${escapeHtml(st.skill.nameVi)}</strong>
+                  <span class="badge badge-emerald tabular-nums">+${st.fitContributionPct}% Fit</span>
+                </div>
+                <div class="text-xs text-muted mt-1">
+                  Mức <strong>${st.currentLevel}/${st.requiredLevel}</strong>${topSrc ? ` · ${escapeHtml(topSrc.courseName)} (${topSrc.grade}/10)${extraCount > 0 ? ` và +${extraCount} môn` : ''}` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
 
       <div class="card">
         <div class="section-header">
-          <h3 class="section-title" style="margin:0;color:var(--vlu-red);">
+          <h2 class="section-title" style="margin:0;color:var(--vlu-red);">
             ${svgIcon('alert', 16)}
             <span>Vị trí chưa phù hợp &amp; Rào cản chính</span>
-          </h3>
+          </h2>
           <button class="btn btn-xs" data-nav="student/jobs">Xem toàn bộ</button>
         </div>
-        <div class="stack-sm">
+        <div class="list-divided">
           ${bottom2.map(rec => {
-    const topCon = rec.nonSuitabilityReasons?.[0];
-    return `
-              <div class="card card-compact card-soft" style="border-left:3px solid var(--vlu-red);cursor:pointer;" data-open-job="${rec.role.id}">
-                <div class="flex-between mb-1">
+            const topCon = rec.nonSuitabilityReasons?.[0];
+            return `
+              <div class="list-row list-row-interactive" data-open-job="${rec.role.id}">
+                <div class="flex-between mb-1" style="gap:8px;">
                   <strong class="text-sm">${escapeHtml(rec.role.title)}</strong>
                   <span class="badge ${rec.verdict.cls} tabular-nums">${rec.fitRounded}%</span>
                 </div>
-                <div class="text-xs text-secondary">${escapeHtml(rec.verdictSummary)}</div>
-                ${topCon ? `<div class="text-xs text-crimson mt-1"><strong>Thiếu hụt lớn:</strong> ${escapeHtml(topCon.reasonTitle)} (${topCon.prevalence}% JD yêu cầu)</div>` : ''}
+                <div class="text-xs text-muted">
+                  Đạt <strong>${rec.essentialMetCount}/${rec.essentialTotal}</strong> kỹ năng cốt lõi (${rec.essentialCoveragePct}%)
+                </div>
+                ${topCon ? `<div class="text-xs text-crimson mt-1">Thiếu chính: <strong>${escapeHtml(topCon.skillName)}</strong> (-${topCon.fitPenaltyPct}% Fit)</div>` : ''}
               </div>
             `;
-  }).join('')}
+          }).join('')}
         </div>
       </div>
     </div>
@@ -251,14 +256,14 @@ export function renderStudentOverview(ctx) {
     <!-- Top kỹ năng quy đổi -->
     <div class="card">
       <div class="section-header">
-        <h3 class="section-title" style="margin:0;">Kỹ năng nổi bật nhất từ Bảng điểm PDF</h3>
+        <h2 class="section-title" style="margin:0;">Kỹ năng nổi bật nhất từ Bảng điểm PDF</h2>
         <button class="btn btn-xs" data-nav="student/profile">Mở hồ sơ đầy đủ</button>
       </div>
       <div class="grid-2" style="gap:14px;">
         ${competency.acquiredSkills.slice(0, 6).map(p => `
           <div>
             <div class="flex-between text-sm mb-1">
-              <span><strong>${escapeHtml(p.skill.nameVi)}</strong> <span class="badge badge-slate" style="font-size:10px;margin-left:4px;">${p.skill.framework}</span></span>
+              <span><strong>${escapeHtml(p.skill.nameVi)}</strong> <span class="badge badge-slate" style="margin-left:4px;">${p.skill.framework}</span></span>
               <span class="mono font-bold text-blue">${p.score.toFixed(2)} / 3.0</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${(p.score / 3) * 100}%;"></div></div>
@@ -361,12 +366,12 @@ export function renderStudentTranscript(ctx) {
         </div>
 
         <div class="card">
-          <h3 class="section-title" style="font-size:14px;">Lịch sử nộp bảng điểm</h3>
-          <div class="stack-sm">
+          <h2 class="section-title" style="font-size:14.5px;">Lịch sử nộp bảng điểm</h2>
+          <div class="list-divided">
             ${(user.transcriptHistory || []).length === 0 ? `
               <div class="text-xs text-muted">Chưa có bản ghi bảng điểm PDF nào được xác nhận.</div>
             ` : (user.transcriptHistory || []).map((tr, i) => `
-              <div class="card card-compact ${i === 0 ? '' : 'card-soft'}" style="cursor:pointer;border-color:${i === 0 ? 'var(--blue-border)' : 'var(--border)'};background:${i === 0 ? 'var(--blue-soft)' : ''};" data-select-history="${tr.id}">
+              <div class="list-row list-row-interactive ${i === 0 ? 'inset-panel-blue' : ''}" style="${i === 0 ? 'border-radius:var(--radius-sm);' : ''}" data-select-history="${tr.id}">
                 <div class="font-bold text-sm" style="word-break:break-all;">${escapeHtml(tr.fileName)}</div>
                 <div class="text-xs text-muted mt-1">
                   ${escapeHtml(tr.uploadedAt)} · ${tr.rows.length} môn · ${tr.confirmed ? '<span class="text-emerald font-bold">Đã xác nhận</span>' : 'Chờ xác nhận'}
@@ -382,7 +387,7 @@ export function renderStudentTranscript(ctx) {
         ${!hasAnyFileLoaded ? `
           <div style="text-align:center;padding:56px 24px;">
             <div class="dropzone-icon" style="width:56px;height:56px;margin-bottom:14px;">${svgIcon('file', 26)}</div>
-            <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--heading);">Chưa có bảng điểm PDF nào được tải lên</h3>
+            <h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--heading);">Chưa có bảng điểm PDF nào được tải lên</h2>
             <p class="text-sm text-muted" style="max-width:480px;margin:0 auto 18px;">
               Kéo thả file <strong>.pdf</strong> vào khung bên trái hoặc tải một bảng điểm mẫu của Văn Lang để kiểm thử quy trình trích xuất và phân tích năng lực.
             </p>
@@ -395,7 +400,7 @@ export function renderStudentTranscript(ctx) {
           <div class="flex-between flex-wrap mb-2" style="gap:10px;">
             <div>
               <div class="flex-center flex-wrap" style="gap:8px;">
-                <h3 style="margin:0;font-size:16.5px;font-weight:800;color:var(--heading);">${escapeHtml(draftName || 'BangDiem.pdf')}</h3>
+                <h2 style="margin:0;font-size:16.5px;font-weight:800;color:var(--heading);">${escapeHtml(draftName || 'BangDiem.pdf')}</h2>
                 ${isDirty
       ? `<span class="badge badge-amber">Chờ xác nhận</span>`
       : `<span class="badge badge-emerald">${svgIcon('check', 12)} Đã xác nhận</span>`}
@@ -411,7 +416,7 @@ export function renderStudentTranscript(ctx) {
           </div>
 
           ${pdfMeta ? `
-            <div class="card card-compact card-soft mb-2" style="border-left:3.5px solid var(--blue);">
+            <div class="inset-panel inset-panel-blue mb-2">
               <div class="flex-between flex-wrap text-xs" style="gap:8px;">
                 <span><strong>Phương thức đọc PDF:</strong> ${escapeHtml(pdfMeta.method)}</span>
                 <span class="badge badge-emerald">${svgIcon('shield', 12)} Đã ẩn danh ${pdfMeta.piiStrippedCount || 0} dòng PII</span>
@@ -629,7 +634,7 @@ export function renderStudentProfile(ctx) {
                 <div class="flex-between mb-1">
                   <div class="flex-center flex-wrap" style="min-width:0;gap:5px;">
                     <span class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(item.group.nameVi)}</span>
-                    <span class="badge badge-slate" style="font-size:10px;">${item.acquiredCount}/${item.members.length} KN</span>
+                    <span class="badge badge-slate">${item.acquiredCount}/${item.members.length} KN</span>
                   </div>
                   <span class="mono font-bold ${item.score >= 2.2 ? 'text-emerald' : item.score > 0 ? 'text-blue' : 'text-muted'}">${item.score.toFixed(2)}/3</span>
                 </div>
@@ -661,13 +666,13 @@ export function renderStudentProfile(ctx) {
 
             <div class="divider"></div>
             <h3 class="section-title" style="font-size:13.5px;">Kỹ năng thật thuộc nhóm này (${selectedGroup.members.length})</h3>
-            <div class="stack-sm">
+            <div class="list-divided">
               ${selectedGroup.members.slice(0, 40).map(m => `
-                <div class="card card-compact card-soft">
+                <div class="list-row">
                   <div class="flex-between flex-wrap mb-1" style="gap:6px;">
                     <div class="flex-center flex-wrap" style="gap:5px;">
                       <strong class="text-sm" style="color:var(--heading);">${escapeHtml(skillTitle(m.skill))}</strong>
-                      <span class="badge ${m.skill.framework === 'ESCO' ? 'badge-blue' : m.skill.framework === 'IS2020' ? 'badge-crimson' : 'badge-emerald'}" style="font-size:10px;">${escapeHtml(fwLabel(m.skill.framework))}</span>
+                      <span class="badge ${m.skill.framework === 'ESCO' ? 'badge-blue' : m.skill.framework === 'IS2020' ? 'badge-crimson' : 'badge-emerald'}">${escapeHtml(fwLabel(m.skill.framework))}</span>
                     </div>
                     <span class="mono font-bold text-sm ${m.score >= 2.2 ? 'text-emerald' : m.score > 0 ? 'text-blue' : 'text-muted'}">${m.score.toFixed(2)}/3.0</span>
                   </div>
@@ -764,7 +769,7 @@ export function renderStudentProfile(ctx) {
               <div class="flex-between mb-1">
                 <div class="flex-center" style="min-width:0;">
                   <span class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(item.skill.nameVi)}</span>
-                  <span class="badge badge-slate" style="font-size:10px;">${item.skill.framework}</span>
+                  <span class="badge badge-slate">${item.skill.framework}</span>
                 </div>
                 <span class="mono font-bold ${item.score >= 2.2 ? 'text-emerald' : item.score > 0 ? 'text-blue' : 'text-muted'}">${item.score.toFixed(2)}/3</span>
               </div>
@@ -798,15 +803,15 @@ export function renderStudentProfile(ctx) {
 
           <div class="divider"></div>
 
-          <h3 class="section-title" style="font-size:13.5px;">Truy vết học phần &amp; Chuẩn đầu ra (CLO) đóng góp</h3>
+          <h3 class="section-title" style="font-size:14px;">Truy vết học phần &amp; Chuẩn đầu ra (CLO) đóng góp</h3>
           ${selected.sources.length === 0 ? `
-            <div class="card card-compact card-soft text-sm text-muted">
+            <div class="inset-panel text-sm text-muted">
               Chưa có học phần nào trong bảng điểm PDF đóng góp trực tiếp vào kỹ năng này.
             </div>
           ` : `
-            <div class="stack-sm">
+            <div class="list-divided">
               ${selected.sources.map((src, i) => `
-                <div class="card card-compact card-soft">
+                <div class="list-row">
                   <div class="flex-between mb-1">
                     <span class="font-bold text-sm">${escapeHtml(src.courseCode)} · ${escapeHtml(src.courseName)}</span>
                     <span class="badge badge-blue tabular-nums">${src.grade}/10</span>
@@ -880,6 +885,10 @@ export function renderStudentJobs(ctx) {
   if (search) {
     filtered = filtered.filter(j =>
       j.role.title.toLowerCase().includes(search) ||
+      (j.role.sampleJDs || []).some(jd =>
+        (jd.company || '').toLowerCase().includes(search) ||
+        (jd.source || '').toLowerCase().includes(search)
+      ) ||
       j.strengths.some(s => s.skill.nameVi.toLowerCase().includes(search)) ||
       j.gaps.some(g => g.skill.nameVi.toLowerCase().includes(search))
     );
@@ -912,7 +921,7 @@ export function renderStudentJobs(ctx) {
               <span class="badge ${customMatch.evalItem.verdict.cls}">${customMatch.evalItem.verdict.label}</span>
               <span class="text-xs text-muted">Bộ máy: <strong>${escapeHtml(customMatch.method)}</strong></span>
             </div>
-            <h3 style="margin:4px 0 0;font-size:18px;font-weight:800;color:var(--heading);">${escapeHtml(customMatch.jobTitle)}</h3>
+            <h2 style="margin:4px 0 0;font-size:18px;font-weight:800;color:var(--heading);">${escapeHtml(customMatch.jobTitle)}</h2>
             <p class="text-xs text-secondary" style="margin:4px 0 0;">${escapeHtml(customMatch.evalItem.verdictSummary)}</p>
           </div>
           <div style="text-align:right;">
@@ -921,7 +930,7 @@ export function renderStudentJobs(ctx) {
           </div>
         </div>
         <div class="grid-2 mt-2" style="gap:12px;">
-          <div class="card card-compact glass-subcard">
+          <div class="inset-panel">
             <div class="text-xs font-bold text-emerald mb-1">KỸ NĂNG TRONG JD ĐÃ ĐÁP ỨNG</div>
             ${customMatch.evalItem.suitabilityReasons.length === 0
         ? `<div class="text-xs text-muted">Chưa có kỹ năng nào trong bảng điểm đạt ngưỡng cao với JD này.</div>`
@@ -931,7 +940,7 @@ export function renderStudentJobs(ctx) {
                   </div>
                 `).join('')}
           </div>
-          <div class="card card-compact glass-subcard">
+          <div class="inset-panel">
             <div class="text-xs font-bold text-crimson mb-1">KỸ NĂNG TRONG JD CÒN THIẾU</div>
             ${customMatch.evalItem.nonSuitabilityReasons.length === 0
         ? `<div class="text-xs text-emerald font-bold">Bạn đáp ứng hầu hết yêu cầu trong JD này.</div>`
@@ -965,6 +974,7 @@ export function renderStudentJobs(ctx) {
             <option value="Intern" ${levelFilter === 'Intern' ? 'selected' : ''}>Intern</option>
             <option value="Fresher" ${levelFilter === 'Fresher' ? 'selected' : ''}>Fresher</option>
             <option value="Junior" ${levelFilter === 'Junior' ? 'selected' : ''}>Junior</option>
+            <option value="Senior" ${levelFilter === 'Senior' ? 'selected' : ''}>Senior</option>
           </select>
         </div>
       </div>
@@ -976,21 +986,25 @@ export function renderStudentJobs(ctx) {
       </div>
     ` : `
       <div class="grid-3">
-        ${filtered.map(rec => {
+        ${filtered.map((rec, idx) => {
           const topPro = rec.suitabilityReasons?.[0];
           const topCon = rec.nonSuitabilityReasons?.[0];
           const isNoJd = rec.role.requirementSource === 'khung_chuan_chua_co_JD' || !rec.role.jdCount;
+          const sample0 = rec.role.sampleJDs?.[0] || null;
+          const singleCompany = rec.role.jdCount === 1 && sample0?.company ? sample0.company : '';
+          const singleSource = rec.role.jdCount === 1 && sample0?.source ? sample0.source : '';
           return `
-            <div class="job-card" style="border-top:3px solid ${rec.verdict.accent};">
+            <div class="job-card">
               <div class="flex-between">
-                <span class="text-xs font-bold text-muted tabular-nums">#${rec.rank} · ${isNoJd ? 'Khung chuẩn ESCO/O*NET' : `${rec.role.jdCount} JD thật`}</span>
+                <span class="text-xs font-bold text-muted tabular-nums">#${idx + 1} · ${isNoJd ? 'Khung chuẩn ESCO/O*NET' : singleSource ? `${escapeHtml(singleSource)} · 1 JD thật` : `${rec.role.jdCount} JD thật`}</span>
                 <span class="badge ${rec.verdict.cls}">${rec.verdict.shortLabel}</span>
               </div>
 
               <div class="flex-between" style="align-items:flex-start;gap:10px;">
-                <h3 style="margin:0;font-size:15px;font-weight:800;line-height:1.35;color:var(--heading);">${escapeHtml(rec.role.title)}</h3>
+                <h2 class="job-card-title">${escapeHtml(rec.role.title)}</h2>
                 <div class="job-fit-big" style="color:${rec.verdict.accent};">${rec.fitRounded}%</div>
               </div>
+              ${singleCompany ? `<div class="text-xs text-secondary" style="margin-top:-6px;">${escapeHtml(singleCompany)}</div>` : ''}
 
               <div class="text-xs text-muted">
                 Cốt lõi: <strong>${rec.essentialMetCount}/${rec.essentialTotal}</strong> (${rec.essentialCoveragePct}%) · <strong>${escapeHtml(rec.role.salaryRange)}</strong>
@@ -998,13 +1012,13 @@ export function renderStudentJobs(ctx) {
               ${isNoJd ? `<div class="text-xs text-amber font-bold" style="margin-top:-2px;">Chưa có dữ liệu JD, yêu cầu lấy theo khung chuẩn ESCO/O*NET</div>` : ''}
 
               <div class="text-xs stack-sm" style="gap:7px;line-height:1.5;">
-                <div class="card card-compact" style="padding:8px 10px;background:var(--emerald-soft);border-color:var(--emerald-border);">
+                <div class="inset-panel inset-panel-emerald" style="padding:8px 10px;">
                   <strong class="text-emerald">Điểm cộng:</strong>
                   ${topPro
               ? `${escapeHtml(topPro.skillName)} (+${topPro.fitContributionPct}% Fit · ${topPro.currentLevel}/${topPro.requiredLevel})`
               : `<span class="text-muted">Chưa có kỹ năng vượt ngưỡng trong PDF.</span>`}
                 </div>
-                <div class="card card-compact" style="padding:8px 10px;background:var(--vlu-red-soft);border-color:var(--vlu-red-border);">
+                <div class="inset-panel inset-panel-crimson" style="padding:8px 10px;">
                   <strong class="text-crimson">Cần bù đắp:</strong>
                   ${topCon
               ? `${escapeHtml(topCon.skillName)} (-${topCon.fitPenaltyPct}% Fit · ${topCon.prevalence}% JD)`
@@ -1055,7 +1069,7 @@ export function renderStudentJobDetail(ctx, roleId) {
         <div style="flex:1;min-width:260px;">
           <div class="flex-center flex-wrap mb-1" style="gap:6px;">
             <span class="badge ${rec.verdict.cls}">${escapeHtml(rec.verdict.label)}</span>
-            <span class="badge badge-slate tabular-nums">Hạng #${rec.rank} / ${jobRecs.length}</span>
+            <span class="badge badge-slate tabular-nums">Hạng #${rec.rank} / ${jobRecs.length} toàn trường</span>
             <span class="text-xs text-muted">Đối chiếu ${rec.role.jdCount} JD</span>
           </div>
           <h1 class="page-title" style="margin-top:4px;">${escapeHtml(rec.role.title)}</h1>
@@ -1070,19 +1084,19 @@ export function renderStudentJobDetail(ctx, roleId) {
       </div>
 
       <div class="grid-4 mt-3" style="gap:10px;">
-        <div class="card card-compact glass-subcard">
+        <div class="stat-tile">
           <div class="text-xs text-muted font-bold">KỸ NĂNG CỐT LÕI ĐẠT</div>
           <div class="tabular-nums" style="font-size:18px;font-weight:800;color:${rec.essentialCoveragePct >= 60 ? 'var(--emerald)' : 'var(--vlu-red)'};">${rec.essentialMetCount}/${rec.essentialTotal} (${rec.essentialCoveragePct}%)</div>
         </div>
-        <div class="card card-compact glass-subcard">
+        <div class="stat-tile">
           <div class="text-xs text-muted font-bold">TRỌNG SỐ ĐẠT / TỔNG</div>
           <div class="tabular-nums" style="font-size:18px;font-weight:800;color:var(--blue);">${rec.earnedWeight} / ${rec.totalWeight}</div>
         </div>
-        <div class="card card-compact glass-subcard">
+        <div class="stat-tile">
           <div class="text-xs text-muted font-bold">ĐIỂM HỤT DO THIẾU CỐT LÕI</div>
           <div class="tabular-nums" style="font-size:18px;font-weight:800;color:var(--vlu-red);">-${rec.lostEssentialPct}% Fit</div>
         </div>
-        <div class="card card-compact glass-subcard">
+        <div class="stat-tile">
           <div class="text-xs text-muted font-bold">SAU KHI BÙ TOP 3 KỸ NĂNG</div>
           <div class="tabular-nums" style="font-size:18px;font-weight:800;color:var(--emerald);">${rec.fitScore}% → ${projectedTop3Fit}%</div>
         </div>
@@ -1093,11 +1107,11 @@ export function renderStudentJobDetail(ctx, roleId) {
     <div class="grid-2 mb-3">
       <div class="card">
         <div class="section-header">
-          <h3 class="section-title" style="margin:0;color:var(--emerald);">${svgIcon('check', 16)} Lý do phù hợp (${rec.suitabilityReasons.length})</h3>
+          <h2 class="section-title" style="margin:0;color:var(--emerald);">${svgIcon('check', 16)} Lý do phù hợp (${rec.suitabilityReasons.length})</h2>
           <span class="badge badge-emerald">Cộng điểm</span>
         </div>
         ${rec.suitabilityReasons.length === 0 ? `
-          <div class="card card-compact card-soft text-sm text-muted">
+          <div class="inset-panel text-sm text-muted">
             Chưa có kỹ năng nào trong PDF đạt ngưỡng ≥ 65% yêu cầu của vị trí này.
           </div>
         ` : `
@@ -1126,11 +1140,11 @@ export function renderStudentJobDetail(ctx, roleId) {
 
       <div class="card">
         <div class="section-header">
-          <h3 class="section-title" style="margin:0;color:var(--vlu-red);">${svgIcon('alert', 16)} Rào cản &amp; Điểm thiếu (${rec.nonSuitabilityReasons.length})</h3>
+          <h2 class="section-title" style="margin:0;color:var(--vlu-red);">${svgIcon('alert', 16)} Rào cản &amp; Điểm thiếu (${rec.nonSuitabilityReasons.length})</h2>
           <span class="badge badge-crimson">Trừ điểm</span>
         </div>
         ${rec.nonSuitabilityReasons.length === 0 ? `
-          <div class="card card-compact" style="background:var(--emerald-soft);border-color:var(--emerald-border);color:var(--emerald);">
+          <div class="inset-panel inset-panel-emerald text-emerald">
             Bảng điểm PDF của bạn không có khoảng trống kỹ năng đáng kể nào cho vị trí này.
           </div>
         ` : `
@@ -1161,21 +1175,21 @@ export function renderStudentJobDetail(ctx, roleId) {
 
     <!-- Cơ sở 3 tầng minh bạch -->
     <div class="card card-soft mb-3">
-      <h3 class="section-title" style="margin-bottom:10px;">Cơ sở phương pháp luận 3 tầng (XAI)</h3>
+      <h2 class="section-title" style="margin-bottom:10px;">Cơ sở phương pháp luận 3 tầng (XAI)</h2>
       <div class="grid-3" style="gap:12px;">
-        <div class="card card-compact">
+        <div class="stat-tile" style="background:var(--surface);">
           <div class="text-xs font-bold text-crimson mb-1">1. BẢNG ĐIỂM PDF ĐẦU VÀO</div>
           <p class="text-xs text-secondary" style="margin:0;">
             Trích xuất từ <strong>${escapeHtml(activeTr?.fileName || 'PDF')}</strong> (${ctx.transcriptSummary.totalCourses} môn, GPA ${ctx.transcriptSummary.gpa10}/10). Quy đổi: <code class="mono">(Điểm/10) × Mức CLO × Bloom</code>.
           </p>
         </div>
-        <div class="card card-compact">
+        <div class="stat-tile" style="background:var(--surface);">
           <div class="text-xs font-bold text-blue mb-1">2. CHUẨN ĐẦU RA CLO &amp; ESCO</div>
           <p class="text-xs text-secondary" style="margin:0;">
             Ánh xạ qua <strong>${state.courses.reduce((s, c) => s + (c.clos?.length || 0), 0)} CLO</strong> và chuẩn hóa sang <strong>${(state.skills || []).length} kỹ năng quốc tế</strong> có Giảng viên thẩm định (HITL).
           </p>
         </div>
-        <div class="card card-compact">
+        <div class="stat-tile" style="background:var(--surface);">
           <div class="text-xs font-bold text-emerald mb-1">3. CÔNG THỨC XÁC ĐỊNH &amp; ${rec.role.jdCount > 0 ? `${rec.role.jdCount} JD THẬT` : 'KHUNG CHUẨN ESCO/O*NET'}</div>
           <p class="text-xs text-secondary" style="margin:0;">
             <code class="mono">Fit = 100 × Σ(w_k × min(1, P_k/R_k)) / Σw_k</code> với trọng số cốt lõi <strong>×${state.config.essentialWeight}</strong>, bổ trợ <strong>×${state.config.optionalWeight}</strong>.${rec.role.jdCount === 0 ? ' <strong>Chưa có dữ liệu JD, yêu cầu lấy theo khung chuẩn ESCO/O*NET.</strong>' : ''}
@@ -1187,7 +1201,7 @@ export function renderStudentJobDetail(ctx, roleId) {
     <div class="grid-sidebar-right">
       <div class="stack-md">
         <div class="card">
-          <h3 class="section-title">Bảng đối chiếu từng kỹ năng</h3>
+          <h2 class="section-title">Bảng đối chiếu từng kỹ năng</h2>
           <p class="text-xs text-muted" style="margin:-6px 0 14px;">
             Thanh màu là năng lực hiện có của bạn (0–3.0), <strong style="color:#EA580C;">vạch cam</strong> là chuẩn yêu cầu từ doanh nghiệp.
           </p>
@@ -1212,7 +1226,7 @@ export function renderStudentJobDetail(ctx, roleId) {
                     <td>
                       <div class="flex-center flex-wrap" style="gap:5px;">
                         <strong class="text-sm">${escapeHtml(sc.skill.nameVi || sc.skill.nameEn || sc.skillId)}</strong>
-                        ${sc.essential ? `<span class="badge badge-crimson" style="font-size:10px;">Cốt lõi</span>` : `<span class="badge badge-slate" style="font-size:10px;">Bổ trợ</span>`}
+                        ${sc.essential ? `<span class="badge badge-crimson">Cốt lõi</span>` : `<span class="badge badge-slate">Bổ trợ</span>`}
                       </div>
                       ${eqMeta ? `
                         <div class="text-xs mt-1" style="color:var(--blue);">
@@ -1249,14 +1263,14 @@ export function renderStudentJobDetail(ctx, roleId) {
         </div>
 
         <div class="card">
-          <h3 class="section-title">Tin tuyển dụng tham chiếu</h3>
-          <div class="stack-sm">
+          <h2 class="section-title">Tin tuyển dụng tham chiếu</h2>
+          <div class="list-divided">
             ${(rec.role.sampleJDs || []).length === 0 ? `
-              <div class="card card-compact card-soft text-sm text-secondary" style="border-left:3.5px solid var(--amber);">
+              <div class="inset-panel inset-panel-amber text-sm text-secondary">
                 <strong>Chưa có dữ liệu JD, yêu cầu lấy theo khung chuẩn ESCO/O*NET.</strong>
               </div>
             ` : (rec.role.sampleJDs || []).map(jd => `
-              <div class="card card-compact card-soft">
+              <div class="list-row">
                 <div class="flex-between mb-1" style="gap:6px;">
                   <strong>${escapeHtml(jd.title)}</strong>
                   <button class="cite-chip cite-jd" data-cite="${escapeHtml(jd.id)}">[${escapeHtml(jd.id)}]</button>
@@ -1276,7 +1290,7 @@ export function renderStudentJobDetail(ctx, roleId) {
       <div class="stack-md">
         <div class="card" style="border-color:var(--blue-border);">
           <div class="flex-between mb-1">
-            <h3 class="section-title" style="margin:0;">Diễn giải AI có trích dẫn</h3>
+            <h2 class="section-title" style="margin:0;">Diễn giải AI có trích dẫn</h2>
             <span class="badge badge-blue">RAG</span>
           </div>
           <p class="text-xs text-muted" style="margin:4px 0 12px;">
@@ -1284,7 +1298,7 @@ export function renderStudentJobDetail(ctx, roleId) {
           </p>
 
           ${aiExp ? `
-            <div class="card card-compact card-soft text-sm" style="line-height:1.68;">
+            <div class="inset-panel text-sm" style="line-height:1.68;">
               ${formatGroundedMarkdown(aiExp.text)}
               <div class="text-xs text-muted mt-2" style="padding-top:8px;border-top:1px dashed var(--border);">
                 Nguồn: <strong>${escapeHtml(aiExp.provider)}</strong>
@@ -1303,7 +1317,7 @@ export function renderStudentJobDetail(ctx, roleId) {
         </div>
 
         <div class="card">
-          <h3 class="section-title">Bước tiếp theo</h3>
+          <h2 class="section-title">Bước tiếp theo</h2>
           <p class="text-xs text-secondary" style="margin:0 0 12px;">
             ${rec.gaps.length > 0
       ? `Hoàn thiện <strong>${Math.min(3, rec.gaps.length)} kỹ năng ưu tiên</strong> sẽ nâng độ phù hợp từ <strong>${rec.fitScore}%</strong> lên khoảng <strong class="text-emerald">${projectedTop3Fit}%</strong>.`
@@ -1349,6 +1363,9 @@ export function renderStudentRoadmap(ctx) {
         <select class="select select-sm" style="min-width:265px;" id="roadmap-role-select">
           ${jobRecs.map(r => `<option value="${r.role.id}" ${r.role.id === targetRoleId ? 'selected' : ''}>${escapeHtml(r.role.title)} (${r.fitRounded}%)</option>`).join('')}
         </select>
+        <button class="btn btn-sm" data-action="open-feedback-modal" data-target="Lộ trình học: ${escapeHtml(roadmap?.role?.shortTitle || 'Cá nhân hóa')}">
+          ${svgIcon('star', 14)} Đánh giá lộ trình
+        </button>
       </div>
     </div>
 
@@ -1378,15 +1395,15 @@ export function renderStudentRoadmap(ctx) {
 
       ${roadmap.steps.length === 0 ? `
         <div class="card" style="text-align:center;padding:40px;">
-          <h3 class="text-emerald" style="margin:0 0 6px;">Hồ sơ của bạn đã đáp ứng đầy đủ các kỹ năng yêu cầu!</h3>
+          <h2 class="text-emerald" style="margin:0 0 6px;font-size:17px;">Hồ sơ của bạn đã đáp ứng đầy đủ các kỹ năng yêu cầu!</h2>
           <p class="text-muted text-sm" style="margin:0;">Bạn có thể chọn thử vị trí nâng cao hơn ở danh sách phía trên.</p>
         </div>
       ` : Object.entries(roadmap.grouped).map(([semesterTitle, steps]) => `
         <div class="mb-3">
-          <h3 class="section-title">${escapeHtml(semesterTitle)}</h3>
+          <h2 class="section-title">${escapeHtml(semesterTitle)}</h2>
           <div class="grid-2">
             ${steps.map(step => `
-              <div class="card" style="border-left:3.5px solid ${step.status === 'done' ? 'var(--emerald)' : step.status === 'in_progress' ? 'var(--blue)' : 'var(--vlu-red)'};">
+              <div class="card" style="border-color:${step.status === 'done' ? 'var(--emerald-border)' : step.status === 'in_progress' ? 'var(--blue-border)' : 'var(--border)'};">
                 <div class="flex-between mb-1">
                   <div class="flex-center">
                     <span class="badge ${step.essential ? 'badge-crimson' : 'badge-slate'}">Bước ${step.order}</span>
@@ -1399,16 +1416,16 @@ export function renderStudentRoadmap(ctx) {
                   </select>
                 </div>
 
-                <h4 style="margin:8px 0 4px;font-size:15px;font-weight:800;color:var(--heading);">${escapeHtml(step.skill.nameVi)}</h4>
+                <h3 style="margin:8px 0 4px;font-size:15px;font-weight:800;color:var(--heading);">${escapeHtml(step.skill.nameVi)}</h3>
                 <div class="text-xs text-muted mb-2 tabular-nums">
                   Mức hiện tại <strong>${step.currentLevel}</strong> → Mục tiêu <strong>${step.targetLevel}/3.0</strong> · ${step.prevalence}% JD yêu cầu
                 </div>
                 <p class="text-xs text-secondary" style="margin:0 0 12px;">${escapeHtml(step.skill.description)}</p>
 
                 ${step.resources.length > 0 ? `
-                  <div class="stack-sm">
+                  <div class="list-divided">
                     ${step.resources.map(res => `
-                      <div class="card card-compact card-soft">
+                      <div class="list-row">
                         <div class="flex-between">
                           <span class="badge badge-blue">${escapeHtml(res.type)} · ${escapeHtml(res.duration)}</span>
                           <span class="text-xs text-emerald font-bold">GV thẩm định</span>
@@ -1422,7 +1439,7 @@ export function renderStudentRoadmap(ctx) {
                     `).join('')}
                   </div>
                 ` : `
-                  <div class="card card-compact card-soft text-xs text-muted">
+                  <div class="inset-panel text-xs text-muted">
                     Chưa có tài nguyên riêng trong thư viện. Hãy hỏi Cố vấn AI để nhận gợi ý đồ án thực hành.
                   </div>
                 `}
@@ -1443,7 +1460,7 @@ export function renderStudentRoadmap(ctx) {
 
 // === 6. CỐ VẤN AI HƯỚNG NGHIỆP (CHATBOT RAG) ===
 export function renderStudentChatbot(ctx) {
-  const { user, hasConfirmedTranscript, state, uiState, jobRecs } = ctx;
+  const { user, hasConfirmedTranscript, state, uiState, jobRecs, studentMemory, longitudinalProgress } = ctx;
   if (!hasConfirmedTranscript) {
     return renderPdfRequiredGate(user, 'Cố vấn AI Hướng nghiệp (RAG)');
   }
@@ -1451,24 +1468,16 @@ export function renderStudentChatbot(ctx) {
   const messages = state.chatHistory[user.id] || [];
   const isLiveAI = hasLiveAIConfigured(state.config);
   const activeProviderLabel = getActiveAIProviderLabel(state.config);
-  const sameMajorJobs = jobRecs.filter(r => r.isSameMajor);
-  const cmpA = (sameMajorJobs[0] || jobRecs[0])?.role.shortTitle || 'Nghề ưu tiên #1';
-  const cmpB = (sameMajorJobs[1] || jobRecs[1])?.role.shortTitle || 'Nghề ưu tiên #2';
-  const totalJds = state.jobRoles.reduce((s, r) => s + (r.jdCount || 0), 0);
-  const suggestedPrompts = [
-    'Tôi phù hợp với nghề gì nhất và vì sao?',
-    'Những nghề nào tôi chưa phù hợp và hệ thống dựa vào đâu để kết luận?',
-    `So sánh mức độ phù hợp giữa ${cmpA} và ${cmpB} của tôi`,
-    'Gợi ý lộ trình học kỳ tới và cách chuẩn bị CV Fresher cho ngành của tôi',
-    'Các môn trong bảng điểm PDF đóng góp gì vào hồ sơ năng lực của tôi?'
-  ];
+  const mem = normalizeStudentMemory(studentMemory);
+  const brief = buildProactiveCompanionBrief(user, mem, longitudinalProgress, jobRecs);
+  const suggestedPrompts = brief.prompts;
 
   return `
-    <div class="page-header" style="margin-bottom:16px;padding-bottom:14px;">
+    <div class="page-header" style="margin-bottom:14px;padding-bottom:14px;">
       <div>
-        <div class="page-eyebrow">${svgIcon('sparkles', 14)}<span>Hỏi đáp hướng nghiệp dựa trên bằng chứng RAG</span></div>
+        <div class="page-eyebrow">${svgIcon('sparkles', 14)}<span>Cố vấn Đồng hành cá nhân hóa · Bằng chứng RAG</span></div>
         <h1 class="page-title">Cố vấn AI Hướng nghiệp</h1>
-        <p class="page-subtitle">Trao đổi nhiều lượt về độ phù hợp nghề nghiệp, khoảng trống kỹ năng và kế hoạch học tập. Bấm vào các thẻ <code class="mono">[CLO]</code> <code class="mono">[KSA]</code> <code class="mono">[JD]</code> để kiểm chứng nguồn gốc.</p>
+        <p class="page-subtitle">Ghi nhớ mục tiêu, bám sát tiến độ lộ trình &amp; bảng điểm qua từng học kỳ. Bấm vào thẻ <code class="mono">[CLO]</code> <code class="mono">[KSA]</code> <code class="mono">[JD]</code> để kiểm chứng nguồn gốc.</p>
       </div>
       <div class="toolbar">
         ${uiState.e5Health?.ok ? `
@@ -1479,6 +1488,9 @@ export function renderStudentChatbot(ctx) {
         <span class="badge ${isLiveAI ? 'badge-emerald' : 'badge-blue'}" title="Kết nối mô hình Google Gemini được Quản trị viên vận hành tập trung">
           ${svgIcon('cpu', 12)} ${isLiveAI ? escapeHtml(activeProviderLabel) : 'Chế độ RAG Cục bộ'}
         </span>
+        <button class="btn btn-sm" data-action="open-feedback-modal" data-target="Chatbot RAG tư vấn hướng nghiệp">
+          ${svgIcon('star', 14)} Đánh giá AI
+        </button>
         ${messages.length > 0 ? `<button class="btn btn-sm" data-action="clear-chat">Xóa hội thoại</button>` : ''}
       </div>
     </div>
@@ -1486,11 +1498,11 @@ export function renderStudentChatbot(ctx) {
     <div class="chat-shell">
       <div class="chat-messages" id="chat-messages-box">
         ${messages.length === 0 ? `
-          <div style="margin:auto;text-align:center;max-width:650px;padding:24px;">
+          <div style="margin:auto;text-align:center;max-width:680px;padding:24px;">
             <div class="dropzone-icon" style="width:52px;height:52px;margin-bottom:14px;">${svgIcon('sparkles', 24)}</div>
-            <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;color:var(--heading);">Trợ lý Hướng nghiệp AI — Đại học Văn Lang</h3>
-            <p class="text-sm text-secondary" style="margin:0 0 18px;">
-              Đã nạp sẵn hồ sơ năng lực từ bảng điểm PDF của bạn (${escapeHtml(user.faculty)}), đối chiếu <strong>${jobRecs.length} nhóm nghề</strong> và <strong>${totalJds} tin tuyển dụng</strong>. Hãy chọn một câu hỏi gợi ý hoặc nhập câu hỏi bên dưới.
+            <h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--heading);">${escapeHtml(brief.headline)}</h2>
+            <p class="text-sm text-secondary" style="margin:0 0 18px;line-height:1.65;">
+              ${escapeHtml(brief.message)}
             </p>
             <div class="flex flex-wrap" style="justify-content:center;gap:8px;">
               ${suggestedPrompts.map(q => `<button class="prompt-chip" data-ask-prompt="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
@@ -1513,18 +1525,18 @@ export function renderStudentChatbot(ctx) {
               ` : ''}
             </div>
           `).join('')}
-          ${uiState.chatLoading ? `<div class="chat-bubble ai text-muted">Đang truy xuất kho bằng chứng và tổng hợp câu trả lời...</div>` : ''}
+          ${uiState.chatLoading ? `<div class="chat-bubble ai text-muted">Đang kết nối trí nhớ đồng hành, truy xuất bằng chứng và tổng hợp lời khuyên...</div>` : ''}
         `}
       </div>
 
       ${messages.length > 0 ? `
         <div style="padding:8px 18px;border-top:1px solid var(--border);background:var(--surface-alt);display:flex;gap:6px;overflow-x:auto;">
-          ${suggestedPrompts.slice(0, 4).map(q => `<button class="prompt-chip" style="white-space:nowrap;font-size:11.5px;padding:5px 11px;" data-ask-prompt="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
+          ${suggestedPrompts.slice(0, 4).map(q => `<button class="prompt-chip" style="white-space:nowrap;padding:5px 11px;" data-ask-prompt="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
         </div>
       ` : ''}
 
       <form class="chat-composer" id="chat-form">
-        <input id="chat-input" class="input" placeholder="Nhập câu hỏi về nghề phù hợp, khoảng trống kỹ năng hoặc lộ trình học..." autocomplete="off" ${uiState.chatLoading ? 'disabled' : ''} />
+        <input id="chat-input" class="input" placeholder="Chia sẻ mục tiêu, nỗi lo hoặc hỏi về nghề phù hợp, lộ trình học..." autocomplete="off" ${uiState.chatLoading ? 'disabled' : ''} />
         <button type="submit" class="btn btn-crimson" ${uiState.chatLoading ? 'disabled' : ''}>
           <span>Gửi</span>
           ${svgIcon('arrowRight', 14)}
@@ -1555,7 +1567,7 @@ export function renderStudentAccount(ctx) {
 
     <div class="grid-2">
       <div class="card">
-        <h3 class="section-title">Thông tin sinh viên Văn Lang</h3>
+        <h2 class="section-title">Thông tin sinh viên Văn Lang</h2>
         <form id="student-profile-form" class="stack-sm">
           <div class="field">
             <label>Họ và tên</label>
@@ -1591,9 +1603,9 @@ export function renderStudentAccount(ctx) {
 
       <div class="stack-md">
         <div class="card">
-          <h3 class="section-title">Tóm tắt Hồ sơ Năng lực</h3>
+          <h2 class="section-title">Tóm tắt Hồ sơ Năng lực</h2>
           ${!hasConfirmedTranscript ? `
-            <div class="card card-compact card-soft">
+            <div class="inset-panel">
               <div class="font-bold text-crimson mb-1">Chưa có dữ liệu bảng điểm</div>
               <p class="text-xs text-secondary" style="margin:0 0 12px;">Bạn cần tải lên và xác nhận Bảng điểm PDF để hệ thống xây dựng hồ sơ năng lực.</p>
               <button class="btn btn-crimson btn-sm" data-nav="student/transcript">Tải lên Bảng điểm PDF ${svgIcon('arrowRight', 13)}</button>
@@ -1617,11 +1629,130 @@ export function renderStudentAccount(ctx) {
         </div>
 
         <div class="card card-crimson">
-          <h3 class="section-title" style="color:var(--vlu-red);">${svgIcon('shield', 16)} Cam kết bảo vệ quyền riêng tư</h3>
+          <h2 class="section-title" style="color:var(--vlu-red);">${svgIcon('shield', 16)} Cam kết bảo vệ quyền riêng tư</h2>
           <p class="text-sm text-secondary" style="margin:0;line-height:1.65;">
             Hệ thống tự động ẩn danh hóa thông tin định danh cá nhân (PII Stripping): Họ tên, MSSV, Email và ngày sinh được lọc bỏ khi đọc bảng điểm PDF và tuyệt đối không truyền lên mô hình AI bên ngoài.
           </p>
         </div>
+      </div>
+    </div>
+  `;
+}
+
+// === 8. ĐÁNH GIÁ & PHẢN HỒI HỆ THỐNG (SINH VIÊN) ===
+export function renderStudentFeedback(ctx) {
+  const { user, state, jobRecs, uiState } = ctx;
+  const myFeedbacks = (state.feedbacks || []).filter(fb => fb.studentId === user.id);
+  const selectedRating = Number(uiState.studentFbRating || 5);
+  const ratingLabels = {
+    5: 'Rất hài lòng — Chính xác và hữu ích',
+    4: 'Hài lòng — Khá sát với năng lực thực tế',
+    3: 'Bình thường — Cần cải thiện thêm chi tiết',
+    2: 'Chưa hài lòng — Kết quả còn chưa sát',
+    1: 'Không hài lòng — Cần điều chỉnh nhiều'
+  };
+
+  const topRoles = (jobRecs || []).filter(r => r.isSameMajor).slice(0, 3);
+  const topicOptions = [
+    ...topRoles.map(r => `Gợi ý nghề: ${r.role.shortTitle}`),
+    'Giải thích XAI & Trích dẫn nguồn [CLO/KSA/JD]',
+    'Cố vấn AI (Chatbot RAG)',
+    'Lộ trình học tập cá nhân hóa',
+    'Đọc Bảng điểm PDF & Hồ sơ năng lực',
+    'Trải nghiệm giao diện & Tính năng hệ thống'
+  ];
+
+  return `
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">${svgIcon('star', 14)}<span>Đóng góp cải thiện chất lượng AI &amp; Tư vấn</span></div>
+        <h1 class="page-title">Đánh giá &amp; Phản hồi hệ thống</h1>
+        <p class="page-subtitle">Gửi nhận xét của bạn về độ chính xác gợi ý nghề nghiệp, trích dẫn CLO, Cố vấn AI hoặc trải nghiệm sử dụng. Phản hồi sẽ được chuyển trực tiếp tới Giảng viên và Quản trị viên hệ thống.</p>
+      </div>
+      <span class="badge badge-blue tabular-nums">Bạn đã gửi ${myFeedbacks.length} đánh giá</span>
+    </div>
+
+    <div class="grid-split-equal">
+      <!-- Cột trái: Biểu mẫu gửi đánh giá mới -->
+      <div class="card">
+        <h2 class="section-title">Gửi đánh giá mới</h2>
+        <form id="student-feedback-form" class="stack-sm">
+          <div class="field">
+            <label for="stu-fb-target">Nội dung / Tính năng muốn đánh giá *</label>
+            <select class="select" id="stu-fb-target" name="target">
+              ${topicOptions.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Mức độ hài lòng (chọn từ 1 đến 5 sao) *</label>
+            <input type="hidden" name="rating" id="stu-fb-rating-input" value="${selectedRating}" />
+            <div class="toolbar" role="radiogroup" aria-label="Chọn số sao đánh giá">
+              ${[1, 2, 3, 4, 5].map(star => `
+                <button
+                  type="button"
+                  class="btn btn-sm ${selectedRating === star ? 'btn-crimson' : ''}"
+                  data-fb-star="${star}"
+                  aria-pressed="${selectedRating === star}"
+                >
+                  <span style="letter-spacing:0.5px;">${star} ★</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="text-xs text-muted mt-1" id="stu-fb-rating-label">
+              <strong style="color:var(--amber);letter-spacing:1px;">${'★'.repeat(selectedRating)}${'☆'.repeat(5 - selectedRating)}</strong> · ${ratingLabels[selectedRating]}
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="stu-fb-comment">Nhận xét chi tiết *</label>
+            <textarea
+              class="textarea"
+              id="stu-fb-comment"
+              name="comment"
+              rows="4"
+              required
+              placeholder="Ví dụ: Gợi ý vị trí nghề sát với điểm học phần, phần trích dẫn [CLO] rõ ràng, hoặc đề xuất tính năng bạn muốn cải thiện..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-crimson">
+            ${svgIcon('star', 15)}
+            <span>Gửi đánh giá ngay</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Cột phải: Lịch sử đánh giá đã gửi -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title" style="margin:0;">Lịch sử đánh giá của bạn (${myFeedbacks.length})</h2>
+          <span class="badge badge-slate">${escapeHtml(user.id)}</span>
+        </div>
+
+        ${myFeedbacks.length === 0 ? `
+          <div class="inset-panel text-sm text-muted">
+            Bạn chưa gửi đánh giá nào. Hãy chia sẻ trải nghiệm ở biểu mẫu bên trái để Giảng viên và Quản trị viên cải thiện hệ thống tốt hơn.
+          </div>
+        ` : `
+          <div class="list-divided">
+            ${myFeedbacks.map(fb => `
+              <div class="list-row">
+                <div class="flex-between flex-wrap mb-1" style="gap:6px;">
+                  <strong class="text-sm" style="color:var(--heading);">${escapeHtml(fb.target)}</strong>
+                  <div class="flex-center" style="gap:6px;">
+                    <span style="color:var(--amber);font-weight:700;letter-spacing:1px;">${'★'.repeat(fb.rating)}${'☆'.repeat(5 - fb.rating)}</span>
+                    <span class="badge ${fb.status === 'reviewed' ? 'badge-emerald' : 'badge-blue'}">
+                      ${fb.status === 'reviewed' ? 'Đã ghi nhận' : 'Đã gửi'}
+                    </span>
+                  </div>
+                </div>
+                <p class="text-sm text-secondary" style="margin:4px 0 6px;line-height:1.6;">"${escapeHtml(fb.comment)}"</p>
+                <div class="text-xs text-muted tabular-nums">${escapeHtml(fb.createdAt)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `}
       </div>
     </div>
   `;

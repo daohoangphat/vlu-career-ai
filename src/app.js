@@ -29,6 +29,10 @@ import {
   extractTranscriptFromPDF,
   generateSampleTranscriptPDF
 } from './engine/parser.js';
+import {
+  computeLongitudinalProgress,
+  extractStudentMemoryInsights
+} from './engine/memory.js';
 
 import {
   renderAppSidebar,
@@ -51,9 +55,11 @@ import {
   renderStudentJobDetail,
   renderStudentRoadmap,
   renderStudentChatbot,
+  renderStudentFeedback,
   renderStudentAccount
 } from './pages/student.js';
 import {
+  getExpertScope,
   renderExpertOverview,
   renderExpertCloReview,
   renderExpertJdReview,
@@ -66,7 +72,8 @@ import {
   renderAdminAnalytics,
   renderAdminData,
   renderAdminConfig,
-  renderAdminUsers
+  renderAdminUsers,
+  renderAdminFeedback
 } from './pages/admin.js';
 import {
   extractSkillsFromJdAI,
@@ -108,14 +115,23 @@ const uiState = {
   expEqStatusFilter: 'ALL',
   expEqRoleFilter: 'ALL',
   expEqSearch: '',
+  expFbTab: 'pending',
   adminMajorFilter: 'ALL',
   adminDataMajorFilter: 'ALL',
   adminMajorBlockFilter: 'ALL',
   adminMajorSearch: '',
   adminDataTab: 'jobs',
+  adminJobSourceFilter: 'ALL',
+  adminJobSearch: '',
   adminSkillFwFilter: 'ALL',
   adminSkillSearch: '',
   adminDbTable: 'users',
+  adminFbTab: 'pending',
+  adminFbRatingFilter: 'ALL',
+  adminFbSearch: '',
+  adminUserRoleFilter: 'ALL',
+  adminUserSearch: '',
+  studentFbRating: 5,
   lastJdMappingReport: null,
   aiTesting: false,
   aiTestResult: null,
@@ -218,6 +234,8 @@ function buildContext() {
   const domainScores = computeDomainScores(competency.profileMap, targetJobRec?.role, allSkills, studentMajorObj);
   const progressMap = state.roadmapProgress[activeStudent?.id] || {};
   const roadmap = computeRoadmap(targetJobRec, state.resources, progressMap);
+  const studentMemory = store.getStudentMemory(activeStudent?.id);
+  const longitudinalProgress = computeLongitudinalProgress(activeStudent, roadmap, confirmedSummary);
 
   latestEvidenceRegistry = buildEvidenceRegistry(
     state.courses,
@@ -239,6 +257,8 @@ function buildContext() {
     domainScores,
     jobRecs,
     roadmap,
+    studentMemory,
+    longitudinalProgress,
     analytics,
     registry: latestEvidenceRegistry,
     uiState
@@ -286,10 +306,20 @@ function render() {
     uiState.route = enforceRoleRoute(user, uiState.route);
   }
 
+  const expertScope = user?.role === 'expert' ? getExpertScope(user, state) : null;
   const badges = {
-    pendingClo: state.cloMappings.filter(m => m.status === 'pending').length,
-    pendingJd: state.jdMappings.filter(m => m.status === 'pending').length,
-    activeEquivalences: (state.skillEquivalences || []).filter(x => x.status !== 'rejected').length,
+    pendingClo: expertScope
+      ? expertScope.cloMappings.filter(m => m.status === 'pending').length
+      : state.cloMappings.filter(m => m.status === 'pending').length,
+    pendingJd: expertScope
+      ? expertScope.jdMappings.filter(m => m.status === 'pending').length
+      : state.jdMappings.filter(m => m.status === 'pending').length,
+    activeEquivalences: expertScope
+      ? expertScope.equivalences.filter(x => x.status !== 'rejected').length
+      : (state.skillEquivalences || []).filter(x => x.status !== 'rejected').length,
+    feedbackCount: expertScope
+      ? expertScope.feedbacks.filter(fb => fb.status !== 'reviewed').length
+      : (state.feedbacks || []).filter(fb => fb.status !== 'reviewed').length,
     needsTranscript: user?.role === 'student' && !ctx.hasConfirmedTranscript,
     aiLive: hasLiveAIConfigured(state.config),
     e5Health: uiState.e5Health
@@ -313,6 +343,8 @@ function render() {
     bodyHtml = renderStudentRoadmap(ctx);
   } else if (uiState.route === 'student/chatbot') {
     bodyHtml = renderStudentChatbot(ctx);
+  } else if (uiState.route === 'student/feedback') {
+    bodyHtml = renderStudentFeedback(ctx);
   } else if (uiState.route === 'student/account') {
     bodyHtml = renderStudentAccount(ctx);
   } else if (uiState.route === 'expert/overview') {
@@ -331,6 +363,8 @@ function render() {
     bodyHtml = renderAdminOverview(ctx);
   } else if (uiState.route === 'admin/analytics') {
     bodyHtml = renderAdminAnalytics(ctx);
+  } else if (uiState.route === 'admin/feedback') {
+    bodyHtml = renderAdminFeedback(ctx);
   } else if (uiState.route === 'admin/data') {
     bodyHtml = renderAdminData(ctx);
   } else if (uiState.route === 'admin/config') {
@@ -636,6 +670,22 @@ function bindPageListeners(ctx) {
     });
   }
 
+  const stuFbForm = document.getElementById('student-feedback-form');
+  if (stuFbForm) {
+    stuFbForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(stuFbForm);
+      const comment = String(fd.get('comment') || '').trim();
+      if (!comment) {
+        showToast('Vui lòng nhập nhận xét chi tiết trước khi gửi.', 'warning');
+        return;
+      }
+      store.addFeedback(user.id, fd.get('target'), fd.get('rating'), comment);
+      uiState.studentFbRating = 5;
+      showToast('Cảm ơn bạn! Đánh giá đã được gửi tới Giảng viên và Quản trị viên.', 'success');
+    });
+  }
+
   // === ADMIN MAJOR FILTERS ===
   const admMajor = document.getElementById('admin-major-filter');
   if (admMajor) {
@@ -658,6 +708,19 @@ function bindPageListeners(ctx) {
       if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
   }
+  const admJobSource = document.getElementById('admin-job-source-filter');
+  if (admJobSource) {
+    admJobSource.addEventListener('change', (e) => { uiState.adminJobSourceFilter = e.target.value; render(); });
+  }
+  const admJobSearch = document.getElementById('admin-job-search');
+  if (admJobSearch) {
+    admJobSearch.addEventListener('input', (e) => {
+      uiState.adminJobSearch = e.target.value;
+      render();
+      const inp = document.getElementById('admin-job-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
   const admSkillFw = document.getElementById('admin-skill-fw-filter');
   if (admSkillFw) {
     admSkillFw.addEventListener('change', (e) => { uiState.adminSkillFwFilter = e.target.value; render(); });
@@ -668,6 +731,32 @@ function bindPageListeners(ctx) {
       uiState.adminSkillSearch = e.target.value;
       render();
       const inp = document.getElementById('admin-skill-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
+  const admFbRating = document.getElementById('admin-fb-rating-filter');
+  if (admFbRating) {
+    admFbRating.addEventListener('change', (e) => { uiState.adminFbRatingFilter = e.target.value; render(); });
+  }
+  const admFbSearch = document.getElementById('admin-fb-search');
+  if (admFbSearch) {
+    admFbSearch.addEventListener('input', (e) => {
+      uiState.adminFbSearch = e.target.value;
+      render();
+      const inp = document.getElementById('admin-fb-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
+  const admUserRole = document.getElementById('admin-user-role-filter');
+  if (admUserRole) {
+    admUserRole.addEventListener('change', (e) => { uiState.adminUserRoleFilter = e.target.value; render(); });
+  }
+  const admUserSearch = document.getElementById('admin-user-search');
+  if (admUserSearch) {
+    admUserSearch.addEventListener('input', (e) => {
+      uiState.adminUserSearch = e.target.value;
+      render();
+      const inp = document.getElementById('admin-user-search');
       if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
   }
@@ -796,6 +885,15 @@ async function sendChatQuestion(question, ctx) {
   uiState.chatLoading = true;
   render();
 
+  const currentMemory = store.getStudentMemory(user.id);
+  const studentMajorObj = (state.majors || []).find(m => m.id === user.majorId);
+  const companionCtx = {
+    memory: currentMemory,
+    progress: ctx.longitudinalProgress,
+    targetRoleId: user.targetRoleId || ctx.roadmap?.role?.id || null,
+    majorName: studentMajorObj?.name || user.major || ''
+  };
+
   const reply = await askCareerChatbot(question, {
     jobRecs: ctx.jobRecs,
     profileMap: ctx.competency.profileMap,
@@ -803,7 +901,8 @@ async function sendChatQuestion(question, ctx) {
     resources: ctx.state.resources,
     registry: ctx.registry,
     config: ctx.state.config,
-    chatHistory: priorHistory
+    chatHistory: priorHistory,
+    companionCtx
   });
 
   uiState.chatLoading = false;
@@ -815,6 +914,15 @@ async function sendChatQuestion(question, ctx) {
     retrievalMode: reply.retrievalMode || 'bm25',
     time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
   });
+
+  // Rút trích trí nhớ dài hạn chạy ngầm hoàn toàn (không làm phiền giao diện)
+  extractStudentMemoryInsights(question, reply.text, currentMemory.notes, ctx.state.config)
+    .then(newNotes => {
+      for (const note of (newNotes || [])) {
+        store.addStudentMemoryNote(user.id, note);
+      }
+    })
+    .catch(() => {});
 }
 
 // === GLOBAL EVENT DELEGATION ===
@@ -843,7 +951,14 @@ document.addEventListener('click', async (e) => {
     const res = store.loginById(btn.dataset.quickLogin);
     if (res.ok) {
       if (res.user.role === 'student') resetStudentDraft(res.user);
-      showToast(`Đã vào nhanh tài khoản ${res.user.name} (${res.user.id})`, 'success');
+      if (res.user.role === 'expert') {
+        uiState.expCourseFilter = 'ALL';
+        uiState.expStatusFilter = 'pending';
+        uiState.expCloIndex = 0;
+        uiState.expEqRoleFilter = 'ALL';
+        uiState.expFbTab = 'pending';
+      }
+      showToast(`Đã vào nhanh tài khoản ${res.user.name} (${res.user.id}${res.user.major ? ` · ${res.user.major}` : ''})`, 'success');
       navigate(defaultRouteForRole(res.user.role, res.user));
     }
     return;
@@ -871,9 +986,19 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
-  // Navigation
+  // Navigation (hỗ trợ mở đúng tab / bộ lọc mục tiêu khi bấm trực tiếp vào thẻ KPI)
   if (btn.dataset.nav) {
     if (btn.dataset.openDbTab) uiState.adminDataTab = 'database';
+    if (btn.dataset.openDataTab) {
+      uiState.adminDataTab = btn.dataset.openDataTab;
+      uiState.adminDataMajorFilter = 'ALL';
+    }
+    if (btn.dataset.expStatus) {
+      uiState.expCourseFilter = 'ALL';
+      uiState.expStatusFilter = btn.dataset.expStatus;
+      uiState.expLowConfOnly = false;
+      uiState.expCloIndex = 0;
+    }
     navigate(btn.dataset.nav);
     return;
   }
@@ -994,6 +1119,57 @@ document.addEventListener('click', async (e) => {
   if (btn.dataset.deleteResource) {
     store.deleteResource(btn.dataset.deleteResource);
     showToast('Đã xóa tài nguyên học tập.', 'info');
+    return;
+  }
+
+  // Student Star Rating Picker & Admin Feedback Moderation
+  if (btn.dataset.fbStar) {
+    const chosen = Math.max(1, Math.min(5, Number(btn.dataset.fbStar) || 5));
+    uiState.studentFbRating = chosen;
+    const ratingInput = document.getElementById('stu-fb-rating-input');
+    const ratingLabel = document.getElementById('stu-fb-rating-label');
+    const labels = {
+      5: 'Rất hài lòng — Chính xác và hữu ích',
+      4: 'Hài lòng — Khá sát với năng lực thực tế',
+      3: 'Bình thường — Cần cải thiện thêm chi tiết',
+      2: 'Chưa hài lòng — Kết quả còn chưa sát',
+      1: 'Không hài lòng — Cần điều chỉnh nhiều'
+    };
+    if (ratingInput) ratingInput.value = String(chosen);
+    if (ratingLabel) {
+      ratingLabel.innerHTML = `<strong style="color:var(--amber);letter-spacing:1px;">${'★'.repeat(chosen)}${'☆'.repeat(5 - chosen)}</strong> · ${labels[chosen]}`;
+    }
+    document.querySelectorAll('[data-fb-star]').forEach(el => {
+      const isSelected = Number(el.dataset.fbStar) === chosen;
+      el.classList.toggle('btn-crimson', isSelected);
+      el.setAttribute('aria-pressed', String(isSelected));
+    });
+    return;
+  }
+  if (btn.dataset.fbToggleStatus) {
+    const nextStatus = btn.dataset.nextStatus || 'reviewed';
+    store.updateFeedbackStatus(btn.dataset.fbToggleStatus, nextStatus);
+    showToast(
+      nextStatus === 'reviewed'
+        ? 'Đã ghi nhận phản hồi và chuyển sang mục Đã ghi nhận.'
+        : 'Đã chuyển phản hồi về mục Chưa ghi nhận.',
+      'success'
+    );
+    return;
+  }
+  if (btn.dataset.adminFbtab) {
+    uiState.adminFbTab = btn.dataset.adminFbtab === 'reviewed' ? 'reviewed' : 'pending';
+    render();
+    return;
+  }
+  if (btn.dataset.expFbtab) {
+    uiState.expFbTab = btn.dataset.expFbtab === 'reviewed' ? 'reviewed' : 'pending';
+    render();
+    return;
+  }
+  if (btn.dataset.deleteFeedback) {
+    store.deleteFeedback(btn.dataset.deleteFeedback);
+    showToast('Đã xóa phản hồi khỏi danh sách.', 'info');
     return;
   }
 
@@ -1277,12 +1453,17 @@ document.addEventListener('click', async (e) => {
   } else if (action === 'ai-suggest-unmapped-clos') {
     if (user?.role !== 'expert') { showToast('Chỉ Giảng viên chuyên môn mới có quyền chạy đề xuất CLO.', 'error'); return; }
     if (uiState.expAiSuggesting) return;
+    const scope = getExpertScope(user, state);
+    if (scope.courses.length === 0) {
+      showToast(`Ngành ${scope.majorName} hiện chưa có học phần/CLO nào để AI đề xuất.`, 'warning');
+      return;
+    }
     uiState.expAiSuggesting = true;
     uiState.expAiSuggestProgress = 'Đang kiểm tra service e5...';
     render();
     const res = await suggestMappingsForUnmappedClos({
-      courses: state.courses,
-      cloMappings: state.cloMappings,
+      courses: scope.courses,
+      cloMappings: scope.cloMappings,
       config: state.config,
       onProgress: (msg) => {
         uiState.expAiSuggestProgress = msg;
@@ -1439,6 +1620,7 @@ function openAddResourceModal(user, state) {
     e.preventDefault();
     const fd = new FormData(e.target);
     store.addResource({
+      majorId: user?.majorId || 'cntt_httt',
       skillId: fd.get('skillId'),
       title: fd.get('title'),
       type: fd.get('type'),
@@ -1466,10 +1648,11 @@ function openFeedbackModal(user, target) {
             <option value="4">★★★★☆ (4/5 — Khá sát năng lực)</option>
             <option value="3">★★★☆☆ (3/5 — Bình thường)</option>
             <option value="2">★★☆☆☆ (2/5 — Cần cải thiện)</option>
+            <option value="1">★☆☆☆☆ (1/5 — Chưa hài lòng)</option>
           </select>
         </div>
         <div class="field"><label>Nhận xét chi tiết</label><textarea class="textarea" name="comment" rows="3" required placeholder="Chia sẻ cảm nhận về điểm phù hợp, trích dẫn CLO hoặc lộ trình..."></textarea></div>
-        <button type="submit" class="btn btn-crimson">Gửi phản hồi cho Hội đồng chuyên môn</button>
+        <button type="submit" class="btn btn-crimson">Gửi phản hồi cho Giảng viên &amp; Quản trị viên</button>
       </form>
     `
   );
@@ -1478,7 +1661,7 @@ function openFeedbackModal(user, target) {
     const fd = new FormData(e.target);
     store.addFeedback(user.id, fd.get('target'), fd.get('rating'), fd.get('comment'));
     closeModal();
-    showToast('Cảm ơn bạn! Phản hồi đã được gửi tới Giảng viên kiểm định.', 'success');
+    showToast('Cảm ơn bạn! Phản hồi đã được gửi tới Giảng viên và Quản trị viên.', 'success');
   });
 }
 
@@ -1569,10 +1752,7 @@ function openAddCourseModal(state) {
           <div class="field"><label>Mã học phần VLU *</label><input class="input mono" name="code" placeholder="71MKTG40803" required /></div>
           <div class="field"><label>Số tín chỉ</label><input class="input" name="credits" type="number" value="3" min="1" max="6" /></div>
         </div>
-        <div class="grid-2">
-          <div class="field"><label>Tên học phần *</label><input class="input" name="name" placeholder="Ví dụ: Quản trị Thương hiệu Số / Luật Thương mại..." required /></div>
-          <div class="field"><label>Học kỳ</label><input class="input" name="semester" value="HK5" /></div>
-        </div>
+        <div class="field"><label>Tên học phần *</label><input class="input" name="name" placeholder="Ví dụ: Quản trị Thương hiệu Số / Luật Thương mại..." required /></div>
         <div class="field">
           <label>Nội dung Chuẩn đầu ra (CLO1) — AI tự ánh xạ hoặc mở rộng kỹ năng cho ngành *</label>
           <textarea class="textarea" name="cloText" rows="3" required placeholder="Mô tả năng lực sinh viên đạt được sau khi hoàn thành học phần này..."></textarea>
@@ -1655,7 +1835,6 @@ function openAddCourseModal(state) {
         majorId,
         name: courseName,
         credits: Number(fd.get('credits')) || 3,
-        semester: fd.get('semester') || 'HK5',
         group: majorId === 'ALL' ? 'Bắt buộc toàn trường' : 'Chuyên ngành',
         clos: [{ id: cloId, bloom: fd.get('bloom'), text: cloText }]
       },
@@ -1924,9 +2103,11 @@ function openAddUserModal(state) {
       name: fd.get('name'),
       email: fd.get('email'),
       password: String(fd.get('password') || '123'),
-      majorId: role === 'student' ? majorId : undefined,
+      majorId: (role === 'student' || role === 'expert') ? majorId : undefined,
+      majorCode: majorObj?.majorCode || '',
+      block: majorObj?.block || '',
       className: fd.get('className'),
-      title: role !== 'student' ? fd.get('className') : undefined,
+      title: role === 'expert' ? `Giảng viên Chủ nhiệm · Ngành ${majorObj?.name || ''}` : (role !== 'student' ? fd.get('className') : undefined),
       profileTag: role === 'student' ? 'Chưa nộp bảng điểm PDF' : undefined,
       targetRoleId: null,
       faculty: majorObj?.faculty || 'Trường Đại học Văn Lang',
@@ -1949,7 +2130,7 @@ function openChangePasswordModal(userId, state) {
     `Đổi mật khẩu tài khoản ${escapeHtml(targetUser.id)}`,
     `
       <form id="modal-change-pw" class="stack-sm">
-        <div class="card card-compact card-soft text-sm">
+        <div class="inset-panel text-sm">
           <div><strong>${escapeHtml(targetUser.name)}</strong> (<span class="mono">${escapeHtml(targetUser.email)}</span>)</div>
           <div class="text-xs text-muted mt-1">Mật khẩu hiện tại: <code class="mono">${escapeHtml(targetUser.password)}</code></div>
         </div>

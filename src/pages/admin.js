@@ -6,7 +6,6 @@
 // 5. Quản lý Người dùng & Phân quyền 3 vai trò
 
 import { escapeHtml, svgIcon, getInitials, renderMajorOptgroups } from '../components/layout.js';
-import { TAXONOMY_STATS } from '../data/skills.js';
 import { INITIAL_USERS } from '../data/users.js';
 import { store } from '../engine/store.js';
 import { hasLiveAIConfigured, getActiveAIProviderLabel } from '../engine/rag.js';
@@ -25,6 +24,12 @@ export function renderAdminOverview(ctx) {
   const aiLive = hasLiveAIConfigured(state.config);
   const e5 = ctx.uiState?.e5Health;
   const e5Ready = Boolean(e5 && e5.ok);
+  const allSkills = state.skills || [];
+  const escoCount = allSkills.filter(s => s.framework === 'ESCO').length;
+  const is2020Count = allSkills.filter(s => s.framework === 'IS2020').length;
+  const onetCount = allSkills.filter(s => s.framework === 'ONET' || s.framework === 'O*NET').length;
+  const skillGroupsCount = (state.skillGroups || []).length;
+  const unreadFeedbacks = (state.feedbacks || []).filter(f => f.status !== 'reviewed').length;
 
   return `
     <div class="page-header">
@@ -36,7 +41,7 @@ export function renderAdminOverview(ctx) {
       <div class="toolbar">
         <button class="btn btn-sm" data-nav="admin/config">
           ${svgIcon('sliders', 14)}
-          <span>Cấu hình Gemini AI</span>
+          <span>Cấu hình Hệ thống AI</span>
         </button>
         <button class="btn btn-crimson btn-sm" data-action="open-add-jd-modal">
           ${svgIcon('plus', 14)}
@@ -46,51 +51,55 @@ export function renderAdminOverview(ctx) {
     </div>
 
     <div class="grid-4 mb-3">
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="admin/data" data-open-data-tab="majors">
         <div class="kpi-top">
           <span class="kpi-label">Khoa &amp; Khối ngành</span>
           <span class="kpi-icon crimson">${svgIcon('building', 15)}</span>
         </div>
         <div class="kpi-value crimson">${majorsCount} <span style="font-size:14px;color:var(--text-muted);font-weight:600;">ngành</span></div>
         <div class="kpi-meta">${blocksCount} khối ngành · ${facultiesCount} khoa · ${state.courses.length} HP (${totalClos} CLO)</div>
-      </div>
+        <span class="kpi-link-cue">Xem danh mục khoa &amp; ngành ${svgIcon('arrowRight', 12)}</span>
+      </button>
 
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="admin/data" data-open-data-tab="skills">
         <div class="kpi-top">
           <span class="kpi-label">Khung kỹ năng chuẩn</span>
           <span class="kpi-icon blue">${svgIcon('layers', 15)}</span>
         </div>
-        <div class="kpi-value blue">${state.skills.length} <span style="font-size:13px;color:var(--text-muted);font-weight:600;">/ ${TAXONOMY_STATS.total}+</span></div>
-        <div class="kpi-meta">ESCO · O*NET · Khung chuyên ngành</div>
-      </div>
+        <div class="kpi-value blue">${allSkills.length.toLocaleString('vi-VN')} <span style="font-size:14px;color:var(--text-muted);font-weight:600;">kỹ năng</span></div>
+        <div class="kpi-meta">${escoCount} ESCO · ${is2020Count} IS2020 · ${onetCount} O*NET${skillGroupsCount > 0 ? ` · ${skillGroupsCount} nhóm` : ''}</div>
+        <span class="kpi-link-cue">Mở khung năng lực ${svgIcon('arrowRight', 12)}</span>
+      </button>
 
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="admin/data" data-open-data-tab="jobs">
         <div class="kpi-top">
           <span class="kpi-label">Kho vị trí &amp; JD</span>
           <span class="kpi-icon emerald">${svgIcon('briefcase', 15)}</span>
         </div>
         <div class="kpi-value emerald">${analytics.totalJDs} <span style="font-size:14px;color:var(--text-muted);font-weight:600;">JD</span></div>
         <div class="kpi-meta">Trên ${state.jobRoles.length} nhóm vị trí đa ngành</div>
-      </div>
+        <span class="kpi-link-cue">Xem kho vị trí &amp; JD ${svgIcon('arrowRight', 12)}</span>
+      </button>
 
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="admin/analytics">
         <div class="kpi-top">
           <span class="kpi-label">Đáp ứng CTĐT / Thị trường</span>
           <span class="kpi-icon amber">${svgIcon('barChart', 15)}</span>
         </div>
         <div class="kpi-value">${analytics.coverageScore}%</div>
         <div class="kpi-meta">${analytics.zeroCourseGaps.length} khoảng trống cần bổ sung học phần</div>
-      </div>
+        <span class="kpi-link-cue">Mở thống kê CTĐT ${svgIcon('arrowRight', 12)}</span>
+      </button>
     </div>
 
     <div class="grid-sidebar-right">
       <!-- Kiến trúc 5 tầng -->
       <div class="card">
         <div class="section-header">
-          <h3 class="section-title" style="margin:0;">Kiến trúc 5 tầng Hệ thống</h3>
+          <h2 class="section-title" style="margin:0;">Kiến trúc 5 tầng Hệ thống</h2>
           <span class="badge badge-emerald">Trực tuyến</span>
         </div>
-        <div class="stack-sm">
+        <div class="list-divided">
           ${[
             { layer: '1. Giao diện & Phân quyền (SPA RBAC)', tech: '3 không gian tách biệt: Sinh viên · Giảng viên · Quản trị viên', status: 'Hoạt động', cls: 'badge-emerald' },
             { layer: '2. Nghiệp vụ & Chấm điểm Xác định', tech: `Deterministic Weighted Scoring (Essential ×${state.config.essentialWeight}, Optional ×${state.config.optionalWeight})`, status: 'Xác định 100%', cls: 'badge-blue' },
@@ -103,9 +112,9 @@ export function renderAdminOverview(ctx) {
               cls: e5Ready ? 'badge-emerald' : 'badge-amber'
             },
             { layer: '4. Mô hình AI duy nhất (Google Gemini)', tech: aiLive ? `Đang kết nối: ${getActiveAIProviderLabel(state.config)} (Quản lý tập trung tại Admin)` : 'Local Deterministic RAG dự phòng (Chờ Admin nhập Gemini API Key)', status: aiLive ? 'Gemini Live' : 'Local Engine', cls: aiLive ? 'badge-emerald' : 'badge-purple' },
-            { layer: '5. Kho dữ liệu JSON & 8 File CSV', tech: 'JSON Relational Store + 8 tập CSV chuẩn (CLO, JD, Skills, Chunks)', status: store.serverSyncStatus === 'synced' ? 'Đã đồng bộ' : 'LocalStorage', cls: 'badge-slate' }
+            { layer: '5. Kho dữ liệu JSON & 9 File CSV', tech: 'JSON Relational Store + 9 tập CSV chuẩn (Majors, CLO, JD, Skills, Chunks)', status: store.serverSyncStatus === 'synced' ? 'Đã đồng bộ' : 'LocalStorage', cls: 'badge-slate' }
           ].map(row => `
-            <div class="card card-compact card-soft flex-between flex-wrap" style="gap:10px;">
+            <div class="list-row flex-between flex-wrap" style="gap:10px;">
               <div>
                 <strong class="text-sm" style="color:var(--heading);">${row.layer}</strong>
                 <div class="text-xs text-muted mt-1">${escapeHtml(row.tech)}</div>
@@ -119,12 +128,12 @@ export function renderAdminOverview(ctx) {
       <!-- Giám sát tiến độ Thẩm định Học thuật (do Giảng viên phụ trách) -->
       <div class="stack-md">
         <div class="card">
-          <h3 class="section-title">Giám sát Thẩm định HITL</h3>
+          <h2 class="section-title">Giám sát Thẩm định HITL</h2>
           <p class="text-xs text-muted" style="margin:-6px 0 12px;">
             Tiến độ thẩm định chuyên môn do Hội đồng <strong>Giảng viên</strong> thực hiện.
           </p>
-          <div class="stack-sm">
-            <div class="card card-compact card-soft">
+          <div class="list-divided">
+            <div class="list-row">
               <div class="flex-between text-xs mb-1">
                 <span class="font-bold">Ánh xạ CLO → Kỹ năng</span>
                 <span class="tabular-nums font-bold">${cloApproved}/${state.cloMappings.length}</span>
@@ -135,7 +144,7 @@ export function renderAdminOverview(ctx) {
               <div class="text-xs text-muted mt-1">${cloPending} mục đang chờ Giảng viên duyệt</div>
             </div>
 
-            <div class="card card-compact card-soft">
+            <div class="list-row">
               <div class="flex-between text-xs mb-1">
                 <span class="font-bold">Ánh xạ JD → Kỹ năng</span>
                 <span class="tabular-nums font-bold">${jdApproved}/${state.jdMappings.length}</span>
@@ -149,10 +158,13 @@ export function renderAdminOverview(ctx) {
         </div>
 
         <div class="card">
-          <h3 class="section-title">Thao tác quản trị nhanh</h3>
+          <h2 class="section-title">Thao tác quản trị nhanh</h2>
           <div class="stack-sm">
             <button class="btn btn-sm" style="width:100%;justify-content:flex-start;" data-nav="admin/analytics">
               ${svgIcon('barChart', 14)} Xem báo cáo độ phủ CTĐT
+            </button>
+            <button class="btn btn-sm" style="width:100%;justify-content:flex-start;" data-nav="admin/feedback">
+              ${svgIcon('messageSquare', 14)} Xem Phản hồi sinh viên (${unreadFeedbacks > 0 ? `${unreadFeedbacks} chưa ghi nhận` : `${(state.feedbacks || []).length}`})
             </button>
             <button class="btn btn-sm" style="width:100%;justify-content:flex-start;" data-nav="admin/data">
               ${svgIcon('database', 14)} Quản trị Kho dữ liệu &amp; CSV/JSON
@@ -234,14 +246,15 @@ export function renderAdminAnalytics(ctx) {
         <div class="kpi-meta">${escapeHtml(currentMajor ? currentMajor.name : 'Toàn bộ các Khoa / Ngành VLU')}</div>
       </div>
 
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="admin/data" data-open-data-tab="jobs">
         <div class="kpi-top">
           <span class="kpi-label">Tin tuyển dụng đối chiếu</span>
           <span class="kpi-icon">${svgIcon('briefcase', 15)}</span>
         </div>
         <div class="kpi-value">${analytics.totalJDs} JD</div>
         <div class="kpi-meta">${analytics.approvedMappingsCount} ánh xạ đã duyệt · ${analytics.pendingMappingsCount} chờ duyệt</div>
-      </div>
+        <span class="kpi-link-cue">Xem kho vị trí &amp; JD ${svgIcon('arrowRight', 12)}</span>
+      </button>
 
       <div class="kpi-card" style="border-color:var(--amber-border);background:var(--amber-soft);">
         <div class="kpi-top">
@@ -253,16 +266,46 @@ export function renderAdminAnalytics(ctx) {
       </div>
     </div>
 
-    <div class="grid-split-equal">
+    <div class="stack-md">
       <div class="card">
-        <h3 class="section-title">Kỹ năng thị trường đòi hỏi nhiều nhất</h3>
+        <div class="section-header" style="margin-bottom:10px;">
+          <h2 class="section-title" style="margin:0;color:var(--vlu-red);">Khoảng trống &amp; Khuyến nghị cập nhật CTĐT</h2>
+          <span class="badge ${dynamicGaps.length === 0 ? 'badge-emerald' : 'badge-amber'} tabular-nums">
+            ${dynamicGaps.length === 0 ? 'Đạt chuẩn độ phủ' : `${dynamicGaps.length} kỹ năng cần chú ý`}
+          </span>
+        </div>
+        ${dynamicGaps.length === 0 ? `
+          <div class="inset-panel inset-panel-emerald text-sm text-emerald">
+            Các kỹ năng trọng yếu của khối ngành này đều đã có từ 2 học phần trở lên rèn luyện.
+          </div>
+        ` : `
+          <div class="grid-2" style="gap:12px;">
+            ${dynamicGaps.map(g => `
+              <div class="inset-panel">
+                <div class="flex-between" style="gap:8px;">
+                  <strong class="text-sm text-crimson">${escapeHtml(g.group ? g.group.nameVi : (g.skill.nameVi || g.skill.nameEn))}</strong>
+                  <span class="badge ${g.courseCount === 0 ? 'badge-crimson' : 'badge-amber'}">${g.courseCount} HP</span>
+                </div>
+                <div class="text-xs font-bold text-secondary mt-1 tabular-nums">${g.jdPct}% tin tuyển dụng trong nhóm ngành đòi hỏi</div>
+                <div class="text-xs text-muted mt-1">Khuyến nghị mở học phần tự chọn hoặc tăng thực hành cho nhóm vị trí: ${escapeHtml(g.demandingRoles.join(', ') || 'Chuyên ngành')}</div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title" style="margin:0;">Kỹ năng thị trường đòi hỏi nhiều nhất</h2>
+          <span class="text-xs text-muted">Bấm vào từng nhóm kỹ năng để xem chi tiết mã ESCO / O*NET / IS2020</span>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Kỹ năng chuẩn</th>
-                <th style="width:120px;">% JD đòi hỏi</th>
-                <th style="width:74px;">Số HP</th>
+                <th style="width:210px;">% JD đòi hỏi</th>
+                <th style="width:96px;">Số HP</th>
               </tr>
             </thead>
             <tbody>
@@ -272,14 +315,14 @@ export function renderAdminAnalytics(ctx) {
                     <td>
                       <details>
                         <summary style="cursor:pointer;list-style:none;">
-                          <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(r.group.nameVi)} <span class="badge badge-slate" style="font-size:10px;">${r.members.length} KN thật</span></div>
+                          <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(r.group.nameVi)} <span class="badge badge-slate">${r.members.length} KN thật</span></div>
                           <div class="text-xs text-muted">${r.courseCodes.length ? r.courseCodes.slice(0, 5).join(', ') : 'Chưa có học phần rèn'} · <em>Bấm xem kỹ năng thật</em></div>
                         </summary>
-                        <div class="mt-2 stack-sm" style="gap:4px;padding-left:8px;border-left:2px solid var(--border);">
+                        <div class="mt-2 stack-sm" style="gap:4px;padding-left:10px;">
                           ${r.members.slice(0, 10).map(m => `
                             <div class="text-xs">
                               <span class="mono font-bold">${escapeHtml(m.skill.id)}</span>
-                              <span class="badge badge-slate" style="font-size:9px;">${escapeHtml(m.skill.framework === 'ONET' ? 'O*NET' : m.skill.framework)}</span>
+                              <span class="badge badge-slate">${escapeHtml(m.skill.framework === 'ONET' ? 'O*NET' : m.skill.framework)}</span>
                               ${escapeHtml(m.skill.nameVi || m.skill.nameEn)}
                               ${m.skill.uri ? `<a href="${escapeHtml(m.skill.uri)}" target="_blank" rel="noopener noreferrer" class="text-blue">URI ↗</a>` : ''}
                             </div>
@@ -317,26 +360,6 @@ export function renderAdminAnalytics(ctx) {
                 `).join('')}
             </tbody>
           </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 class="section-title" style="color:var(--vlu-red);">Khoảng trống &amp; Khuyến nghị cập nhật CTĐT</h3>
-        <div class="stack-sm">
-          ${dynamicGaps.length === 0 ? `
-            <div class="card card-compact card-soft text-sm text-emerald">
-              Các kỹ năng trọng yếu của khối ngành này đều đã có từ 2 học phần trở lên rèn luyện.
-            </div>
-          ` : dynamicGaps.map(g => `
-            <div class="card card-compact card-soft" style="border-left:3.5px solid ${g.courseCount === 0 ? 'var(--vlu-red)' : 'var(--amber)'};">
-              <div class="flex-between">
-                <strong class="text-sm text-crimson">${escapeHtml(g.group ? g.group.nameVi : (g.skill.nameVi || g.skill.nameEn))}</strong>
-                <span class="badge ${g.courseCount === 0 ? 'badge-crimson' : 'badge-amber'}">${g.courseCount} HP</span>
-              </div>
-              <div class="text-xs font-bold text-secondary mt-1 tabular-nums">${g.jdPct}% tin tuyển dụng trong nhóm ngành đòi hỏi</div>
-              <div class="text-xs text-muted mt-1">Khuyến nghị mở học phần tự chọn hoặc tăng thực hành cho nhóm vị trí: ${escapeHtml(g.demandingRoles.join(', ') || 'Chuyên ngành')}</div>
-            </div>
-          `).join('')}
         </div>
       </div>
     </div>
@@ -446,7 +469,7 @@ export function renderAdminData(ctx) {
               <div class="card">
                 <div class="section-header" style="margin-bottom:10px;">
                   <div class="flex-center flex-wrap" style="gap:8px;">
-                    <h3 class="section-title" style="margin:0;">${escapeHtml(blockName)}</h3>
+                    <h2 class="section-title" style="margin:0;">${escapeHtml(blockName)}</h2>
                     <span class="badge badge-crimson tabular-nums">${items.length} ngành</span>
                   </div>
                   <span class="text-xs text-muted">Nguồn chính thức: vlu.edu.vn (2026)</span>
@@ -477,14 +500,14 @@ export function renderAdminData(ctx) {
                             <td class="text-xs text-secondary">${escapeHtml(m.faculty)}</td>
                             <td>
                               <div class="flex-center flex-wrap" style="gap:4px;">
-                                ${m.standardProgram !== false ? `<span class="badge badge-slate" style="font-size:10.5px;">Tiêu chuẩn</span>` : ''}
-                                ${m.specialProgram ? `<span class="badge badge-purple" style="font-size:10.5px;">Đặc biệt</span>` : ''}
+                                ${m.standardProgram !== false ? `<span class="badge badge-slate">Tiêu chuẩn</span>` : ''}
+                                ${m.specialProgram ? `<span class="badge badge-purple">Đặc biệt</span>` : ''}
                               </div>
                             </td>
                             <td class="text-xs tabular-nums">
-                              <span class="badge ${cCount > 0 ? 'badge-blue' : 'badge-slate'}" style="font-size:10.5px;">${cCount} HP</span>
-                              <span class="badge ${jCount > 0 ? 'badge-emerald' : 'badge-slate'}" style="font-size:10.5px;">${jCount} JD</span>
-                              <span class="badge badge-slate" style="font-size:10.5px;">${uCount} SV</span>
+                              <span class="badge ${cCount > 0 ? 'badge-blue' : 'badge-slate'}">${cCount} HP</span>
+                              <span class="badge ${jCount > 0 ? 'badge-emerald' : 'badge-slate'}">${jCount} JD</span>
+                              <span class="badge badge-slate">${uCount} SV</span>
                             </td>
                             <td>
                               ${m.url ? `<a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-xs">Xem ↗</a>` : '<span class="text-xs text-muted">—</span>'}
@@ -518,7 +541,6 @@ export function renderAdminData(ctx) {
                 <th>Mã HP</th>
                 <th>Tên học phần</th>
                 <th>Phạm vi / Khoa ngành</th>
-                <th>Học kỳ</th>
                 <th>TC</th>
                 <th>CLO &amp; Ánh xạ</th>
               </tr>
@@ -541,7 +563,6 @@ export function renderAdminData(ctx) {
                         ? `<span class="badge badge-emerald" title="Học phần bắt buộc chung cho tất cả khối ngành trong trường">Toàn trường (Bắt buộc)</span>`
                         : `<span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Đa ngành')}</span>`}
                     </td>
-                    <td><span class="badge badge-slate">${escapeHtml(c.semester)}</span></td>
                     <td>${c.credits}</td>
                     <td><span class="badge badge-blue">${c.clos.length} CLO → ${mapCount} kỹ năng</span></td>
                   </tr>
@@ -605,7 +626,7 @@ export function renderAdminData(ctx) {
                     <td class="mono text-xs">${escapeHtml(s.id)}</td>
                     <td>
                       <span class="badge ${s.framework === 'ESCO' ? 'badge-blue' : s.framework === 'IS2020' ? 'badge-crimson' : 'badge-emerald'}">${escapeHtml(fwText)}</span>
-                      ${s.type ? `<span class="badge badge-slate" style="font-size:10px;">${escapeHtml(s.type)}</span>` : ''}
+                      ${s.type ? `<span class="badge badge-slate">${escapeHtml(s.type)}</span>` : ''}
                     </td>
                     <td><span class="badge badge-slate">${escapeHtml(s.majorId === 'ALL' ? 'Liên ngành' : (mj ? mj.shortName : s.majorId))}</span></td>
                     <td>
@@ -629,26 +650,80 @@ export function renderAdminData(ctx) {
         </div>
       </div>
     `;
-    })() : tab === 'jobs' ? `
+    })() : tab === 'jobs' ? (() => {
+      const srcFilter = uiState.adminJobSourceFilter || 'ALL';
+      const jobQ = (uiState.adminJobSearch || '').trim().toLowerCase();
+      const getPrimarySource = (r) => {
+        const firstSrc = r.sampleJDs?.[0]?.source || '';
+        if (firstSrc) return firstSrc;
+        if (r.sources?.vietnamworks) return 'VietnamWorks';
+        if (r.sources?.topdev) return 'TopDev';
+        if (r.sources?.vietjobs) return 'VietJobs';
+        return 'Khung chuẩn';
+      };
+      const shownJobs = filteredJobs.filter(r => {
+        const primarySrc = getPrimarySource(r);
+        if (srcFilter === 'VietnamWorks' && primarySrc !== 'VietnamWorks') return false;
+        if (srcFilter === 'TopDev' && primarySrc !== 'TopDev' && !r.sources?.topdev) return false;
+        if (srcFilter === 'CORE' && String(r.id || '').startsWith('mkt_')) return false;
+        if (jobQ) {
+          const companyStr = (r.sampleJDs || []).map(j => `${j.company || ''} ${j.source || ''}`).join(' ');
+          const mjName = majorById[r.majorId]?.name || '';
+          const hay = `${r.title} ${companyStr} ${mjName} ${r.salaryRange || ''}`.toLowerCase();
+          if (!hay.includes(jobQ)) return false;
+        }
+        return true;
+      });
+      const vnwCount = filteredJobs.filter(r => getPrimarySource(r) === 'VietnamWorks').length;
+      const tdCount = filteredJobs.filter(r => getPrimarySource(r) === 'TopDev' || r.sources?.topdev).length;
+      const totalJdInView = shownJobs.reduce((s, r) => s + (Number(r.jdCount) || 0), 0);
+      return `
       <div class="card">
+        <div class="flex-between flex-wrap mb-2" style="gap:10px;">
+          <div class="toolbar">
+            <select class="select select-sm" id="admin-job-source-filter" style="min-width:210px;">
+              <option value="ALL" ${srcFilter === 'ALL' ? 'selected' : ''}>Tất cả nguồn (${filteredJobs.length} vị trí)</option>
+              <option value="VietnamWorks" ${srcFilter === 'VietnamWorks' ? 'selected' : ''}>VietnamWorks thật (${vnwCount})</option>
+              <option value="TopDev" ${srcFilter === 'TopDev' ? 'selected' : ''}>TopDev thật (${tdCount})</option>
+              <option value="CORE" ${srcFilter === 'CORE' ? 'selected' : ''}>Nhóm nghề chuẩn tổng hợp</option>
+            </select>
+            <input class="input input-sm" id="admin-job-search" style="width:270px;" placeholder="Tìm vị trí, doanh nghiệp, ngành..." value="${escapeHtml(uiState.adminJobSearch || '')}" />
+          </div>
+          <span class="badge badge-slate tabular-nums">Hiển thị ${shownJobs.length} / ${filteredJobs.length} vị trí · ${totalJdInView} JD thật</span>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Vị trí việc làm / Nhóm nghề</th>
+                <th>Vị trí việc làm / Doanh nghiệp</th>
                 <th>Khoa / Ngành</th>
-                <th>Số JD</th>
+                <th>Nguồn &amp; JD</th>
                 <th>Kỹ năng chuẩn hóa</th>
                 <th>Lương tham khảo</th>
                 <th style="width:170px;">AI Mapping Sinh viên</th>
               </tr>
             </thead>
             <tbody>
-              ${filteredJobs.map(r => {
+              ${shownJobs.length === 0 ? `
+                <tr><td colspan="6" class="text-muted text-sm" style="text-align:center;padding:24px;">Không có vị trí việc làm nào khớp bộ lọc.</td></tr>
+              ` : shownJobs.map(r => {
                 const mj = majorById[r.majorId];
+                const sample0 = r.sampleJDs?.[0] || null;
+                const companyName = sample0?.company || '';
+                const sourceName = getPrimarySource(r);
+                const sourceUrl = sample0?.url || '';
                 return `
                   <tr>
-                    <td class="font-bold" style="color:var(--heading);">${escapeHtml(r.title)}</td>
+                    <td>
+                      <div class="font-bold" style="color:var(--heading);">${escapeHtml(r.title)}</div>
+                      ${companyName || sourceUrl ? `
+                        <div class="text-xs text-muted mt-1">
+                          ${companyName ? escapeHtml(companyName) : ''}
+                          ${companyName && sourceUrl ? ' · ' : ''}
+                          ${sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">${escapeHtml(sourceName)} ↗</a>` : ''}
+                        </div>
+                      ` : ''}
+                    </td>
                     <td><span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Liên ngành')}</span></td>
                     <td>
                       ${r.jdCount > 0
@@ -669,7 +744,8 @@ export function renderAdminData(ctx) {
           </table>
         </div>
       </div>
-    ` : renderAdminDatabaseTab(state, uiState)}
+    `;
+    })() : renderAdminDatabaseTab(state, uiState)}
   `;
 }
 
@@ -684,7 +760,7 @@ function renderLiveJdMappingReportCard(report, majorById) {
             <span class="badge badge-purple">${escapeHtml(mj ? `${mj.faculty} · ${mj.shortName}` : 'Đa ngành')}</span>
             <span class="text-xs text-muted">Bộ máy: <strong>${escapeHtml(report.method)}</strong></span>
           </div>
-          <h3 style="margin:4px 0 2px;font-size:18px;font-weight:800;color:var(--heading);">Vị trí đối chiếu: ${escapeHtml(report.role.title)}</h3>
+          <h2 style="margin:4px 0 2px;font-size:18px;font-weight:800;color:var(--heading);">Vị trí đối chiếu: ${escapeHtml(report.role.title)}</h2>
           <div class="text-xs text-secondary">
             Chuẩn hóa <strong>${report.role.requiredSkills.length} kỹ năng yêu cầu</strong> và đối chiếu với <strong>${report.evaluations.length} sinh viên đã nộp Bảng điểm PDF</strong>.
           </div>
@@ -773,7 +849,7 @@ function renderAdminDatabaseTab(state, uiState) {
 
   return `
     <div class="stack-md">
-      <div class="card card-soft" style="border-left:3.5px solid ${synced ? 'var(--emerald)' : 'var(--amber)'};">
+      <div class="card card-soft" style="border-color:${synced ? 'var(--emerald-border)' : 'var(--amber-border)'};">
         <div class="flex-between flex-wrap" style="gap:10px;">
           <div>
             <div class="flex-center flex-wrap mb-1">
@@ -826,7 +902,7 @@ export function renderAdminConfig(ctx) {
     <div class="page-header">
       <div>
         <div class="page-eyebrow">${svgIcon('lock', 14)}<span>Phân quyền Quản trị · Chỉ Admin cấu hình API AI</span></div>
-        <h1 class="page-title">Cấu hình Google Gemini AI &amp; Trọng số</h1>
+        <h1 class="page-title">Cấu hình Hệ thống AI &amp; Trọng số</h1>
         <p class="page-subtitle">Quản lý tập trung khóa kết nối mô hình duy nhất <strong>Google Gemini</strong> cho toàn hệ thống và tinh chỉnh tham số chấm điểm xác định.</p>
       </div>
       <button class="btn btn-danger-outline btn-sm" data-action="reset-demo-data">
@@ -839,7 +915,7 @@ export function renderAdminConfig(ctx) {
       <!-- Cột trái: Công thức xác định & Trạng thái Service e5 -->
       <div class="stack-md">
       <div class="card">
-        <h3 class="section-title">1. Tham số Chấm điểm Xác định</h3>
+        <h2 class="section-title">1. Tham số Chấm điểm Xác định</h2>
         <div class="field">
           <label>Trọng số kỹ năng cốt lõi (Essential Weight): <strong id="lbl-ess" class="tabular-nums">${cfg.essentialWeight}</strong></label>
           <input type="range" name="essentialWeight" min="1.0" max="2.5" step="0.1" value="${cfg.essentialWeight}" style="width:100%;" oninput="document.getElementById('lbl-ess').textContent=this.value" />
@@ -893,14 +969,11 @@ export function renderAdminConfig(ctx) {
                 ? 'Service e5: đang nạp mô hình...'
                 : 'Service e5: tắt';
           return `
-            <div class="flex-between flex-wrap mb-1" style="gap:8px;">
-              <h3 class="section-title" style="margin:0;">3. Service Embedding e5 (RAG Hybrid)</h3>
+            <div class="flex-between flex-wrap mb-2" style="gap:8px;">
+              <h2 class="section-title" style="margin:0;">3. Service Embedding e5 (RAG Hybrid)</h2>
               <span class="badge ${badgeCls}">${statusLabel}</span>
             </div>
-            <p class="text-xs text-muted" style="margin:6px 0 12px;">
-              Dịch vụ vector cục bộ (<code class="mono">localhost:8090</code>) kết hợp cùng BM25 bằng Reciprocal Rank Fusion. Khi tắt, hệ thống tự quay về BM25.
-            </p>
-            <div class="card card-compact card-soft mb-2 text-xs" style="line-height:1.7;">
+            <div class="inset-panel mb-2 text-xs" style="line-height:1.7;">
               <div><strong>Trạng thái:</strong> ${isRunning ? 'Đang hoạt động (Hybrid BM25 + e5)' : isLoading ? 'Đang khởi tạo mô hình / chỉ mục...' : 'Chưa bật (đang dùng BM25 dự phòng)'}</div>
               <div><strong>Số mảnh đã index:</strong> <strong class="tabular-nums">${e5?.chunks ?? 0}</strong> mảnh RAG${e5?.skills ? ` · <strong class="tabular-nums">${e5.skills}</strong> kỹ năng` : ''}</div>
               <div><strong>Bảng kỹ năng tương đương:</strong> <strong class="tabular-nums">${eqActive}</strong> cặp đang dùng / ${eqAll.length} tổng</div>
@@ -908,7 +981,7 @@ export function renderAdminConfig(ctx) {
               ${!isRunning && !isLoading ? `<div class="text-muted">Mở <code class="mono">ai_service\\chay_e5.bat</code> (hoặc <code class="mono">start.bat</code>) để bật e5.</div>` : ''}
             </div>
             ${e5ReindexRes ? `
-              <div class="card card-compact mb-2 text-xs" style="border-color:${e5ReindexRes.ok ? 'var(--emerald-border)' : 'var(--vlu-red-border)'};background:${e5ReindexRes.ok ? 'var(--emerald-soft)' : 'var(--vlu-red-soft)'};">
+              <div class="inset-panel ${e5ReindexRes.ok ? 'inset-panel-emerald' : 'inset-panel-crimson'} mb-2 text-xs">
                 <strong style="color:${e5ReindexRes.ok ? 'var(--emerald)' : 'var(--vlu-red)'};">
                   ${e5ReindexRes.ok
                     ? `Index xong ${e5ReindexRes.chunks?.total ?? e5ReindexRes.chunks_total ?? 0} mảnh (mã hóa mới: ${e5ReindexRes.chunks?.encoded ?? 0}, dùng lại cache: ${e5ReindexRes.chunks?.reused ?? 0}, ${e5ReindexRes.chunks?.seconds ?? 0}s).`
@@ -917,7 +990,7 @@ export function renderAdminConfig(ctx) {
               </div>
             ` : ''}
             ${e5RebuildEqRes ? `
-              <div class="card card-compact mb-2 text-xs" style="border-color:${e5RebuildEqRes.ok ? 'var(--emerald-border)' : 'var(--vlu-red-border)'};background:${e5RebuildEqRes.ok ? 'var(--emerald-soft)' : 'var(--vlu-red-soft)'};">
+              <div class="inset-panel ${e5RebuildEqRes.ok ? 'inset-panel-emerald' : 'inset-panel-crimson'} mb-2 text-xs">
                 <strong style="color:${e5RebuildEqRes.ok ? 'var(--emerald)' : 'var(--vlu-red)'};">
                   ${e5RebuildEqRes.ok
                     ? `Đã cập nhật bảng tương đương: ${e5RebuildEqRes.count ?? 0} cặp (đích T: ${e5RebuildEqRes.stats?.targets_with_source ?? 0}/${e5RebuildEqRes.stats?.targets_total ?? 0}, ${e5RebuildEqRes.stats?.seconds ?? 0}s).`
@@ -947,7 +1020,7 @@ export function renderAdminConfig(ctx) {
       <!-- Cột phải: Kết nối duy nhất Google Gemini API -->
       <div class="card">
         <div class="flex-between flex-wrap mb-1" style="gap:8px;">
-          <h3 class="section-title" style="margin:0;">2. Kết nối API Google Gemini</h3>
+          <h2 class="section-title" style="margin:0;">2. Kết nối API Google Gemini</h2>
           <span class="badge ${hasLiveAIConfigured(cfg) && !hasInvalidKeyFormat ? 'badge-emerald' : 'badge-slate'}">
             ${hasLiveAIConfigured(cfg) && !hasInvalidKeyFormat ? escapeHtml(getActiveAIProviderLabel(cfg)) : 'Local RAG dự phòng'}
           </span>
@@ -964,14 +1037,13 @@ export function renderAdminConfig(ctx) {
           </select>
         </div>
 
-        <div class="card card-compact card-soft mb-2" style="border-left:3.5px solid var(--blue);">
+        <div class="inset-panel inset-panel-blue mb-2">
           <div class="flex-between mb-1">
             <strong class="text-xs text-blue">GOOGLE AI STUDIO · GEMINI API KEY</strong>
             <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-xs font-bold">Lấy khóa miễn phí ↗</a>
           </div>
           <div class="field" style="margin-bottom:10px;">
-            <label>API Key (Hỗ trợ chuẩn mới <code class="mono">AQ....</code> và <code class="mono">AIza...</code>)</label>
-            <input class="input input-sm mono" type="password" name="geminiApiKey" placeholder="AQ.Ab8RN6... hoặc AIzaSy..." value="${escapeHtml(cfg.geminiApiKey || '')}" />
+            <input class="input input-sm mono" type="password" name="geminiApiKey" aria-label="Gemini API Key" placeholder="Nhập Gemini API Key..." value="${escapeHtml(cfg.geminiApiKey || '')}" />
             ${hasInvalidKeyFormat ? `
               <div class="text-xs mt-1 text-crimson font-bold">
                 Khóa chưa đúng định dạng Google Gemini API Key (<code>AQ....</code> hoặc <code>AIza...</code>).
@@ -990,7 +1062,7 @@ export function renderAdminConfig(ctx) {
           </div>
         </div>
 
-        <div class="card card-compact card-soft mb-2">
+        <div class="inset-panel mb-2">
           <div class="text-xs font-bold text-muted mb-1">4 CHỨC NĂNG DO GOOGLE GEMINI ĐẢM NHIỆM:</div>
           <div class="text-xs text-secondary" style="line-height:1.65;">
             1. <strong>Chatbot RAG Tư vấn Hướng nghiệp</strong> (Hội thoại nhiều lượt kèm trích dẫn nguồn).<br/>
@@ -1001,7 +1073,7 @@ export function renderAdminConfig(ctx) {
         </div>
 
         ${ctx.uiState.aiTestResult ? `
-          <div class="card card-compact mb-2" style="border-color:${ctx.uiState.aiTestResult.ok ? 'var(--emerald-border)' : 'var(--vlu-red-border)'};background:${ctx.uiState.aiTestResult.ok ? 'var(--emerald-soft)' : 'var(--vlu-red-soft)'};">
+          <div class="inset-panel ${ctx.uiState.aiTestResult.ok ? 'inset-panel-emerald' : 'inset-panel-crimson'} mb-2">
             <div class="text-xs font-bold" style="color:${ctx.uiState.aiTestResult.ok ? 'var(--emerald)' : 'var(--vlu-red)'};">
               ${ctx.uiState.aiTestResult.ok
                 ? `Kết nối thành công: ${escapeHtml(ctx.uiState.aiTestResult.provider)} (${ctx.uiState.aiTestResult.latencyMs} ms)`
@@ -1025,17 +1097,30 @@ export function renderAdminConfig(ctx) {
 
 // === 5. QUẢN LÝ NGƯỜI DÙNG & PHÂN QUYỀN ===
 export function renderAdminUsers(ctx) {
-  const { state } = ctx;
+  const { state, uiState } = ctx;
   const roleMap = {
     student: { label: 'Sinh viên', cls: 'badge-blue', avatar: 'avatar-student' },
-    expert:  { label: 'Giảng viên', cls: 'badge-purple', avatar: 'avatar-expert' },
+    expert:  { label: 'Giảng viên CN', cls: 'badge-purple', avatar: 'avatar-expert' },
     admin:   { label: 'Quản trị viên', cls: 'badge-crimson', avatar: 'avatar-admin' }
   };
+  const majorById = Object.fromEntries((state.majors || []).map(m => [m.id, m]));
   const initialIds = new Set(INITIAL_USERS.map(u => u.id));
   const studentCount = state.users.filter(u => u.role === 'student').length;
-  const newRegisteredCount = state.users.filter(u => !initialIds.has(u.id)).length;
+  const expertCount = state.users.filter(u => u.role === 'expert').length;
   const lockedCount = state.users.filter(u => u.status === 'locked').length;
   const synced = store.serverSyncStatus === 'synced';
+
+  const roleFilter = uiState.adminUserRoleFilter || 'ALL';
+  const search = (uiState.adminUserSearch || '').trim().toLowerCase();
+  const filteredUsers = state.users.filter(u => {
+    if (roleFilter !== 'ALL' && u.role !== roleFilter) return false;
+    if (search) {
+      const mj = majorById[u.majorId];
+      const hay = `${u.id} ${u.name} ${u.email} ${u.major || ''} ${mj?.name || ''} ${mj?.majorCode || ''} ${u.faculty || ''} ${u.className || ''}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
 
   return `
     <div class="page-header">
@@ -1061,16 +1146,16 @@ export function renderAdminUsers(ctx) {
           <span class="kpi-icon">${svgIcon('users', 15)}</span>
         </div>
         <div class="kpi-value">${state.users.length}</div>
-        <div class="kpi-meta">${studentCount} sinh viên · ${state.users.length - studentCount} GV / Admin</div>
+        <div class="kpi-meta">${studentCount} sinh viên · ${expertCount} GVCN · ${state.users.length - studentCount - expertCount} Admin</div>
       </div>
 
       <div class="kpi-card">
         <div class="kpi-top">
-          <span class="kpi-label">Đăng ký mới</span>
+          <span class="kpi-label">Giảng viên Chủ nhiệm</span>
           <span class="kpi-icon blue">${svgIcon('user', 15)}</span>
         </div>
-        <div class="kpi-value blue">${newRegisteredCount}</div>
-        <div class="kpi-meta">Tạo trực tiếp trên giao diện</div>
+        <div class="kpi-value blue">${expertCount}</div>
+        <div class="kpi-meta">Phụ trách riêng CLO của từng ngành VLU</div>
       </div>
 
       <div class="kpi-card">
@@ -1082,13 +1167,27 @@ export function renderAdminUsers(ctx) {
         <div class="kpi-meta">Tạm ngưng quyền đăng nhập</div>
       </div>
 
-      <div class="kpi-card">
+      <button type="button" class="kpi-card kpi-card-link" data-nav="admin/data" data-open-data-tab="database">
         <div class="kpi-top">
           <span class="kpi-label">Đồng bộ CSDL</span>
           <span class="kpi-icon emerald">${svgIcon('database', 15)}</span>
         </div>
-        <div class="kpi-value ${synced ? 'emerald' : 'amber'}" style="font-size:17px;margin-top:4px;">${synced ? 'JSON + 8 CSV' : 'LocalStorage'}</div>
+        <div class="kpi-value ${synced ? 'emerald' : 'amber'}" style="font-size:17px;margin-top:4px;">${synced ? 'JSON + 9 CSV' : 'LocalStorage'}</div>
         <div class="kpi-meta">Tự động lưu khi thêm / sửa / xóa</div>
+        <span class="kpi-link-cue">Mở trình xem CSDL ${svgIcon('arrowRight', 12)}</span>
+      </button>
+    </div>
+
+    <div class="card card-compact mb-3">
+      <div class="toolbar">
+        <select class="select select-sm" id="admin-user-role-filter" style="min-width:215px;">
+          <option value="ALL" ${roleFilter === 'ALL' ? 'selected' : ''}>Tất cả vai trò (${state.users.length})</option>
+          <option value="expert" ${roleFilter === 'expert' ? 'selected' : ''}>Giảng viên Chủ nhiệm (${expertCount})</option>
+          <option value="student" ${roleFilter === 'student' ? 'selected' : ''}>Sinh viên (${studentCount})</option>
+          <option value="admin" ${roleFilter === 'admin' ? 'selected' : ''}>Quản trị viên (${state.users.length - studentCount - expertCount})</option>
+        </select>
+        <input class="input input-sm" id="admin-user-search" style="width:300px;" placeholder="Tìm tên, email, mã TK, tên ngành (VD: Marketing)..." value="${escapeHtml(uiState.adminUserSearch || '')}" />
+        <span class="badge badge-slate tabular-nums" style="margin-left:auto;">Hiển thị ${filteredUsers.length} / ${state.users.length} tài khoản</span>
       </div>
     </div>
 
@@ -1100,25 +1199,27 @@ export function renderAdminUsers(ctx) {
               <th>Người dùng</th>
               <th>Email</th>
               <th>Vai trò</th>
-              <th>Hồ sơ / Đơn vị</th>
+              <th>Ngành phụ trách / Đơn vị</th>
               <th>Trạng thái</th>
               <th style="width:230px;">Thao tác quản trị</th>
             </tr>
           </thead>
           <tbody>
-            ${state.users.map(u => {
+            ${filteredUsers.map(u => {
               const rm = roleMap[u.role] || roleMap.student;
               const isNew = !initialIds.has(u.id);
               const isSelf = u.id === state.currentUserId;
               const hasTr = u.role === 'student' && (u.transcriptHistory?.length || 0) > 0;
+              const mj = majorById[u.majorId];
+              const expertCourseCount = u.role === 'expert' ? state.courses.filter(c => c.majorId === u.majorId).length : 0;
               return `
                 <tr>
                   <td>
                     <div class="flex-center" style="gap:10px;">
-                      <div class="avatar-circle ${rm.avatar}" style="width:30px;height:30px;font-size:11px;border-radius:8px;">${escapeHtml(getInitials(u.name))}</div>
+                      <div class="avatar-circle ${rm.avatar}" style="width:32px;height:32px;font-size:12px;border-radius:8px;">${escapeHtml(getInitials(u.name))}</div>
                       <div>
                         <div class="font-bold" style="color:var(--heading);">${escapeHtml(u.name)}</div>
-                        <div class="text-xs text-muted mono">${escapeHtml(u.id)}${isNew ? ' · Mới tạo' : ''}</div>
+                        <div class="text-xs text-muted mono">${escapeHtml(u.id)}${isNew && u.role !== 'expert' ? ' · Mới tạo' : ''}</div>
                       </div>
                     </div>
                   </td>
@@ -1127,9 +1228,11 @@ export function renderAdminUsers(ctx) {
                   <td class="text-xs text-muted">
                     ${u.role === 'student'
                       ? (hasTr
-                          ? `<span class="text-emerald font-bold">${u.transcriptHistory.length} bảng điểm PDF</span> · ${escapeHtml(u.className || '')}`
-                          : `<span class="text-crimson font-bold">Chưa nộp PDF</span> · ${escapeHtml(u.className || '')}`)
-                      : escapeHtml(u.title || u.faculty || '')}
+                          ? `<span class="text-emerald font-bold">${u.transcriptHistory.length} bảng điểm PDF</span> · ${escapeHtml(mj?.shortName || u.major || '')} · ${escapeHtml(u.className || '')}`
+                          : `<span class="text-crimson font-bold">Chưa nộp PDF</span> · ${escapeHtml(mj?.shortName || u.major || '')}`)
+                      : u.role === 'expert'
+                        ? `<div class="font-bold" style="color:var(--heading);">Ngành ${escapeHtml(mj?.name || u.major || 'Chưa phân ngành')}${mj?.majorCode ? ` <span class="mono text-muted">(${escapeHtml(mj.majorCode)})</span>` : ''}</div><div>${escapeHtml(u.faculty || mj?.faculty || '')} · <strong class="${expertCourseCount > 0 ? 'text-emerald' : 'text-muted'}">${expertCourseCount} HP</strong></div>`
+                        : escapeHtml(u.title || u.faculty || '')}
                   </td>
                   <td>
                     ${u.status === 'locked'
@@ -1158,5 +1261,183 @@ export function renderAdminUsers(ctx) {
         </table>
       </div>
     </div>
+  `;
+}
+
+// === 6. PHẢN HỒI SINH VIÊN & KIỂM ĐỊNH XAI (ADMIN) ===
+export function renderAdminFeedback(ctx) {
+  const { state, uiState } = ctx;
+  const allFeedbacks = state.feedbacks || [];
+  const userById = Object.fromEntries((state.users || []).map(u => [u.id, u]));
+  const activeTab = uiState.adminFbTab === 'reviewed' ? 'reviewed' : 'pending';
+  const rawRating = uiState.adminFbRatingFilter || 'ALL';
+  const ratingFilter = rawRating === 'NEW' ? 'ALL' : rawRating;
+  const search = (uiState.adminFbSearch || '').trim().toLowerCase();
+
+  const unreadList = allFeedbacks.filter(f => f.status !== 'reviewed');
+  const reviewedList = allFeedbacks.filter(f => f.status === 'reviewed');
+  const tabPool = activeTab === 'reviewed' ? reviewedList : unreadList;
+
+  const totalCount = allFeedbacks.length;
+  const avgRating = totalCount > 0
+    ? (allFeedbacks.reduce((s, f) => s + Number(f.rating || 0), 0) / totalCount).toFixed(1)
+    : '0.0';
+  const positiveCount = allFeedbacks.filter(f => Number(f.rating) >= 4).length;
+  const positivePct = totalCount > 0 ? Math.round((positiveCount / totalCount) * 100) : 0;
+  const attentionCount = allFeedbacks.filter(f => Number(f.rating) <= 3).length;
+  const uniqueStudents = new Set(allFeedbacks.map(f => f.studentId)).size;
+
+  const filtered = tabPool.filter(fb => {
+    const r = Number(fb.rating || 0);
+    if (ratingFilter === '5' && r !== 5) return false;
+    if (ratingFilter === '4' && r !== 4) return false;
+    if (ratingFilter === 'LOW' && r > 3) return false;
+    if (search) {
+      const stu = userById[fb.studentId];
+      const hay = `${fb.studentId} ${stu?.name || ''} ${stu?.className || ''} ${fb.target || ''} ${fb.comment || ''}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  const hasFilterActive = Boolean(search) || ratingFilter !== 'ALL';
+
+  return `
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">${svgIcon('messageSquare', 14)}<span>Giám sát Trải nghiệm Người học &amp; Chất lượng XAI</span></div>
+        <h1 class="page-title">Phản hồi Sinh viên &amp; Đánh giá AI</h1>
+        <p class="page-subtitle">Theo dõi và xử lý đánh giá của sinh viên. Các phản hồi sau khi bấm <strong>Đánh dấu đã ghi nhận</strong> sẽ tự động chuyển sang mục <strong>Đã ghi nhận</strong> để danh sách chờ luôn gọn gàng.</p>
+      </div>
+      <span class="badge badge-emerald tabular-nums">${svgIcon('star', 12)} Trung bình ${avgRating} / 5.0 (${totalCount} đánh giá)</span>
+    </div>
+
+    <div class="grid-4 mb-3">
+      <button type="button" class="kpi-card kpi-card-link" data-admin-fbtab="pending">
+        <div class="kpi-top">
+          <span class="kpi-label">Chưa ghi nhận</span>
+          <span class="kpi-icon amber">${svgIcon('alert', 15)}</span>
+        </div>
+        <div class="kpi-value amber">${unreadList.length}</div>
+        <div class="kpi-meta">Đang chờ xử lý / tổng ${totalCount} phản hồi</div>
+        <span class="kpi-link-cue">Xem mục chưa ghi nhận ${svgIcon('arrowRight', 12)}</span>
+      </button>
+
+      <button type="button" class="kpi-card kpi-card-link" data-admin-fbtab="reviewed">
+        <div class="kpi-top">
+          <span class="kpi-label">Đã ghi nhận</span>
+          <span class="kpi-icon emerald">${svgIcon('check', 15)}</span>
+        </div>
+        <div class="kpi-value emerald">${reviewedList.length}</div>
+        <div class="kpi-meta">Đã chuyển vào mục lưu trữ</div>
+        <span class="kpi-link-cue">Mở mục đã ghi nhận ${svgIcon('arrowRight', 12)}</span>
+      </button>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Điểm trung bình</span>
+          <span class="kpi-icon blue">${svgIcon('star', 15)}</span>
+        </div>
+        <div class="kpi-value blue">${avgRating}<span style="font-size:14px;color:var(--text-muted);font-weight:600;"> / 5.0</span></div>
+        <div class="kpi-meta">Từ ${uniqueStudents} sinh viên (${positivePct}% ≥ 4★)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Cần chú ý (≤ 3★)</span>
+          <span class="kpi-icon crimson">${svgIcon('messageSquare', 15)}</span>
+        </div>
+        <div class="kpi-value crimson">${attentionCount}</div>
+        <div class="kpi-meta">Phản hồi đề xuất cải thiện</div>
+      </div>
+    </div>
+
+    <div class="card card-compact mb-3">
+      <div class="flex-between flex-wrap mb-2" style="gap:10px;">
+        <div class="tabs" style="flex-wrap:wrap;">
+          <button type="button" class="tab-btn ${activeTab === 'pending' ? 'active' : ''}" data-admin-fbtab="pending">
+            ${svgIcon('alert', 13)} Chưa ghi nhận (${unreadList.length})
+          </button>
+          <button type="button" class="tab-btn ${activeTab === 'reviewed' ? 'active' : ''}" data-admin-fbtab="reviewed">
+            ${svgIcon('check', 13)} Đã ghi nhận (${reviewedList.length})
+          </button>
+        </div>
+        <span class="badge badge-slate tabular-nums">Hiển thị ${filtered.length} / ${tabPool.length} mục</span>
+      </div>
+      <div class="toolbar">
+        <select class="select select-sm" id="admin-fb-rating-filter" style="min-width:210px;">
+          <option value="ALL" ${ratingFilter === 'ALL' ? 'selected' : ''}>Mọi mức sao (${tabPool.length})</option>
+          <option value="5" ${ratingFilter === '5' ? 'selected' : ''}>5 sao (Rất hài lòng)</option>
+          <option value="4" ${ratingFilter === '4' ? 'selected' : ''}>4 sao (Hài lòng)</option>
+          <option value="LOW" ${ratingFilter === 'LOW' ? 'selected' : ''}>≤ 3 sao (Cần chú ý)</option>
+        </select>
+        <input class="input input-sm" id="admin-fb-search" style="width:280px;" placeholder="Tìm mã SV, tên sinh viên, nội dung đánh giá..." value="${escapeHtml(uiState.adminFbSearch || '')}" />
+      </div>
+    </div>
+
+    ${filtered.length === 0 ? `
+      <div class="card" style="text-align:center;padding:42px 24px;">
+        ${hasFilterActive ? `
+          <h2 style="margin:0 0 6px;font-size:17px;color:var(--heading);">Không có phản hồi nào khớp bộ lọc</h2>
+          <p class="text-sm text-muted" style="margin:0;">Hãy thử xóa từ khóa tìm kiếm hoặc đổi mức sao lọc.</p>
+        ` : activeTab === 'pending' ? `
+          <h2 style="margin:0 0 6px;font-size:17px;color:var(--heading);">Tất cả phản hồi của sinh viên đã được ghi nhận</h2>
+          <p class="text-sm text-muted" style="margin:0 0 14px;">Hiện không còn phản hồi mới nào chờ xử lý. Phản hồi mới từ sinh viên sẽ tự động xuất hiện tại đây.</p>
+          ${reviewedList.length > 0 ? `
+            <button type="button" class="btn btn-sm" data-admin-fbtab="reviewed">
+              ${svgIcon('check', 14)} Xem mục Đã ghi nhận (${reviewedList.length})
+            </button>
+          ` : ''}
+        ` : `
+          <h2 style="margin:0 0 6px;font-size:17px;color:var(--heading);">Chưa có phản hồi nào trong mục Đã ghi nhận</h2>
+          <p class="text-sm text-muted" style="margin:0 0 14px;">Khi bạn bấm <strong>Đánh dấu đã ghi nhận</strong> ở mục Chưa ghi nhận, phản hồi sẽ tự động chuyển sang đây.</p>
+          ${unreadList.length > 0 ? `
+            <button type="button" class="btn btn-sm" data-admin-fbtab="pending">
+              ${svgIcon('alert', 14)} Mở mục Chưa ghi nhận (${unreadList.length})
+            </button>
+          ` : ''}
+        `}
+      </div>
+    ` : `
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title" style="margin:0;">${activeTab === 'pending' ? 'Phản hồi chưa ghi nhận' : 'Phản hồi đã ghi nhận'} (${filtered.length})</h2>
+          <span class="badge ${activeTab === 'pending' ? 'badge-amber' : 'badge-emerald'}">${activeTab === 'pending' ? 'Đang chờ ghi nhận' : 'Lưu trữ đã ghi nhận'}</span>
+        </div>
+        <div class="list-divided">
+          ${filtered.map(fb => {
+            const stu = userById[fb.studentId];
+            const isReviewed = fb.status === 'reviewed';
+            return `
+              <div class="list-row">
+                <div class="flex-between flex-wrap mb-1" style="gap:8px;">
+                  <div class="flex-center flex-wrap" style="gap:8px;">
+                    <span class="badge badge-blue">${escapeHtml(fb.studentId)}</span>
+                    ${stu ? `<span class="text-sm font-bold" style="color:var(--heading);">${escapeHtml(stu.name)}</span>` : ''}
+                    ${stu?.className ? `<span class="text-xs text-muted">(${escapeHtml(stu.className)})</span>` : ''}
+                    <span class="text-xs text-muted">·</span>
+                    <strong class="text-sm" style="color:var(--heading);">${escapeHtml(fb.target)}</strong>
+                  </div>
+                  <div class="flex-center flex-wrap" style="gap:8px;">
+                    <span style="color:var(--amber);font-weight:700;letter-spacing:1px;">${'★'.repeat(fb.rating)}${'☆'.repeat(5 - fb.rating)}</span>
+                    <span class="badge ${isReviewed ? 'badge-emerald' : 'badge-amber'}">${isReviewed ? 'Đã ghi nhận' : 'Mới'}</span>
+                    <span class="text-xs text-muted tabular-nums">${escapeHtml(fb.createdAt)}</span>
+                  </div>
+                </div>
+                <p class="text-sm text-secondary" style="margin:6px 0 10px;line-height:1.6;">"${escapeHtml(fb.comment)}"</p>
+                <div class="toolbar">
+                  <button type="button" class="btn btn-xs ${isReviewed ? '' : 'btn-emerald'}" data-fb-toggle-status="${escapeHtml(fb.id)}" data-next-status="${isReviewed ? 'new' : 'reviewed'}">
+                    ${svgIcon('check', 12)} ${isReviewed ? 'Chuyển lại chưa ghi nhận' : 'Đánh dấu đã ghi nhận'}
+                  </button>
+                  <button type="button" class="btn btn-xs btn-danger-outline" data-delete-feedback="${escapeHtml(fb.id)}">
+                    ${svgIcon('trash', 12)} Xóa
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `}
   `;
 }

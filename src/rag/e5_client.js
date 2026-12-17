@@ -1,14 +1,43 @@
-// Tầng Giao tiếp với Service Embedding e5 cục bộ (Python FastAPI, cổng 8090)
+// Tầng Giao tiếp với Service Embedding e5 cục bộ (Python FastAPI, chạy nội bộ cổng 8090)
+// Mặc định đi qua Reverse Proxy cùng nguồn (/api/e5/* do server.ps1 cổng 8080 chuyển tiếp về 127.0.0.1:8090),
+// giúp Web + E5 dùng CHUNG 1 CỔNG (tương thích 100% với ngrok HTTPS, Cloudflare Tunnel, LAN, không lỗi Mixed Content).
 // Quy tắc an toàn: nếu service e5 tắt hoặc timeout, mọi hàm trả về trạng thái dự phòng êm ái
 // để web tự quay về BM25 mà không gây lỗi giao diện.
 
-const E5_BASE_URL = 'http://127.0.0.1:8090';
-const HEALTH_CACHE_TTL_MS = 30_000;   // Cache trạng thái /health 30 giây
-const HEALTH_TIMEOUT_MS = 1_500;      // Timeout kiểm tra /health: 1,5 giây
-const SEARCH_TIMEOUT_MS = 8_000;      // Timeout tìm kiếm vector (đủ cho CPU encode 1 truy vấn)
-const SUGGEST_TIMEOUT_MS = 30_000;    // Timeout gợi ý kỹ năng theo lô
-const REINDEX_TIMEOUT_MS = 180_000;   // Timeout reindex toàn bộ kho RAG
+const E5_PROXY_URL = '/api/e5';
+const E5_LOCAL_DIRECT_URL = 'http://127.0.0.1:8090';
+let _e5BaseUrl = E5_PROXY_URL;
+
+const HEALTH_CACHE_TTL_MS = 30_000;        // Cache trạng thái /health sẵn sàng 30 giây
+const HEALTH_OFFLINE_CACHE_TTL_MS = 5_000; // Cache trạng thái offline/loading chỉ 5 giây để tự hồi phục nhanh
+const HEALTH_TIMEOUT_MS = 4_000;       // Timeout kiểm tra /health: 4 giây (đủ cho độ trễ ngrok/internet)
+const SEARCH_TIMEOUT_MS = 15_000;      // Timeout tìm kiếm vector (đủ cho CPU encode + độ trễ mạng)
+const SUGGEST_TIMEOUT_MS = 45_000;     // Timeout gợi ý kỹ năng theo lô
+const REINDEX_TIMEOUT_MS = 180_000;    // Timeout reindex toàn bộ kho RAG
 const REBUILD_EQ_TIMEOUT_MS = 300_000; // Timeout tính lại bảng tương đương (e5 + Gemini cache)
+
+function isLocalBrowserHost() {
+  try {
+    const h = window.location?.hostname || '';
+    return h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
+  } catch {
+    return false;
+  }
+}
+
+function getE5BaseUrl() {
+  return _e5BaseUrl;
+}
+
+async function fetchJsonSafe(res) {
+  const ct = (res.headers?.get('content-type') || '').toLowerCase();
+  if (!ct.includes('json')) return { isJson: false, data: null };
+  try {
+    return { isJson: true, data: await res.json() };
+  } catch {
+    return { isJson: false, data: null };
+  }
+}
 
 let _healthCache = {
   checkedAt: 0,
@@ -42,23 +71,55 @@ export function invalidateE5HealthCache() {
  */
 export async function getE5Health(forceRefresh = false) {
   const now = Date.now();
-  if (!forceRefresh && _healthCache.checkedAt > 0 && (now - _healthCache.checkedAt) < HEALTH_CACHE_TTL_MS) {
+  const ttl = _healthCache.ok ? HEALTH_CACHE_TTL_MS : HEALTH_OFFLINE_CACHE_TTL_MS;
+  if (!forceRefresh && _healthCache.checkedAt > 0 && (now - _healthCache.checkedAt) < ttl) {
     return _healthCache.data || { ok: false, phase: 'offline', chunks: 0, skills: 0 };
   }
 
-  try {
-    const res = await fetchWithTimeout(`${E5_BASE_URL}/health`, {
+  const probeHealth = async (baseUrl) => {
+    const res = await fetchWithTimeout(`${baseUrl}/health`, {
       method: 'GET',
       cache: 'no-store'
     }, HEALTH_TIMEOUT_MS);
+    const { isJson, data } = await fetchJsonSafe(res);
+    return { res, isJson, data };
+  };
 
-    if (!res.ok) {
-      const offline = { ok: false, phase: 'error', chunks: 0, skills: 0, error: `HTTP ${res.status}` };
+  try {
+    let { res, isJson, data } = await probeHealth(_e5BaseUrl);
+
+    // Nếu mở trực tiếp bằng static server khác không có proxy /api/e5 trên máy cục bộ -> thử gọi thẳng 127.0.0.1:8090
+    if (!isJson && _e5BaseUrl === E5_PROXY_URL && isLocalBrowserHost()) {
+      try {
+        const direct = await probeHealth(E5_LOCAL_DIRECT_URL);
+        if (direct.isJson) {
+          _e5BaseUrl = E5_LOCAL_DIRECT_URL;
+          res = direct.res;
+          isJson = direct.isJson;
+          data = direct.data;
+        }
+      } catch {}
+    }
+
+    if (!isJson) {
+      const offline = { ok: false, phase: 'offline', chunks: 0, skills: 0, error: null };
       _healthCache = { checkedAt: now, ok: false, data: offline };
       return offline;
     }
 
-    const data = await res.json();
+    if (!res.ok) {
+      const phase = data?.phase || (res.status === 503 ? 'offline' : 'error');
+      const offline = {
+        ok: false,
+        phase,
+        chunks: Number(data?.chunks) || 0,
+        skills: Number(data?.skills) || 0,
+        error: phase === 'offline' ? null : (data?.error || `HTTP ${res.status}`)
+      };
+      _healthCache = { checkedAt: now, ok: false, data: offline };
+      return offline;
+    }
+
     const ok = Boolean(data && data.ok === true);
     _healthCache = { checkedAt: now, ok, data };
     return data;
@@ -97,7 +158,7 @@ export async function e5Search(query, topK = 20, collections = null, majorId = n
   }
 
   try {
-    const res = await fetchWithTimeout(`${E5_BASE_URL}/search`, {
+    const res = await fetchWithTimeout(`${getE5BaseUrl()}/search`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
@@ -122,7 +183,7 @@ export async function e5Search(query, topK = 20, collections = null, majorId = n
  */
 export async function e5Reindex() {
   try {
-    const res = await fetchWithTimeout(`${E5_BASE_URL}/reindex?wait=1`, {
+    const res = await fetchWithTimeout(`${getE5BaseUrl()}/reindex?wait=1`, {
       method: 'POST'
     }, REINDEX_TIMEOUT_MS);
 
@@ -155,7 +216,7 @@ export async function e5SuggestCloSkills(cloText, courseName = '', topK = 8, maj
   }
 
   try {
-    const res = await fetchWithTimeout(`${E5_BASE_URL}/suggest_clo_skills`, {
+    const res = await fetchWithTimeout(`${getE5BaseUrl()}/suggest_clo_skills`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
@@ -176,7 +237,7 @@ export async function e5SuggestCloSkills(cloText, courseName = '', topK = 8, maj
  */
 export async function e5RebuildEquivalences(useGemini = true) {
   try {
-    const res = await fetchWithTimeout(`${E5_BASE_URL}/rebuild_equivalences`, {
+    const res = await fetchWithTimeout(`${getE5BaseUrl()}/rebuild_equivalences`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ use_gemini: Boolean(useGemini) })
@@ -204,7 +265,7 @@ export async function e5RebuildEquivalences(useGemini = true) {
 export async function e5SuggestCloSkillsBatch(items = []) {
   if (!Array.isArray(items) || items.length === 0) return [];
   try {
-    const res = await fetchWithTimeout(`${E5_BASE_URL}/suggest_clo_skills_batch`, {
+    const res = await fetchWithTimeout(`${getE5BaseUrl()}/suggest_clo_skills_batch`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ items })
@@ -233,7 +294,7 @@ export async function e5SuggestJdSkillsBatch(items = []) {
   }));
 
   try {
-    const res = await fetchWithTimeout(`${E5_BASE_URL}/suggest_jd_skills_batch`, {
+    const res = await fetchWithTimeout(`${getE5BaseUrl()}/suggest_jd_skills_batch`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ items: payloadItems })

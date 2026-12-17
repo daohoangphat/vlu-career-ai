@@ -22,5 +22,9 @@ if "%HAS_PY%"=="1" (
   echo [Canh bao] Khong tim thay Python tren may. Web van chay binh thuong o che do BM25.
 )
 
+REM Tu dong dung server.ps1 cu (neu dang chiem cong 8080) de luon chay ban moi nhat tren cong 8080
+powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name like 'powershell%'\" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match 'server\.ps1' } | ForEach-Object { Write-Host ('[Thong bao] Dang dong Web Server cu (PID ' + $_.ProcessId + ') de khoi dong ban moi...') -ForegroundColor Yellow; Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+timeout /t 1 /nobreak >nul
+
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0server.ps1" -Port 8080 -OpenBrowser
 pause

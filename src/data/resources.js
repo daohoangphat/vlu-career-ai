@@ -8,7 +8,7 @@ export const INITIAL_RESOURCES = [
     type: 'Khóa học thực hành',
     provider: 'Google Flutter Docs / VLU CLB CNTT',
     duration: '6 tuần',
-    vluElective: '71ITSE41503 · Phát triển ứng dụng di động (Tự chọn HK6)',
+    vluElective: '71ITSE41503 · Phát triển ứng dụng di động',
     url: 'https://docs.flutter.dev/get-started/codelab',
     approvedBy: 'ThS. Nguyễn Đắc Quỳnh Mi'
   },
@@ -19,7 +19,7 @@ export const INITIAL_RESOURCES = [
     type: 'Khóa học chuẩn đại học',
     provider: 'University of Helsinki (Miễn phí)',
     duration: '8 tuần',
-    vluElective: '71ITSE41203 · Công nghệ Web nâng cao (Tự chọn HK6)',
+    vluElective: '71ITSE41203 · Công nghệ Web nâng cao',
     url: 'https://fullstackopen.com/en/',
     approvedBy: 'ThS. Nguyễn Đắc Quỳnh Mi'
   },

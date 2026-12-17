@@ -59,27 +59,27 @@ MREAL_DATN_057,71ITMA10104.CLO2,ESCO_31c69100,2,0.817,e5+gemini (datn-ai),pendin
 MREAL_DATN_058,71ITMA10104.CLO3,ONET_1.A.1.c.1,3,0.815,e5+gemini (datn-ai),pending,CLO đánh giá và thực hiện mô phỏng tính toán dựa trên tư duy toán học.
 MREAL_DATN_059,71ITMA10104.CLO4,ONET_2.A.1.e,2,0.845,e5+gemini (datn-ai),pending,CLO vận dụng toán học để giải quyết các vấn đề tính toán.
 MREAL_DATN_060,71ITMA10104.CLO5,IS2020_DISP_Inventive,1,0.857,e5+gemini (datn-ai),pending,CLO thể hiện tinh thần cải tiến sáng tạo trong kỹ năng tính toán.
-ME5_245499_1,71ITSE30803.CLO1,ESCO_901105f8,3,0.8906,e5+gemini,pending,Phân tích và vẽ sơ đồ luồng dữ liệu (DFD) từ ngữ cảnh đến chi tiết.
-ME5_245499_2,71ITSE30803.CLO1,ESCO_84f58e3d,3,0.8796,e5+gemini,pending,Thiết kế sơ đồ cơ sở dữ liệu dựa trên kết quả khảo sát nghiệp vụ.
-ME5_245499_3,71ITSE30803.CLO2,IS2020_IP_8,2,0.8872,e5+gemini,pending,Vận dụng UML trong đặc tả hành vi và cấu trúc hệ thống.
-ME5_245499_4,71ITSE30803.CLO2,ESCO_3bddfd7c,2,0.878,e5+gemini,pending,Xây dựng thiết kế phần mềm bằng các sơ đồ UML chuẩn.
-ME5_245499_5,71ITSE30803.CLO3,ESCO_fd33c66c,3,0.8759,e5+gemini,pending,Thiết kế giao diện người dùng cho hệ thống thông tin.
-ME5_245499_6,71ITSE30803.CLO3,ESCO_3bddfd7c,3,0.8755,e5+gemini,pending,Thiết kế kiến trúc phân tầng và ánh xạ lớp đối tượng.
-ME5_245499_7,71ITSE30803.CLO4,ESCO_0e0c9c11,3,0.879,e5+gemini,pending,Đánh giá tính nhất quán thông qua việc xác định yêu cầu khách hàng.
-ME5_245499_8,71ITSE30803.CLO4,IS2020_ADP_8,3,0.8762,e5+gemini,pending,Thực hiện phân tích yêu cầu hệ thống để kiểm tra thiết kế.
-ME5_245499_9,71ITSE30803.CLO5,IS2020_FIS_8,2,0.9001,e5+gemini,pending,Giải quyết bài toán thiết kế hệ thống thông tin qua làm việc nhóm.
-ME5_245499_10,71ITSE30803.CLO5,ESCO_a47d194d,2,0.8777,e5+gemini,pending,Phối hợp xây dựng hồ sơ thiết kế hệ thống thông tin hoàn chỉnh.
-ME5_245499_11,71ISDT40903.CLO1,IS2020_FIS_1,1,0.8679,e5+gemini,pending,Hiểu và phân loại các thành phần kiến trúc của hệ thống ERP.
-ME5_245499_12,71ISDT40903.CLO1,ESCO_1bba98a7,1,0.8657,e5+gemini,pending,Nhận biết kiến trúc thông tin trong các phân hệ cốt lõi của ERP.
-ME5_245499_13,71ISDT40903.CLO2,IS2020_BPM_2,2,0.8758,e5+gemini,pending,Vận dụng công cụ BPM để thiết kế và cấu hình quy trình nghiệp vụ trên nền tảng ERP.
-ME5_245499_14,71ISDT40903.CLO2,ESCO_bb99af26,2,0.8606,e5+gemini,pending,Thực hành cấu hình và vận hành các quy trình nghiệp vụ trên hệ thống SAP R3 thực tế.
-ME5_245499_15,71ISDT40903.CLO3,ESCO_143769cb,3,0.8801,e5+gemini,pending,Phân tích dữ liệu vận hành từ hệ thống để xây dựng các báo cáo trí tuệ kinh doanh (BI).
-ME5_245499_16,71ISDT40903.CLO3,ESCO_25f0ea33,3,0.8715,e5+gemini,pending,Ứng dụng kỹ thuật khai phá dữ liệu nhằm phục vụ cho phân tích thông tin quản trị.
-ME5_245499_17,71ISDT40903.CLO4,IS2020_FIS_6,3,0.8674,e5+gemini,pending,Đánh giá và đề xuất giải pháp hệ thống doanh nghiệp phù hợp với quy trình kinh doanh.
-ME5_245499_18,71ISDT40903.CLO4,IS2020_FIS_5,3,0.8712,e5+gemini,pending,Phân tích trường hợp và đánh giá giải pháp hệ thống thông tin cho các vấn đề doanh nghiệp.
-ME5_245499_19,71ISDT40903.CLO5,IS2020_IMS_1,2,0.8706,e5+gemini,pending,Áp dụng kỹ năng quản lý chuyên nghiệp để lập kế hoạch và trình bày phương án triển khai hệ thống.
-ME5_245499_20,71ISDT40903.CLO6,IS2020_SAD_4,1,0.8745,e5+gemini,pending,Thể hiện tinh thần làm việc nhóm hiệu quả trong quá trình học tập và hoàn thành nhiệm vụ.
-ME5_245499_21,71ISDT40903.CLO6,IS2020_DISP_Collaborative,1,0.868,e5+gemini,pending,Thực hiện tốt tinh thần hợp tác và chia sẻ công việc cùng các thành viên trong nhóm.
+ME5_245499_1,71ISBC30203.CLO1,ESCO_901105f8,3,0.8906,e5+gemini,pending,Phân tích và vẽ sơ đồ luồng dữ liệu (DFD) từ ngữ cảnh đến chi tiết.
+ME5_245499_2,71ISBC30203.CLO1,ESCO_84f58e3d,3,0.8796,e5+gemini,pending,Thiết kế sơ đồ cơ sở dữ liệu dựa trên kết quả khảo sát nghiệp vụ.
+ME5_245499_3,71ISBC30203.CLO2,IS2020_IP_8,2,0.8872,e5+gemini,pending,Vận dụng UML trong đặc tả hành vi và cấu trúc hệ thống.
+ME5_245499_4,71ISBC30203.CLO2,ESCO_3bddfd7c,2,0.878,e5+gemini,pending,Xây dựng thiết kế phần mềm bằng các sơ đồ UML chuẩn.
+ME5_245499_5,71ISBC30203.CLO3,ESCO_fd33c66c,3,0.8759,e5+gemini,pending,Thiết kế giao diện người dùng cho hệ thống thông tin.
+ME5_245499_6,71ISBC30203.CLO3,ESCO_3bddfd7c,3,0.8755,e5+gemini,pending,Thiết kế kiến trúc phân tầng và ánh xạ lớp đối tượng.
+ME5_245499_7,71ISBC30203.CLO4,ESCO_0e0c9c11,3,0.879,e5+gemini,pending,Đánh giá tính nhất quán thông qua việc xác định yêu cầu khách hàng.
+ME5_245499_8,71ISBC30203.CLO4,IS2020_ADP_8,3,0.8762,e5+gemini,pending,Thực hiện phân tích yêu cầu hệ thống để kiểm tra thiết kế.
+ME5_245499_9,71ISBC30203.CLO5,IS2020_FIS_8,2,0.9001,e5+gemini,pending,Giải quyết bài toán thiết kế hệ thống thông tin qua làm việc nhóm.
+ME5_245499_10,71ISBC30203.CLO5,ESCO_a47d194d,2,0.8777,e5+gemini,pending,Phối hợp xây dựng hồ sơ thiết kế hệ thống thông tin hoàn chỉnh.
+ME5_245499_11,71ISDT40403.CLO1,IS2020_FIS_1,1,0.8679,e5+gemini,pending,Hiểu và phân loại các thành phần kiến trúc của hệ thống ERP.
+ME5_245499_12,71ISDT40403.CLO1,ESCO_1bba98a7,1,0.8657,e5+gemini,pending,Nhận biết kiến trúc thông tin trong các phân hệ cốt lõi của ERP.
+ME5_245499_13,71ISDT40403.CLO2,IS2020_BPM_2,2,0.8758,e5+gemini,pending,Vận dụng công cụ BPM để thiết kế và cấu hình quy trình nghiệp vụ trên nền tảng ERP.
+ME5_245499_14,71ISDT40403.CLO2,ESCO_bb99af26,2,0.8606,e5+gemini,pending,Thực hành cấu hình và vận hành các quy trình nghiệp vụ trên hệ thống SAP R3 thực tế.
+ME5_245499_15,71ISDT40403.CLO3,ESCO_143769cb,3,0.8801,e5+gemini,pending,Phân tích dữ liệu vận hành từ hệ thống để xây dựng các báo cáo trí tuệ kinh doanh (BI).
+ME5_245499_16,71ISDT40403.CLO3,ESCO_25f0ea33,3,0.8715,e5+gemini,pending,Ứng dụng kỹ thuật khai phá dữ liệu nhằm phục vụ cho phân tích thông tin quản trị.
+ME5_245499_17,71ISDT40403.CLO4,IS2020_FIS_6,3,0.8674,e5+gemini,pending,Đánh giá và đề xuất giải pháp hệ thống doanh nghiệp phù hợp với quy trình kinh doanh.
+ME5_245499_18,71ISDT40403.CLO4,IS2020_FIS_5,3,0.8712,e5+gemini,pending,Phân tích trường hợp và đánh giá giải pháp hệ thống thông tin cho các vấn đề doanh nghiệp.
+ME5_245499_19,71ISDT40403.CLO5,IS2020_IMS_1,2,0.8706,e5+gemini,pending,Áp dụng kỹ năng quản lý chuyên nghiệp để lập kế hoạch và trình bày phương án triển khai hệ thống.
+ME5_245499_20,71ISDT40403.CLO6,IS2020_SAD_4,1,0.8745,e5+gemini,pending,Thể hiện tinh thần làm việc nhóm hiệu quả trong quá trình học tập và hoàn thành nhiệm vụ.
+ME5_245499_21,71ISDT40403.CLO6,IS2020_DISP_Collaborative,1,0.868,e5+gemini,pending,Thực hiện tốt tinh thần hợp tác và chia sẻ công việc cùng các thành viên trong nhóm.
 ME5_245499_22,71MKTG30103.CLO1,ESCO_78482aac,1,0.8702,e5+gemini,pending,Hiểu và vận dụng các mô hình lý thuyết marketing như phân khúc thị trường và định vị.
 ME5_245499_23,71MKTG30103.CLO1,ESCO_b011c8b4,1,0.8739,e5+gemini,pending,Hiểu các phương pháp phân tích thị trường trong nội dung chiến lược thương hiệu.
 ME5_245499_24,71MKTG30103.CLO2,ESCO_9c6e951f,2,0.8815,e5+gemini,pending,Vận dụng lập kế hoạch chiến dịch marketing cho sản phẩm thực tế.
@@ -223,16 +223,16 @@ M052,71MATL10053.CLO2,ESCO_mth01,3,0.85,seed,deprecated,Hiểu không gian vecto
 M053,71MATL10053.CLO3,ESCO_dm606,2,0.74,seed,deprecated,Ứng dụng phân rã ma trận và giảm chiều dữ liệu PCA.
 M054,71MATL10053.CLO4,IS2020_ALG01,2,0.8,seed,deprecated,Mô hình hóa tính toán dữ liệu đa chiều bằng ma trận.
 M055,71MATL10053.CLO5,ONET_2C3D,2,0.81,seed,deprecated,Tự học và đọc hiểu tài liệu chuyên ngành bằng tiếng Anh.
-M056,71ITSE30803.CLO1,IS2020_SA02,3,0.93,seed,deprecated,Xây dựng sơ đồ luồng dữ liệu DFD nhiều mức mô tả hệ thống.
-M057,71ITSE30803.CLO2,IS2020_SA02,3,0.95,seed,deprecated,"Thiết kế bộ sơ đồ UML chuẩn (Use Case, Sequence, Activity, Class)."
-M058,71ITSE30803.CLO3,IS2020_FND01,3,0.87,seed,deprecated,Thiết kế kiến trúc phân tầng và ánh xạ đối tượng xuống CSDL.
-M059,71ITSE30803.CLO4,ESCO_qa001,2,0.73,seed,deprecated,Đối chiếu tính nhất quán giữa yêu cầu người dùng và kịch bản kiểm thử.
-M060,71ITSE30803.CLO5,ONET_2B2C,3,0.85,seed,deprecated,Phối hợp nhóm hoàn thành hồ sơ phân tích thiết kế hệ thống.
-M061,71ISDT40903.CLO1,IS2020_ERP03,3,0.94,seed,deprecated,Hiểu sâu kiến trúc các phân hệ cốt lõi của hệ thống ERP.
-M062,71ISDT40903.CLO2,IS2020_ERP03,3,0.91,seed,deprecated,Thực hành cấu hình quy trình doanh nghiệp trên Odoo/SAP.
-M063,71ISDT40903.CLO3,ESCO_bi404,3,0.89,seed,deprecated,Xây dựng báo cáo quản trị Kinh doanh thông minh (BI) từ dữ liệu ERP.
-M064,71ISDT40903.CLO4,IS2020_PM04,2,0.83,seed,deprecated,Phân tích Fit-Gap giữa quy trình doanh nghiệp và giải pháp phần mềm.
-M065,71ISDT40903.CLO5,ONET_2C3D,2,0.77,seed,deprecated,Quản lý thay đổi và đào tạo người dùng trong triển khai hệ thống mới.
+M056,71ISBC30203.CLO1,IS2020_SA02,3,0.93,seed,deprecated,Xây dựng sơ đồ luồng dữ liệu DFD nhiều mức mô tả hệ thống.
+M057,71ISBC30203.CLO2,IS2020_SA02,3,0.95,seed,deprecated,"Thiết kế bộ sơ đồ UML chuẩn (Use Case, Sequence, Activity, Class)."
+M058,71ISBC30203.CLO3,IS2020_FND01,3,0.87,seed,deprecated,Thiết kế kiến trúc phân tầng và ánh xạ đối tượng xuống CSDL.
+M059,71ISBC30203.CLO4,ESCO_qa001,2,0.73,seed,deprecated,Đối chiếu tính nhất quán giữa yêu cầu người dùng và kịch bản kiểm thử.
+M060,71ISBC30203.CLO5,ONET_2B2C,3,0.85,seed,deprecated,Phối hợp nhóm hoàn thành hồ sơ phân tích thiết kế hệ thống.
+M061,71ISDT40403.CLO1,IS2020_ERP03,3,0.94,seed,deprecated,Hiểu sâu kiến trúc các phân hệ cốt lõi của hệ thống ERP.
+M062,71ISDT40403.CLO2,IS2020_ERP03,3,0.91,seed,deprecated,Thực hành cấu hình quy trình doanh nghiệp trên Odoo/SAP.
+M063,71ISDT40403.CLO3,ESCO_bi404,3,0.89,seed,deprecated,Xây dựng báo cáo quản trị Kinh doanh thông minh (BI) từ dữ liệu ERP.
+M064,71ISDT40403.CLO4,IS2020_PM04,2,0.83,seed,deprecated,Phân tích Fit-Gap giữa quy trình doanh nghiệp và giải pháp phần mềm.
+M065,71ISDT40403.CLO5,ONET_2C3D,2,0.77,seed,deprecated,Quản lý thay đổi và đào tạo người dùng trong triển khai hệ thống mới.
 MX01,71MKTG30103.CLO1,ONET_strat01,2,0.9,seed,deprecated,Phân tích STP và chiến lược Marketing Mix cho thương hiệu.
 MX02,71MKTG30103.CLO2,ESCO_mkt103,3,0.94,seed,deprecated,Xây dựng trực tiếp kế hoạch Content Marketing và truyền thông IMC.
 MX03,71MKTG40203.CLO1,ESCO_mkt101,3,0.96,seed,deprecated,"Triển khai thực chiến SEO, Google Ads, Facebook/TikTok Ads."
@@ -256,7 +256,7 @@ MX20,71DESI30103.CLO1,ESCO_des101,3,0.96,seed,deprecated,"Thiết kế bộ nh�
 MX21,71DESI30103.CLO2,ESCO_des102,3,0.95,seed,deprecated,"Sử dụng thành thạo bộ công cụ Adobe Illustrator, Photoshop, InDesign."
 MX22,71DESI40403.CLO1,ESCO_ux01,3,0.93,seed,deprecated,Thiết kế giao diện UI/UX và Prototype trên Figma.
 MX23,71DESI40403.CLO2,ESCO_motion01,3,0.94,seed,deprecated,Dựng phim và thiết kế đồ họa động Motion Graphics.
-ME5_570435_1,71ISDT40903.CLO6,ONET_2B2C,1,0.8686,e5+gemini,deprecated,Phát triển kỹ năng làm việc nhóm và tinh thần tích cực thông qua hoàn thành nhiệm vụ chung.
+ME5_570435_1,71ISDT40403.CLO6,ONET_2B2C,1,0.8686,e5+gemini,deprecated,Phát triển kỹ năng làm việc nhóm và tinh thần tích cực thông qua hoàn thành nhiệm vụ chung.
 ME5_570435_2,71ENG210023.CLO1,ONET_eng01,2,0.8701,e5+gemini,deprecated,"Vận dụng từ vựng và ngữ pháp tiếng Anh để thực hiện các bài tập nghe, đọc, nói và viết."
 ME5_570435_3,71ENG210023.CLO2,ONET_eng01,2,0.8687,e5+gemini,deprecated,Vận dụng kỹ năng đọc hiểu văn bản tiếng Anh thông qua các bài tập luyện thi.
 ME5_570435_4,71ENG210023.CLO3,ONET_eng01,2,0.8568,e5+gemini,deprecated,Vận dụng kỹ năng nghe hiểu tiếng Anh qua các bài tập nhận biết từ vựng quen thuộc.
@@ -300,3 +300,113 @@ ME5_570435_41,71ISGR40303.CLO5,ONET_2C3D,2,0.8466,e5+gemini,deprecated,"Chủ đ
 ME5_570435_42,71PESW10042.CLO5,ONET_2C3D,2,0.8382,e5+gemini,deprecated,Phát triển tính chủ động và tự học để rèn luyện sức khỏe cá nhân.
 ME5_570435_43,71PESW10042.CLO6,ONET_2C3D,1,0.8362,e5+gemini,deprecated,Hình thành thói quen tự giác và tích cực vận động thể thao.
 ME5_570435_44,71PESW10042.CLO6,ONET_2B2C,1,0.8171,e5+gemini,deprecated,Biết vận động và kết nối người khác tham gia phong trào thể thao.
+ME5_261449_1,71ITBS10103.CLO1,ONET_2.C.3.a,3,0.8833,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Máy tính và Điện tử"" (cosine = 0.883 ≥ ngưỡng 0.72)."
+ME5_261449_2,71ITBS10103.CLO1,ONET_2.C.9.a,2,0.8752,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Viễn thông"" (cosine = 0.875 ≥ ngưỡng 0.72)."
+ME5_261449_3,71ITBS10103.CLO2,ONET_2.C.3.a,3,0.8893,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Máy tính và Điện tử"" (cosine = 0.889 ≥ ngưỡng 0.72)."
+ME5_261449_4,71ITBS10103.CLO2,ONET_2.B.3.e,3,0.8832,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Lập trình"" (cosine = 0.883 ≥ ngưỡng 0.72)."
+ME5_261449_5,71ITBS10103.CLO3,IS2020_FIS_8,2,0.8596,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp"" (cosine = 0.860 ≥ ngưỡng 0.72)."
+ME5_261449_6,71ITBS10103.CLO3,IS2020_IMS_1,2,0.856,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Áp dụng kỹ năng quản lý chuyên nghiệp để thiết kế và quản lý tổ chức hệ thống thông tin hiệu quả"" (cosine = 0.856 ≥ ngưỡng 0.72)."
+ME5_261449_7,71ITBS10103.CLO4,ESCO_25f0ea33,3,0.8867,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Khai phá dữ liệu"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_8,71ITBS10103.CLO4,ESCO_79e29b8b,3,0.8835,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Thu thập dữ liệu CNTT"" (cosine = 0.883 ≥ ngưỡng 0.72)."
+ME5_261449_9,71ITBS10103.CLO5,ONET_2.A.1.d,3,0.8902,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Kỹ năng nói"" (cosine = 0.890 ≥ ngưỡng 0.72)."
+ME5_261449_10,71ITBS10103.CLO5,IS2020_WD_4,2,0.875,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn công nghệ thông tin"" sang kỹ năng ""Thể hiện tinh thần đồng đội, kỹ năng giao tiếp và phát triển phần mềm nhóm"" (cosine = 0.875 ≥ ngưỡng 0.72)."
+ME5_261449_11,71ITBS10203.CLO1,ONET_2.B.3.e,3,0.891,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.891 ≥ ngưỡng 0.72)."
+ME5_261449_12,71ITBS10203.CLO1,ESCO_51586df8,2,0.8773,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Ngôn ngữ lập trình R"" (cosine = 0.877 ≥ ngưỡng 0.72)."
+ME5_261449_13,71ITBS10203.CLO2,ONET_2.B.3.e,3,0.9093,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.909 ≥ ngưỡng 0.72)."
+ME5_261449_14,71ITBS10203.CLO2,ESCO_21d2f96d,3,0.8849,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Lập trình máy tính"" (cosine = 0.885 ≥ ngưỡng 0.72)."
+ME5_261449_15,71ITBS10203.CLO3,ONET_2.B.3.e,3,0.8948,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.895 ≥ ngưỡng 0.72)."
+ME5_261449_16,71ITBS10203.CLO3,ONET_2.A.1.e,3,0.8837,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Toán học"" (cosine = 0.884 ≥ ngưỡng 0.72)."
+ME5_261449_17,71ITBS10203.CLO4,ONET_2.B.3.e,3,0.9052,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.905 ≥ ngưỡng 0.72)."
+ME5_261449_18,71ITBS10203.CLO4,ESCO_2522a6ce,3,0.8966,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Gỡ lỗi phần mềm"" (cosine = 0.897 ≥ ngưỡng 0.72)."
+ME5_261449_19,71ITBS10203.CLO5,ONET_2.B.3.e,3,0.9111,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.911 ≥ ngưỡng 0.72)."
+ME5_261449_20,71ITBS10203.CLO5,ESCO_21d2f96d,3,0.8893,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cơ sở lập trình"" sang kỹ năng ""Lập trình máy tính"" (cosine = 0.889 ≥ ngưỡng 0.72)."
+ME5_261449_21,71ITNW30103.CLO1,ONET_2.C.9.a,3,0.8959,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Viễn thông"" (cosine = 0.896 ≥ ngưỡng 0.72)."
+ME5_261449_22,71ITNW30103.CLO1,IS2020_II_2,2,0.8793,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Giải thích các nguyên lý kiến trúc mạng phân lớp"" (cosine = 0.879 ≥ ngưỡng 0.72)."
+ME5_261449_23,71ITNW30103.CLO2,ONET_2.C.9.a,3,0.8807,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Viễn thông"" (cosine = 0.881 ≥ ngưỡng 0.72)."
+ME5_261449_24,71ITNW30103.CLO2,ESCO_f6424ebb,2,0.8688,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""mô phỏng mạng ICT"" (cosine = 0.869 ≥ ngưỡng 0.72)."
+ME5_261449_25,71ITNW30103.CLO3,ESCO_bd14968e,3,0.892,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Các công nghệ điện toán đám mây"" (cosine = 0.892 ≥ ngưỡng 0.72)."
+ME5_261449_26,71ITNW30103.CLO3,ONET_2.C.9.a,2,0.8765,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Viễn thông"" (cosine = 0.876 ≥ ngưỡng 0.72)."
+ME5_261449_27,71ITNW30103.CLO4,ESCO_bd14968e,3,0.8873,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Các công nghệ điện toán đám mây"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_28,71ITNW30103.CLO4,IS2020_II_8,2,0.8664,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Khảo sát và đánh giá kiến trúc server IT vật lý hoặc đám mây"" (cosine = 0.866 ≥ ngưỡng 0.72)."
+ME5_261449_29,71ITNW30103.CLO5,IS2020_DIM_4,3,0.8892,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Bảo mật cơ sở dữ liệu"" (cosine = 0.889 ≥ ngưỡng 0.72)."
+ME5_261449_30,71ITNW30103.CLO5,IS2020_II_6,2,0.8779,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Nhập môn mạng máy tính và điện toán đám mây"" sang kỹ năng ""Giải thích các nguyên tắc bảo mật liên quan đến mạng"" (cosine = 0.878 ≥ ngưỡng 0.72)."
+ME5_261449_31,71ITSE30103.CLO1,ONET_2.B.3.e,3,0.8868,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_32,71ITSE30103.CLO1,IS2020_ADP_6,3,0.8821,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Lựa chọn và sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính phù hợp"" (cosine = 0.882 ≥ ngưỡng 0.72)."
+ME5_261449_33,71ITSE30103.CLO2,ONET_2.A.1.e,3,0.8869,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Toán học"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_34,71ITSE30103.CLO2,ONET_2.B.3.e,3,0.8866,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_35,71ITSE30103.CLO3,ONET_2.B.3.e,3,0.8971,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.897 ≥ ngưỡng 0.72)."
+ME5_261449_36,71ITSE30103.CLO3,ESCO_21d2f96d,2,0.8712,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Lập trình máy tính"" (cosine = 0.871 ≥ ngưỡng 0.72)."
+ME5_261449_37,71ITSE30103.CLO4,ONET_2.B.3.e,3,0.886,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.886 ≥ ngưỡng 0.72)."
+ME5_261449_38,71ITSE30103.CLO4,IS2020_ADP_5,3,0.8833,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Mô-đun hóa năng lực lập trình và vận hành bằng hàm, phương thức hoặc cấu trúc tương tự"" (cosine = 0.883 ≥ ngưỡng 0.72)."
+ME5_261449_39,71ITSE30103.CLO5,ONET_2.B.3.e,3,0.8891,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Lập trình"" (cosine = 0.889 ≥ ngưỡng 0.72)."
+ME5_261449_40,71ITSE30103.CLO5,IS2020_WD_6,2,0.8755,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Kỹ thuật lập trình"" sang kỹ năng ""Thể hiện kỹ năng phát triển Back-end sử dụng ngôn ngữ lập trình phía máy chủ"" (cosine = 0.875 ≥ ngưỡng 0.72)."
+ME5_261449_41,71ITSE30303.CLO1,ONET_2.A.1.e,3,0.8924,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Toán học"" (cosine = 0.892 ≥ ngưỡng 0.72)."
+ME5_261449_42,71ITSE30303.CLO1,IS2020_WD_2,2,0.8794,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Tạo và phân tích thuật toán về tính hiệu quả và năng suất"" (cosine = 0.879 ≥ ngưỡng 0.72)."
+ME5_261449_43,71ITSE30303.CLO2,IS2020_ADP_6,3,0.8963,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Lựa chọn và sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính phù hợp"" (cosine = 0.896 ≥ ngưỡng 0.72)."
+ME5_261449_44,71ITSE30303.CLO2,ONET_2.A.1.e,3,0.8895,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Toán học"" (cosine = 0.889 ≥ ngưỡng 0.72)."
+ME5_261449_45,71ITSE30303.CLO3,IS2020_ADP_6,3,0.8863,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Lựa chọn và sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính phù hợp"" (cosine = 0.886 ≥ ngưỡng 0.72)."
+ME5_261449_46,71ITSE30303.CLO3,IS2020_ADP_2,2,0.8797,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Áp dụng chuyển đổi dữ liệu sử dụng toán tử số học, gán và chuyển vị"" (cosine = 0.880 ≥ ngưỡng 0.72)."
+ME5_261449_47,71ITSE30303.CLO4,ONET_2.A.1.e,3,0.8939,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Toán học"" (cosine = 0.894 ≥ ngưỡng 0.72)."
+ME5_261449_48,71ITSE30303.CLO4,IS2020_FIS_8,3,0.8858,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp"" (cosine = 0.886 ≥ ngưỡng 0.72)."
+ME5_261449_49,71ITSE30303.CLO5,IS2020_ADP_6,3,0.8866,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Lựa chọn và sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính phù hợp"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_50,71ITSE30303.CLO5,ESCO_fecf8a0d,3,0.8848,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Cấu trúc dữ liệu và giải thuật"" sang kỹ năng ""Mô hình dữ liệu"" (cosine = 0.885 ≥ ngưỡng 0.72)."
+ME5_261449_51,71ITMA10403.CLO1,ONET_2.A.1.e,3,0.9042,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.904 ≥ ngưỡng 0.72)."
+ME5_261449_52,71ITMA10403.CLO1,ONET_2.C.4.a,3,0.8956,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.896 ≥ ngưỡng 0.72)."
+ME5_261449_53,71ITMA10403.CLO2,ONET_2.A.1.e,3,0.8967,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.897 ≥ ngưỡng 0.72)."
+ME5_261449_54,71ITMA10403.CLO2,ONET_2.C.4.a,3,0.8902,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.890 ≥ ngưỡng 0.72)."
+ME5_261449_55,71ITMA10403.CLO3,ONET_2.A.1.e,3,0.9149,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.915 ≥ ngưỡng 0.72)."
+ME5_261449_56,71ITMA10403.CLO3,ONET_2.C.4.a,3,0.91,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.910 ≥ ngưỡng 0.72)."
+ME5_261449_57,71ITMA10403.CLO4,ONET_2.A.1.e,3,0.9107,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.911 ≥ ngưỡng 0.72)."
+ME5_261449_58,71ITMA10403.CLO4,ONET_2.C.4.a,3,0.8966,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.897 ≥ ngưỡng 0.72)."
+ME5_261449_59,71ITMA10403.CLO5,ONET_2.A.1.e,3,0.8977,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Toán học"" (cosine = 0.898 ≥ ngưỡng 0.72)."
+ME5_261449_60,71ITMA10403.CLO5,IS2020_FIS_8,3,0.8906,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Toán rời rạc"" sang kỹ năng ""Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp"" (cosine = 0.891 ≥ ngưỡng 0.72)."
+ME5_261449_61,71ITSE30203.CLO1,IS2020_OOP_1,3,0.9009,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Áp dụng các yếu tố cơ bản của đối tượng và lớp"" (cosine = 0.901 ≥ ngưỡng 0.72)."
+ME5_261449_62,71ITSE30203.CLO1,IS2020_ADP_7,3,0.897,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Sử dụng khái niệm Hướng đối tượng để tổ chức và cấu trúc chương trình"" (cosine = 0.897 ≥ ngưỡng 0.72)."
+ME5_261449_63,71ITSE30203.CLO2,IS2020_ADP_7,3,0.8859,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Sử dụng khái niệm Hướng đối tượng để tổ chức và cấu trúc chương trình"" (cosine = 0.886 ≥ ngưỡng 0.72)."
+ME5_261449_64,71ITSE30203.CLO2,IS2020_OOP_9,3,0.8847,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Sử dụng đối tượng và lớp để mô hình hóa thực thể"" (cosine = 0.885 ≥ ngưỡng 0.72)."
+ME5_261449_65,71ITSE30203.CLO3,ONET_2.B.3.e,3,0.8906,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Lập trình"" (cosine = 0.891 ≥ ngưỡng 0.72)."
+ME5_261449_66,71ITSE30203.CLO3,IS2020_OOP_1,3,0.8818,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Áp dụng các yếu tố cơ bản của đối tượng và lớp"" (cosine = 0.882 ≥ ngưỡng 0.72)."
+ME5_261449_67,71ITSE30203.CLO4,IS2020_IP_9,3,0.9086,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Áp dụng nguyên lý hướng đối tượng trong thiết kế và lập trình phần mềm"" (cosine = 0.909 ≥ ngưỡng 0.72)."
+ME5_261449_68,71ITSE30203.CLO4,IS2020_OOP_8,3,0.8945,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Sử dụng các mẫu thiết kế"" (cosine = 0.894 ≥ ngưỡng 0.72)."
+ME5_261449_69,71ITSE30203.CLO5,IS2020_ADP_7,3,0.8897,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Sử dụng khái niệm Hướng đối tượng để tổ chức và cấu trúc chương trình"" (cosine = 0.890 ≥ ngưỡng 0.72)."
+ME5_261449_70,71ITSE30203.CLO5,IS2020_IP_9,3,0.8881,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lập trình hướng đối tượng"" sang kỹ năng ""Áp dụng nguyên lý hướng đối tượng trong thiết kế và lập trình phần mềm"" (cosine = 0.888 ≥ ngưỡng 0.72)."
+ME5_261449_71,71ISDT40503.CLO1,ESCO_cbe2c304,3,0.8886,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Áp dụng lý thuyết hệ thống công nghệ thông tin"" (cosine = 0.889 ≥ ngưỡng 0.72)."
+ME5_261449_72,71ISDT40503.CLO1,IS2020_FIS_8,3,0.8863,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp"" (cosine = 0.886 ≥ ngưỡng 0.72)."
+ME5_261449_73,71ISDT40503.CLO2,ESCO_1bba98a7,3,0.8889,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Kiến trúc thông tin"" (cosine = 0.889 ≥ ngưỡng 0.72)."
+ME5_261449_74,71ISDT40503.CLO2,IS2020_IMS_1,3,0.8839,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Áp dụng kỹ năng quản lý chuyên nghiệp để thiết kế và quản lý tổ chức hệ thống thông tin hiệu quả"" (cosine = 0.884 ≥ ngưỡng 0.72)."
+ME5_261449_75,71ISDT40503.CLO3,IS2020_FIS_5,3,0.8987,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Phân tích trường hợp kinh doanh và đánh giá giải pháp hệ thống thông tin phù hợp cho các vấn đề doanh nghiệp"" (cosine = 0.899 ≥ ngưỡng 0.72)."
+ME5_261449_76,71ISDT40503.CLO3,IS2020_FIS_8,3,0.8849,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp"" (cosine = 0.885 ≥ ngưỡng 0.72)."
+ME5_261449_77,71ISDT40503.CLO4,IS2020_IMS_6,3,0.8807,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Đảm bảo hệ thống thông tin tổ chức tuân thủ chính sách, luật pháp và quy định hiện hành"" (cosine = 0.881 ≥ ngưỡng 0.72)."
+ME5_261449_78,71ISDT40503.CLO4,ESCO_7e1f9657,3,0.8806,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Thực hiện kiểm toán CNTT"" (cosine = 0.881 ≥ ngưỡng 0.72)."
+ME5_261449_79,71ISDT40503.CLO5,IS2020_FIS_8,3,0.8916,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp"" (cosine = 0.892 ≥ ngưỡng 0.72)."
+ME5_261449_80,71ISDT40503.CLO5,IS2020_FIS_5,3,0.8828,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Lý thuyết hệ thống thông tin và thực tiễn"" sang kỹ năng ""Phân tích trường hợp kinh doanh và đánh giá giải pháp hệ thống thông tin phù hợp cho các vấn đề doanh nghiệp"" (cosine = 0.883 ≥ ngưỡng 0.72)."
+ME5_261449_81,71ISDT40603.CLO1,ESCO_bec4359e,3,0.8999,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Phương pháp luận quản lý dự án công nghệ thông tin"" (cosine = 0.900 ≥ ngưỡng 0.72)."
+ME5_261449_82,71ISDT40603.CLO1,ESCO_94dd823c,3,0.8965,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Quản lý dự án CNTT-TT"" (cosine = 0.896 ≥ ngưỡng 0.72)."
+ME5_261449_83,71ISDT40603.CLO2,ESCO_21c5790c,3,0.8856,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Quản lý ngân sách"" (cosine = 0.886 ≥ ngưỡng 0.72)."
+ME5_261449_84,71ISDT40603.CLO2,IS2020_BPM_7,3,0.8811,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Đánh giá công cụ hỗ trợ lập kế hoạch, thiết kế, phân tích, vận hành và giám sát quy trình"" (cosine = 0.881 ≥ ngưỡng 0.72)."
+ME5_261449_85,71ISDT40603.CLO3,IS2020_IMS_7,3,0.8942,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Quản lý rủi ro của tổ chức và xây dựng kế hoạch giảm thiểu rủi ro"" (cosine = 0.894 ≥ ngưỡng 0.72)."
+ME5_261449_86,71ISDT40603.CLO3,IS2020_IPM_9,3,0.8934,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Dự báo và quản lý rủi ro dự án bằng công cụ và quy trình chuẩn"" (cosine = 0.893 ≥ ngưỡng 0.72)."
+ME5_261449_87,71ISDT40603.CLO4,IS2020_IPM_12,3,0.8875,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Sử dụng công cụ và quy trình để quản lý hiệu suất thực hiện dự án"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_88,71ISDT40603.CLO4,IS2020_IPM_4,3,0.8808,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Ước tính và theo dõi tiến độ thời gian bằng công cụ và kỹ thuật phù hợp"" (cosine = 0.881 ≥ ngưỡng 0.72)."
+ME5_261449_89,71ISDT40603.CLO5,ONET_2.B.1.d,3,0.887,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Đàm phán"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_90,71ISDT40603.CLO5,ONET_2.A.1.d,3,0.8828,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Quản lý dự án hệ thống thông tin"" sang kỹ năng ""Kỹ năng nói"" (cosine = 0.883 ≥ ngưỡng 0.72)."
+ME5_261449_91,71ITIS30503.CLO1,ESCO_628664ec,2,0.863,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Phương pháp bán hàng CNTT-TT"" (cosine = 0.863 ≥ ngưỡng 0.72)."
+ME5_261449_92,71ITIS30503.CLO1,IS2020_DI_4,2,0.8622,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Xác định và đánh giá cơ hội phát triển mô hình kinh doanh số mới"" (cosine = 0.862 ≥ ngưỡng 0.72)."
+ME5_261449_93,71ITIS30503.CLO2,ONET_2.B.3.b,2,0.8655,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Thiết kế công nghệ"" (cosine = 0.866 ≥ ngưỡng 0.72)."
+ME5_261449_94,71ITIS30503.CLO2,ONET_2.C.3.a,2,0.8566,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Máy tính và Điện tử"" (cosine = 0.857 ≥ ngưỡng 0.72)."
+ME5_261449_95,71ITIS30503.CLO3,ESCO_062320e5,2,0.879,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Thực hiện phân tích dữ liệu trực tuyến"" (cosine = 0.879 ≥ ngưỡng 0.72)."
+ME5_261449_96,71ITIS30503.CLO3,ONET_2.B.3.a,2,0.8725,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Phân tích vận hành"" (cosine = 0.873 ≥ ngưỡng 0.72)."
+ME5_261449_97,71ITIS30503.CLO4,IS2020_DIM_4,2,0.8779,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Bảo mật cơ sở dữ liệu"" (cosine = 0.878 ≥ ngưỡng 0.72)."
+ME5_261449_98,71ITIS30503.CLO4,ESCO_c753a3b5,2,0.8672,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Duy trì hồ sơ khách hàng"" (cosine = 0.867 ≥ ngưỡng 0.72)."
+ME5_261449_99,71ITIS30503.CLO5,IS2020_ET_7,2,0.8713,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Thiết kế và ứng dụng thực tế công nghệ vào bài toán kinh doanh"" (cosine = 0.871 ≥ ngưỡng 0.72)."
+ME5_261449_100,71ITIS30503.CLO5,IS2020_DI_6,2,0.8704,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Chuyên đề Thương mại điện tử"" sang kỹ năng ""Huy động nguồn lực, quy trình và đối tác để hiện thực hóa mô hình kinh doanh số"" (cosine = 0.870 ≥ ngưỡng 0.72)."
+ME5_261449_101,71ISIN40104.CLO1,IS2020_FIS_8,3,0.8961,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp"" (cosine = 0.896 ≥ ngưỡng 0.72)."
+ME5_261449_102,71ISIN40104.CLO1,IS2020_ET_7,3,0.8831,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Thiết kế và ứng dụng thực tế công nghệ vào bài toán kinh doanh"" (cosine = 0.883 ≥ ngưỡng 0.72)."
+ME5_261449_103,71ISIN40104.CLO2,IS2020_FIS_8,3,0.8904,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp"" (cosine = 0.890 ≥ ngưỡng 0.72)."
+ME5_261449_104,71ISIN40104.CLO2,ESCO_3bddfd7c,3,0.8868,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Thiết kế phần mềm"" (cosine = 0.887 ≥ ngưỡng 0.72)."
+ME5_261449_105,71ISIN40104.CLO3,IS2020_IPM_13,3,0.8832,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Vận dụng các nguyên lý và phương pháp quản lý dự án Agile vào thực tế"" (cosine = 0.883 ≥ ngưỡng 0.72)."
+ME5_261449_106,71ISIN40104.CLO3,IS2020_IPM_4,2,0.8758,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Ước tính và theo dõi tiến độ thời gian bằng công cụ và kỹ thuật phù hợp"" (cosine = 0.876 ≥ ngưỡng 0.72)."
+ME5_261449_107,71ISIN40104.CLO4,IS2020_DI_7,2,0.8716,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Thực hành nghiên cứu và ứng dụng một sáng kiến đổi mới mới"" (cosine = 0.872 ≥ ngưỡng 0.72)."
+ME5_261449_108,71ISIN40104.CLO4,ESCO_ea412de3,2,0.8675,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Thực hiện kiểm thử tích hợp"" (cosine = 0.868 ≥ ngưỡng 0.72)."
+ME5_261449_109,71ISIN40104.CLO5,IS2020_DI_7,2,0.8688,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Thực hành nghiên cứu và ứng dụng một sáng kiến đổi mới mới"" (cosine = 0.869 ≥ ngưỡng 0.72)."
+ME5_261449_110,71ISIN40104.CLO5,ONET_2.A.1.d,2,0.8605,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Kỹ năng nói"" (cosine = 0.861 ≥ ngưỡng 0.72)."

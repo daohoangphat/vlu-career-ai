@@ -6,6 +6,7 @@ import { buildStrictChatSystemPrompt } from '../llm/prompts.js';
 import { normalizeRagText, retrieveEvidenceHybrid } from './vector_store.js';
 import { generateJobExplanation } from './xai_explainer.js';
 import { RAG_RETRIEVAL_CONFIG, ROLE_INTENT_KEYWORDS } from '../data/rag_knowledge_config.js';
+import { getPrefLabel, normalizeStudentMemory } from '../engine/memory.js';
 
 function appendRetrievedEvidenceLines(lines, retrieved, limit = 3) {
   if (!Array.isArray(retrieved) || retrieved.length === 0) return;
@@ -19,7 +20,7 @@ function appendRetrievedEvidenceLines(lines, retrieved, limit = 3) {
 }
 
 export async function askCareerChatbot(question, context) {
-  const { jobRecs, profileMap, transcriptSummary, resources, registry, config, chatHistory = [] } = context;
+  const { jobRecs, profileMap, transcriptSummary, resources, registry, config, chatHistory = [], companionCtx = {} } = context;
 
   // Luôn truy xuất bằng chứng lai Hybrid BM25 + E5 một lần duy nhất cho mọi nhánh (Gemini lẫn cục bộ)
   const retrieved = await retrieveEvidenceHybrid(
@@ -30,10 +31,18 @@ export async function askCareerChatbot(question, context) {
   );
   const retrievalMode = retrieved.mode || 'bm25';
 
-  // 1. Nếu Admin đã cấu hình Google Gemini API -> gọi Gemini Multi-turn RAG với bằng chứng Hybrid BM25 + E5
+  // 1. Nếu Admin đã cấu hình Google Gemini API -> gọi Gemini Multi-turn RAG với bằng chứng Hybrid BM25 + E5 + Trí nhớ dài hạn
   let geminiFallback = false;
   if (hasLiveAIConfigured(config)) {
-    const systemInstruction = buildStrictChatSystemPrompt(jobRecs, profileMap, transcriptSummary, resources, retrieved);
+    const systemInstruction = buildStrictChatSystemPrompt(
+      jobRecs,
+      profileMap,
+      transcriptSummary,
+      resources,
+      retrieved,
+      companionCtx,
+      question
+    );
     const recentTurns = chatHistory
       .filter(m => m && (m.role === 'user' || m.role === 'ai') && m.text)
       .slice(-RAG_RETRIEVAL_CONFIG.maxChatHistoryTurns);
@@ -63,6 +72,12 @@ export async function askCareerChatbot(question, context) {
     : (retrievalMode === 'hybrid'
       ? 'Local XAI + Hybrid BM25 & e5'
       : 'Local RAG Engine (Deterministic XAI)');
+
+  const mem = normalizeStudentMemory(companionCtx?.memory);
+  const rm = companionCtx?.progress?.roadmapSummary;
+  const companionFooter = rm
+    ? `\n\n**Đồng hành theo mục tiêu ${rm.targetRoleShort}** (${rm.doneCount}/${rm.totalSteps} bước xong · quỹ tự học ${getPrefLabel('weeklyHours', mem.preferences.weeklyHours).split('(')[0].trim()}): Bạn muốn mình chia nhỏ bước **${rm.nextPrioritySkill || 'tiếp theo'}** thành kế hoạch từng ngày trong tuần này không?`
+    : `\n\n**Gợi ý nối tiếp** (theo mục tiêu *${getPrefLabel('shortTermGoal', mem.preferences.shortTermGoal)}*): Bạn muốn mình đi sâu vào kỹ năng hay chuẩn bị CV cho vị trí nào trước?`;
 
   // 2. Bộ định tuyến ngữ nghĩa cục bộ (Local Deterministic RAG Router — hỗ trợ mọi Khoa/Ngành VLU)
   const q = normalizeRagText(question);
@@ -241,6 +256,7 @@ export async function askCareerChatbot(question, context) {
   }
 
   appendRetrievedEvidenceLines(lines, retrieved, 3);
+  lines.push(companionFooter);
 
   return {
     text: lines.join('\n'),

@@ -600,7 +600,7 @@ export function computeCurriculumAnalytics(courses, cloMappings, jobRoles = JOB_
 
   const skillCoverageRows = filteredSkills.map(skill => {
     const marketInfo = skillMarketMap[skill.id];
-    const jdPct = marketInfo ? Math.min(98, Math.round((marketInfo.jdWeightedCount / totalJDs) * 100)) : skill.marketDemandPct;
+    const jdPct = marketInfo ? Math.min(98, Math.round((marketInfo.jdWeightedCount / totalJDs) * 100)) : (Number(skill.marketDemandPct) || 0);
     const courseSet = coursesPerSkill[skill.id] || new Set();
     const courseCount = courseSet.size;
     totalDemandWeight += jdPct;

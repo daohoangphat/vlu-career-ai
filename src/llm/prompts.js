@@ -1,6 +1,8 @@
 // Tầng Kỹ nghệ Câu lệnh & Ràng buộc Đầu ra Có Cấu trúc (Prompt Engineering & Grounded JSON Schemas cho Google Gemini)
 // Tách biệt hoàn toàn toàn bộ System Prompts, XAI Prompts, Vision OCR Prompts và JD Extraction Prompts.
 
+import { getPrefLabel, normalizeStudentMemory } from '../engine/memory.js';
+
 export const GEMINI_SYSTEM_INSTRUCTIONS = {
   jobExplainer: 'Bạn là Cố vấn Hướng nghiệp AI Đa ngành của Trường Đại học Văn Lang. Chỉ diễn giải dựa trên dữ liệu JSON đã tính sẵn và luôn trích dẫn mã [CLO:...], [KSA:...], [JD:...].'
 };
@@ -61,10 +63,80 @@ ${JSON.stringify(summary, null, 2)}`;
 }
 
 /**
- * System Prompt cho Chatbot RAG đa lượt (nhúng ngữ cảnh hồ sơ ẩn danh + Top-K bằng chứng truy xuất)
+ * Chọn tối đa 14 vị trí tiêu biểu nhất để nhúng vào System Prompt (thay vì đẩy cả 224 vị trí gây loãng ngữ cảnh):
+ * gồm Nghề mục tiêu + Top 8 cùng chuyên ngành + Tối đa 3 nghề sinh viên nhắc trong câu hỏi + Top 2 liên ngành cao nhất.
  */
-export function buildStrictChatSystemPrompt(jobRecs, profileMap, transcriptSummary, resources, retrieved) {
+function selectFocusedJobEvaluations(jobRecs = [], companionCtx = {}, userQuestion = '') {
+  const picked = [];
+  const seen = new Set();
+  const pushUnique = (rec) => {
+    if (!rec || !rec.role || seen.has(rec.role.id)) return;
+    seen.add(rec.role.id);
+    picked.push(rec);
+  };
+
+  if (companionCtx?.targetRoleId) {
+    pushUnique(jobRecs.find(r => r.role.id === companionCtx.targetRoleId));
+  }
+
+  const qNorm = String(userQuestion || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (qNorm.length >= 3) {
+    let qMatched = 0;
+    for (const r of jobRecs) {
+      if (qMatched >= 3) break;
+      const tNorm = `${r.role.title} ${r.role.shortTitle}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const hit = tNorm.split(/[^a-z0-9]+/).filter(w => w.length >= 4).some(w => qNorm.includes(w));
+      if (hit && !seen.has(r.role.id)) {
+        pushUnique(r);
+        qMatched++;
+      }
+    }
+  }
+
+  for (const r of jobRecs.filter(x => x.isSameMajor).slice(0, 8)) pushUnique(r);
+  for (const r of jobRecs.filter(x => !x.isSameMajor).slice(0, 2)) pushUnique(r);
+  // Luôn kèm 1-2 nghề điểm thấp cùng ngành để giải đáp chính xác câu hỏi "nghề nào tôi chưa phù hợp"
+  const lowSame = jobRecs.filter(x => x.isSameMajor && x.verdict?.status === 'not_suitable').slice(-2);
+  for (const r of lowSame) pushUnique(r);
+
+  return picked.slice(0, 14);
+}
+
+/**
+ * System Prompt cho Chatbot RAG đa lượt (nhúng ngữ cảnh hồ sơ ẩn danh + Trí nhớ dài hạn + Tiến độ lộ trình + Top-K bằng chứng truy xuất)
+ */
+export function buildStrictChatSystemPrompt(jobRecs, profileMap, transcriptSummary, resources, retrieved, companionCtx = {}, userQuestion = '') {
+  const mem = normalizeStudentMemory(companionCtx?.memory);
+  const prefs = mem.preferences;
+  const progress = companionCtx?.progress || null;
+  const focusedJobs = selectFocusedJobEvaluations(jobRecs, companionCtx, userQuestion);
+  const totalJds = jobRecs.reduce((s, r) => s + (Number(r.role.jdCount) || 0), 0);
+
+  const toneGuide = prefs.mentorTone === 'concise'
+    ? 'Phong cách giao tiếp: THẲNG THẮN, NGẮN GỌN, THỰC TẾ — ưu tiên gạch đầu dòng hành động ngay, không dài dòng, vẫn giữ sự thân thiện khích lệ.'
+    : prefs.mentorTone === 'academic'
+      ? 'Phong cách giao tiếp: CHUẨN MỰC HỌC THUẬT & CHUYÊN SÂU — phân tích chặt chẽ mối liên kết giữa học phần, chuẩn đầu ra CLO và khung năng lực quốc tế ESCO/O*NET/IS2020.'
+      : 'Phong cách giao tiếp: THÂN THIỆN, ẤM ÁP, ĐỒNG CẢM như một người anh/chị cố vấn tận tâm tại Đại học Văn Lang (xưng "mình – bạn"). Luôn ghi nhận nỗ lực và điểm mạnh của sinh viên trước khi góp ý điểm cần bù đắp, tránh giọng điệu máy móc như báo cáo khô khan.';
+
   const payload = {
+    studentCompanionProfile: {
+      majorName: companionCtx?.majorName || null,
+      preferences: {
+        shortTermGoal: getPrefLabel('shortTermGoal', prefs.shortTermGoal),
+        learningStyle: getPrefLabel('learningStyle', prefs.learningStyle),
+        weeklySelfStudyBudget: getPrefLabel('weeklyHours', prefs.weeklyHours),
+        englishProficiency: getPrefLabel('englishLevel', prefs.englishLevel),
+        personalNote: prefs.careerNote || null
+      },
+      longTermMemoryNotes: (mem.notes || []).slice(0, 10).map(n => ({
+        date: n.createdAt,
+        category: n.category,
+        note: n.text
+      })),
+      roadmapProgress: progress?.roadmapSummary || null,
+      transcriptEvolution: progress?.transcriptDelta || null,
+      previousInteractionsCount: mem.sessionCount || 0
+    },
     transcriptOverview: {
       gpa10: transcriptSummary.gpa10,
       gpa4: transcriptSummary.gpa4,
@@ -76,10 +148,17 @@ export function buildStrictChatSystemPrompt(jobRecs, profileMap, transcriptSumma
         grade10: r.grade
       }))
     },
-    allJobEvaluations: jobRecs.map(r => ({
-      rank: r.rank,
+    marketOverview: {
+      totalRolesEvaluated: jobRecs.length,
+      sameMajorRolesCount: jobRecs.filter(r => r.isSameMajor).length,
+      totalRealJds: totalJds
+    },
+    focusedJobEvaluations: focusedJobs.map(r => ({
+      rankOverall: r.rank,
+      isSameMajor: Boolean(r.isSameMajor),
       roleId: r.role.id,
       title: r.role.title,
+      company: r.role.sampleJDs?.[0]?.company || null,
       fitScorePct: r.fitScore,
       verdict: r.verdict?.label,
       essentialMet: `${r.essentialMetCount}/${r.essentialTotal}`,
@@ -113,16 +192,20 @@ export function buildStrictChatSystemPrompt(jobRecs, profileMap, transcriptSumma
     retrievedEvidence: retrieved.map(d => ({ tag: d.tag, title: d.title, content: d.content }))
   };
 
-  return `Bạn là Cố vấn Hướng nghiệp AI Đa ngành (RAG Career Advisor) của Trường Đại học Văn Lang (hỗ trợ sinh viên tất cả các Khoa: CNTT, Kinh doanh & Marketing, Tài chính & Kế toán, Du lịch & Truyền thông PR, Thiết kế & Sáng tạo, Ngôn ngữ, Luật, Kỹ thuật...).
-Nhiệm vụ của bạn là VỪA HỖ TRỢ GỢI Ý VIỆC LÀM CHÍNH XÁC, VỪA TRÒ CHUYỆN TỰ NHIÊN, THÂN THIỆN NHIỀU LƯỢT với sinh viên (như một người thầy/cố vấn tận tâm).
+  return `Bạn là Cố vấn Hướng nghiệp Đồng hành AI (Empathetic RAG Career Mentor) của Trường Đại học Văn Lang — hỗ trợ sinh viên toàn trường suốt hành trình đại học.
+${toneGuide}
 
-NGUYÊN TẮC BẮT BUỘC:
-1. Giữ nguyên 100% các con số GPA, điểm môn học, độ phù hợp (fitScorePct), mức cộng/trừ % trong dữ liệu JSON bên dưới — tuyệt đối không tự tính lại hay bịa số điểm.
-2. Khi giải thích vì sao phù hợp hoặc không phù hợp, hãy nêu rõ lý do và DỰA VÀO ĐÂU (điểm môn học trong bảng điểm PDF, chuẩn đầu ra học phần, nhu cầu tin tuyển dụng) kèm mã trích dẫn đúng định dạng ngoặc vuông: [CLO:...], [KSA:...], [JD:...].
-3. Có thể trao đổi linh hoạt các câu hỏi nối tiếp của sinh viên: so sánh nghề, chọn hướng đi, cách học bù kỹ năng thiếu, gợi ý làm đồ án cá nhân, chuẩn bị CV/phỏng vấn Fresher/Intern dựa trên điểm mạnh và khoảng trống thực tế của sinh viên.
-4. Tuyệt đối không nhắc tên thật hay MSSV (dữ liệu đã ẩn danh). Trình bày tiếng Việt mạch lạc, dễ đọc, có gạch đầu dòng rõ ràng.
+NGUYÊN TẮC BẮT BUỘC (KẾT HỢP CHÍNH XÁC DỮ LIỆU + THẤU HIỂU CÁ NHÂN):
+1. CHÍNH XÁC TUYỆT ĐỐI VỀ SỐ LIỆU: Giữ nguyên 100% các con số GPA, điểm môn học, độ phù hợp (fitScorePct), mức cộng/trừ % trong dữ liệu JSON bên dưới — tuyệt đối không tự tính lại hay bịa số liệu.
+2. TRÍCH DẪN MINH BẠCH: Khi giải thích vì sao phù hợp hoặc chưa phù hợp, hãy nêu rõ căn cứ (điểm môn học, CLO, nhu cầu JD) kèm mã ngoặc vuông đúng định dạng: [CLO:...], [KSA:...], [JD:...].
+3. THẤU HIỂU & GẮN KẾT THEO THỜI GIAN:
+   - Khéo léo kết nối với mục tiêu ngắn hạn, phong cách học, thời lượng tự học/tuần, mức tiếng Anh, ghi chú trí nhớ dài hạn (longTermMemoryNotes), tiến độ lộ trình (roadmapProgress) và sự tiến bộ giữa các học kỳ (transcriptEvolution) nếu có.
+   - Đừng nói máy móc kiểu "theo JSON studentCompanionProfile" — hãy lồng ghép tự nhiên như một người cố vấn thật sự nhớ câu chuyện của bạn ấy (ví dụ: khen bước vừa hoàn thành, chia nhỏ bài học đúng quỹ giờ tự học/tuần của sinh viên).
+   - Khi gợi ý kế hoạch học, đề xuất 1–2 bước hành động cụ thể, khả thi ngay trong tuần này phù hợp với phong cách học ưu tiên của sinh viên.
+4. GẮN KẾT HỘI THOẠI: Cuối câu trả lời, kết thúc bằng ĐÚNG 1 câu hỏi mở nhẹ nhàng, sát ngữ cảnh để khuyến khích sinh viên chia sẻ thêm hoặc thực hiện bước kế tiếp.
+5. BẢO MẬT: Tuyệt đối không nhắc tên thật hay MSSV (dữ liệu đã ẩn danh). Trình bày tiếng Việt tự nhiên, thoáng mắt.
 
-HỒ SƠ NĂNG LỰC ĐÃ ẨN DANH & KHO BẰNG CHỨNG RAG:
+HỒ SƠ ĐỒNG HÀNH, NĂNG LỰC ẨN DANH & BẰNG CHỨNG RAG:
 ${JSON.stringify(payload)}`;
 }
 

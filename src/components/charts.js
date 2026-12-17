@@ -4,44 +4,75 @@
 
 export function renderRadarChart(domainScores, size = 320) {
   if (!domainScores || domainScores.length === 0) return '';
-  const cx = size / 2;
-  const cy = size / 2;
-  const maxR = size * 0.33;
+  const vbW = size + 130;
+  const vbH = size + 40;
+  const cx = vbW / 2;
+  const cy = vbH / 2;
+  const maxR = size * 0.34;
   const n = domainScores.length;
   const levels = [1, 2, 3];
   const uid = `radar_${Math.round(size)}_${n}`;
 
+  const angleFor = (idx) => (Math.PI * 2 * idx) / n - Math.PI / 2;
+
   const polar = (idx, value) => {
-    const angle = (Math.PI * 2 * idx) / n - Math.PI / 2;
+    const angle = angleFor(idx);
     const r = (Math.min(3, Math.max(0, value)) / 3) * maxR;
     return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
   };
 
-  // Lưới đa giác 3 mức (1, 2, 3) kèm thang số nhỏ trên trục đứng
+  // Lưới đa giác 3 mức (1, 2, 3) kèm thang số đặt gọn giữa góc phần tư trên-phải (không đè lên đỉnh trên)
+  const tickAngle = -Math.PI / 2 + Math.PI / 6;
   const gridPolygons = levels.map(lv => {
     const pts = domainScores.map((_, i) => {
       const p = polar(i, lv);
       return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
     }).join(' ');
-    const tick = polar(0, lv);
+    const rTick = (lv / 3) * maxR * Math.cos(Math.PI / 6) - 8;
+    const tx = cx + rTick * Math.cos(tickAngle);
+    const ty = cy + rTick * Math.sin(tickAngle);
     return `
       <polygon points="${pts}" fill="${lv === 3 ? 'rgba(148,163,184,0.04)' : 'none'}" stroke="var(--chart-grid)" stroke-width="1" />
-      <text x="${(tick.x + 6).toFixed(1)}" y="${(tick.y + 3).toFixed(1)}" font-size="9" font-weight="600" style="fill:var(--text-muted);">${lv}</text>
+      <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="600" style="fill:var(--text-muted);">${lv}</text>
     `;
   }).join('');
 
-  // Trục và nhãn thích ứng hoàn toàn chế độ Sáng & Tối
+  // Trục và nhãn đặt tách biệt rõ ràng bên ngoài đỉnh lục giác (không bao giờ đè lên điểm dữ liệu hay số thang)
   const axes = domainScores.map((d, i) => {
     const outer = polar(i, 3);
-    const labelPos = polar(i, 3.88);
-    const anchor = Math.abs(labelPos.x - cx) < 12 ? 'middle' : (labelPos.x > cx ? 'start' : 'end');
-    const yOffset = i === 0 ? -10 : (i === 3 ? 6 : -4);
+    let lx = outer.x;
+    let lyTitle = outer.y;
+    let lyScore = outer.y;
+    let anchor = 'middle';
+
+    if (i === 0) {
+      anchor = 'middle';
+      lx = cx;
+      lyTitle = outer.y - 30;
+      lyScore = outer.y - 14;
+    } else if (i === 3) {
+      anchor = 'middle';
+      lx = cx;
+      lyTitle = outer.y + 18;
+      lyScore = outer.y + 34;
+    } else if (outer.x > cx) {
+      anchor = 'start';
+      lx = outer.x + 14;
+      lyTitle = outer.y - 7;
+      lyScore = outer.y + 9;
+    } else {
+      anchor = 'end';
+      lx = outer.x - 14;
+      lyTitle = outer.y - 7;
+      lyScore = outer.y + 9;
+    }
+
     return `
       <line x1="${cx}" y1="${cy}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1" />
-      <text x="${labelPos.x.toFixed(1)}" y="${(labelPos.y + yOffset).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"
-        font-size="11" font-weight="700" style="fill:var(--heading);">${d.shortName}</text>
-      <text x="${labelPos.x.toFixed(1)}" y="${(labelPos.y + yOffset + 14).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"
-        font-size="10.5" font-weight="700" style="fill:var(--blue);font-variant-numeric:tabular-nums;">${d.studentScore}/3</text>
+      <text x="${lx.toFixed(1)}" y="${lyTitle.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"
+        font-size="12" font-weight="700" style="fill:var(--heading);">${d.shortName}</text>
+      <text x="${lx.toFixed(1)}" y="${lyScore.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"
+        font-size="11.5" font-weight="700" style="fill:var(--blue);font-variant-numeric:tabular-nums;">${d.studentScore}/3</text>
     `;
   }).join('');
 
@@ -63,8 +94,8 @@ export function renderRadarChart(domainScores, size = 320) {
   }).join('');
 
   return `
-    <div style="display:flex;flex-direction:column;align-items:center;">
-      <svg viewBox="0 0 ${size} ${size}" width="100%" style="max-width:${size}px;height:auto;overflow:visible;">
+    <div style="display:flex;flex-direction:column;align-items:center;width:100%;">
+      <svg viewBox="0 0 ${vbW} ${vbH}" width="100%" style="max-width:${vbW}px;height:auto;overflow:visible;">
         <defs>
           <radialGradient id="${uid}_stu" cx="50%" cy="50%" r="55%">
             <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.14" />

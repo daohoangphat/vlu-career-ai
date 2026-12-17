@@ -1,12 +1,12 @@
-// Chuẩn hóa khung kỹ năng theo ESCO, IS2020 và O*NET cho ngành Hệ thống thông tin - Đại học Văn Lang
-// Tổng dữ liệu chuẩn hóa hệ thống: 546 kỹ năng (ESCO: 295, IS2020: 189, O*NET: 62)
-// Dưới đây là tập 42 kỹ năng lõi đại diện cho 12 học phần HTTT và 8 nhóm nghề IT tại Việt Nam
+// Chuẩn hóa khung kỹ năng theo ESCO, IS2020 và O*NET 31.0 cho hệ sinh thái đa ngành - Đại học Văn Lang
+// Tổng dữ liệu chuẩn hóa hệ thống hiện tại: 1.131 kỹ năng (ESCO: 822, IS2020: 189, O*NET: 120)
+// Dưới đây là tập 42 kỹ năng lõi khởi tạo dự phòng cho 12 học phần HTTT và 8 nhóm nghề IT tại Việt Nam
 
 export const TAXONOMY_STATS = {
-  total: 546,
-  ESCO: 295,
+  total: 1131,
+  ESCO: 822,
   IS2020: 189,
-  ONET: 62
+  ONET: 120
 };
 
 export const COMPETENCY_DOMAINS = [

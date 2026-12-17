@@ -114,6 +114,7 @@ const ROUTE_TITLES = {
   'student/jobs': 'Gợi ý việc làm & Đối chiếu JD',
   'student/roadmap': 'Lộ trình học tập cá nhân hóa',
   'student/chatbot': 'Cố vấn AI Hướng nghiệp (RAG)',
+  'student/feedback': 'Đánh giá & Phản hồi hệ thống',
   'student/account': 'Hồ sơ tài khoản sinh viên',
   'expert/overview': 'Bảng điều khiển Giảng viên',
   'expert/clo': 'Thẩm định CLO → Kỹ năng',
@@ -123,8 +124,9 @@ const ROUTE_TITLES = {
   'expert/feedback': 'Phản hồi sinh viên & XAI',
   'admin/overview': 'Tổng quan vận hành hệ thống',
   'admin/analytics': 'Thống kê CTĐT & Thị trường',
+  'admin/feedback': 'Phản hồi sinh viên & XAI',
   'admin/data': 'Kho dữ liệu Đa ngành & Nạp JD',
-  'admin/config': 'Cấu hình Google Gemini & Trọng số',
+  'admin/config': 'Cấu hình Hệ thống AI & Trọng số',
   'admin/users': 'Quản lý người dùng & Phân quyền'
 };
 
@@ -190,6 +192,7 @@ export function renderAppSidebar(user, currentRoute, badges = {}) {
       {
         title: 'Cá nhân',
         items: [
+          { id: 'student/feedback', label: 'Đánh giá & Phản hồi', icon: 'star' },
           { id: 'student/account', label: 'Tài khoản sinh viên', icon: 'user' }
         ]
       }
@@ -213,7 +216,7 @@ export function renderAppSidebar(user, currentRoute, badges = {}) {
         title: 'Đào tạo & Đồng hành',
         items: [
           { id: 'expert/resources', label: 'Tài nguyên & Học phần', icon: 'book' },
-          { id: 'expert/feedback', label: 'Phản hồi sinh viên', icon: 'messageSquare' }
+          { id: 'expert/feedback', label: 'Phản hồi sinh viên', icon: 'messageSquare', badge: badges.feedbackCount || 0, badgeCls: 'amber' }
         ]
       }
     ],
@@ -222,7 +225,8 @@ export function renderAppSidebar(user, currentRoute, badges = {}) {
         title: 'Giám sát & Phân tích',
         items: [
           { id: 'admin/overview', label: 'Tổng quan hệ thống', icon: 'dashboard' },
-          { id: 'admin/analytics', label: 'Thống kê CTĐT', icon: 'barChart' }
+          { id: 'admin/analytics', label: 'Thống kê CTĐT', icon: 'barChart' },
+          { id: 'admin/feedback', label: 'Phản hồi sinh viên', icon: 'messageSquare', badge: badges.feedbackCount || 0, badgeCls: 'amber' }
         ]
       },
       {
@@ -234,7 +238,7 @@ export function renderAppSidebar(user, currentRoute, badges = {}) {
       {
         title: 'Hệ thống & Phân quyền',
         items: [
-          { id: 'admin/config', label: 'Cấu hình Gemini AI', icon: 'sliders' },
+          { id: 'admin/config', label: 'Cấu hình Hệ thống AI', icon: 'sliders' },
           { id: 'admin/users', label: 'Người dùng & Vai trò', icon: 'users' }
         ]
       }
@@ -259,7 +263,7 @@ export function renderAppSidebar(user, currentRoute, badges = {}) {
         <div class="avatar-circle ${roleMeta.avatarCls}">${escapeHtml(getInitials(user.name))}</div>
         <div class="sidebar-profile-meta">
           <div class="sidebar-profile-name" title="${escapeHtml(user.name)}">${escapeHtml(user.name)}</div>
-          <div class="sidebar-profile-sub" title="${escapeHtml(user.email)}">${escapeHtml(user.role === 'student' ? `${user.id} · ${user.className || 'VLU'}` : roleMeta.text)}</div>
+          <div class="sidebar-profile-sub" title="${escapeHtml(user.role === 'expert' ? `${user.title || roleMeta.text} · ${user.faculty || ''}` : user.email)}">${escapeHtml(user.role === 'student' ? `${user.id} · ${user.className || 'VLU'}` : user.role === 'expert' ? `GVCN · ${user.major || roleMeta.text}` : roleMeta.text)}</div>
         </div>
       </div>
 
@@ -349,7 +353,7 @@ export function renderTopbar(user, currentRoute, badges = {}, theme = 'light') {
           <button type="button" class="badge ${badges.e5Health?.ok ? 'badge-emerald' : 'badge-slate'}" style="cursor:pointer;" data-nav="admin/config" title="Trạng thái Service Embedding e5 (cổng 8090)">
             ${svgIcon('layers', 12)} ${badges.e5Health?.ok ? `E5 Hybrid (${badges.e5Health.chunks || 0})` : 'E5: Đang tắt'}
           </button>
-          <button type="button" class="badge ${badges.aiLive ? 'badge-emerald' : 'badge-slate'}" style="cursor:pointer;" data-nav="admin/config" title="Cấu hình Google Gemini API">
+          <button type="button" class="badge ${badges.aiLive ? 'badge-emerald' : 'badge-slate'}" style="cursor:pointer;" data-nav="admin/config" title="Cấu hình Hệ thống AI">
             ${svgIcon('cpu', 12)} ${badges.aiLive ? 'Gemini API: Đang bật' : 'Chế độ Local RAG'}
           </button>
         ` : ''}
@@ -387,6 +391,7 @@ export function renderFooter() {
  */
 export function formatGroundedMarkdown(text) {
   let html = escapeHtml(text || '');
+  html = html.replace(/^#{1,6}\s+(.+)$/gm, '<strong style="display:inline-block;margin-top:4px;color:var(--heading);">$1</strong>');
   html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   html = html.replace(/\[(CLO:[^\]]+|KSA:[^\]]+|JD:[^\]]+)\]/g, (_, code) => {
@@ -428,12 +433,12 @@ export function openEvidenceDrawer(citeKey, registry) {
         <div class="drawer-header">
           <div>
             <span class="badge ${typeLabel.cls}">${typeLabel.text}</span>
-            <h3 style="margin:6px 0 0;font-size:16px;font-weight:800;">Đối chiếu nguồn gốc XAI</h3>
+            <h2 style="margin:6px 0 0;font-size:16px;font-weight:800;">Đối chiếu nguồn gốc XAI</h2>
           </div>
           <button class="btn btn-sm btn-ghost" data-close-drawer aria-label="Đóng">${svgIcon('x', 16)}</button>
         </div>
         <div class="drawer-body stack-md">
-          <div class="card card-compact card-soft">
+          <div class="inset-panel">
             <div class="text-xs text-muted font-bold">MÃ TRÍCH DẪN NGUỒN</div>
             <div class="mono font-bold mt-1" style="font-size:14px;color:var(--vlu-red);">${escapeHtml(citeKey)}</div>
           </div>
@@ -451,15 +456,15 @@ export function openEvidenceDrawer(citeKey, registry) {
                 </div>
               ` : ''}
             </div>
-            <div class="card card-compact" style="border-left:3.5px solid var(--vlu-red);background:var(--surface-alt);">
+            <div class="inset-panel">
               <div class="text-xs text-muted font-bold mb-1">NỘI DUNG NGUYÊN VĂN TRONG KHO DỮ LIỆU</div>
               <p style="margin:0;font-size:13.5px;line-height:1.68;">"${escapeHtml(doc.content)}"</p>
             </div>
-            <div class="card card-compact" style="background:var(--blue-soft);border-color:var(--blue-border);color:var(--text-secondary);font-size:12.5px;">
+            <div class="inset-panel inset-panel-blue text-secondary" style="font-size:12.5px;">
               <strong style="color:var(--blue);">Cơ chế RAG chống ảo giác:</strong> Bằng chứng này được truy xuất trực tiếp từ cơ sở dữ liệu chuẩn hóa của hệ thống, giúp sinh viên và giảng viên kiểm chứng 100% nhận định.
             </div>
           ` : `
-            <div class="card card-compact card-soft">Không tìm thấy hồ sơ chi tiết cho mã <strong>${escapeHtml(citeKey)}</strong>.</div>
+            <div class="inset-panel">Không tìm thấy hồ sơ chi tiết cho mã <strong>${escapeHtml(citeKey)}</strong>.</div>
           `}
         </div>
       </aside>
@@ -480,7 +485,7 @@ export function openModal(title, bodyHtml, footerHtml = '') {
     <div class="overlay center" data-close-modal>
       <div class="modal" role="dialog" aria-modal="true">
         <div class="modal-header">
-          <h3 style="margin:0;font-size:16.5px;font-weight:800;color:var(--heading);">${title}</h3>
+          <h2 style="margin:0;font-size:16.5px;font-weight:800;color:var(--heading);">${title}</h2>
           <button class="btn btn-sm btn-ghost" data-close-modal aria-label="Đóng">${svgIcon('x', 16)}</button>
         </div>
         <div class="modal-body">${bodyHtml}</div>

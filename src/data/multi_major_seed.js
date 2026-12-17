@@ -225,7 +225,7 @@ export const EXTRA_MAJOR_SKILLS = [
 export const EXTRA_MAJOR_COURSES = [
   {
     code: '71MKTG30103',
-    majorId: 'qtkd_mkt',
+    majorId: 'vlu_7340115',
     name: 'Marketing căn bản và Chiến lược thương hiệu',
     credits: 3,
     semester: 'HK2',
@@ -237,7 +237,7 @@ export const EXTRA_MAJOR_COURSES = [
   },
   {
     code: '71MKTG40203',
-    majorId: 'qtkd_mkt',
+    majorId: 'vlu_7340115',
     name: 'Digital Marketing và Quảng cáo trực tuyến',
     credits: 3,
     semester: 'HK4',
@@ -249,7 +249,7 @@ export const EXTRA_MAJOR_COURSES = [
   },
   {
     code: '71MKTG30503',
-    majorId: 'qtkd_mkt',
+    majorId: 'vlu_7340115',
     name: 'Nghiên cứu thị trường và Hành vi khách hàng',
     credits: 3,
     semester: 'HK3',
@@ -273,7 +273,7 @@ export const EXTRA_MAJOR_COURSES = [
   },
   {
     code: '71ACCT30103',
-    majorId: 'tc_kt',
+    majorId: 'vlu_7340301',
     name: 'Kế toán tài chính doanh nghiệp 1 & 2',
     credits: 3,
     semester: 'HK3',
@@ -285,7 +285,7 @@ export const EXTRA_MAJOR_COURSES = [
   },
   {
     code: '71ACCT40303',
-    majorId: 'tc_kt',
+    majorId: 'vlu_7340301',
     name: 'Thuế và Kế toán thuế thực hành',
     credits: 3,
     semester: 'HK4',
@@ -321,7 +321,7 @@ export const EXTRA_MAJOR_COURSES = [
   },
   {
     code: '71HOSP30503',
-    majorId: 'dl_tt',
+    majorId: 'vlu_7810201',
     name: 'Quản trị Tiền sảnh Khách sạn và Dịch vụ Lưu trú',
     credits: 3,
     semester: 'HK4',
@@ -332,7 +332,7 @@ export const EXTRA_MAJOR_COURSES = [
   },
   {
     code: '71PRCO40103',
-    majorId: 'dl_tt',
+    majorId: 'vlu_7320108',
     name: 'Quan hệ Công chúng (PR) và Tổ chức Sự kiện',
     credits: 3,
     semester: 'HK5',
@@ -397,7 +397,7 @@ export const EXTRA_CLO_MAPPINGS = [
 export const EXTRA_JOB_ROLES = [
   {
     id: 'digital_marketing',
-    majorId: 'qtkd_mkt',
+    majorId: 'vlu_7340115',
     title: 'Chuyên viên Digital Marketing & Tăng trưởng Thương mại điện tử',
     shortTitle: 'Digital Marketing Specialist',
     jdCount: 0,

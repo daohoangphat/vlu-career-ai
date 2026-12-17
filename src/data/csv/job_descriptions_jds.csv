@@ -1,4 +1,9 @@
 ﻿jd_id,job_role_id,major_id,job_role_title,source,jd_title,company,level,salary,jd_evidence
+JD:VLU_9077,role_479077,cntt_httt,Lập Trình Viên Fullstack Onsite Dự Án Chính Phủ,TopCV,Lập Trình Viên Fullstack Onsite Dự Án Chính Phủ,Doanh nghiệp Đối tác VLU,Fresher / Junior,12 – 22 triệu VNĐ,"- Tham gia vào các công đoạn: kiến trúc hệ thống, thiết kế chức năng, lập trình, unit test, viết tài liệu chức năng, tối ưu performance...
+- Lập trình hệ thống các ứng dụng trên nền Java Core, Java Spring Boot và các hệ thống Middleware trên nền tảng Java
+- Viết code và Unit test theo mô hình phát triển DevOps CI/CD
+- Tối ưu performance các xử lý giải thuật
+- Tham gia tìm hiểu các công nghệ, kỹ thuật mới."
 JD:topdev_2145454,web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),TopDev,Hybrid - Full stack– Junior/Mid- English,CAZOODLE,,,"- From 2+ years of experience in fullstack or frontend development (junior–mid level). - Good communication skills in English. - Deep knowledge of modern frontend development. - Proficiency in JavaScript/TypeScript and a modern framework (React/Vite/Next.js or similar). - Solid understanding of HTML/CSS, responsive design, component-based architecture, and state management. - Ability to structure and refactor a…"
 JD:vietjobs_17356,web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),VietJobs,Kỹ sư Frontend cao cấp (React/NextJS),,,,"WHAT WE ARE LOOKING FOR: Education: Bachelor’s degree in Information Technology, Computer Science, or related fields. Experience: 3-6 years of experience in frontend development with strong expertise in ReactJS, NextJS, and modern JavaScript. Proficient in state management tools like Redux, Recoil, or similar libraries. Hands-on experience in building responsive, cross-browser-compatible, and accessible web…"
 JD:topdev_2140149,web_dev,cntt_httt,Lập trình viên Web (Backend / Frontend / Fullstack),TopDev,[Vũng Tàu] AI Full Stack Engineer (Agentic AI Platform),CÔNG TY CỔ PHẦN ĐẦU TƯ PHÁT TRIỂN CÔNG NGHỆ 360,,,"Yêu Cầu Chuyên Môn & Kỹ Năng Lập Trình Backend & Database - Backend: Node.js, Python, Golang. - Database: PostgreSQL, MSSQL, MySQL, MongoDB, Redis và các hệ NoSQL. Frontend & UX - Frontend: React.js, Vue.js, TypeScript / JavaScript, HTML5, CSS3. - Có tư duy sản phẩm và cảm quan UI/UX tốt là một lợi thế lớn. DevOps & Cloud - Docker, Kubernetes, CI/CD (GitLab CI / GitHub Actions), Linux, Nginx, Reverse Proxy, Cloud…"
@@ -23,3 +28,1186 @@ JD:vietjobs_17415,mobile_dev,cntt_httt,Lập trình viên Mobile (iOS / Android 
 JD:topdev_2143441,sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),TopDev,Chuyên gia QLSP (Product owner - Corporate Card) - Hà Nội,Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank),,,"- Trình độ Đại học trở lên, ưu tiên các chuyên ngành quản trị kinh doanh (quản trị doanh nghiệp, khoa học quản lý,...), các ngành kinh tế (kinh doanh quốc tế, tài chính,ngân hàng, kế toán, kiểm toán, bảo hiểm, chứng khoán, đầu tư, định giá tài sản, kinh doanh tiền tệ, luật kinh tế...), các ngành thương mại dịch vụ (marketing, quan hệ công chúng, du lịch, khách sạn,…) - Tối thiểu 3 năm kinh nghiệm trong lĩnh vực tài…"
 JD:vietjobs_18089,sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),VietJobs,Nhà phân tích hệ thống dữ liệu cao cấp,,,,"Đại học hoặc cao hơn liên quan đến 1 trong các ngành kinh tế, tài chính, ngân hàng, hoặc công nghệ thông tin, khoa học máy tính, toán tin ứng dụng. Tối thiểu 5 năm trong lĩnh vực quản lý dữ liệu/báo cáo/phân tích/học máy trong ngành tài chính ngân hàng, bảo hiểm, chứng khoán với kinh nghiệm: Truy vấn, tổ chức, phân tích dữ liệu; Phân tích yêu cầu nghiệp vụ chi tiết, xây dựng từ điển thuật ngữ nghiệp vụ ngân hàng; Tư…"
 JD:topdev_2144338,sys_product,cntt_httt,Phân tích Hệ thống / Product Owner (SA / PO),TopDev,SME_CG/CVCC Quản lý Sản phẩm (Digital Product Owner),Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank),,,"- Trình độ học vấn: Đại học trở lên, Tài chính, Ngân hàng, Kinh tế, QTKD, Hệ thống thông tin quản lý hoặc liên quan). - Kiến thức, Chuyên môn: Có hiểu biết sâu về sản phẩm tài chính ngân hàng, ngân hàng giao dịch, quản trị thanh khoản, dòng tiền, thanh toán & thu hộ, kênh số DN, API/H2H; am hiểu quy định NHNN liên quan KHDN, thanh toán, ngoại hối cơ bản. - Kinh nghiệm: Tối thiểu 10 năm kinh nghiệm product…"
+JD:topdev_2151307,mkt_topdev_2151307,vlu_7510301,Field Service Engineer (Semiconductor / Automated Test Equipment),TopDev,Field Service Engineer (Semiconductor / Automated Test Equipment),GOASIA TALENT,"Chuyên viên cấp cao, Chuyên viên",Thương lượng (thị trường),"Key Requirements:
+- Education : Bachelor’s degree in Electronics Engineering, Electrical Engineering, Mechatronics, or an equivalent technical discipline.
+- Relevant Equipment Experience (5+ Years): Around 5 years of hands-on experience servicing industrial or high-tech equipment. Direct experience with SSD/HDD or memory test systems (burn-in, SLT, ATE) is ideal; candidates with strong backgrounds in semiconductor back-end equipment or automated test equipment will also be strongly considered.
+- Technical Troubleshooting : Proven hands-on capability diagnosing and repairing electronic and electromechanical systems.
+- Customer-Facing Experience : Prior experience in a customer-facing field service or technical support role.
+- Language Proficiency : Working proficiency in English (spoken and written) is mandatory for technical reporting and regional team collaboration (Korean is not requir"
+JD:topdev_2150358,mkt_topdev_2150358,qtkd_mkt,SALES ADMIN,TopDev,SALES ADMIN,CÔNG TY TNHH THE SQUARE VINA,Nhân viên,Thương lượng (thị trường),"1. Trình độ học vấn – Năng lực cần thiết
+- Có ít nhất 2 năm kinh nghiệm về Sales Administration, quản lý hợp đồng hoặc điều phối Logistics.
+- Thành thạo Excel, đặc biệt trong xử lý dữ liệu và quản lý các bảng tracking.
+- Cẩn thận, có kỹ năng quản lý hồ sơ/tài liệu và phối hợp nhiều bên liên quan.
+- Bắt buộc sử dụng tiếng Việt để xử lý hợp đồng và giao tiếp với khách hàng/đối tác.
+2. Kinh nghiệm đạt được
+- Có kinh nghiệm xử lý chứng từ xuất nhập khẩu/thương mại.
+- Có kinh nghiệm sử dụng ERP hoặc CRM.
+- Có kinh nghiệm hỗ trợ kinh doanh trong ngành vật liệu xây dựng/sản xuất."
+JD:topdev_2149684,mkt_topdev_2149684,vlu_7810202,QUẢN LÝ VẬN HÀNH CƠ SỞ SUẤT ĂN CÔNG NGHIỆP – OURHOME VIỆT NAM,TopDev,QUẢN LÝ VẬN HÀNH CƠ SỞ SUẤT ĂN CÔNG NGHIỆP – OURHOME VIỆT NAM,CÔNG TY TNHH OURHOME VIỆT NAM,Trưởng phòng,Thương lượng (thị trường),"Yêu cầu ứng viên
+- Quốc tịch: Hàn Quốc.
+- Kinh nghiệm: Chấp nhận cả ứng viên mới tốt nghiệp (mới vào nghề) và người đã có kinh nghiệm.
+- Thời gian làm việc: Người có khả năng làm việc dài hạn tại Việt Nam.
+- Ngoại ngữ: Không yêu cầu trình độ ngoại ngữ.
+- Học vấn: Tốt nghiệp Đại học (cử nhân) trở lên.
+Ưu tiên
+- Người có chứng chỉ/giấy phép chuyên viên dinh dưỡng
+- Người có chứng chỉ kỹ thuật viên nấu ăn
+- Người tốt nghiệp chuyên ngành liên quan đến Dịch vụ ăn uống / Suất ăn / Thực phẩm.
+- Người có kinh nghiệm vận hành cơ sở suất ăn công nghiệp hoặc cơ sở kinh doanh dịch vụ ăn uống."
+JD:topdev_2149195,mkt_topdev_2149195,vlu_7340121,Kinh doanh mỹ phẩm/thực phẩm,TopDev,Kinh doanh mỹ phẩm/thực phẩm,CÔNG TY TNHH YOOHA,"Nhân viên, Chuyên viên",Thương lượng (thị trường),"Điều kiện bắt buộc:
+- Kinh nghiệm làm việc công ty từ 7 năm trở lên sau khi tốt nghiệp đại học
+- Người có thể sử dụng AI (người có kinh nghiệm dùng Claude, nếu chưa biết thì chỉ cần tích cực học hỏi)
+- Trung thực, chủ động, thành thật
+Điều kiện ưu tiên (không bắt buộc, dù không có kinh nghiệm nhưng có ý chí tích cực học hỏi thì không vấn đề gì):
+- Kinh nghiệm phát triển khách hàng offline (Coop Mart v.v.) lĩnh vực mỹ phẩm/thực phẩm
+- Người có kinh nghiệm marketing online SNS
+- Kinh nghiệm sản xuất video quảng bá sản phẩm
+- Ưu tiên người cư trú tại Q7, người cư trú gần khu triển lãm SECC"
+JD:topdev_2149142,mkt_topdev_2149142,vlu_7340301,Korean Accounting and Finance Manager,TopDev,Korean Accounting and Finance Manager,CÔNG TY TNHH CHEIL VIỆT NAM,Trưởng phòng,Thương lượng (thị trường),"Must have
+- Bachelor’s degree in Accounting, Finance or equivalent.
+- 5+ years of experience as a General Accountant or in a higher accounting role.
+- Knowledge of Vietnamese tax laws, VAS and IFRS.
+- Proficiency in SAP or a similar ERP system; strong Excel skills.
+- Fluent Korean and English (written and spoken).
+- Currently based in Vietnam; eligible for a Vietnam work permit (the company supports Work Permit and TRC processing).
+Nice to have
+- CPA, CIA, ACCA or KICPA certification.
+- Experience in a Korean company or a group reporting to overseas HQ.
+- Basic Vietnamese.
+Core Competencies
+Leadership (i-CODE)
+- Driven · Collaborative · Inspirational · Empathetic · Open
+Job competency
+- Mediation · Performance management · Information application · Internal client relationship
+Professional skills
+- Accounting & compliance · Financial analysis & forecasting · Treasury & risk management · "
+JD:topdev_2148296,mkt_topdev_2148296,vlu_7480102,IT Senior Staff,TopDev,IT Senior Staff,CÔNG TY TNHH SEAH M&S VIỆT NAM,Chuyên viên,Thương lượng (thị trường),"1. Education:
+- University degree or above in Information Technology, Computer Science, or related field.
+2. Experience:
+- Minimum 1 years of experience in IT support or system administration.
+- Experience in manufacturing or factory environments is preferred.
+- Experience working with VPN systems and enterprise systems (SAP/ERP).
+3. Knowledge:
+- Knowledge of computer hardware and Windows operating systems.
+- Understanding of network systems (LAN/WAN/TCP/IP).
+- Knowledge of VPN, server systems, and data backup.
+- Basic knowledge of SAP/ERP and cybersecurity.
+4. Skills:
+- Strong troubleshooting and problem-solving skills.
+- Good communication and user support skills.
+- Ability to work independently and under pressure.
+- Good time management skills.
+- Attitude: Integrity, Innovation, growth mindset.
+- Good English communication skills (written and spoken)
+5. Địa điểm làm việc:
+- Lô F4, KCN"
+JD:topdev_2148300,mkt_topdev_2148300,vlu_7340121,NHÂN VIÊN KINH DOANH KÊNH SIÊU THỊ,TopDev,NHÂN VIÊN KINH DOANH KÊNH SIÊU THỊ,CÔNG TY TNHH DAELUX VIỆT NAM,Nhân viên,Thương lượng (thị trường),"- Kỹ năng giao tiếp tốt, tác phong chuyên nghiệp
+- Ưu tiên ứng viên có kinh nghiệm sales, chăm sóc khách hàng, ngành hàng FMCG/siêu thị
+- Năng động, trách nhiệm, có khả năng đi lại khu vực các siêu thị"
+JD:topdev_2147762,mkt_topdev_2147762,vlu_7480103,Android Developer (Kotlin / Jetpack Compose),TopDev,Android Developer (Kotlin / Jetpack Compose),CÔNG TY CỔ PHẦN CÔNG NGHỆ AI XTECH,Mới tốt nghiệp,Thương lượng (thị trường),"Knowledge and Experience:
+- Fresher welcome: final-year students or recent graduates with a solid foundation in Kotlin for Android development (internship or up to 6 months of experience is a plus).
+- Hands-on experience building UIs with Jetpack Compose through personal, academic or internship projects (a demo app or GitHub repository to show is a plus).
+- Understanding of MVVM architecture and basic Jetpack components (ViewModel, StateFlow/LiveData, Navigation).
+- Basic knowledge of Kotlin Coroutines and Flow for asynchronous programming.
+- Familiarity with RESTful API integration; knowledge of Firebase or Google Analytics is a plus.
+- Bachelor's degree (or final-year student) in Computer Science, Information Systems or a related field.
+- Experience with AI products/AI apps is a plus.
+- Nice to have: apps published on Google Play, or experience with Git workflows and code reviews.
+Skil"
+JD:topdev_2147003,mkt_topdev_2147003,vlu_7480103,Lập trình viên (.NET Full-stack Developer),TopDev,Lập trình viên (.NET Full-stack Developer),Công ty Cổ phần Đầu tư Phát triển và Chuyển Giao Công Nghệ Vina,Chuyên viên,Thương lượng (thị trường),"- Giới tính: Nam/Nữ.
+- Tốt nghiệp các Trung tâm đào tạo lập trình viên/Cao đẳng/ Đại học chuyên ngành Công nghệ thông tin… hoặc các ngành liên quan.
+- Kinh nghiệm lập trình từ 03 năm trở lên tại vị trí lập trình viên.
+- Có kinh nghiệm phát triển ứng dụng bằng C# và .NET / ASP.NET Core.
+- Có khả năng làm việc Full-stack, đảm nhiệm song song cả Frontend và Backend.
+- Có kinh nghiệm phát triển Web với ASP.NET MVC.
+- Nắm vững OOP, REST API, Dependency Injection và các nguyên tắc phát triển phần mềm.
+- Có kinh nghiệm làm việc với Oracle Database.
+- Thành thạo SQL; có khả năng làm việc với PL/SQL, Stored Procedure, Function và Package.
+- Có kinh nghiệm với Entity Framework Core, Dapper hoặc công nghệ truy cập dữ liệu tương đương.
+- Có kiến thức tốt về HTML, CSS, JavaScript phục vụ phát triển giao diện Web.
+- Biết sử dụng Git và quy trình quản lý source code.
+- Có khả năng sử dụng các công cụ A"
+JD:topdev_2143194,mkt_topdev_2143194,qtkd_mkt,Sale Executive B2B,TopDev,Sale Executive B2B,CÔNG TY CỔ PHẦN ANNALINK,Nhân viên,Thương lượng (thị trường),"Bắt buộc:
+- Tiếng Anh giao tiếp tốt
+- Kỹ năng giao tiếp tốt, tư duy logic, làm việc có trách nhiệm
+- Chủ động, chăm chỉ, sẵn sàng học hỏi
+- Sử dụng thành thạo máy tính và các công cụ văn phòng cơ bản
+Ưu tiên:
+- Có kinh nghiệm trong lĩnh vực Sales, Du học, Bảo hiểm hoặc Dịch vụ quốc tế"
+JD:topdev_2151563,mkt_topdev_2151563,vlu_7310401,NHÂN TÀI TOÀN CẦU (Global Talent Recruitment),TopDev,NHÂN TÀI TOÀN CẦU (Global Talent Recruitment),CÔNG TY TNHH DODREAM B&B INC,Nhân viên,Thương lượng (thị trường),"- Có từ 5 năm kinh nghiệm trở lên trong lĩnh vực liên quan
+- Có kinh nghiệm vận hành doanh nghiệp và công tác hành chính
+- Hiểu biết hoặc có kinh nghiệm thực tế về bán hàng và cấu trúc phân phối B2B, B2C
+- Soạn thảo văn bản tốt, sử dụng thành thạo MS Office, đặc biệt là Excel
+- Giao tiếp chủ động, có năng lực thúc đẩy và triển khai công việc
+Ưu tiên
+- Biết tiếng Hàn và tiếng Anh
+- Từng làm việc tại doanh nghiệp Hàn Quốc hoặc doanh nghiệp nước ngoài
+- Có kinh nghiệm trong ngành thực phẩm chức năng, mỹ phẩm và hàng tiêu dùng
+- Sở hữu mạng lưới phân phối, kinh doanh tại Việt Nam
+- Am hiểu kế toán, thuế và các thủ tục hành chính tại Việt Nam"
+JD:topdev_2150605,mkt_topdev_2150605,vlu_7510301,ELECTRICAL DESIGN ENGINEER (HA NOI OFFICE),TopDev,ELECTRICAL DESIGN ENGINEER (HA NOI OFFICE),CÔNG TY TNHH FUNEX TECH,Nhân viên,Thương lượng (thị trường),"- Education: Bachelor’s degree in Electrical Engineering or a related technical field.
+- Experience: 1–5 years in electrical design / drafting for building, factory or panel projects.
+- AutoCAD & Drawings: Proficient in AutoCAD; able to read and draw SLDs, panel and wiring drawings.
+- Software: Good with MS Office (Excel, Word); Revit, EPLAN, ETAP or Dialux is a plus.
+- Technical Knowledge: Basic knowledge of LV/MV systems, protection devices and IEC / TCVN standards.
+- Attitude: Diligent, detail-oriented and responsible; meets deadlines and is eager to learn.
+- Preferred: Electrical Engineering graduates; panel builder / M&E / design consultant experience."
+JD:topdev_2150354,mkt_topdev_2150354,qtkd_mkt,SENIOR SALES (NORTHERN VIETNAM),TopDev,SENIOR SALES (NORTHERN VIETNAM),CÔNG TY TNHH FUNEX TECH,Chuyên viên cấp cao,Thương lượng (thị trường),"- Education: Bachelor’s degree in Electrical Engineering, Business or a related technical field.
+- Experience: Min. 5 years of electrical panel / equipment project sales in Northern Vietnam.
+- Market Knowledge: Solid knowledge of the Northern Vietnam panel business & local network.
+- Skill: Strong solution-selling; able to read SLDs / panel drawings and support on site.
+- Communication: Good English communication; strong negotiation and relationship skills.
+- Traits & Mobility: Proactive, independent, target-oriented; willing to travel to project sites.
+- Preferred: Experience with electrical manufacturers such as Schneider Electric, ABB, Siemens or LS Electric, or their authorized panel builders / distributors."
+JD:topdev_2150357,mkt_topdev_2150357,vlu_7480103,Java Developer (Junior),TopDev,Java Developer (Junior),"CyberLogitec Vietnam Co., Ltd.",Chuyên viên,Thương lượng (thị trường),"- From 3 years of experience in web application development.
+- Proficient in Java, Javascript and SQL (Oracle experience is a plus).
+- Strong proficiency in jQuery is highly preferred.
+- Familiar with Git, Spring Framework, MyBatis.
+- Good working attitude, proactive and willingness to learn new business knowledge.
+- Basic English skills: able to read, write, and communicate at a basic level.
+(Please be noted that only selected candidates will be contacted via phone)"
+JD:topdev_2150359,mkt_topdev_2150359,vlu_7510605,Nhân viên theo dõi đơn hàng (Merchandiser),TopDev,Nhân viên theo dõi đơn hàng (Merchandiser),CÔNG TY TNHH UBI VINA 1,Nhân viên,Thương lượng (thị trường),"Kinh nghiệm yêu cầu: 3-5 năm
+Trình độ / Chuyên ngành: Cao đẳng/ Đại học
+Yêu cầu ngôn ngữ: Tiếng Anh
+Kỹ năng bắt buộc
+- Technical Knowledge:
+- Deep understanding of woven/knit garment construction, fabric specs, washings, printing techniques, and tech packs.
+- Problem solving Skills
+Ưu tiên: Ưu tiên ứng viên tốt nghiệp công nghệ may
+Tính cách / Phong cách làm việc mong muốn
+- Time management
+- Excellent Communication skills in English
+- Ability to work under pressure,
+- Leadership skills
+- Interpersonal Skills
+- Negotiation Skills
+Quy trình tuyển dụng: Sàng lọc hồ sơ / Phỏng vấn trực tiếp"
+JD:topdev_2150361,mkt_topdev_2150361,vlu_7210404,Nhân viên sơ đồ rập (CAD Grading & Pattern Marker),TopDev,Nhân viên sơ đồ rập (CAD Grading & Pattern Marker),CÔNG TY TNHH UBI VINA 1,Nhân viên,Thương lượng (thị trường),"Kinh nghiệm yêu cầu: 3 trở lên
+Trình độ / Chuyên ngành: Cao đẳng/ Đại học
+Yêu cầu ngôn ngữ: Tiếng Anh
+Kỹ năng bắt buộc
+- Proficient in using Optitex software.
+- Detail-oriented, careful, meticulous, and able to work under pressure, especially when handling urgent orders.
+- Work assignments will be managed through the company's ERP system. - Coordinate and work with FOB teams in Vietnam, South Korea, and TD teams in VietNam, South Korea and other locations.
+- Basic English communication skills and the ability to read and understand English technical documents.
+- Proficient in using Excel and other software as same as MS excel, Optitex software, including both PDS and Marker modules
+Tính cách / Phong cách làm việc mong muốn
+- Time management
+- Excellent Communication skills in English
+- Ability to work under pressure,
+- Leadership skills
+- Interpersonal Skills
+- Negotiation Skills
+Quy trìn"
+JD:topdev_2149145,mkt_topdev_2149145,vlu_7480103,Chuyên viên đảm bảo chất lượng (QA/QC),TopDev,Chuyên viên đảm bảo chất lượng (QA/QC),Tổng Công Ty Hạ Tầng Mạng (VNPT-Net),Chuyên viên,Thương lượng (thị trường),"Độ tuổi:
+- Tuyển dụng đối với các ứng viên không quá 27 tuổi.
+- Không quá 30 tuổi đối với các ứng viên có tối thiểu 05 năm gần nhất làm việc tại vị trí công việc tuyển dụng
+Kỹ năng/chuyên môn nghiệp vụ:
+- Bắt buộc:
+- Có tối thiểu 01 năm kinh nghiệm tại vị trí QA/QC
+- Hiểu biết về các mô hình phát triển phần mềm (Agile, Waterfall…).
+- Kỹ năng quản lý quy trình, viết tài liệu, phân tích và đánh giá chất lượng.
+- Có kiến thức và kinh nghiệm thực tế về kiểm thử phần mềm
+- Khả năng giao tiếp và phối hợp nhóm tốt.
+- Ưu tiên
+- Có kinh nghiệm xây dựng quy trình chất lượng (CMMi, ISO, Agile QA…).
+- Có kiến thức về kiểm thử phần mềm và công cụ quản lý chất lượng.
+- Có kinh nghiệm audit dự án CNTT.
+- Có kỹ năng đào tạo, huấn luyện quy trình cho đội dự án.
+Bằng cấp/ chuyên ngành đào tạo:
+- Trình độ: Tốt nghiệp Đại học thuộc nhóm ngành Công nghệ thông tin
+- Tiếng Anh: Nghe, nói, đọc hiểu tài liệu tiế"
+JD:topdev_2147202,mkt_topdev_2147202,vlu_7340115,CHUYÊN VIÊN MARKETING (MARKETING SPECIALIST),TopDev,CHUYÊN VIÊN MARKETING (MARKETING SPECIALIST),CÔNG TY TNHH KOREA RENTAL VINA,Chuyên viên,Thương lượng (thị trường),"- Tốt nghiệp Cao đẳng/Đại học chuyên ngành Marketing, Truyền thông, Quản trị kinh doanh hoặc ngành liên quan.
+- Có ít nhất 3 năm kinh nghiệm Marketing; ưu tiên Marketing B2B trong lĩnh vực công nghệ, thiết bị hoặc giải pháp doanh nghiệp.
+- Có khả năng nghiên cứu thị trường, lập kế hoạch, xây dựng nội dung và trực tiếp triển khai các hoạt động Marketing.
+- Có kỹ năng viết nội dung, biên tập, sản xuất hình ảnh phục vụ các kênh truyền thông
+- Sử dụng thành thạo ít nhất một công cụ thiết kế (Canva, Photoshop, Illustrator); có kinh nghiệm quản lý Website, Facebook và các kênh truyền thông số.
+- Có khả năng phân tích dữ liệu, đánh giá hiệu quả và lập báo cáo Marketing.
+- Có kinh nghiệm sử dụng Meta Business Suite, Meta Ads Manager, Google Analytics hoặc các công cụ phân tích Marketing, đánh giá hiệu quả chiến dịch và đề xuất cải tiến
+- Có kỹ năng giao tiếp, phối hợp, làm việc độc lập; tư duy s"
+JD:topdev_2147209,mkt_topdev_2147209,qtkd_mkt,Chuyên viên kinh doanh B2B,TopDev,Chuyên viên kinh doanh B2B,CÔNG TY TNHH KOREA RENTAL VINA,Chuyên viên,Thương lượng (thị trường),"- Ứng viên từ 2 năm kinh nghiệm sales B2B, đặc biệt là các ứng viên đã làm trong lĩnh vực Công nghệ thông tin, Giải pháp, Phần mềm, Giáo dục và bán hàng máy móc thiết bị điện tử, công nghiệp.
+- Yêu thích và am hiểu các sản phẩm công nghệ là một lợi thế.
+- Kỹ năng giao tiếp tốt, kỹ năng đàm phán, thuyết phục, kỹ năng lập kế hoạch.
+- Có định hướng gắn bó lâu dài với công ty
+- Có đam mê kinh doanh, có khả năng nắm bắt nhanh thị trường, chăm chỉ, nhiệt tình, năng động, ham học hỏi."
+JD:topdev_2146486,mkt_topdev_2146486,vlu_7460108,Kỹ Sư Dữ Liệu (Data Engineer),TopDev,Kỹ Sư Dữ Liệu (Data Engineer),Tổng Công Ty Hạ Tầng Mạng (VNPT-Net),Chuyên viên,Thương lượng (thị trường),"Độ tuổi:
+- Tuyển dụng đối với các ứng viên không quá 27 tuổi.
+- Không quá 30 tuổi đối với các ứng viên có tối thiểu 05 năm làm việc trong lĩnh vực CNTT
+- Lao động không quá 45 tuổi đối với nhân sự có trình độ đào tạo là Tiến sỹ
+Kỹ năng/chuyên môn nghiệp vụ:
+- Bắt buộc:
+- Ít nhất 2 năm kinh nghiệm nghiên cứu và phát triển BigData.
+- Thành thạo 1 trong các ngôn ngữ lập trình như Java, Scala, Python để triển khai các ứng dụng xử lý dữ liệu lớn.
+- Kiến thức về giám sát, lưu trữ, xử lý dữ liệu phân tán, xử lý dữ liệu lớn trong hệ sinh thái Hadoop bao gồm HDFS, MapReduce, YARN, HBase, Zookeeper, Pig, Hive ...
+- Có kinh nghiệm trong việc xây dựng xử lý dữ liệu quy mô lớn (xử lý hàng loạt – batch processing, xử lý luồng - stream processing)
+- Kiển thức về các loại CSDL (RDBMS, Graph Databases, NoSQL Products, …).
+- Giao tiếp tốt, quản lý công việc hiệu quả, có tinh thần trách nhiệm
+- Ưu tiên
+- K"
+JD:topdev_2146167,mkt_topdev_2146167,vlu_7480102,DevOps Engineer (Middle/Senior),TopDev,DevOps Engineer (Middle/Senior),"CyberLogitec Vietnam Co., Ltd.","Chuyên viên cấp cao, Chuyên viên",Thương lượng (thị trường),"- 4+ years of experience in DevOps, Cloud Operations, System Administration, or Platform Engineering.
+- Bachelor’s degree in Information Technology. Equivalent practical experience is also acceptable.
+- Strong hands-on experience with:
+- At least one major public cloud platform (AWS, Azure, GCP, etc.)
+- CI/CD tools (Jenkins, GitLab CI/CD, GitHub Actions, Argo CD, or similar)
+- Infrastructure as Code (Terraform preferred)
+- Docker and Kubernetes in production environments
+- Solid Linux administration skills; Windows Server knowledge is a plus.
+- Proficiency in scripting (Bash, Python, PowerShell, or similar).
+- Practical understanding of networking fundamentals (DNS, SSL/TLS, HTTP/HTTPS, load balancing, firewall rules, VPN, TCP/IP).
+- Experience with monitoring and logging platforms (Prometheus, Grafana, ELK/EFK, CloudWatch, Datadog, Zabbix, or similar).
+- Soft Skills: Strong troubleshoot"
+JD:topdev_2150804,mkt_topdev_2150804,cntt_httt,System Analyst,TopDev,System Analyst,CÔNG TY CỔ PHẦN MAPS INFOTECH VIỆT NAM,Chuyên viên cấp cao,Thương lượng (thị trường),"- Minimum 3 years’ experience in roles similar to system/business analyst as well as project manager.
+- Must possess can do attitude and focus on delivering realistic outcomes set.
+- Self-motivated, high level of dependability, organization, attention to detail, strong communication and problem-solving skills required. Candidates must be able to efficiently multitask in a fast-paced and challenging environment
+- Familiar with Jira, Project Management tools, etc.
+- Strong team player.
+- Working knowledge of commodity futures trading platforms is a plus
+- High level of English proficiency is preferred."
+JD:topdev_2150596,mkt_topdev_2150596,cntt_httt,SALESFORCE DEVELOPER — US CLIENT PROJECTS,TopDev,SALESFORCE DEVELOPER — US CLIENT PROJECTS,PN Informatics Technology,Chuyên viên cấp cao,Thương lượng (thị trường),"- At least 3 years of hands-on Salesforce development experience.
+- Good knowledge of Apex classes, triggers, asynchronous Apex, and LWC.
+- Experience with SOQL, Salesforce Flow, and Salesforce data models.
+- Understanding of governor limits, bulk processing, sharing rules, and platform security.
+- Experience with API integrations and authentication methods.
+- Familiarity with Git, Salesforce CLI, and deployment processes.
+- Experience with Sales Cloud and/or Service Cloud.
+- Good English communication skills: able to understand requirements, participate in meetings, and explain technical issues.
+- Strong problem-solving skills and the ability to work independently and collaboratively.
+- Willingness to attend scheduled meetings that overlap with US business hours, as agreed with the project team.
+Nice to have
+- Experience working directly with US or international clients.
+- Familiarity w"
+JD:topdev_2150201,mkt_topdev_2150201,vlu_7480102,"SENIOR INFRASTRUCTURE ENGINEER (Network, Server & Virtualisation)",TopDev,"SENIOR INFRASTRUCTURE ENGINEER (Network, Server & Virtualisation)",Công ty TNHH chứng khoán NH Việt Nam (NHSV),Chuyên viên cấp cao,Thương lượng (thị trường),"Essential
+- Bachelor’s degree in information technology, computer science, electronics and telecommunications, or a related field
+- At least 5 years of hands-on infrastructure experience covering network, server and virtualisation
+- Experience designing and configuring L2/L3 switching and routing, firewalls and VPN, and analysing the cause of faults in them
+- Linux and Windows Server administration capability
+- Experience administering directory services, DNS, DHCP and group policy
+- Hands-on VMware vSphere experience including cluster and high-availability operations
+- Backup and disaster recovery design and operations experience
+- On-premise physical infrastructure operations experience, having introduced, configured and replaced servers and network equipment yourself
+- Experience configuring and operating server remote management tools in actual work
+- English sufficient to read vendo"
+JD:topdev_2149945,mkt_topdev_2149945,vlu_7480103,Game Tester,TopDev,Game Tester,CÔNG TY CỔ PHẦN SUNTEK,Chuyên viên,Thương lượng (thị trường),"1. Knowledge expert
+- Proven experience as a Quality Assurance Tester or similar role
+- Have 2 years of experience in the same role.
+- Experienced in writing and executing automated test scripts using Playwright
+2. Skills
+- Experience in project management and QA methodology
+- Ability to document and troubleshoot errors
+- Strong analytical and problem-solving skills
+- Strong organizational skills
+- Effective communication skills.
+3. Attitude
+- Analytical mind and problem-solving aptitude
+- Attention to detail"
+JD:topdev_2149151,mkt_topdev_2149151,vlu_7480103,Senior Software Engineer,TopDev,Senior Software Engineer,CLOUD TECHNOLOGY VN,Chuyên viên cấp cao,Thương lượng (thị trường),"You’re Someone Who:
+- Thrives with autonomy while maintaining strong accountability
+- Takes extreme ownership of your work
+- Adapts quickly when priorities shift
+- Makes pragmatic decisions that balance quality with getting things done
+- Thinks about the bigger picture and how your code impacts real users
+- Communicates fluently in English (written and spoken)
+- Excels at cross-time zone collaboration
+- Can occasionally be available during morning hours for U.S. Pacific time zone overlap
+Here’s What Would Set You Up for Success:
+- 8-9+ years software engineering experience
+- Proven experience building production SaaS platforms
+- Expertise in Java (17/21+) or Node.js (TypeScript preferred) for backend development
+- Frontend experience with React, Redux, and ES6+ JavaScript
+- Experience with microservices architecture and API design
+- Cloud-native development experience (AWS, GCP, or Azure"
+JD:topdev_2149367,mkt_topdev_2149367,qtkd_mkt,Thực tập sinh / Cộng tác viên Phát triển Kinh doanh (Business Development),TopDev,Thực tập sinh / Cộng tác viên Phát triển Kinh doanh (Business Development),Tổng công ty Truyền thông đa phương tiện - VTC,Thực tập,Thương lượng (thị trường),"Tố chất cốt lõi
+- Học hỏi nhanh: nắm bắt nhanh lĩnh vực mới (di sản, merchandise, bán lẻ, du lịch) và tự tìm hiểu khi chưa có hướng dẫn chi tiết.
+- Linh hoạt, thích ứng tốt: sẵn sàng đảm nhận nhiều loại nhiệm vụ và điều chỉnh khi ưu tiên dự án thay đổi.
+- Chủ động và có trách nhiệm: tự đề xuất ý tưởng xử lý công việc, theo việc đến cùng và đúng hạn.
+Kỹ năng
+- Có khả năng nghiên cứu thị trường: tìm kiếm, chọn lọc và phân tích thông tin từ nhiều nguồn.
+- Giao tiếp tự tin, chuyên nghiệp; không ngại chủ động liên hệ và xây dựng quan hệ với đối tác.
+- Viết báo cáo và trình bày mạch lạc, súc tích, hướng đến kết luận.
+- Sử dụng thành thạo công cụ văn phòng (Google Workspace / Microsoft Office); biết dùng công cụ AI để tăng hiệu suất là một lợi thế.
+- Tiếng Anh đọc hiểu tốt; giao tiếp được bằng tiếng Anh là điểm cộng.
+Điểm cộng
+- Sinh viên năm 3, năm 4 hoặc mới tốt nghiệp các ngành Quản trị Kinh"
+JD:topdev_2148865,mkt_topdev_2148865,vlu_7480103,Chuyên viên lập trình Back-end (Java),TopDev,Chuyên viên lập trình Back-end (Java),MobiFone IT,Chuyên viên,Thương lượng (thị trường),"- Tốt nghiệp đại học chính quy trở lên, chuyên ngành CNTT/Toán Tin hoặc tương đương
+- Tiếng Anh trình độ B. Ưu tiên thí sinh có chứng chỉ tiếng Anh quốc tế: TOEIC, IELTS,… và các chứng chỉ quốc tế khác
+- Dưới 35 tuổi
+- Có 3 năm kinh nghiệm trở lên làm việc chuyên sâu trong phát triển Backend bằng Java
+- Kinh nghiệm làm việc với các kiến trúc microservices
+- Thành thạo ngôn ngữ lập trình Java (Java 8 trở lên, ưu tiên Java 11/17+).
+- Hiểu biết về các khái niệm OOP, Design Patterns, SOLID principles.
+- Có kinh nghiệm làm việc chuyên sâu với các framework Java phổ biến như Spring (Spring Boot, Spring MVC, Spring Security, Spring Data), Hibernate/JPA.
+- Kinh nghiệm làm việc với các hệ quản trị cơ sở dữ liệu quan hệ (MySQL, PostgreSQL, Oracle, SQL Server) và NoSQL (MongoDB, Cassandra, Redis).
+- Kinh nghiệm xây dựng và làm việc với RESTful APIs, hiểu biết về các định dạng dữ liệu như JSON, XML."
+JD:topdev_2148302,mkt_topdev_2148302,vlu_7460108,Data Governance,TopDev,Data Governance,CÔNG TY TÀI CHÍNH TÍN DỤNG TIÊU DÙNG TRÁCH NHIỆM HỮU HẠN MỘT THÀNH VIÊN SFINANCE,"Chuyên viên cấp cao, Chuyên viên",Thương lượng (thị trường),"A. NĂNG LỰC KIẾN THỨC, KINH NGHIỆM
+1. Bằng cấp: Bằng cử nhân về Kinh tế, Quản trị kinh doanh, Khoa học Máy tính, Công nghệ Thông tin hoặc một lĩnh vực liên quan. Bằng thạc sĩ là một lợi thế.
+2. Kinh nghiệm: Có từ 2 năm kinh nghiệm ở vị trí Data Governance hoặc vai trò tương tự.
+3. Ngoại ngữ: Sử dụng tốt tiếng Anh trong công việc
+4. Am hiểu sản phẩm, dịch vụ, chính sách của đơn vị
+- Ưu tiên có kinh nghiệm trong lĩnh vực bảo hiểm, ngân hàng hoặc tài chính tiêu dùng.
+- Có kiến thức về ngành tài chính, quen thuộc với các lĩnh vực kinh doanh khác nhau như CRM, tài chính và kế toán, khởi tạo và quản lý khoản vay, v.v. là một lợi thế.
+B. NĂNG LỰC, KỸ NĂNG CHUYÊN MÔN
+- Quản trị dữ liệu: Có kiến thức chuyên sâu về các nguyên tắc quản trị dữ liệu, mô hình dữ liệu, kho dữ liệu và các hệ thống quản lý cơ sở dữ liệu.
+- Kiến thức về quy định pháp lý: Quen thuộc với các luật và quy định về bảo mật dữ l"
+JD:topdev_2147764,mkt_topdev_2147764,vlu_7480103,Tester/QC Engineer,TopDev,Tester/QC Engineer,OSP GROUP,Chuyên viên cấp cao,Thương lượng (thị trường),"Bắt buộc (Must-have)
+- Tốt nghiệp Đại học chuyên ngành CNTT hoặc tương đương.
+- Từ 03 năm kinh nghiệm QC/Tester phần mềm.
+- Hiểu quy trình phát triển phần mềm (SDLC), quy trình kiểm thử (STLC), Agile/Scrum.
+- Nắm vững các loại kiểm thử: Functional Testing, Integration Testing, System Testing, Regression Testing, UAT.
+- Thành thạo kỹ thuật thiết kế Test Case, Test Scenario, Test Checklist và Test Plan.
+- Có kinh nghiệm về API Testing, Database (SQL), kiểm thử Web/Mobile.
+- Hiểu quy trình quản lý lỗi và sử dụng thành thạo các công cụ quản lý lỗi (Jira, Redmine hoặc tương đương).
+- Kiểm thử tích hợp (Integration Testing) giữa các module kế toán và hệ thống ERP liên quan
+- Có khả năng ứng dụng các công cụ AI hỗ trợ kiểm thử trong quá trình phân tích yêu cầu, thiết kế Test Case, tạo dữ liệu kiểm thử, thực thi kiểm thử và phân tích kết quả.
+- Có kinh nghiệm hoặc kiến thức, định hướng phát triể"
+JD:topdev_2147516,mkt_topdev_2147516,cntt_httt,Kỹ sư công nghệ thông tin - Quản trị viên phần mềm và dữ liệu (03),TopDev,Kỹ sư công nghệ thông tin - Quản trị viên phần mềm và dữ liệu (03),CÔNG TY CỔ PHẦN TẬP ĐOÀN DABACO VIỆT NAM,Chuyên viên,Thương lượng (thị trường),"- Nam. Độ tuổi từ 24-35 tuổi, sức khỏe tốt.
+- Tốt nghiệp đại học chính quy chuyên ngành Công nghệ thông tin, Hệ thống thông tin, Khoa học máy tính (khối các trường kỹ thuật: Đại học Bách Khoa, Đại học Quốc gia Hà Nội, Đại học FPT …)
+- Tối thiểu 02 năm kinh nghiệm quản trị hệ thống, triển khai/hỗ trợ phát triển phần mềm doanh nghiệp.
+- Thành thạo SQL; có kinh nghiệm với một số hệ quản trị cơ sở dữ liệu (SQL Server, MySQL, PostgreSQL, Oracle...).
+- Đọc hiểu, chỉnh sửa được mã nguồn bằng ngôn ngữ phổ biến (C#/.NET, Java, PHP, Python...).
+- Ưu tiên hiểu nghiệp vụ kế toán cơ bản, hóa đơn điện tử, chữ ký số và quy trình doanh nghiệp.
+- Ưu tiên có kinh nghiệm phần mềm kế toán, ERP…"
+JD:topdev_2147019,mkt_topdev_2147019,cntt_httt,Chuyên viên Phân tích nghiệp vụ (BA),TopDev,Chuyên viên Phân tích nghiệp vụ (BA),Công ty Dịch vụ Số Bưu điện (Vietnam Post Digital),Chuyên viên,Thương lượng (thị trường),"- Yêu cầu từ 2 năm kinh nghiệm làm IT BA (Ưu tiên BA đã làm từ 1 năm trong mảng thanh toán).
+- Đã có bằng Cao đẳng/Đại học chuyên ngành Điện tử - Viễn thông, CNTT hệ chính quy trở lên.
+- Có khả năng đọc hiểu tài liệu tiếng Anh, làm việc bằng Tiếng Anh là một lợi thế.
+- Khả năng lấy yêu cầu, phân tích yêu cầu nghiệp vụ, viết tài liệu. Tư duy logic tốt. Khả năng bao quát độ phủ của dự án.
+- Sử dụng tốt UML, Microsoft Word, Excel, Project, Visio, Axure, Mockup, Photoshop,… phục vụ tốt cho công việc BA.
+- Khả năng thuyết phục, nhận định và đánh giá cá nhân tốt.
+- Khả năng làm việc với áp lực công việc lớn."
+JD:vnw_2140038,mkt_vnw_2140038,cntt_httt,Feed Operation BA (Business Analyst - Feed Operations) - Chuyên Viên Phân Tích Nghiệp Vụ Vận Hành Feed,VietnamWorks,Feed Operation BA (Business Analyst - Feed Operations) - Chuyên Viên Phân Tích Nghiệp Vụ Vận Hành Feed,Japfa Comfeed Vietnam Ltd,Nhân viên,Thương lượng (thị trường),"KNOWLEDGE, SKILLS & EXPERIENCE / KIẾN THỨC, KỸ NĂNG & KINH NGHIỆM:
+- University degree in HR, Business Administration or related field.
+- At least 5 years of relevant recruitment experience, including hands-on sourcing and team supervision/leadership.
+- Demonstrated success in direct sourcing of Sales roles, ideally Feed, agriculture, FMCG, manufacturing or distribution.
+- Experience with mass recruitment..."
+JD:vnw_2134352,mkt_vnw_2134352,cntt_httt,Business Analyst (MES/Chinese speaking),VietnamWorks,Business Analyst (MES/Chinese speaking),"CyberLogitec Vietnam Co., Ltd.",Nhân viên,Thương lượng (thị trường),"YOUR SKILLS AND EXPERIENCE
+- At least 3 years of hands-on experience in business analysis, implementation, or operation of MES systems.
+- Fluent Chinese communication skills are mandatory, with the ability to participate in meetings, discuss business requirements, and directly handle issues with customers.
+- Good understanding of manufacturing processes and MES systems in manufacturing enterprises.
+- Experience in requirements gathering, business..."
+JD:vnw_2137703,mkt_vnw_2137703,cntt_httt,TMO - Wealth Transformation Business Analyst,VietnamWorks,TMO - Wealth Transformation Business Analyst,Ngân Hàng TMCP Á Châu (ACB),Nhân viên,Thương lượng (thị trường),"Experience
+- 3–6 năm kinh nghiệm tại ngân hàng, chứng khoán, quỹ, công ty tư vấn hoặc Strategy/Transformation Office.
+- Có kinh nghiệm phân tích nghiệp vụ, nghiên cứu hoặc quản lý dự án.
+Competencies
+- Analytical Thinking
+- Structured Problem Solving
+- Research & Benchmarking
+- PowerPoint & Excel
+- Communication
+- Stakeholder Coordination"
+JD:vnw_2137636,mkt_vnw_2137636,tc_kt,"TP Kinh Doanh Khách Hàng Ưu Tiên - TP. HCM, Bà Rịa Vũng Tàu ID1034",VietnamWorks,"TP Kinh Doanh Khách Hàng Ưu Tiên - TP. HCM, Bà Rịa Vũng Tàu ID1034",VPBank - Https://tuyendung.vpbank.com.vn/,Trưởng phòng,Thương lượng (thị trường),"1. Trình độ chuyên môn: Tốt nghiệp Đại học các ngành Tài chính/ Kinh tế
+2. Các Kinh nghiệm liên quan:
+- Có kinh nghiệm và kỹ năng quản lý và chăm sóc KH ưu tiên, KH cao cấp tốt.
+- Ít nhất 02 năm kinh nghiệm ở vị trí quản lý/bán hàng trực tiếp cho phân..."
+JD:vnw_2140156,mkt_vnw_2140156,cntt_httt,CVCC Quản trị dữ liệu (Data Governance) – ID11495,VietnamWorks,CVCC Quản trị dữ liệu (Data Governance) – ID11495,VPBank - Https://tuyendung.vpbank.com.vn/,Nhân viên,Thương lượng (thị trường),"Các yêu cầu / Requirements
+1. Trình độ Học vấn / Educational Qualifications
+- Đại học hoặc cao hơn liên quan đến công nghệ thông tin, toán tin ứng dụng/ Bachelor or higher degrees in information technology, business management.
+2. Kiến thức/ Chuyên môn Có Liên Quan / Relevant Knowledge/ Expertise
+- Cơ sở dữ liệu/ Database
+- Nghiệp..."
+JD:vnw_2142183,mkt_vnw_2142183,cntt_httt,Trưởng Nhóm Chuyển Đổi Số/ Phát Triển Phần Mềm - Nhà máy Đông Anh (có xe đưa đón),VietnamWorks,Trưởng Nhóm Chuyển Đổi Số/ Phát Triển Phần Mềm - Nhà máy Đông Anh (có xe đưa đón),"TOTO Vietnam Co., Ltd",Nhân viên,Thương lượng (thị trường),"- Nam/ Nữ từ 24-35 tuổi, tốt nghiệp Đại học chuyên ngành Công nghệ thông tin, Kỹ thuật phần mềm, Hệ thống thông tin hoặc các ngành liên quan;
+- Tối thiểu 3 năm kinh nghiệm ở vị trí tương đương
+- Nắm vững kiến thức về ngôn ngữ lập trình C#, JavaScript, HTML, CSS và..."
+JD:vnw_2143450,mkt_vnw_2143450,cntt_httt,Senior Data Analyst,VietnamWorks,Senior Data Analyst,Trường Đại Học Văn Lang (VLU),Nhân viên,Thương lượng (thị trường),"What you’ll bring
+- At least 3 years of hands-on experience in data analytics, business intelligence, or analytics engineering, including integrating and reconciling data from multiple sources.
+- Strong SQL skills, including joins, window functions, and query optimization; experience designing analytical models such as star schemas.
+- Experience with Power BI, including data modeling and DAX, or an equivalent BI..."
+JD:vnw_2139971,mkt_vnw_2139971,cntt_httt,Growth Product Manager,VietnamWorks,Growth Product Manager,MISA Jointstock Company,Trưởng phòng,Thương lượng (thị trường),"Chân dung ứng viên
+- Có từ 3 năm kinh nghiệm trong lĩnh vực Growth Hacking, Growth Marketing, Product Growth hoặc Product Management.
+- Có tư duy Growth Hacking, hiểu và vận dụng các mô hình Product-led Growth.
+- Có khả năng phân tích dữ liệu, nghiên cứu hành vi người dùng, sử dụng các công cụ như Google Analytics,..."
+JD:vnw_2140163,mkt_vnw_2140163,tc_kt,"Expert/Senior, Integrated Risk Management (Credit Risk & Capital Adequacy Management) – ID13663",VietnamWorks,"Expert/Senior, Integrated Risk Management (Credit Risk & Capital Adequacy Management) – ID13663",VPBank - Https://tuyendung.vpbank.com.vn/,Nhân viên,Thương lượng (thị trường),"Educational/ Qualifications
+- Tốt nghiệp đại học các chuyên ngành về Tài chính ngân hàng, Toán Tài chính, Tài chính doanh nghiệp, Hệ thống thông tin quản lý, Kinh tế đối ngoại… và các chuyên ngành liên quan FRM là một lợi thế
+Relevant Knowledge/ Expertise
+- Có kiến thức về sản phẩm ngân hàng, quản trị..."
+JD:vnw_2138410,mkt_vnw_2138410,qtkd_mkt,Nhân Viên Kế Hoạch Dịch Vụ,VietnamWorks,Nhân Viên Kế Hoạch Dịch Vụ,Yamaha Motor Vietnam,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học các chuyên ngành: Kinh tế, Quản trị Kinh doanh, Thương mại, Khoa học Dữ liệu, Thống kê Kinh tế hoặc các chuyên ngành liên quan;
+- Tiếng Anh thành thạo, có chứng chỉ TOEIC hoặc tương đương với thang điểm từ 600 trở lên;
+- Thành thạo các kỹ năng máy..."
+JD:vnw_2137910,mkt_vnw_2137910,tc_kt,CVCC Chiến Lược Thu Hồi Nợ - HCM - ID1277,VietnamWorks,CVCC Chiến Lược Thu Hồi Nợ - HCM - ID1277,VPBank - Https://tuyendung.vpbank.com.vn/,Nhân viên,Thương lượng (thị trường),"Các yêu cầu khác
+- Có tối thiểu 3 năm kinh nghiệm làm việc trong lĩnh vực Tài chính Ngân hàng trong đó có 2 năm kinh nghiệm trong lĩnh vực Quản trị nợ/ Quản trị chiến lược THN hoặc Phân tích kinh doanh (mảng thu hồi nợ), có kinh nghiệm về Quản trị rủi ro..."
+JD:vnw_2135538,mkt_vnw_2135538,qtkd_mkt,Project & Sales Admin,VietnamWorks,Project & Sales Admin,Jebsen & Jessen (Vietnam),Nhân viên,Thương lượng (thị trường),"- Tối thiểu 04 năm kinh nghiệm tham gia và triển khai các dự án liên quan.
+- Có khả năng sử dụng tiếng Anh trong công việc.
+- Có kinh nghiệm sử dụng hệ thống SAP hoặc ERP."
+JD:vnw_2143322,mkt_vnw_2143322,cntt_httt,Chuyên Viên Cao Cấp Tích Hợp Hệ Thống SAP/ ERP ( Senior SAP/ ABAP Developer),VietnamWorks,Chuyên Viên Cao Cấp Tích Hợp Hệ Thống SAP/ ERP ( Senior SAP/ ABAP Developer),BIM Group,Nhân viên,Thương lượng (thị trường),"1. Trình độ chuyên môn:
+- Tốt nghiệp đại học chuyên ngành Công nghệ thông tin, Kỹ thuật phần mềm, Khoa học máy tính, Hệ thống thông tin hoặc các chuyên ngành liên quan.
+2. Kinh nghiệm:
+- Có tối thiểu 03 năm kinh nghiệm phát triển phần mềm hoặc tích hợp hệ thống, trong đó ít..."
+JD:vnw_2139545,mkt_vnw_2139545,vlu_7340301,Accountant,VietnamWorks,Accountant,Nghi Son Refinery And Petrochemical LLC – Vietnam,Nhân viên,Thương lượng (thị trường),"- Bachelor's degree or higher in Accounting, Finance, Economics, or equivalent.
+- At least 3 years of accounts payable experience, preferably in a large manufacturing or oil and gas company.
+- Has good English communication and writing skills.
+- Have practical knowledge related to general accounting & tax regulations and accounting issues in manufacturing..."
+JD:vnw_2133698,mkt_vnw_2133698,cntt_httt,Trưởng phòng Quản trị và Phát triển hệ thống ERP,VietnamWorks,Trưởng phòng Quản trị và Phát triển hệ thống ERP,BIM Group,Trưởng phòng,Thương lượng (thị trường),"1. Trình độ chuyên môn:
+Tốt nghiệp đại học trở lên chuyên ngành Công nghệ thông tin, Hệ thống thông tin quản lý, Tài chính – Kế toán, Quản trị doanh nghiệp hoặc các chuyên ngành liên quan.
+2. Kinh nghiệm:
+- Có tối thiểu 07 năm kinh nghiệm trong lĩnh vực ERP, trong đó ít nhất..."
+JD:vnw_2138780,mkt_vnw_2138780,vlu_7510605,Chuyên Viên Kế Hoạch Sản Xuất và Vật Tư,VietnamWorks,Chuyên Viên Kế Hoạch Sản Xuất và Vật Tư,Công Ty TNHH Triple Tree Aroma,Nhân viên,Thương lượng (thị trường),"3.1. Học vấn & kinh nghiệm
+- Đại học: Supply Chain, Quản trị Sản xuất, Kỹ thuật Công nghiệp, Logistics, Hóa học hoặc ngành liên quan.
+- 4–6 năm kinh nghiệm kế hoạch sản xuất/vật tư; trong đó ít nhất 2–3 năm trực tiếp thực hiện MRP cho doanh nghiệp sản xuất nhiều SKU.
+- Đã làm trong môi trường..."
+JD:vnw_2136576,mkt_vnw_2136576,cntt_httt,Senior IT BA (Bank - Fintech),VietnamWorks,Senior IT BA (Bank - Fintech),Ngân Hàng TMCP Quốc Tế Việt Nam (VIB),Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học trở lên các chuyên ngành: Công nghệ Thông tin, Kinh tế, Quản trị Kinh doanh hoặc lĩnh vực liên quan.;
+- Tối thiểu 7 năm (Chuyên gia)/ 5 năm (Chuyên viên cao cấp)/3 năm (Chuyên viên chính)/2 năm (Chuyên viên) trong vai trò tương tự thuộc lĩnh vực Tài chính ngân hàng,..."
+JD:vnw_2123555,mkt_vnw_2123555,vlu_7480103,"C++ Software Engineer (Upto 2000$, Automotive Domain)",VietnamWorks,"C++ Software Engineer (Upto 2000$, Automotive Domain)",LG Electronics Development Vietnam Company Limited,Nhân viên,Thương lượng (thị trường),"- From ~2 years of experience with C++ software development;
+- Bachelor's (or higher) degree in Information Technology, Computer Science, Computer Engineering, Electrical Engineering, Telecommunication Engineering, Mathematics, Mechanics and Informatics or equivalent;
+- Strong motivation to develop career in automotive software field;
+- Software development experience in C++ programming;
+- Having good knowledge with OOP, OOAD (Object-Oriented Analysis..."
+JD:vnw_2142025,mkt_vnw_2142025,vlu_7480103,Embedded Software Development Engineer (Can Start After Tet Holiday),VietnamWorks,Embedded Software Development Engineer (Can Start After Tet Holiday),HYUNDAI Kefico,Mới Tốt Nghiệp,Thương lượng (thị trường),"1) 1+ years of experience in Embedded Software Development, as well as fresh graduates with strong embedded software knowledge and a willingness to learn AUTOSAR technologies.
+2) Proficient in embedded C programming.
+3) Solid understanding of AUTOSAR Classic Platform architecture.
+4) Experienced with AUTOSAR BSW configuration and integration.
+5) Experienced with automotive communication protocols (CAN, LIN, Ethernet).
+6) Familiar..."
+JD:vnw_2135020,mkt_vnw_2135020,vlu_7480103,Chuyên Viên IT Phần Mềm | IT Software Executive,VietnamWorks,Chuyên Viên IT Phần Mềm | IT Software Executive,Công ty cổ phần Victoria Aviation Academy,Nhân viên,Thương lượng (thị trường),"1) Trình độ chuyên môn:
+- Có bằng cấp chuyên ngành Công nghệ Thông tin.
+2) Kinh nghiệm:
+- Có từ 3 năm kinh nghiệm trở lên trong lĩnh vực phát triển phần mềm.
+- Có kinh nghiệm về lập trình web hoặc ứng dụng, cơ sở dữ liệu, API, kiểm thử, triển khai và bảo trì hệ..."
+JD:vnw_2117227,mkt_vnw_2117227,vlu_7480103,Chuyên Viên Lập Trình (Thu Nhập Hấp Dẫn),VietnamWorks,Chuyên Viên Lập Trình (Thu Nhập Hấp Dẫn),Công Ty Cổ Phần Tin Học Viễn Thông Petrolimex (PIACOM),Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp hệ chính quy, ngành CNTT các trường Đại học khối kỹ thuật (ĐH Bách khoa Hà Nội, HV Công nghệ Bưu chính viễn thông, ĐH Công nghệ - ĐHQGHN).
+Backend:
+- Thành thạo ít nhất 1 backend framework: .NET / Java / NodeJS / PHP / Python
+- Hiểu rõ: Mô hình 3-tier..."
+JD:vnw_2142159,mkt_vnw_2142159,vlu_7480103,Test Engineer (Can Start After Tet Holiday),VietnamWorks,Test Engineer (Can Start After Tet Holiday),HYUNDAI Kefico,Mới Tốt Nghiệp,Thương lượng (thị trường),"Fresh graduates with relevant knowledge and skills are also encouraged to apply
+Competence:
+· BSc or MSc degree in computer science, electrical engineering, or an equivalent education.
+· Prefer to have experience in HIL testing, OTA testing, CAN knowledge preferably within the automotive industry...."
+JD:vnw_2138200,mkt_vnw_2138200,vlu_7480103,TECHNICAL PRODUCT OWNER - LOGISTICS PLATFORM,VietnamWorks,TECHNICAL PRODUCT OWNER - LOGISTICS PLATFORM,Công Ty TNHH QTL Logistics,Trưởng phòng,Thương lượng (thị trường),"Bắt buộc (Must have)
+1. Am hiểu sâu khung nghiệp vụ logistics
+- Nắm vững quy trình đầu-cuối: báo giá → đơn hàng → điều phối vận tải → theo dõi hành trình, POD → chi phí, quyết toán → hoá đơn, kế toán, v.v.
+- Điều hành vận tải: đội xe, tài xế, kế hoạch chuyến, nhiên liệu,..."
+JD:vnw_2140759,mkt_vnw_2140759,vlu_7480103,Full Stack Developer,VietnamWorks,Full Stack Developer,Tokio Marine Insurance Viet Nam Company Limited,Nhân viên,Thương lượng (thị trường),"QUALIFICATIONS
+*Experience:
+- 3+ years of experience in Software development.
+- Preferred experience in: Application maintenance, enhancement & support; Insurance, Banking, Finance, or Bancassurance projects.
+*Technical Skills:
+- Front-end: ReactJS, JavaScript/TypeScript, HTML5, CSS3.
+- Back-end: C#, .NET/.NET Core, RESTful APIs.
+- Hands-on experience with SQL databases.
+- Knowledge of Power BI, Microsoft 365, AI Agents, Copilot, or Copilot Studio is a plus.
+*Knowledge & Communication:
+- Good command of English for..."
+JD:vnw_2143464,mkt_vnw_2143464,vlu_7480103,Technical Leader – Identity & Security Platforms - K.CNTT,VietnamWorks,Technical Leader – Identity & Security Platforms - K.CNTT,Ngân Hàng TMCP Đại Chúng Việt Nam,Nhân viên,Thương lượng (thị trường),"Yêu cầu bắt buộc
+Kinh nghiệm:
+Tối thiểu 5 năm kinh nghiệm CNTT, trong đó ít nhất 3 năm về Identity/IAM hoặc Security Platform và 1 năm dẫn dắt kỹ thuật.
+Đã giữ vai trò Technical Lead, Solution Architect hoặc tương đương
+Có kinh nghiệm backend và tích hợp hệ thống, có khả năng xây dựng PoC, API,..."
+JD:vnw_2138360,mkt_vnw_2138360,vlu_7480103,Junior/Middle Fullstack Developer,VietnamWorks,Junior/Middle Fullstack Developer,Loyalversal,Nhân viên,Thương lượng (thị trường),"• Có từ 1 năm kinh nghiệm làm việc thực tế với vai trò developer.
+• Có nền tảng vững về JavaScript/TypeScript, hiểu bản chất những gì mình viết chứ không chỉ dừng ở việc dùng được framework.
+• Đã làm dự án với Node.js và React.
+• Nắm được kiến thức nền về SQL, cơ sở..."
+JD:vnw_2135313,mkt_vnw_2135313,vlu_7480103,Delivery Manager,VietnamWorks,Delivery Manager,One Mount,Trưởng phòng,Thương lượng (thị trường),"- Tốt nghiệp Đại học trở lên chuyên ngành Công nghệ thông tin, Khoa học máy tính, Kỹ thuật, Hệ thống thông tin hoặc các ngành liên quan.
+- Có tối thiểu 8 năm kinh nghiệm trong lĩnh vực công nghệ, trong đó ít nhất 3 năm ở vai trò Delivery Manager, Senior Project Manager, Program Manager..."
+JD:vnw_2120865,mkt_vnw_2120865,vlu_7480103,Phó Phòng Thanh Toán Điện Tử,VietnamWorks,Phó Phòng Thanh Toán Điện Tử,Công Ty Cổ Phần Thanh Toán Quốc Gia Việt Nam,Trưởng phòng,Thương lượng (thị trường),"1. Trình độ học vấn
+- Tốt nghiệp đại học trở lên các chuyên ngành Công nghệ thông tin, Khoa học máy tính, Hệ thống thông tin, Điện tử viễn thông, Công nghệ tài chính hoặc chuyên ngành kỹ thuật phù hợp.
+- Ưu tiên ứng viên có nền tảng hoặc kinh nghiệm thực tế trong lĩnh vực..."
+JD:vnw_2129099,mkt_vnw_2129099,vlu_7480103,Kiến Trúc Sư Phần Mềm (SA),VietnamWorks,Kiến Trúc Sư Phần Mềm (SA),Tập đoàn Bưu chính Viễn thông Việt Nam (VNPT),Nhân viên,Thương lượng (thị trường),"Kỹ năng/chuyên môn nghiệp vụ:
+Bắt buộc:
+• Có tối thiểu 02 năm kinh nghiêm ở vị trí Team leader, tech lead trở lên
+• Kinh nghiệm làm việc với:
+• Java/J2EE hoặc C#
+• RESTful Service/Web API
+• Một trong các Framework: Sping MVC, SpringBoot,.Net Core framework
+• HTML/CSS, Javascript/ JQuery/ Bootstrap, Angular
+• Oracle, Ưu tiên ứng viên có kinh..."
+JD:vnw_2136474,mkt_vnw_2136474,vlu_7480103,Application Software Engineer (Kỹ Sư Ứng Dụng),VietnamWorks,Application Software Engineer (Kỹ Sư Ứng Dụng),CÔNG TY TNHH TDMK,Mới Tốt Nghiệp,Thương lượng (thị trường),"2. Yêu cầu:
+- Tốt nghiệp đại học chính quy chuyên ngành: Công nghệ thông tin, Tự động hóa, Điều khiển tự động,...
+- Có kinh nghiệm sử dụng một trong các ngôn ngữ lập trình C, C#, VB.NET, etc.,
+- Có kinh nghiệm sử dụng các phần mềm Vision Platform như Vision Master, Aurora Vision Studio,..."
+JD:vnw_2134733,mkt_vnw_2134733,vlu_7480103,Nhân Viên Lập Trình (Thu Nhập 22-35 Triệu/ Tháng),VietnamWorks,Nhân Viên Lập Trình (Thu Nhập 22-35 Triệu/ Tháng),Công ty Cổ phần Logistics Hàng không (ALS),Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học/Cao đẳng ngành Computer Science, Computer Information Systems hoặc tương đương;
+- Có tối thiểu 3 năm kinh nghiệm ở vị trí FullStack developer.
+- Thành thạo .NET, SQL Server/T-SQL (truy vấn, stored procedure, xử lý dữ liệu) và ít nhất một frontend framework: Razor Page, ReactJS, AngularJS.
+- Có kinh nghiệm xây..."
+JD:vnw_2142279,mkt_vnw_2142279,vlu_7480103,Lead Frontend,VietnamWorks,Lead Frontend,Hệ thống Giáo Dục Edufit,Nhân viên,Thương lượng (thị trường),"- Trình độ: Cao đẳng/Đại học CNTT, Khoa học máy tính hoặc tương đương; chấp nhận năng lực thực tế nổi bật.
+Kinh nghiệm:
+- Từ 5 năm phát triển frontend web, trong đó tối thiểu 1–2 năm dẫn dắt kỹ thuật/nhóm.
+- Bắt buộc có kinh nghiệm thực tế về AI: ứng dụng AI trong phát..."
+JD:vnw_2142144,mkt_vnw_2142144,vlu_7480103,QA QC Tester Automation,VietnamWorks,QA QC Tester Automation,Ngân Hàng TMCP Quốc Tế Việt Nam (VIB),Nhân viên,Thương lượng (thị trường),"- Đại học trở lên các ngành CNTT, Hệ thống TT, Khoa học Máy tính, Toán Tin hoặc liên quan;
+- Tối thiểu 7 năm (Chuyên gia)/5 năm (Chuyên viên cao cấp)/3 năm (Chuyên viên chính)/2 năm (Chuyên viên) kinh nghiệp trong việc kiểm thử tự động cho ngành Tài chính ngân hàng, Công ty tài chính..."
+JD:vnw_2143398,mkt_vnw_2143398,vlu_7460108,Kỹ sư Nền tảng Dữ liệu (Senior Data Platform Engineer),VietnamWorks,Kỹ sư Nền tảng Dữ liệu (Senior Data Platform Engineer),Công Ty Cổ Phần Tập Đoàn Hòa Phát,Nhân viên,Thương lượng (thị trường),"• Tốt nghiệp đại học chuyên ngành Công nghệ thông tin, Khoa học máy tính, Hệ thống thông tin, Điện tử viễn thông hoặc các ngành có liên quan.
+• Tối thiểu 5 năm kinh nghiệm DevOps/DataOps/SRE hoặc vận hành hệ thống, trong đó 2 năm vận hành nền tảng dữ liệu.
+• Thành thạo Linux,..."
+JD:vnw_2133778,mkt_vnw_2133778,vlu_7460108,Data Science Expert,VietnamWorks,Data Science Expert,Techcombank,Nhân viên,Thương lượng (thị trường),"- 5+ years of experience in Data Science, Decision Science, Quantitative Analytics, Operations Research, Financial Analytics, or related fields.
+- Strong proficiency in Python and SQL.
+- Hands-on experience in time-series forecasting, machine learning, and statistical modeling, with exposure to causal inference, experimentation, optimization, or simulation.
+- Ability to translate business problems into measurable objectives, constraints, and..."
+JD:vnw_2133924,mkt_vnw_2133924,vlu_7460108,Local Data Coordinator (Master Data & Migration) ( Contract 18 months only),VietnamWorks,Local Data Coordinator (Master Data & Migration) ( Contract 18 months only),Công Ty TNHH GEA Việt Nam,Nhân viên,Thương lượng (thị trường),"- Bachelor's degree in Finance, Accounting, Business Administration, Information Systems, IT, or a related field.
+- 5–7 years of relevant experience in Master Data Management, ERP implementation, data migration, Finance, Accounting, or Controlling.
+- Experience with SAP ECC and/or SAP S/4HANA is preferred; prior ERP implementation or data migration project experience is an advantage.
+- Good Excel skills and experience with..."
+JD:vnw_2138250,mkt_vnw_2138250,vlu_7460108,Trưởng Nhóm Thống Kê,VietnamWorks,Trưởng Nhóm Thống Kê,CÔNG TY CỔ PHẦN GIẶT ỦI XANH,Trưởng phòng,Thương lượng (thị trường),"Yêu cầu công việc:
+- Giới tính: Nam hoặc Nữ
+- Độ tuổi: 25 – 40 tuổi
+- Trình độ: Tốt nghiệp Cao đẳng/Đại học (liên quan kế toán, phân tích dữ liệu, IT)
+- Kinh nghiệm:
++ Có từ 01-03 năm kinh nghiệm ở vị trí giám sát, trưởng nhóm liên quan đến vị trí thống kê số liệu hoặc phân tích..."
+JD:vnw_2135312,mkt_vnw_2135312,vlu_7460108,Associate Decision Scientist (Data Science) - Meta Performance,VietnamWorks,Associate Decision Scientist (Data Science) - Meta Performance,Crossian Việt Nam,Nhân viên,Thương lượng (thị trường),"WHAT WE ARE LOOKING FOR
+- Education: Bachelor's degree in Mathematics & Computer Science, Computer Science, IT, Data Science, Applied Mathematics or Statistics, from a technical university (e.g. HUST, VNU-UET, VNU-HCMUS, HCMUT, UIT) or an overseas technical program. Good degree classification or above.
+- Math foundation: Strong foundation in Discrete Mathematics and Probability & Statistics. A math or..."
+JD:vnw_2135310,mkt_vnw_2135310,vlu_7460108,Junior Data Scientist - Meta Performance,VietnamWorks,Junior Data Scientist - Meta Performance,Crossian Việt Nam,Mới Tốt Nghiệp,Thương lượng (thị trường),"WHAT WE ARE LOOKING FOR
+- Education: Bachelor's degree in Mathematics & Computer Science, Applied Mathematics, Statistics, Computer Science or Data Science, from a technical university (e.g. HUST, VNU-UET, VNU-HCMUS, HCMUT, UIT).
+- Math foundation: Solid probability, statistics and discrete mathematics. A math or informatics olympiad, ICPC or research award is a strong plus.
+- Statistics & Experimentation: Hypothesis testing,..."
+JD:vnw_2140160,mkt_vnw_2140160,vlu_7460108,CVCC Vận hành hệ thống CNTT (Senior System Operation) – ID10601,VietnamWorks,CVCC Vận hành hệ thống CNTT (Senior System Operation) – ID10601,VPBank - Https://tuyendung.vpbank.com.vn/,Nhân viên,Thương lượng (thị trường),"Trình độ đào tạo
+Đại học in Công nghệ thông tin or Tài chính ngân hàng
+Các yêu cầu về năng lực
+- Trình độ Học vấn / Educational Qualifications
+- Đại học hoặc cao hơn liên quan đến 1 trong các ngành kinh tế, tài chính, ngân hàng, hoặc công nghệ thông tin, toán tin ứng dụng, ngoại thương…
+- Kiến..."
+JD:vnw_2142849,mkt_vnw_2142849,vlu_7460108,Service Delivery Principal Engineer (Server Virtualization/ AI Networking),VietnamWorks,Service Delivery Principal Engineer (Server Virtualization/ AI Networking),Dell Global Business Center,Nhân viên,Thương lượng (thị trường),"Essential Requirements
+- 3–8 years of hands-on physical server installation, configuration and deployment (Dell PowerEdge, BIOS, firmware, RAID, iDRAC).
+- Server Virtualization deployment experience (KVM, Nutanix).
+- AI networking experience (BGP, EVPN, VXLAN, InfiniBand).
+- Container deployment experience (Docker, Kubernetes, OpenShift).
+- Hands-on networking deployment and configuration (Ethernet, VLANs, routing, switching).
+- Experience with Dell PowerSwitch or NVIDIA networking solutions (Spectrum, InfiniBand).
+- Backup solution deployment experience (NetWorker,..."
+JD:vnw_2141422,mkt_vnw_2141422,vlu_7460108,Senior Machine Learning & Industrial Data Specialist,VietnamWorks,Senior Machine Learning & Industrial Data Specialist,Công Ty TNHH Mi-Jack Manufacturing Global Viet Nam,Nhân viên,Thương lượng (thị trường),"- Education : Bachelor's degree in Computer Science, Data Engineering, AI/ML, Electrical/Automation Engineering, IT, or a related field (or equivalent experience).
+- Language: English speaking proficiency is required.
+- Experience & Core Competencies : 5+ years of professional experience in machine learning and applied AI solutions, with 2+ years working directly with industrial IoT, telemetry, or PLC time-series data.
+- Machine Learning Expertise: ..."
+JD:vnw_2129185,mkt_vnw_2129185,vlu_7480102,LG Haiphong - Information Security Staff/ Nhân Viên Bảo Mật Thông Tin,VietnamWorks,LG Haiphong - Information Security Staff/ Nhân Viên Bảo Mật Thông Tin,LG Electronics Việt Nam Hải Phòng,Mới Tốt Nghiệp,Thương lượng (thị trường),"- University graduated, major in Law / Data Administration / Engineering or related
+- Have working experience in information security system is prefer
+- Fluent in English skills is required
+- Fluent in MS. Office (Excel, Power Point, Word)
+- Good communication skill/ Teamwork
+- Good at making report skill and presentation skill
+- Dynamic, positive thinking and aggressive in..."
+JD:vnw_2135983,mkt_vnw_2135983,vlu_7480102,Chuyên Viên Đảm Bảo An Toàn Thông Tin Mạng (Cyber Security),VietnamWorks,Chuyên Viên Đảm Bảo An Toàn Thông Tin Mạng (Cyber Security),Chi Nhánh Trung Tâm Công Nghệ Thông Tin Tập Đoàn Bảo Việt,Nhân viên,Thương lượng (thị trường),"1. Yêu cầu tối thiểu
+1.1 Trình độ chuyên môn
+- Đào tạo: Tốt nghiệp Đại học chuyên ngành CNTT, An toàn thông tin, Toán tin hoặc Tin học.
+- Ngoại ngữ: Yêu cầu kỹ năng đọc hiểu tốt tiếng Anh để có thể nghiên cứu các tài liệu nghiệp vụ, kỹ thuật. Nghe hiểu và giao..."
+JD:vnw_2138423,mkt_vnw_2138423,vlu_7480102,IT Security Specialist (Cyber Security And PCI DSS),VietnamWorks,IT Security Specialist (Cyber Security And PCI DSS),Public Bank Vietnam Ltd,Nhân viên,Thương lượng (thị trường),"- Degree in information security, computer science or a related field.
+- At least 3 years in information security operations, preferably in a bank or payment business.
+- Hands-on SIEM, vulnerability scanning and incident handling.
+- Working knowledge of PCI DSS and ISO/IEC 27001.
+- Good understanding of network security, firewalls, encryption and identity and access management.
+- Good..."
+JD:vnw_2137142,mkt_vnw_2137142,vlu_7480201,IT Helpdesk & Onsite Support Engineer (12 Month Contractor),VietnamWorks,IT Helpdesk & Onsite Support Engineer (12 Month Contractor),Sumitomo Mitsui Banking Corporation (SMBC),Nhân viên,Thương lượng (thị trường),"Experience
+• 1-3 years of experience in IT Helpdesk, Desktop Support, or End User Support.
+• Experience supporting corporate office users.
+Technical Skills
+Required
+• Windows 10/11 administration and troubleshooting
+• Microsoft Office / Microsoft 365
+• Active Directory fundamentals
+• PC, laptop, printer and peripheral troubleshooting
+• Basic LAN and Wi-Fi troubleshooting
+• IT asset management
+• Ticket handling and customer support
+Language
+• Vietnamese: Fluent
+•..."
+JD:vnw_2135331,mkt_vnw_2135331,vlu_7340115,[TUYỂN GẤP] NHÂN VIÊN DIGITAL MARKETING,VietnamWorks,[TUYỂN GẤP] NHÂN VIÊN DIGITAL MARKETING,Công ty TNHH Đa Lộc,Nhân viên,Thương lượng (thị trường),"YÊU CẦU ỨNG VIÊN
+- Tốt nghiệp Đại học chuyên ngành Marketing, Quản trị kinh doanh, Kinh tế,...
+- Có kiến thức nền tảng về Marketing, am hiểu Digital Marketing và cách thức vận hành của các nền tảng truyền thông số.
+- Có kinh nghiệm triển khai quảng cáo trên các nền tảng như Meta, Google, Zalo...; biết sử..."
+JD:vnw_2122879,mkt_vnw_2122879,vlu_7340115,Trade Marketing Executive | Retail & Omnichannel Execution,VietnamWorks,Trade Marketing Executive | Retail & Omnichannel Execution,Công Ty TNHH Thương Mại Vạn An,Nhân viên,Thương lượng (thị trường),"III. YÊU CẦU ỨNG VIÊN
+• Tốt nghiệp Cao đẳng/Đại học chuyên ngành Marketing, Quản trị kinh doanh, Thương mại hoặc ngành liên quan.
+• Có khoảng 1–3 năm kinh nghiệm Trade Marketing, Retail Marketing, Sales Support hoặc triển khai hoạt động tại điểm bán; ưu tiên FMCG, sữa, dinh dưỡng trẻ em, mẹ & bé..."
+JD:vnw_2133107,mkt_vnw_2133107,vlu_7340115,Marketing & Communication Specialist,VietnamWorks,Marketing & Communication Specialist,Công Ty TNHH Oji Liquid Pak,Nhân viên,Thương lượng (thị trường),"- A degree in Communications, Public Relations, Marketing, Journalism, or a related field.
+- Around 5 years of relevant experience in marketing communications, PR, or corporate communications — ideally in a B2B, manufacturing, FMCG, or multinational environment.
+- Proven hands-on experience across PR, content creation, social media management, event coordination, and lead-generation campaigns.
+- Strong writing, editing, and storytelling skills in..."
+JD:vnw_2135478,mkt_vnw_2135478,vlu_7340115,Global E-commerce Marketing Manager,VietnamWorks,Global E-commerce Marketing Manager,CÔNG TY CỔ PHẦN CS GROUP,Trưởng phòng,Thương lượng (thị trường),"3. Requirements
+- Education: university degree in Marketing, Digital Marketing, International Business, Business Administration or a related field. Preferred universities: National Economics University, Foreign Trade University, Thuongmai University, RMIT…
+- Experience: 2–3 years of hands-on e-commerce Performance/Growth experience; have managed a multi-channel or multi-brand team.
+- Track record: have directly led multi-channel revenue of over USD 3,000,000/year, with evidence.
+- Ad channels:..."
+JD:vnw_2120193,mkt_vnw_2120193,vlu_7340115,Marketing Communication Staff,VietnamWorks,Marketing Communication Staff,Công Ty TNHH Ô Tô Mitsubishi Việt Nam,Nhân viên,Thương lượng (thị trường),"Requirements
+• Education: Bachelor’s Degree in marketing, Communications, Business Administration, or a related field.
+• Experience: Experience: 2 – 3 years of proven experience in Marketing, Brand Management, or Event Management. Prior experience in launch campaigns or cross-functional projects within the Automotive, High-Tech, or similar industries is highly preferred.
+• Knowledge : IMC (Integrated Marketing Communications), Digital Marketing,..."
+JD:vnw_2143453,mkt_vnw_2143453,vlu_7340115,Performance Creative Specialist (Global E-Commerce),VietnamWorks,Performance Creative Specialist (Global E-Commerce),Crossian Việt Nam,Nhân viên,Thương lượng (thị trường),"- A bachelor’s degree in Marketing, Data Analysis, Economics, or a related field
+- 3+ years in Content Creation, Performance Marketing, or User Acquisition for apps/games, with a strong creative track record
+- Strong content development skills: a solid grasp of content components and elements, brief creation, and content flow design; able to turn market and data insights into..."
+JD:vnw_2120808,mkt_vnw_2120808,vlu_7340115,[Hà Nội] Nhân Viên Quản Lý Nhãn Hàng ETC - PS/ PM (TN Đại Học Dược),VietnamWorks,[Hà Nội] Nhân Viên Quản Lý Nhãn Hàng ETC - PS/ PM (TN Đại Học Dược),Công Ty Cổ Phần Dược Phẩm Thiên Thảo,Nhân viên,Thương lượng (thị trường),"Yêu cầu bắt buộc:
+- Tốt nghiệp đại học Dược Hà Nội
+- Tiếng Anh giao tiếp tốt
+- Có khả năng thuyết trình tốt
+- Có kinh nghiệm là 1 lợi thế
+Ưu tiên:
+- Ứng viên yêu thích và hiểu biết lĩnh vực Marketing về dược phẩm, TPBVSK, quản lý nhãn hàng.
+- Có khả năng sáng tạo,..."
+JD:vnw_2132962,mkt_vnw_2132962,vlu_7340115,Marketing Director — Luxury & Artisanal Brand (Long Biên - Hà Nội),VietnamWorks,Marketing Director — Luxury & Artisanal Brand (Long Biên - Hà Nội),Công Ty TNHH Babeeni Việt Nam,Trưởng phòng,Thương lượng (thị trường),"- Tốt nghiệp Đại học chuyên ngành Marketing, Kinh doanh hoặc liên quan.
+- Ưu tiên MBA hoặc học tập tại môi trường quốc tế.
+- Tối thiểu 5–7 năm kinh nghiệm ở vị trí quản lý Marketing/Thương hiệu. Ưu tiên ứng viên đến từ các lĩnh vực: Thời trang cao cấp, trang sức, nghỉ dưỡng..."
+JD:vnw_2134645,mkt_vnw_2134645,vlu_7340115,Brand Marketing Manager - Trưởng phòng Thương hiệu,VietnamWorks,Brand Marketing Manager - Trưởng phòng Thương hiệu,Tập Đoàn Karofi Holding,Trưởng phòng,Thương lượng (thị trường),"- Có từ trên 3 - 5 năm kinh nghiệm ở vị trí tương đương; Ưu tiên có kinh nghiệm ngành Điện máy, Điện tử, Hàng gia dụng, FMCG.
+- Có kinh nghiệm mạnh về branding: nghiên cứu insight, định vị, chiến lược thương hiệu và chuyển hóa thành các chiến dịch hiệu quả.
+- Ưu tiên ứng..."
+JD:vnw_2132868,mkt_vnw_2132868,vlu_7340115,ICT Brand & Marketing Manager / Specialist (Huawei Enterprise Business),VietnamWorks,ICT Brand & Marketing Manager / Specialist (Huawei Enterprise Business),Công Ty TNHH Công Nghệ Huawei Việt Nam,Trưởng phòng,Thương lượng (thị trường),"- A Bachelor’s degree or higher; major in Marketing, Design, Multimedia, or a related field.
+- Minimum of 4 years' experience in branding and marketing, with a strong preference for candidates from the ICT sector.
+- Demonstrate willingness and enthusiasm to invest in Huawei’s enterprise business sector, with a strong sense of self-motivation, resilience, and a results-driven mindset, as..."
+JD:vnw_2137001,mkt_vnw_2137001,vlu_7340115,Trưởng Phòng Marketing Multi-Brand F&B & Entertainment,VietnamWorks,Trưởng Phòng Marketing Multi-Brand F&B & Entertainment,"Công Ty BBB Thăng Long (Chuỗi Nhà Hàng Tòng, Chaoxian, Lẩu Phan)",Trưởng phòng,Thương lượng (thị trường),"• Có tối thiểu 5 năm kinh nghiệm trong lĩnh vực Marketing, trong đó có ít nhất 2 năm ở vị trí quản lý cấp Head/Manager trở lên.
+• Ưu tiên ứng viên từng làm trong ngành F&B, chuỗi nhà hàng, bán lẻ, dịch vụ, nightlife, entertainment, event hoặc hospitality.
+• Có kinh nghiệm quản lý..."
+JD:vnw_2136080,mkt_vnw_2136080,vlu_7340115,Motion Designer & Video Editor (Video Ads),VietnamWorks,Motion Designer & Video Editor (Video Ads),Crossian Việt Nam,Nhân viên,Thương lượng (thị trường),"WHAT WE ARE LOOKING FOR
+WHAT YOU CAN EXPECT
+At Crossian, our people are the key to our success. We believe in creating an attractive total compensation package (TCP) that not only retains employees but allows them to excel in their profession. These include:"
+JD:vnw_2141442,mkt_vnw_2141442,vlu_7340115,E-Commerce Specialist (Amazon),VietnamWorks,E-Commerce Specialist (Amazon),Crossian Việt Nam,Nhân viên,Thương lượng (thị trường),"WHAT WE ARE LOOKING FOR
+1. Educational Background: Bachelor's degree in Marketing, Business, Economics, Finance, Data Analytics, Computer Science, or a related field.
+2. Experience:
+- 2+ years of hands-on experience in managing, optimizing, and scaling Amazon Ads campaigns (SP, SB, SD), with strong knowledge of Seller Central and performance-driven advertising strategies. Experience managing multiple ASINs and scaling..."
+JD:vnw_2125902,mkt_vnw_2125902,vlu_7340115,Account Team Leader Tại Media/ Communications Agency (Trưởng Nhóm Quản Lý Dự Án Truyền Thông),VietnamWorks,Account Team Leader Tại Media/ Communications Agency (Trưởng Nhóm Quản Lý Dự Án Truyền Thông),Công Ty Cổ phần TAJ Việt Nam,Trưởng phòng,Thương lượng (thị trường),"● Trình độ:
+○ Bằng cấp: Tốt nghiệp Đại học, ưu tiên chuyên ngành MKT, PR, Truyền thông, Quản trị kinh doanh, Du học sinh...
+○ Am hiểu, có năng lực triển khai dự án truyền thông tổng thể (IMC)
+○ Có thế mạnh ở ít nhất một trong các lĩnh vực: Performance marketing, Creative planning, Production..."
+JD:vnw_2119084,mkt_vnw_2119084,vlu_7340115,Head of E-commerce,VietnamWorks,Head of E-commerce,Vietnamworks' Client,Trưởng phòng,Thương lượng (thị trường),"QUALIFICATIONS & REQUIREMENTS
+1. Education & Experience
+- Bachelor's degree in Business Administration, Marketing, E-commerce, or a related field.
+- 8–10 years of relevant experience in e-commerce or online sales, including at least 3–5 years in a leadership role.
+- Experience in beauty/personal care, FMCG, retail, or consumer goods is strongly preferred.
+2. Business & Financial Management
+- Proven track record in driving e-commerce..."
+JD:vnw_2134891,mkt_vnw_2134891,qtkd_mkt,Trưởng phòng kinh doanh,VietnamWorks,Trưởng phòng kinh doanh,KHCN,Trưởng phòng,Thương lượng (thị trường),"• Độ tuổi: 25 - 35 tuổi
+• Trình độ: Tốt nghiệp Đại học/ Cao đẳng trở lên
+• Tối thiểu 1 năm kinh nghiệm quản lý đội ngũ từ 5 nhân viên trở lên
+• Ứng viên có kinh nghiệm trong ngành Bảo hiểm, Tài chính, Ngân hàng, Kinh doanh, Dịch vụ Khách hàng, Giáo dục,…..."
+JD:vnw_2122013,mkt_vnw_2122013,qtkd_mkt,Trưởng Phòng Kinh Doanh,VietnamWorks,Trưởng Phòng Kinh Doanh,CTCP Chăm sóc sức khỏe đường ruột Việt Nam,Trưởng phòng,Thương lượng (thị trường),"- Tối thiểu 03 năm kinh nghiệm trong lĩnh vực Sales/Kinh doanh; có khả năng xây dựng chiến lược, lập kế hoạch kinh doanh và phân tích hiệu quả theo từng kênh.
+- Ưu tiên ứng viên từng đảm nhiệm vị trí Sales Manager, Trưởng phòng Kinh doanh hoặc vị trí quản lý tương đương.
+- Ưu tiên ứng..."
+JD:vnw_2137305,mkt_vnw_2137305,qtkd_mkt,[HCM] Trưởng Phòng Kinh Doanh (Thu Nhập Hấp Dẫn),VietnamWorks,[HCM] Trưởng Phòng Kinh Doanh (Thu Nhập Hấp Dẫn),Thời Trang Adidas - Công Ty Cổ Phần Đầu Tư Thương Mại Phượng Hoàng,Trưởng phòng,Thương lượng (thị trường),"Học vấn:
+- Tốt nghiệp Đại học trở lên các chuyên ngành liên quan đến Kinh tế, QTKD (ưu tiên các UV tốt nghiệp Trường Đại học KTQD, Thương mại, Ngoại Thương).
+Kinh nghiệm:
+- Ứng viên có kinh nghiệm từ 05 năm, vị trí tương đương trong các ngành thời trang, hàng tiêu dùng, bán..."
+JD:vnw_2140532,mkt_vnw_2140532,qtkd_mkt,Quản Lý Kinh Doanh Khu Vực (ASM) - Lương upto 40tr,VietnamWorks,Quản Lý Kinh Doanh Khu Vực (ASM) - Lương upto 40tr,CÔNG TY TNHH DAICHI VIỆT NAM,Trưởng phòng,Thương lượng (thị trường),"• Có kinh nghiệm bán hàng thị trường hoặc quản lý khu vực.
+• Ưu tiên ứng viên có kinh nghiệm trong ngành phụ tùng xe máy, dầu nhớt hoặc hệ thống phân phối NPP.
+• Sẵn sàng đi công tác thường xuyên.
+• Chủ động, quyết liệt, bám thị trường, chịu áp lực tốt.
+* Quyền lợi:..."
+JD:vnw_2124809,mkt_vnw_2124809,qtkd_mkt,Trưởng Phòng Kinh Doanh Quốc Tế Thị Trường Việt Nam (Sợi Melange),VietnamWorks,Trưởng Phòng Kinh Doanh Quốc Tế Thị Trường Việt Nam (Sợi Melange),CÔNG TY TNHH CÔNG NGHIỆP NICHE VIỆT NAM,Mới Tốt Nghiệp,Thương lượng (thị trường),"YÊU CẦU: Tiếng Trung lưu loát, biết thêm tiếng Anh là một lợi thế ( ưu tiên sinh viên ngôn ngử trung yêu thích kinh doanh Công ty sẽ đào tạo nghiệp vụ).
+Nam ngoại hình dễ nhìn, nhanh nhẹn, biết giao tiếp, có thể đi công tác trong nước."
+JD:vnw_2135400,mkt_vnw_2135400,qtkd_mkt,Giám Đốc Kinh Doanh,VietnamWorks,Giám Đốc Kinh Doanh,"Volkswagen Vietnam - Trend Motor Vietnam Co., Ltd.",Giám Đốc và Cấp Cao Hơn,Thương lượng (thị trường),"• Tối thiểu 3 năm kinh nghiệm ở vị trí tương đương.
+• Có kinh nghiệm làm việc trong ngành ô tô.
+• Kỹ năng giao tiếp và thương lượng xuất sắc.
+• Khả năng phân tích và xử lý dữ liệu tốt.
+• Tư duy chiến lược và khả năng làm việc độc lập.
+• Có khả năng..."
+JD:vnw_2138256,mkt_vnw_2138256,qtkd_mkt,"Giám Đốc, Nâng Cao Vận Hành & Giải Pháp Kinh Doanh | Director, Opex And Business Delivery Solutions",VietnamWorks,"Giám Đốc, Nâng Cao Vận Hành & Giải Pháp Kinh Doanh | Director, Opex And Business Delivery Solutions",Chubb Life Vietnam,Giám Đốc và Cấp Cao Hơn,Thương lượng (thị trường),"- Yêu cầu công việc | Requirements
+- Trình độ | Education: Đại học trở lên (Quản trị, Kỹ thuật, CNTT, Tài chính hoặc tương đương); ưu tiên MBA
+Bachelor's degree or above (Business, Engineering, IT, Finance or related); MBA preferred
+- Kinh nghiệm | Experience: Tối thiểu 12 năm, trong đó ít nhất 5 năm quản lý cấp cao..."
+JD:vnw_2139452,mkt_vnw_2139452,qtkd_mkt,Key Account & Business Development Manager (Pharmacy/ B2B/ Mont Chains),VietnamWorks,Key Account & Business Development Manager (Pharmacy/ B2B/ Mont Chains),Công Ty Cổ Phần Sữa Việt Nam (Vinamilk),Trưởng phòng,Thương lượng (thị trường),"EDUCATION AND PROFESSION:
+- Bachelor Degree.
+- Priority is given to majors in Marketing, Business Administration, International Business, Foreign Economics, Foreign Trade or related Economics majors.
+EXPERIENCE:
+• At least 10 years of sales experience , including in Pharmacy/ B2B/ MONT Chains;
+• At least 5 years experiences to play managerial sales role in multinational companies/large-scale consumer goods or fast-moving..."
+JD:vnw_2124866,mkt_vnw_2124866,qtkd_mkt,"Giám Đốc Kinh Doanh Vùng (Thái Nguyên, Đồng Nai, Bình Phước, Tây Ninh)",VietnamWorks,"Giám Đốc Kinh Doanh Vùng (Thái Nguyên, Đồng Nai, Bình Phước, Tây Ninh)",CÔNG TY CỔ PHẦN ĐẦU TƯ Ô TÔ HẢI ÂU,Giám Đốc và Cấp Cao Hơn,Thương lượng (thị trường),"1. Yêu cầu về năng lực chuyên môn:
+• Tốt nghiệp chuyên ngành quản trị kinh doanh, kỹ thuật hoặc các ngành liên quan.
+• Biết tiếng anh hoặc tiếng trung
+• Kỹ năng lập kế hoạch, quản lý và phân công công việc
+• Kỹ năng quản lý đội nhóm
+• Khả năng phân tích và giải quyết..."
+JD:vnw_2127050,mkt_vnw_2127050,vlu_7340122,Quản Lý Thương Mại Điện Tử (E-commerce Leader),VietnamWorks,Quản Lý Thương Mại Điện Tử (E-commerce Leader),Công ty Cổ phần Y tế An Vinh - Orthomol,Trưởng phòng,Thương lượng (thị trường),"- Tốt nghiệp Đại học chuyên ngành TMĐT, Marketing, Quản trị kinh doanh hoặc liên quan.
+- Có 3–5 năm kinh nghiệm TMĐT.
+- Am hiểu Shopee, TikTok Shop, quảng cáo sàn và các chỉ số vận hành bán hàng.
+- Có kỹ năng lập kế hoạch, phân tích dữ liệu và tối ưu hiệu quả kinh doanh.
+- Ưu tiên kinh nghiệm..."
+JD:vnw_2123476,mkt_vnw_2123476,vlu_7340122,Trưởng Phòng Thương Mại Điện Tử / E-Commerce Manager (Shopee & Tiktok Shop),VietnamWorks,Trưởng Phòng Thương Mại Điện Tử / E-Commerce Manager (Shopee & Tiktok Shop),CÔNG TY TNHH THƯƠNG MẠI VÀ XUẤT NHẬP KHẨU ĐẠT MINH,Trưởng phòng,Thương lượng (thị trường),"Độ tuổi
+• Không giới hạn.
+Kinh nghiệm
+• Tốt nghiệp các chuyên ngành Quản trị kinh doanh, Marketing, Thương mại điện tử, Công nghệ thông tin hoặc các ngành có liên quan.
+• Tối thiểu 3 - 5 năm kinh nghiệm ở vị trí Trưởng nhóm (Leader) hoặc Trưởng phòng (Manager) E-commerce. Có kinh nghiệm thực chiến..."
+JD:vnw_2134239,mkt_vnw_2134239,vlu_7340122,Leader E-Commerce (Trưởng nhóm Thương Mại Điện Tử),VietnamWorks,Leader E-Commerce (Trưởng nhóm Thương Mại Điện Tử),CÔNG TY TNHH VIETNAMFISHING,Trưởng phòng,Thương lượng (thị trường),"Học vấn
+- Tốt nghiệp Đại học; ưu tiên chuyên ngành Kinh doanh, Thương mại điện tử, Marketing hoặc các ngành liên quan.
+Kinh nghiệm
+- Tối thiểu 01 năm kinh nghiệm Quản lý đội ngũ E-commerce 2 kênh Shopee và TikTokShop .
+- Có kinh nghiệm trực tiếp tổ chức, điều hành livestream bán hàng.
+- Có kinh nghiệm ngành đồ câu cá,..."
+JD:vnw_2143105,mkt_vnw_2143105,vlu_7340122,Nhân Viên Vận Hành Sàn Thương Mại Điện Tử ( E-commerce),VietnamWorks,Nhân Viên Vận Hành Sàn Thương Mại Điện Tử ( E-commerce),Công ty TNHH WEPRO,Trưởng phòng,Thương lượng (thị trường),"- Tối thiểu 1-3 năm kinh nghiệm thực chiến trong việc vận hành shop trên Shopee, TikTok Shop, có khả năng tự chạy quảng cáo và đăng ký các chiến dịch lớn.
+- Có kết quả kinh doanh cụ thể để chứng minh năng lực (doanh thu, ROAS, chỉ số tăng trưởng qua các mùa..."
+JD:vnw_2132195,mkt_vnw_2132195,vlu_7340122,Ecommerce Manager/ Trưởng phòng Thương Mại Điện Tử,VietnamWorks,Ecommerce Manager/ Trưởng phòng Thương Mại Điện Tử,CÔNG TY CỔ PHẦN TRUYỀN THÔNG CHANDA,Trưởng phòng,Thương lượng (thị trường),"- Ứng viên tốt nghiệp Đại học chuyên ngành Thương mại điện tử, Marketing, Quản trị kinh doanh, Kinh tế hoặc các ngành liên quan (ưu tiên năng lực thực chiến và kết quả kinh doanh hơn bằng cấp).
+- Tối thiểu 3–5 năm kinh nghiệm trong lĩnh vực Thương mại điện tử, Digital Marketing hoặc kinh..."
+JD:vnw_2143319,mkt_vnw_2143319,vlu_7340116,Chuyên Viên Phát Triển Kinh Doanh Bất Động Sản,VietnamWorks,Chuyên Viên Phát Triển Kinh Doanh Bất Động Sản,Công ty Cổ phần CF Group,Nhân viên,Thương lượng (thị trường),"Giới tính/Độ tuổi: Nam; Dưới 38 tuổi
+Trình độ:
+Tốt nghiệp Đại học chuyên ngành Xây dựng, Kinh tế, Quản trị kinh doanh, Bất động sản hoặc chuyên ngành liên quan.
+Kinh nghiệm làm việc:
+• Tối thiểu 05 năm kinh nghiệm phát triển kinh doanh, quản lý dự án hoặc kinh doanh bất động sản.
+• Ưu tiên..."
+JD:vnw_2126723,mkt_vnw_2126723,vlu_7340116,Nhân Viên Kinh Doanh Bất Động Sản (Tiếng Trung),VietnamWorks,Nhân Viên Kinh Doanh Bất Động Sản (Tiếng Trung),Green I–Park,Nhân viên,Thương lượng (thị trường),"• Có khả năng biên phiên dịch tốt (sử dụng thành thạo 4 kỹ năng Tiếng Trung)
+• Tốt nghiệp Đại học chuyên ngành kinh doanh, ngôn ngữ (Ưu tiên ứng viên du học, tốt nghiệp ĐH Ngoại Thương, ĐH Ngoại ngữ … )
+• Nhiệt huyết, ham học hỏi
+• Luôn sẵn sàng tinh thần dấn..."
+JD:vnw_2138261,mkt_vnw_2138261,vlu_7340116,"Phó Giám Đốc, Quản Lý Tài Sản & Bất Động Sản/ Assistant Manager, Property Management & Real Estate",VietnamWorks,"Phó Giám Đốc, Quản Lý Tài Sản & Bất Động Sản/ Assistant Manager, Property Management & Real Estate",Chubb Life Vietnam,Trưởng phòng,Thương lượng (thị trường),"Yêu cầu công việc
+- Tốt nghiệp đại học chuyên ngành phù hợp.
+Bachelor’s degree in a relevant discipline
+- Có ít nhất 7 năm kinh nghiệm trong quản lý văn phòng, cơ sở vật chất, bất động sản hoặc lĩnh vực liên quan.
+At least 7 years of experience in office management, facilities, real estate, or a..."
+JD:vnw_2140062,mkt_vnw_2140062,vlu_7340116,Nhân Viên Kinh Doanh Bất Động Sản - Lương Cứng Từ 8-25Tr/tháng + Hoa Hồng 500 Triệu/giao Dịch - Không Áp Doanh Số,VietnamWorks,Nhân Viên Kinh Doanh Bất Động Sản - Lương Cứng Từ 8-25Tr/tháng + Hoa Hồng 500 Triệu/giao Dịch - Không Áp Doanh Số,Công Ty Cổ Phần Dịch Vụ Và Địa Ốc Đất Xanh Miền Bắc,Mới Tốt Nghiệp,Thương lượng (thị trường),"• Yêu thích lĩnh vực kinh doanh, chủ động trong giao tiếp, tác phong chuyên nghiệp và có tinh thần cầu tiến.
+• Có kỹ năng thuyết phục, đàm phán và khả năng làm việc nhóm hiệu quả.
+• Sẵn sàng học hỏi, thích nghi nhanh và có tinh thần trách nhiệm cao trong công việc.
+•..."
+JD:vnw_2143123,mkt_vnw_2143123,vlu_7340116,Properties & Real Estate Specialist,VietnamWorks,Properties & Real Estate Specialist,"FedEx Express Vietnam Co., Ltd.",Nhân viên,Thương lượng (thị trường),"- Bachelor’s degree in Architecture/Civil Engineering/Construction/Real Estate, or similar discipline.
+- Min 3 years of project management experience in facilities design, construction, real estate, and/or administration of capital projects.
+- Knowledge on real estate market trends and property values.
+- Excellent interpersonal and negotiating skills.
+- Logical thinking and capable of articulating complex problems and solutions, project management in best practice
+- Fluency in English..."
+JD:vnw_2134527,mkt_vnw_2134527,vlu_7340120,Chuyên viên xuất nhập khẩu/ Import-Export Specialist (có thể onboard sau Tết),VietnamWorks,Chuyên viên xuất nhập khẩu/ Import-Export Specialist (có thể onboard sau Tết),RRC Power Solutions,Nhân viên,Thương lượng (thị trường),"Education
+- Degree in the supply chain, transportation, logistics, business, or related field
+Experience
+- 4+ years of experience in logistics
+- Strong knowledge of import/export procedures and customs operations
+Languages
+- Fluent English (written and spoken) is a must
+IT Skills
+- Proficiency in Microsoft Office Applications (Excel, Word, Outlook)
+- SAP experience is preferred
+Additional Skills
+- Excellent analytical skills with a strong sense of responsibility
+- Highly organized and detail-oriented..."
+JD:vnw_2115766,mkt_vnw_2115766,vlu_7340120,Chuyên Viên Xuất Nhập Khẩu ( Mua Hàng Quốc Tế),VietnamWorks,Chuyên Viên Xuất Nhập Khẩu ( Mua Hàng Quốc Tế),Công Ty Cổ Phần TM&XNK Vật Tư Giao Thông,Nhân viên,Thương lượng (thị trường),"1. Trình độ học vấn: Tốt nghiệp đại học trở lên chuyên ngành: Ngoại thương, Kinh tế đối ngoại, Xuất nhập khẩu, Thương mại quốc tế, Ngoại ngữ hoặc tương đương.
+2. Kinh nghiệm:Tối thiểu 02 năm kinh nghiệm làm việc trong lĩnh vực mua bán ngoại thương, xuất nhập khẩu, giao nhận vận tải,..."
+JD:vnw_2136928,mkt_vnw_2136928,vlu_7340120,Nhân Viên Kinh Doanh Xuất Nhập Khẩu Nông Sản - Thu nhập 20-30tr ++,VietnamWorks,Nhân Viên Kinh Doanh Xuất Nhập Khẩu Nông Sản - Thu nhập 20-30tr ++,Công ty TNHH TM XNK Nam Trang,Nhân viên,Thương lượng (thị trường),"Yêu cầu:
+- Tối thiểu 1 năm kinh nghiệm trong lĩnh vực sales xuất nhập khẩu hoặc logistics.
+- Tốt nghiệp Đại học các chuyên ngành Kinh tế, Quản trị kinh doanh, Xuất nhập khẩu, Logistics, Ngoại thương hoặc các ngành liên quan.
+- Có kiến thức vững chắc về các quy trình xuất nhập khẩu, Incoterms, thủ tục hải..."
+JD:vnw_2133646,mkt_vnw_2133646,vlu_7340120,Nhân Viên Xuất Nhập Khẩu - Thu Nhập Upto 20 Triệu/Tháng,VietnamWorks,Nhân Viên Xuất Nhập Khẩu - Thu Nhập Upto 20 Triệu/Tháng,"Công Ty TNHH Xuất Nhập Khẩu Vật Tư Khoa Học Quốc Tế (stech International Co., Ltd )",Mới Tốt Nghiệp,Thương lượng (thị trường),"- Có kinh nghiệm tối thiểu 1 năm, biết khai hải quan.
+- Ứng viên tốt nghiệp đại học chuyên ngành XNK.
+- Tiếng anh giao tiếp tốt.
+- Giới tính: Nữ
+- Ưu tiên ứng viên gần địa điểm làm việc và gắn bó lâu dài với Công Ty
+QUYỀN LỢI:
+- Mưc lương: 15-20 triệu
+- Được đóng BHXH,..."
+JD:vnw_2137205,mkt_vnw_2137205,vlu_7340120,Accounting & Import-Export Executive (Nhân Viên Kế Toán Tổng Hợp Kiêm Xuất Nhập Khẩu),VietnamWorks,Accounting & Import-Export Executive (Nhân Viên Kế Toán Tổng Hợp Kiêm Xuất Nhập Khẩu),Công Ty TNHH Thiết Bị Nhiệt Đình Hải,Nhân viên,Thương lượng (thị trường),"Must-have Requirements
+- Tốt nghiệp Cao đẳng trở lên chuyên ngành Kế toán, Tài chính – Kế toán, Quản trị kinh doanh hoặc các ngành liên quan.
+- Có tối thiểu 01 năm kinh nghiệm trong lĩnh vực kế toán tổng hợp, kế toán kho hoặc các vị trí liên quan.
+- Có kiến thức về nghiệp vụ kế toán,..."
+JD:vnw_2141232,mkt_vnw_2141232,vlu_7340121,|Sales Executive| Chuyên Viên Kinh Doanh (Hồ Chí Minh),VietnamWorks,|Sales Executive| Chuyên Viên Kinh Doanh (Hồ Chí Minh),Vina-Sanwa Company Liability Limited,Nhân viên,Thương lượng (thị trường),"Vietnamese
+o Tốt nghiệp Đại học chuyên ngành Kinh tế, Kỹ thuật, Quản trị Kinh doanh hoặc các ngành liên quan.
+o Ưu tiên ứng viên có kinh nghiệm trong lĩnh vực Technical Sales, Project Sales hoặc B2B Sales.
+o Ứng viên có nền tảng Kinh tế nhưng đam mê kỹ thuật, hoặc nền tảng Kỹ thuật..."
+JD:vnw_2140242,mkt_vnw_2140242,vlu_7340121,Chuyên Viên Tư Vấn Bán Hàng (Thương Hiệu Lạc Hồng),VietnamWorks,Chuyên Viên Tư Vấn Bán Hàng (Thương Hiệu Lạc Hồng),Vinfast Global,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Cao đẳng chuyên ngành Quản trị Kinh doanh, Marketing hoặc các ngành liên quan.
+- Ưu tiên ứng viên có kinh nghiệm bán hàng, đặc biệt trong lĩnh vực ô tô hoặc các sản phẩm có giá trị cao.
+- Ưu tiên ứng viên có hiểu biết về thị trường xe điện, xu..."
+JD:vnw_2135407,mkt_vnw_2135407,vlu_7340121,Nhân Viên Kinh Doanh Xuất Nhập Khẩu / Overseas Sales Logistics - Thu Nhập Upto 30 Triệu/Tháng,VietnamWorks,Nhân Viên Kinh Doanh Xuất Nhập Khẩu / Overseas Sales Logistics - Thu Nhập Upto 30 Triệu/Tháng,CÔNG TY TNHH AIR & SEA GLOBAL,Nhân viên,Thương lượng (thị trường),"• Tốt nghiệp Cao đẳng/Đại học chuyên ngành Logistics, Xuất nhập khẩu, Kinh doanh quốc tế hoặc các ngành liên quan.
+• Ưu tiên ứng viên có kinh nghiệm Sales trong lĩnh vực Freight Forwarding/Logistics/Xuất nhập khẩu.
+• Có khả năng tìm kiếm, phát triển và duy trì mối quan hệ với khách hàng doanh nghiệp.
+•..."
+JD:vnw_2142398,mkt_vnw_2142398,vlu_7340121,Direct Sales Executive - HCMC,VietnamWorks,Direct Sales Executive - HCMC,Konica Minolta Business SOLUTIONS VN,Nhân viên,Thương lượng (thị trường),"• Tốt nghiệp Đại học/ Cao đăng, ưu tiên các ngành Quản trị kinh doanh, kinh tế, thương mại...
+• Ưu tiên ứng viên có kinh nghiệm bán hàng.
+• Khả năng lên kế hoạch, phân tích vấn đề tốt
+• Có tổ chức, có trách nhiệm, tinh thần và kỹ năng làm việc nhóm tốt
+• Khả..."
+JD:vnw_2122457,mkt_vnw_2122457,vlu_7340121,Sale Executive (Field Sales B2B),VietnamWorks,Sale Executive (Field Sales B2B),FUJIFILM Business Innovation Vietnam,Nhân viên,Thương lượng (thị trường),"• At least 1 years of DIRECT Sales Experience (B2B) is preferred
+• Have excellent communication and interpersonal skills & genuine passion for sales career
+• Organized, reliable, self-motivated and confidence personality
+• Positive thinking, resilience and CAN-DO attitude are key elements for a bestseller
+• Ability to work under high pressure & work independently to achieve target
+• Good communication in English
+• Kindly include a..."
+JD:vnw_2143449,mkt_vnw_2143449,vlu_7310106,Chuyên Viên Pháp Chế Thương Mại Quốc Tế/ Legal Staff,VietnamWorks,Chuyên Viên Pháp Chế Thương Mại Quốc Tế/ Legal Staff,Văn Phòng Pro-Sports Tại Hà Nội,Nhân viên,Thương lượng (thị trường),"1.Học vấn, trình độ chuyên môn
+- Education & Qualifications
+- Tốt nghiệp Đại học chuyên ngành Luật (ưu tiên tốt nghiệp Trường Đại học Luật Hà Nội, Đại học Luật – Đại học Quốc Gia Hà Nội)/ Law bachelor’s degree (Hanoi Law University, University of Law – Vietnam National University).
+Tiếng Anh: 7.0 IELTS trở lên/ English: IELTS..."
+JD:vnw_2128164,mkt_vnw_2128164,vlu_7310106,Telecom Account Manager,VietnamWorks,Telecom Account Manager,Công Ty TNHH Công Nghệ Huawei Việt Nam,Nhân viên,Thương lượng (thị trường),"Main Requirements:
+• Bachelor’s degree or above in Telecommunication/ Electrical/ Computer Science or related field of
+study, MBA preferred
+• Minimum 1 year of sales experience in telecommunication industry with proven track record
+• Familiar with international trading, international law, business management principles, credit
+collection, finance management, bidding procedures etc.
+• High achiever who is ambitious, energetic, independent, and able..."
+JD:vnw_2140810,mkt_vnw_2140810,vlu_7310106,Import - Export Documents Specialist (English/ Chinese),VietnamWorks,Import - Export Documents Specialist (English/ Chinese),Joy Reap Metal Vietnam,Nhân viên,Thương lượng (thị trường),"1. Object/Experiences:
+• Priority to candidates who graduated from universities majoring in Languages or International Trade, Logistics, etc. with very good grades or higher.
+• Have at least 1 year experience working in Import – Export Documents, Logistics, etc.
+• Languages: Fluent in English/Chinese (listening, speaking, reading, and writing).
+• Have passion or career path in Logistics or..."
+JD:vnw_2122294,mkt_vnw_2122294,tc_kt,Chuyên Viên Cao Cấp Tài Chính Kế Toán | Finance And Accounting Senior Executive,VietnamWorks,Chuyên Viên Cao Cấp Tài Chính Kế Toán | Finance And Accounting Senior Executive,Công ty cổ phần Victoria Aviation Academy,Nhân viên,Thương lượng (thị trường),"1) Trình độ học vấn:
+- Tốt nghiệp Đại học chuyên ngành Kế toán, Tài chính hoặc các ngành liên quan.
+2) Kinh nghiệm:
+- Có tối thiểu 2 năm kinh nghiệm làm việc trong lĩnh vực kế toán.
+- Ưu tiên ứng viên có kinh nghiệm về kế toán nội bộ trong tập đoàn và/hoặc kế toán thuế.
+3) Ngoại ngữ:
+- Sử..."
+JD:vnw_2140376,mkt_vnw_2140376,tc_kt,"[Hà Nội] Phó Phòng Kinh Doanh Thị Trường Tài Chính (Phụ Trách Fi, OM) - Khối Thị Trường và Quản Trị Tài Chính",VietnamWorks,"[Hà Nội] Phó Phòng Kinh Doanh Thị Trường Tài Chính (Phụ Trách Fi, OM) - Khối Thị Trường và Quản Trị Tài Chính",Ngân hàng Lộc Phát Việt Nam LPBank,Nhân viên,Thương lượng (thị trường),"- Trình độ học vấn: Tốt nghiệp Đại học trở lên chuyên ngành Ngân hàng, Tài chính, Kinh tế, Ngoại thương, Quản trị kinh doanh hoặc các chuyên ngành khác tương đương.
+- Tối thiểu 05 năm kinh nghiệm làm việc trong lĩnh vực Tài chính – Ngân hàng, trong đó có kinh nghiệm chuyên..."
+JD:vnw_2133912,mkt_vnw_2133912,tc_kt,"Trưởng Phòng Kế Hoạch Và Phân Tích Tài Chính, Khối Quản Trị Tài Chính",VietnamWorks,"Trưởng Phòng Kế Hoạch Và Phân Tích Tài Chính, Khối Quản Trị Tài Chính",Ngân Hàng TMCP Quốc Dân ( NCB ),Trưởng phòng,Thương lượng (thị trường),"- Có bằng đại học trở lên các chuyên ngành ngân hàng, tài chính, kế toán, kiểm toán và có kinh nghiệm làm việc trong lĩnh vực tài chính, ngân hàng;
+khuyến khích/ưu tiên ứng viên có bằng MBA/Chứng chỉ ACCA/CFA;
+- Tối thiểu 7–10 năm trong lĩnh vực tài chính ngân hàng, trong đó ít..."
+JD:vnw_2138482,mkt_vnw_2138482,tc_kt,Chuyên Viên Kinh Doanh Cho Thuê Tài Chính (Financial Leasing Specialist),VietnamWorks,Chuyên Viên Kinh Doanh Cho Thuê Tài Chính (Financial Leasing Specialist),Công ty cho thuê tài chính trách nhiệm hữu hạn một thành viên SACOMBANK (SACOMBANK-SBL),Nhân viên,Thương lượng (thị trường),"• Giới tính: Nam/nữ có độ tuổi ≤ 35.
+• Tốt nghiệp Đại học chuyên ngành Tài chính - Ngân hàng, Kinh tế, Quản trị Kinh doanh hoặc các ngành liên quan.
+• Chuẩn tiếng Anh B1 (CEFR): hoặc các chứng chỉ tương đương.
+• Ưu tiên ứng viên có kinh nghiệm công tác liên quan đến..."
+JD:vnw_2133800,mkt_vnw_2133800,tc_kt,Commercial Finance Analyst/ Chuyên Viên Phân Tích Tài Chính Thương Mại,VietnamWorks,Commercial Finance Analyst/ Chuyên Viên Phân Tích Tài Chính Thương Mại,Maison Retail Management International,Nhân viên,Thương lượng (thị trường),"- Bachelor’s Degree in Finance, Auditing, Accounting, Economics, Business,…
+- Minimum of 1-3 years working experience in Finance, knowledge of the Retail market is preferable
+- Exhibits ability to use Microsoft Excel, Outlook
+- Good command in English
+- Strong analytical skills
+- Ability to make good judgments and quick decisions
+- Demonstrate the ability to think both analytically and creatively
+- Strong problem-solving skills
+- Communicates clearly and effectively
+- Manages time..."
+JD:vnw_2136639,mkt_vnw_2136639,tc_kt,"Chuyên Viên Khách Hàng Doanh Nghiệp: Daklak, Gia Lai, Bình Định",VietnamWorks,"Chuyên Viên Khách Hàng Doanh Nghiệp: Daklak, Gia Lai, Bình Định",Ngân Hàng Thương Mại Cổ Phần Bảo Việt,Mới Tốt Nghiệp,Thương lượng (thị trường),"• Tốt nghiệp Cao đẳng trở lên chuyên ngành: Ngân hàng, tài chính, kế toán và kinh tế,...;
+• Nắm vững những kiến thức cơ bản về tín dụng ngân hàng;
+• Kiến thức cơ bản về Luật và các quy định, quy chế, thông tư hướng dẫn của Ngân hàng Nhà Nước;
+• Kỹ năng thuyết..."
+JD:vnw_2136642,mkt_vnw_2136642,tc_kt,"Chuyên Viên Khách Hàng Doanh Nghiệp: Hà Nội, Hải Phòng, Quảng Ninh",VietnamWorks,"Chuyên Viên Khách Hàng Doanh Nghiệp: Hà Nội, Hải Phòng, Quảng Ninh",Ngân Hàng Thương Mại Cổ Phần Bảo Việt,Mới Tốt Nghiệp,Thương lượng (thị trường),"• Tốt nghiệp Cao đẳng trở lên chuyên ngành: Ngân hàng, tài chính, kế toán và kinh tế,...;
+• Nắm vững những kiến thức cơ bản về tín dụng ngân hàng;
+• Kiến thức cơ bản về Luật và các quy định, quy chế, thông tư hướng dẫn của Ngân hàng Nhà Nước;
+• Kỹ năng thuyết..."
+JD:vnw_2136529,mkt_vnw_2136529,tc_kt,CVCC/CVC Phát Triển Sản Phẩm Trên Kênh Điện Tử,VietnamWorks,CVCC/CVC Phát Triển Sản Phẩm Trên Kênh Điện Tử,Ngân Hàng TMCP Công Thương Việt Nam (VietinBank),Nhân viên,Thương lượng (thị trường),"Yêu cầu
+Bằng cấp:
+- Bằng cấp: trình độ Đại học loại Khá trở lên. Chuyên ngành: Tài chính, Ngân hàng, Kế toán-Kiểm toán, Toán Tài chính/Toán Kinh tế, trường ĐH Kinh tế quốc dân, ĐH Ngoại Thương, Học viện Tài chính, Học viện Ngân hàng, ĐH Kinh tế - Tp.HCM, Đại học Quốc gia Hà..."
+JD:vnw_2136640,mkt_vnw_2136640,tc_kt,"Chuyên Viên Khách Hàng Doanh Nghiệp: Hồ Chí Minh, Cần Thơ, Khánh Hòa",VietnamWorks,"Chuyên Viên Khách Hàng Doanh Nghiệp: Hồ Chí Minh, Cần Thơ, Khánh Hòa",Ngân Hàng Thương Mại Cổ Phần Bảo Việt,Mới Tốt Nghiệp,Thương lượng (thị trường),"• Tốt nghiệp Cao đẳng trở lên chuyên ngành: Ngân hàng, tài chính, kế toán và kinh tế,...;
+• Nắm vững những kiến thức cơ bản về tín dụng ngân hàng;
+• Kiến thức cơ bản về Luật và các quy định, quy chế, thông tư hướng dẫn của Ngân hàng Nhà Nước;
+• Kỹ năng thuyết..."
+JD:vnw_2136759,mkt_vnw_2136759,vlu_7340205,Giảng Viên Quản Trị Kinh Doanh (Tài Chính),VietnamWorks,Giảng Viên Quản Trị Kinh Doanh (Tài Chính),Đại Học FPT TP.HCM,Nhân viên,Thương lượng (thị trường),"- Tiến sĩ Công nghệ tài chính (Fintech), Tài chính - Ngân hàng, và các ngành liên quan...
+- Có kinh nghiệm nghiên cứu giảng dạy trong lĩnh vực tài chính, công nghệ tài chính, kinh nghiệm làm việc tại doanh nghiệp là một lợi thế
+- Có khả năng nghiên cứu khoa học
+- Có khả..."
+JD:vnw_2139875,mkt_vnw_2139875,vlu_7340205,Kỹ Sư An Toàn Lao Động,VietnamWorks,Kỹ Sư An Toàn Lao Động,Công Ty Cổ phần Đầu Tư Tài Chính và An Ninh Công Nghệ IFT,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học trở lên các chuyên ngành An toàn Lao động, Kỹ thuật Môi trường, Kỹ thuật Xây dựng, Kỹ thuật Bảo hộ Lao động hoặc các ngành liên quan.
+- Tối thiểu 5 năm kinh nghiệm làm việc ở vị trí Kỹ sư HSE tại các công trình xây dựng, ưu tiên các..."
+JD:vnw_2139866,mkt_vnw_2139866,vlu_7340205,Cán Bộ QS Dự Án (Ban Quản Lý Dự Án – Chủ Đầu Tư),VietnamWorks,Cán Bộ QS Dự Án (Ban Quản Lý Dự Án – Chủ Đầu Tư),Công Ty Cổ phần Đầu Tư Tài Chính và An Ninh Công Nghệ IFT,Nhân viên,Thương lượng (thị trường),"- Giới tính: Nam
+- Tốt nghiệp Đại học chuyên ngành Kinh tế xây dựng, Xây dựng dân dụng và công nghiệp hoặc các chuyên ngành liên quan.
+- Có tối thiểu 03 năm kinh nghiệm trong công tác QS xây dựng; ưu tiên ứng viên từng làm việc tại Ban QLDA của Chủ đầu tư.
+- Có kinh nghiệm kiểm..."
+JD:vnw_2139869,mkt_vnw_2139869,vlu_7340205,Cán Bộ Trắc Đạc Dự Án (Ban Quản Lý Dự Án – Chủ Đầu Tư),VietnamWorks,Cán Bộ Trắc Đạc Dự Án (Ban Quản Lý Dự Án – Chủ Đầu Tư),Công Ty Cổ phần Đầu Tư Tài Chính và An Ninh Công Nghệ IFT,Nhân viên,Thương lượng (thị trường),"- Giới tính: Nam
+- Tốt nghiệp Cao đẳng/Đại học chuyên ngành Trắc đạc, Trắc đạc công trình, Kỹ thuật xây dựng hoặc các chuyên ngành liên quan.
+- Có tối thiểu 03 năm kinh nghiệm trong lĩnh vực trắc đạc công trình xây dựng.
+- Ưu tiên ứng viên có kinh nghiệm làm việc tại các dự án chung cư..."
+JD:vnw_2143419,mkt_vnw_2143419,vlu_7340301,Kế Toán Tổng Hợp,VietnamWorks,Kế Toán Tổng Hợp,TRƯỜNG CAO ĐẲNG HÀ NỘI (HNC),Nhân viên,Thương lượng (thị trường),"- Giới tính: Nữ
+- Kỹ năng giao tiếp và giải quyết các vấn đề linh hoạt.
+- Sử dụng thành thạo Word, excel, phần mềm kế toán
+- Trung thực, Chăm chỉ, Nhanh nhẹn
+- Kinh nghiệm từ 5 năm ở vị trí tương đương.
+- Ưu tiên ứng viên có thể đi làm luôn
+ĐỊA ĐIỂM LÀM VIỆC:..."
+JD:vnw_2139985,mkt_vnw_2139985,vlu_7340301,Kế Toán Tổng Hợp,VietnamWorks,Kế Toán Tổng Hợp,Công Ty TNHH MTV Hoàn Tường,Nhân viên,Thương lượng (thị trường),"- Ưu tiên có kinh nghiệm Kế toán logistics/ vận tải
+- Có “từ 2 năm kinh nghiệm trở lên” ở vị trí kế toán tổng hợp.
+- Tốt nghiệp Cao đẳng ngành Kế toán trở lên.
+- Tiếng anh cơ bản
+- Chủ động, trách nhiệm, xử lí vấn đề, cẩn thận, quản lí thời gian tốt.
+Quyền..."
+JD:vnw_2139359,mkt_vnw_2139359,vlu_7340301,Kế Toán Tổng Hợp,VietnamWorks,Kế Toán Tổng Hợp,Công Ty TNHH Dịch Vụ Quản Lý Hệ Thống Học Tập,Nhân viên,Thương lượng (thị trường),"- Độ tuổi: Từ 24 – 35 tuổi.
+- Tốt nghiệp Đại học chuyên ngành Kế toán, Kiểm toán, Tài chính hoặc các ngành liên quan.
+- Có tối thiểu 02 năm kinh nghiệm ở vị trí Kế toán tổng hợp hoặc vị trí tương đương.
+- Nắm vững các nghiệp vụ kế toán, quy định về hóa đơn, chứng từ..."
+JD:vnw_2140132,mkt_vnw_2140132,vlu_7340301,Kế Toán Tổng Hợp,VietnamWorks,Kế Toán Tổng Hợp,Công ty TNHH MTV LE PARC,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học chuyên ngành Kế toán, Kiểm toán, Tài chính hoặc các chuyên ngành liên quan.
+- Có từ 05 năm kinh nghiệm kế toán, trong đó ít nhất 03 năm đảm nhiệm vị trí Kế toán tổng hợp.
+- Ưu tiên ứng viên có kinh nghiệm Kế toán tổng hợp tại các doanh nghiệp xây..."
+JD:vnw_2135190,mkt_vnw_2135190,vlu_7340301,Phó Phòng Kế Toán (Kế Toán Tổng Hợp),VietnamWorks,Phó Phòng Kế Toán (Kế Toán Tổng Hợp),"CÔNG TY TNHH SẢN XUẤT, LẮP RÁP TUẤN NGHĨA",Trưởng phòng,Thương lượng (thị trường),"2. YÊU CẦU ỨNG VIÊN
+- Giới tính: Nam/ Nữ
+- Ít nhất 3 - 4 năm kinh nghiệm vị trí Trưởng/Phó phòng Kế toán.
+- Tốt nghiệp Đại học trở lên chuyên ngành khối Kinh tế: Kế toán, Kiểm toán, Tài chính ngân hàng......
+- Có kinh nghiệm làm việc với Chi cục Thuế, Ngân hàng, Kiểm toán là lợi thế
+- Từng..."
+JD:vnw_2139444,mkt_vnw_2139444,vlu_7340301,Kế Toán Tổng Hợp Và Thuế,VietnamWorks,Kế Toán Tổng Hợp Và Thuế,Công Ty Cổ Phần Thương Mại Citicom,Nhân viên,Thương lượng (thị trường),"YÊU CẦU NĂNG LỰC
+• Chủ trì khóa sổ, lập BCTC riêng và BCTC hợp nhất.
+• Lập, kiểm soát hồ sơ thuế và nhận diện rủi ro thuế.
+• Điều phối các phần hành, hướng dẫn khắc phục sai sót.
+• Khai thác ERP, phân tích chênh lệch và đề xuất cải tiến.
+CHÚNG TÔI TÌM KIẾM ỨNG..."
+JD:vnw_2137624,mkt_vnw_2137624,vlu_7340301,Nhân Viên Kế Toán Kiểm Soát Nội Bộ (Tiếng Hàn),VietnamWorks,Nhân Viên Kế Toán Kiểm Soát Nội Bộ (Tiếng Hàn),HS Hyosung Quảng Nam,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học chuyên ngành Tiếng Hàn, Kiểm toán, Kế toán hoặc Kiểm soát nội bộ
+- Độ tuổi: Trên 25 tuổi
+- Có ít nhất 2 năm kinh nghiệm làm việc ở vị trí liên quan
+- Thành thạo tin học văn phòng, đặc biệt là Word, Excel; biết sử dụng SAP
+- Có khả năng sử dụng tiếng Hàn..."
+JD:vnw_2135080,mkt_vnw_2135080,vlu_7340301,KẾ TOÁN NỘI BỘ KIÊM HÀNH CHÍNH NHÂN SỰ,VietnamWorks,KẾ TOÁN NỘI BỘ KIÊM HÀNH CHÍNH NHÂN SỰ,Viet - Aus Steel Solutions,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Cao đẳng/Đại học chuyên ngành Kế toán, Tài chính hoặc các chuyên ngành liên quan.
+- Có từ 1–2 năm kinh nghiệm ở vị trí kế toán nội bộ hoặc kế toán tổng hợp.
+- Nắm vững các nghiệp vụ kế toán cơ bản, có khả năng kiểm tra và xử lý chứng từ.
+- Sử dụng tốt..."
+JD:vnw_2143666,mkt_vnw_2143666,vlu_7340301,Trưởng Nhóm Kiểm Soát Nội Bộ,VietnamWorks,Trưởng Nhóm Kiểm Soát Nội Bộ,Công Ty Cổ Phần Tập Đoàn BRG,Nhân viên,Thương lượng (thị trường),"• Trình độ Đại học, chuyên ngành kế toán - kiểm toán - tài chính,..
+• Kinh nghiệm ít nhất 5 năm trong lĩnh vực kế toán tài chính/kiểm toán/kiểm soát nội bộ, ưu tiên ứng viên đã làm việc tại các Tập đoàn có quy mô tương đương, trong các lĩnh vực như: Bất..."
+JD:vnw_2129374,mkt_vnw_2129374,vlu_7340301,AML Officer - Chuyên Viên Phòng Chống Rửa Tiền (Customer Information Provision),VietnamWorks,AML Officer - Chuyên Viên Phòng Chống Rửa Tiền (Customer Information Provision),Ngân Hàng TNHH MTV Woori Việt Nam,Nhân viên,Thương lượng (thị trường),"• Graduate from University with major in finance/banking/law major. Law major is the advantage.
+• Minimum 01 year of experience banking and finance corporation, specialized in handling the customer information. Having good knowledge of Vietnamese laws, banking and financial sector
+• Good command in English (at least reading, writing).
+• Responsible, willing to learn new things.
+• Be..."
+JD:vnw_2139480,mkt_vnw_2139480,vlu_7380101,"Legal Associate - Employment, Labour Law & Personal Data Protection (Qualified Lawyer)",VietnamWorks,"Legal Associate - Employment, Labour Law & Personal Data Protection (Qualified Lawyer)",Rödl Vietnam,Nhân viên,Thương lượng (thị trường),"Professional Qualifications and Experience
+- Hold a valid Lawyer Practicing Certificate.
+- Have at least two years of post-qualification legal experience (PQE).
+- Prior experience working at an international law firm or a reputable local law firm serving international clients is required.
+- Strong legal research, analytical, drafting and problem-solving skills.
+- Ability to provide clear, practical and commercially oriented legal advice.
+- Completion of Personal..."
+JD:vnw_2143583,mkt_vnw_2143583,vlu_7380101,Chuyên viên Pháp chế Cấp cao (Legal Expert),VietnamWorks,Chuyên viên Pháp chế Cấp cao (Legal Expert),Công Ty Cổ Phần Dịch Vụ Thương Mại Tổng Hợp WinCommerce,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học trở lên chuyên ngành Luật, ưu tiên có kinh nghiệm tư vấn lĩnh vực bất động sản, cho thuê nhà đất,
+- Ứng viên có từ 05 năm kinh nghiệm tại vị trí tư vấn pháp lý, luật sư nội bộ
+- Ứng viên có kinh nghiệm trực tiếp tham gia..."
+JD:vnw_2131476,mkt_vnw_2131476,vlu_7380101,[Hot Job ] Chuyên Viên Pháp Chế,VietnamWorks,[Hot Job ] Chuyên Viên Pháp Chế,Công Ty Cổ Phần Đầu Tư Bất Động Sản Taseco,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp các trường đào tạo chuyên ngành Luật hoặc ngành Kinh tế.
+- Hiểu biết về các quy định pháp luật và hoạt động của Công ty.
+- Tối thiểu 3 năm kinh nghiệm.
+- Có thể sử dụng Tiếng Anh trong công việc được ưu tiên.
+- Thành thạo các phần mềm tin học văn..."
+JD:vnw_2138059,mkt_vnw_2138059,vlu_7380101,Vietnamese Lawyer - Shin & Kim Vietnam,VietnamWorks,Vietnamese Lawyer - Shin & Kim Vietnam,Shin & Kim (Vietnam) Limited Liability Law Company,Nhân viên,Thương lượng (thị trường),"Qualifications:
+- University degree in Law
+- Obtained lawyer practicing license
+Experience:
+- A minimum of 3 years of working experience as a lawyer (certified) for an international or prestigious local law firm. Experience in Banking and Finance and/or Real Estate is preferred; outstanding experience in M&A or other practice areas will be given equal consideration.
+Skills and Abilities:
+- Open and growth mindset
+- Positive..."
+JD:vnw_2141045,mkt_vnw_2141045,vlu_7380101,Legal Assistant Manager - Phó Phòng Pháp Chế,VietnamWorks,Legal Assistant Manager - Phó Phòng Pháp Chế,"Hino Motors Vietnam, LTD.",Nhân viên,Thương lượng (thị trường),"Education: Bachelor’s degree or higher in Law, preferably Business or Commercial Law.
+Experience:
+- Minimum 5 years of experience in corporate legal affairs or at a law firm.
+- Experience in commercial contract review and corporate governance, including matters relating to the Board of Members.
+- Experience in compliance, risk management, or foreign-invested companies is preferred.
+Skills:
+- Knowledge of Vietnamese enterprise, commercial, civil,..."
+JD:vnw_2140633,mkt_vnw_2140633,vlu_7510605,Customer Service Representative - International Supply Chain Department (Ocean Freight),VietnamWorks,Customer Service Representative - International Supply Chain Department (Ocean Freight),DHL Global Forwarding (Vietnam) Corporation,Nhân viên,Thương lượng (thị trường),"- Prefer at least 1 year of experience in logistics, and forwarding.
+- Bachelor’s Degree Certificate in related fields
+- Good at Microsoft Office applications.
+- Fluent in written and spoken English.
+- Good analysis skills, results orientation and good teamwork skiil."
+JD:vnw_2135314,mkt_vnw_2135314,vlu_7510605,Assistant Procurement and Inbound Logistics Manager,VietnamWorks,Assistant Procurement and Inbound Logistics Manager,ASICS Vietnam Limited Liability Company,Nhân viên,Thương lượng (thị trường),"Experience / Skills Required:
+- Education: Bachelor's degree in Business Administration, Logistics, Supply Chain Management, or a related field.
+- Experience: At least 5 years of experience in Sourcing, Origin Order Management, Origin Logistics, or Supply Chain Management, preferably in the footwear, apparel, manufacturing, or related industries.
+- Technical Skills: Familiarity with SAP, Infor Nexus, MS Office, FTA regulations, and..."
+JD:vnw_2141839,mkt_vnw_2141839,vlu_7510605,Pricing Manager (Ngành Logistics),VietnamWorks,Pricing Manager (Ngành Logistics),CÔNG TY TNHH WORLDWIDE LOGISTICS VIỆT NAM,Trưởng phòng,Thương lượng (thị trường),"• Tốt nghiệp Đại học khối ngành kinh tế: Quản trị kinh doanh, Ngoại thương, Kinh tế đối ngoại, Logistics; Giao thông vận tải..., và các chuyên ngành khác có liên quan;
+• Tối thiểu 3-5 năm kinh nghiệm làm việc trong lĩnh vực giao nhận vận tải, định giá hàng không hoặc đường biển,..."
+JD:vnw_2135861,mkt_vnw_2135861,vlu_7510605,[Nam] Procurement Staff (Nhân Viên Phòng Mua Hàng),VietnamWorks,[Nam] Procurement Staff (Nhân Viên Phòng Mua Hàng),Công Ty TNHH Goshu Kohsan (Việt Nam),Nhân viên,Thương lượng (thị trường),"1. Male. Age over 25
+2. Bachelor (Bachelor in business, economics or engineering)
+3. 1 year in the procurement field (knowledge in engineering is an advantage)
+4. Work hard and under high pressure
+5. Good at English
+Company Benefits:
+1. 13th month salary
+2. Incentive
+3. Salary review once 1 year (in January)
+4. 12 days annual leave
+5. Personal Accident Insurance (24/7)
+6. Car..."
+JD:vnw_2137274,mkt_vnw_2137274,vlu_7510605,Thư ký Phòng Mua hàng & Quản lý Chuỗi Cung Ứng / Purchasing & Supply Chain Admin,VietnamWorks,Thư ký Phòng Mua hàng & Quản lý Chuỗi Cung Ứng / Purchasing & Supply Chain Admin,Diana Unicharm JSC,Nhân viên,Thương lượng (thị trường),"- Bachelor's degree in economics, commerce, foreign languages, or a related field. - At least 1–2 years of working experience in purchasing or supply chain management. - Experience with SAP is preferred. - Strong data compilation and analytical skills. - Proficient in Excel and PowerPoint. - Good spoken and written English (TOEIC 700, IELTS..."
+JD:vnw_2136865,mkt_vnw_2136865,vlu_7510605,Nhân Viên Mua Hàng,VietnamWorks,Nhân Viên Mua Hàng,CÔNG TY TNHH THƯƠNG MẠI VÀ TƯ VẤN PHÁT TRIỂN CÔNG NGHỆ DNA,Nhân viên,Thương lượng (thị trường),"• Tốt nghiệp Cao đẳng/Đại học chuyên ngành Logistics, Xuất nhập khẩu, Kinh tế, Thương mại hoặc các ngành liên quan.
+• Ưu tiên có khả năng sử dụng tiếng Anh trong công việc , đọc hiểu tài liệu
+• Có tối thiểu 2 năm kinh nghiệm trong lĩnh vực mua hàng, Purchasing hoặc Procurement.
+• Nắm vững quy trình mua hàng..."
+JD:vnw_2140391,mkt_vnw_2140391,vlu_7580201,Kỹ Sư Xây Dựng (Kỹ Sư Kiểm Soát Thiết Kế Hạ Tầng),VietnamWorks,Kỹ Sư Xây Dựng (Kỹ Sư Kiểm Soát Thiết Kế Hạ Tầng),Công Ty Cổ Phần Năng Lượng Nhơn Hòa 2 (Thành Viên Emi Group),Trưởng phòng,Thương lượng (thị trường),"- Tốt nghiệp Đại học trở lên chuyên ngành Xây dựng dân dụng và công nghiệp, Xây dựng công trình giao thông, Địa kỹ thuật – nền móng, Kỹ thuật hạ tầng hoặc chuyên ngành xây dựng liên quan.
+- Từ 02 năm kinh nghiệm thiết kế, thẩm tra, quản lý thiết kế hoặc quản..."
+JD:vnw_2135290,mkt_vnw_2135290,vlu_7580201,Site Engineer (Civil Engineering),VietnamWorks,Site Engineer (Civil Engineering),Konoike construction - VPDD,Nhân viên,Thương lượng (thị trường),"+ JOB REQUIREMENTS
+• Education: Graduated in Civil Engineering.
+• Experience: 1+ years. At least 1 years of experience at construction site
+• Language Skills: Basic English communication; able to read and understand technical documents.
+• Skills: Ability to work under high pressure and strictly meet deadlines.
+• Preferences: Experience in industrial projects or working in Japanese companies is..."
+JD:vnw_2129156,mkt_vnw_2129156,vlu_7580201,Kỹ Sư Giám Sát Xây Dựng (Đãi Ngộ Cực Hấp Dẫn),VietnamWorks,Kỹ Sư Giám Sát Xây Dựng (Đãi Ngộ Cực Hấp Dẫn),CÔNG TY CỔ PHẦN ĐẦU TƯ VÀ PHÁT TRIỂN ECO HOLDINGS,Nhân viên,Thương lượng (thị trường),"• Giới tính: Nam; độ tuổi từ 27 - 40.
+• Tốt nghiệp Đại học chuyên ngành xây dựng.
+• Có chứng chỉ hành nghề giám sát thi công xây dựng hạng II.
+• Trên 5 năm kinh nghiệm ở vị trí giám sát thi công/giám sát hiện trường.
+• Sử dụng thành thạo AutoCAD và tin học..."
+JD:vnw_2142948,mkt_vnw_2142948,vlu_7580201,KỸ SƯ QS / KINH TẾ XÂY DỰNG (CƠ ĐIỆN),VietnamWorks,KỸ SƯ QS / KINH TẾ XÂY DỰNG (CƠ ĐIỆN),Eurowindow Holding,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học chính quy trở lên chuyên ngành Điện, Điện tử hoặc Chuyên ngành khác có liên quan.
+- Tối thiểu từ 3 năm kinh nghiệm làm việc trong lĩnh vực xây dựng. Có kinh nghiệm nghiệm bóc khối lượng, làm dự toán.
+- Có kỹ năng về quản lí chi phí; Hiểu..."
+JD:vnw_2139798,mkt_vnw_2139798,vlu_7580201,[Viettel Asset] - Kỹ Sư Quản Lý Chất Lượng Thi Công Xây Dựng,VietnamWorks,[Viettel Asset] - Kỹ Sư Quản Lý Chất Lượng Thi Công Xây Dựng,Tập Đoàn Công Nghiệp - Viễn Thông Quân Đội - Công Ty Quản Lý Tài Sản Viettel,Nhân viên,Thương lượng (thị trường),"Bắt buộc
+• Tốt nghiệp Đại học chuyên ngành Kiến trúc, Xây dựng hoặc Cơ điện.
+• Có chứng chỉ hành nghề Tư vấn giám sát.
+• Tối thiểu 03 năm làm việc liên tục trong lĩnh vực thi công xây dựng, tư vấn giám sát hoặc quản lý dự án.
+Ưu tiên
+• Có kinh nghiệm QA/QC hoặc..."
+JD:vnw_2118239,mkt_vnw_2118239,vlu_7580302,[ Hot Job ] Kỹ Sư Kinh Tế Xây Dựng (Ban Kinh Tế / Quản Lý Dự Án),VietnamWorks,[ Hot Job ] Kỹ Sư Kinh Tế Xây Dựng (Ban Kinh Tế / Quản Lý Dự Án),Tổng Công Ty Cổ Phần Thương Mại Xây Dựng (WTO),Nhân viên,Thương lượng (thị trường),"• Trình độ học vấn: Tốt nghiệp Đại học chính quy chuyên ngành: kinh tế xây dựng, kỹ thuật xây dựng, quản lý dự án xây dựng
+• Kinh nghiệm làm việc: Có từ 3 năm kinh nghiệm trở lên ở vị trí tương đương. Ưu tiên ứng viên đã có kinh nghiệm làm việc..."
+JD:vnw_2136755,mkt_vnw_2136755,vlu_7580302,Kỹ Sư Thiết Kế - Kiến Trúc Sư Ngoại Thất – Kỹ sư Kinh tế Xây dựng,VietnamWorks,Kỹ Sư Thiết Kế - Kiến Trúc Sư Ngoại Thất – Kỹ sư Kinh tế Xây dựng,Công Ty Cổ Phần Tư Vấn Xây Dựng Và Quản Lý Dự Án Hà Nội,Nhân viên,Thương lượng (thị trường),"YÊU CẦU KINH NGHIỆM:
+- Có kinh nghiệm từ 1 năm trở lên
+QUYỀN LỢI:
+1. Mức lương : Lương khởi điểm TỪ 30-60 triệu
+2. Được đóng BHXH đầy đủ theo Quy định của Nhà nước
+3. Nghỉ thứ 7 và chủ nhật : Theo nhu cầu của cán bộ
+4. Nghỉ ngày thường: Theo nhu cầu của cán bộ
+5...."
+JD:vnw_2134706,mkt_vnw_2134706,vlu_7510301,[Công Ty Hàn Quốc] Tuyển Gấp Kỹ Sư Điện - Điện Tử,VietnamWorks,[Công Ty Hàn Quốc] Tuyển Gấp Kỹ Sư Điện - Điện Tử,"Anam Electronics Vietnam Co., ltd",Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp cao đẳng, đại học chuyên ngành điện, điện tử, điện tử viễn thông; tự động hóa, cơ khí
+- Am hiểu về mạch điện tử, quy trình sản xuất điện tử hoặc màn hình tivi
+- Có khả năng phân tích lỗi và xử lý vấn đề kỹ thuật.
+- Có tinh thần học..."
+JD:vnw_2140583,mkt_vnw_2140583,vlu_7510301,Electrical Engineer/ Kỹ sư Thiết kế điện,VietnamWorks,Electrical Engineer/ Kỹ sư Thiết kế điện,Damen Song Cam Shipyard (Dscs),Nhân viên,Thương lượng (thị trường),"Education
+Higher education technical
+Qualification in Electrical/Marine Engineering
+Good written and verbal English
+Experience
+1-5 years of experience in Engineering
+KEY COMPETENCIES
+Cooperation: Cooperate with others to achieve a common objective
+Accuracy: Work accurately and carefully with an eye for detail, directed at preventing (careless) mistakes
+Efficiency of the work: Contribute actively towards achieving set objectives and assignments directed at delivering realistic performance..."
+JD:vnw_2131795,mkt_vnw_2131795,vlu_7510301,Kỹ Sư Điện,VietnamWorks,Kỹ Sư Điện,Taikisha Vietnam Engineering Inc.,Nhân viên,Thương lượng (thị trường),"• Tốt nghiệp Cao đẳng, Đại học chuyên ngành Điện.
+• Có kinh nghiệm, kiến thức chuyên môn tốt.
+• Ưu tiên các ứng viên từng làm việc tại các công ty Nhật, công ty nước ngoài ở vị trí tương đương
+• Giao tiếp tiếng Anh tốt.
+• Thành thạo kĩ năng: AutoCAD
+***Hồ sơ bao gồm:
+- Đơn..."
+JD:vnw_2140311,mkt_vnw_2140311,vlu_7510301,Kỹ Sư Điện,VietnamWorks,Kỹ Sư Điện,Công Ty Cổ Phần Phát Triển Kỹ Thuật Công Nghệ EDH,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học chuyên ngành Hệ thống điện, Tự động hóa, Điều khiển tự động, Thiết bị điện...
+- Có khả năng đi công tác dài ngày; làm việc độc lập.
+- Tiếng Anh: đọc hiểu tài liệu chuyên ngành, giao tiếp cơ bản; hiểu bản vẽ nhị thứ, quy phạm ngành. Sử dụng thành thạo tin..."
+JD:vnw_2139603,mkt_vnw_2139603,vlu_7510301,Nhân Viên Kỹ Sư Điện,VietnamWorks,Nhân Viên Kỹ Sư Điện,Công ty TNHH Kuang Tai (VN),Nhân viên,Thương lượng (thị trường),"YÊU CẦU CÔNG VIỆC
+- Nam, Tốt nghiệp cao đẳng trở lên chuyên ngành điện
+- Có 3 năm kinh nghiệm ở vị trí tương đương.
+- Trình độ lập trình PLC Mitsubishi, Siemens.
+- Biết xem bản vẽ.
+PHÚC LỢI
+- Làm việc trong môi trường năng động với nhiều cơ hội phát triển.
+- Hưởng đầy đủ các chính..."
+JD:vnw_2140399,mkt_vnw_2140399,vlu_7520114,"[Tuyển Gấp] Sinh Viên Mới Tốt Nghiệp Đại Học (Ngành Cơ Khí, Cơ Điện Tử, Tự Động Hóa) - Cơ Hội Đào Tạo Tại Nhật Bản",VietnamWorks,"[Tuyển Gấp] Sinh Viên Mới Tốt Nghiệp Đại Học (Ngành Cơ Khí, Cơ Điện Tử, Tự Động Hóa) - Cơ Hội Đào Tạo Tại Nhật Bản",Công Ty TNHH Kuroda Kagaku Việt Nam,Mới Tốt Nghiệp,Thương lượng (thị trường),"Yêu cầu công việc:
+- Sinh viên mới tốt nghiệp đại học các chuyên ngành: cơ khí chế tạo/cơ điện tử/cơ khí động lực/tự động hóa
+- Người có thể/mong muốn được đi Nhật bản học tập, trải nghiệm
+- Yêu cầu bắt buộc: đọc hiểu bản vẽ Autocad 2D,3D
+- Ưu tiên những ứng viên am hiểu..."
+JD:vnw_2126688,mkt_vnw_2126688,vlu_7520114,"Kỹ Sư Điện - Điện Tử, Cơ Khí, Cơ Điện Tử (Làm Việc Tại Nhật Bản Japan) - Lương Hấp Dẫn",VietnamWorks,"Kỹ Sư Điện - Điện Tử, Cơ Khí, Cơ Điện Tử (Làm Việc Tại Nhật Bản Japan) - Lương Hấp Dẫn",CÔNG TY CỔ PHẦN QUỐC TẾ NHẬT PHÁT TOKYO,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp từ Trung cấp, Cao đẳng, Đại học các chuyên ngành liên quan đến; Điện, điện tử, điện lạnh, cơ điện tử, Cơ khí, Ô tô, Nhiệt điện, Công nghệ thông tin, Cơ điện tử, Xây dựng, QTKD, Kế Toán, Ngôn Ngữ...vv
+- Chấp nhận chưa có kinh nghiệm thực tế (được đào..."
+JD:vnw_2125043,mkt_vnw_2125043,vlu_7520114,Kỹ Sư Điện - Cơ Điện Tử,VietnamWorks,Kỹ Sư Điện - Cơ Điện Tử,Tobor Technologies,Nhân viên,Thương lượng (thị trường),"* Tốt nghiệp cao đẳng hoặc đại học chuyên ngành Điện – Điện tử, Kỹ thuật Cơ điện tử, Tự động hóa hoặc ngành liên quan.
+* Có ít nhất 02 năm kinh nghiệm thực tế trong lĩnh vực điện, điện tử, cơ điện tử hoặc tự động hóa.
+* Có kiến thức về mạch điện,..."
+JD:vnw_2121522,mkt_vnw_2121522,vlu_7510205,Kỹ sư phòng Kỹ Thuật dịch vụ (R_TSD2610),VietnamWorks,Kỹ sư phòng Kỹ Thuật dịch vụ (R_TSD2610),Công Ty Ô Tô Toyota Việt Nam,Mới Tốt Nghiệp,Thương lượng (thị trường),"- Yêu cầu tốt nghiệp Đại học hoặc tương đương từ loại Khá trở lên; Điểm trung bình tích lũy (GPA) từ 6.5 theo thang điểm 10 hoặc 2.25 theo thang điểm 4
+- Chuyên ngành về Kỹ thuật ô tô
+- Tiếng Anh: Có các kỹ năng nghe, nói, đọc, viết (tương đương 550 Toeic..."
+JD:vnw_2135806,mkt_vnw_2135806,vlu_7510205,Kỹ sư Ô tô (Phòng Xuất Nhập Khẩu - Thu nhập 10 triệu đến 15 triệu + Thưởng doanh số),VietnamWorks,Kỹ sư Ô tô (Phòng Xuất Nhập Khẩu - Thu nhập 10 triệu đến 15 triệu + Thưởng doanh số),Công ty TNHH Thương mại - Tài chính Hải Âu,Nhân viên,Thương lượng (thị trường),"Yêu cầu:
+- Tốt nghiệp đại học chuyên ngành kỹ thuật, ưu tiên học về Ô tô, máy công trình, máy chuyên dùng
+- Chưa có kinh nghiệm được đào tạo
+- Giới tính: Nam
+- Chăm chỉ, cẩn thận, nhiệt tình, nhanh nhẹn
+- Địa điểm làm việc: Văn phòng Hà Nội – 72 Trần Đăng Ninh, phường..."
+JD:vnw_2134413,mkt_vnw_2134413,vlu_7510205,System Test Engineer (Embedded Automotive),VietnamWorks,System Test Engineer (Embedded Automotive),Hella Vietnam,Nhân viên,Thương lượng (thị trường),"▪ 2-year vocational training and/ or special diploma or university (degree) in Electrical, Automotive or relevant;
+▪ 2 years of work experience in related area and 1-2 years in project;
+▪ Experienced in system knowledge, functional and non-functional requirement;
+▪ Experienced in automatic test bench, C ++ language, Python…;
+▪ Experienced in electronic component, PCBA circuit design;
+▪ Review..."
+JD:vnw_2142941,mkt_vnw_2142941,vlu_7510205,Automotive Diagnostic Engineer (Workshop Experience),VietnamWorks,Automotive Diagnostic Engineer (Workshop Experience),Bosch Global Software Technologies Company Limited,Nhân viên,Thương lượng (thị trường),"Mandatory Qualifications
+• Bachelor’s degree in Automotive Engineering
+• Strong vehicle system knowledge, including the sub-systems and components.
+• Must have proven ability to diagnose and troubleshoot vehicle and make it roadworthy.
+• Ability to understand OE system description, service & repair manuals.
+• Ability to handle diagnostic testers like VIDA, Xentry, GDS, ADT, SDT-II, • DiagBox, HDS,..."
+JD:vnw_2131734,mkt_vnw_2131734,vlu_7520115,"Kỹ Sư Nhiệt Lạnh - HVAC Engineer (13Tr~27Tr Net ++) (Thưởng 2 Lần/năm, Health Insurance Cho Bản Thân và Gia Đình)",VietnamWorks,"Kỹ Sư Nhiệt Lạnh - HVAC Engineer (13Tr~27Tr Net ++) (Thưởng 2 Lần/năm, Health Insurance Cho Bản Thân và Gia Đình)",Taikisha Vietnam Engineering Inc.,Nhân viên,Thương lượng (thị trường),"• Tốt nghiệp Cao đẳng, Đại học chuyên ngành Nhiệt lạnh, Cơ khí,..
+• Thành thạo các kỹ năng vi tính như: AutoCAD (ứng viên biết REVIT là 1 lợi thế)
+• Chăm chỉ, chịu học hỏi
+• Có khả năng đọc hiểu tất cả các tài liệu kỹ thuật và giao tiếp tốt bằng tiếng Anh"
+JD:vnw_2139431,mkt_vnw_2139431,vlu_7520115,Kỹ Sư HVAC/Nhiệt Lạnh (Tender-QS/Bộ Phận Đấu Thầu) - Chấp nhận fresher,VietnamWorks,Kỹ Sư HVAC/Nhiệt Lạnh (Tender-QS/Bộ Phận Đấu Thầu) - Chấp nhận fresher,Công Ty CP Cơ điện I-ON,Mới Tốt Nghiệp,Thương lượng (thị trường),"- Tốt nghiệp đại học/cao đẳng chuyên ngành Điều hòa không khí, Công nghệ kỹ thuật nhiệt, Điện…
+- Không yêu cầu kinh nghiệm
+- Biết phần mềm đồ họa, đọc được bản vẽ cơ điện.
+- Hiểu biết các tiêu chuẩn Việt Nam & quốc tế về lắp đặt cơ điện.
+- Tiếng anh cơ bản.
+Quyền lợi được hưởng:
+- Tổng thu nhập: 15..."
+JD:vnw_2143340,mkt_vnw_2143340,vlu_7540101,Nhân Viên Quản Lý Chất Lượng,VietnamWorks,Nhân Viên Quản Lý Chất Lượng,Công Ty Cổ Phần Thực Phẩm Hữu Nghị,Nhân viên,Thương lượng (thị trường),"Am hiểu các quy định của nhà nước về lĩnh vực đo lường, Thực phẩm, ATVSTP, hệ thống QLCL: ISO, HACCP, 5S,....
+- Hiểu các yêu cầu tiêu chuẩn kỹ thuật nguyên liệu, bao bì, bán thành phẩm, thành phẩm.
+- Tâm huyết và có đạo đức nghề nghiệp.
+- Có lập trường về mặt chất lượng
+-..."
+JD:vnw_2137741,mkt_vnw_2137741,vlu_7510406,"HSE Engineer - KỸ SƯ AN TOÀN, SỨC KHỎE VÀ MÔI TRƯỜNG",VietnamWorks,"HSE Engineer - KỸ SƯ AN TOÀN, SỨC KHỎE VÀ MÔI TRƯỜNG",Obayashi Viet Nam Corporation – Hanoi Branch Office,Mới Tốt Nghiệp,Thương lượng (thị trường),"- Male from 25-45 years old.
+- Mandatory requirement: Graduated from related major
+- Experience in safety work and having safety certificates are preferred
+- Can communicate and read documents in English
+- Willing to work overtime or far from home all over the country
+- Can work independently as well as in a team
+- Nam, từ 25 đến 45 tuổi.
+- Yêu cầu bắt buộc: Tốt nghiệp..."
+JD:vnw_2137056,mkt_vnw_2137056,vlu_7510406,安全及环保工程师 - Kỹ sư An toàn và Môi trường HSE,VietnamWorks,安全及环保工程师 - Kỹ sư An toàn và Môi trường HSE,CÔNG TY TNHH MIGAO AGRI-NUTRITION TECHNOLOGY (VIỆT NAM),Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Cao đẳng/ Đại học các ngành An toàn, Vệ sinh lao động, Bảo hộ lao động, Kỹ thuật/ Công nghệ hóa học
+- Nắm vững kiến thức chuyên môn về an toàn trong ngành hóa chất.
+- Am hiểu các nguy cơ và điểm mất an toàn thường gặp trong doanh nghiệp hóa..."
+JD:vnw_2135143,mkt_vnw_2135143,vlu_7580101,Revit Architects | Kiến Trúc Sư Revit,VietnamWorks,Revit Architects | Kiến Trúc Sư Revit,WA Projects Limited,Nhân viên,Thương lượng (thị trường),"• Revit Experience: 1-7 years of experience with Revit is preferred.
+• Flexibility: Ability to adapt to new ways of working.
+• English Proficiency: Understanding of written and verbal English is preferred.
+Preferred Skills (not required):
+• Other software: Experience with AutoCAD, Enscape, Twinmotion or Sketchup is a plus.
+Benefits
+• Modern Work Environment: Enjoy a friendly and professional atmosphere..."
+JD:vnw_2135149,mkt_vnw_2135149,vlu_7580101,Experienced Revit Architects | Kiến Trúc Sư Revit,VietnamWorks,Experienced Revit Architects | Kiến Trúc Sư Revit,WA Projects Limited,Nhân viên,Thương lượng (thị trường),"• Experience: 3 to 8 years of solid experience working as a Revit Architect.
+• Technical Skills: Advanced proficiency in Revit required. Ability to build clean models and clean technical details independently.
+• Language: Ability to read and understand English project documentation.
+• Mindset: High attention to detail, adaptability to international standards, and a strong sense of..."
+JD:vnw_2132807,mkt_vnw_2132807,vlu_7580101,Kỹ Sư Dữ Liệu Cao Cấp / Kiến Trúc Sư Dữ Liệu (Senior Data Engineer / Data Architect),VietnamWorks,Kỹ Sư Dữ Liệu Cao Cấp / Kiến Trúc Sư Dữ Liệu (Senior Data Engineer / Data Architect),Công ty TNHH Một thành viên Ứng dụng Kỹ thuật và Sản xuất (TECAPRO),Nhân viên,Thương lượng (thị trường),"Yêu cầu
+Bắt buộc
+- Tốt nghiệp đại học CNTT, Hệ thống thông tin hoặc tương đương.
+- Có từ 07 năm kinh nghiệm trở lên về Data Engineering / DWH, trong đó có từ 02 năm trở lên ở vai trò thiết kế (architect hoặc tech lead).
+- Đã trực tiếp thiết kế data model cho ít nhất 01 hệ..."
+JD:vnw_2142423,mkt_vnw_2142423,vlu_7580101,Kiến Trúc Sư (Architect),VietnamWorks,Kiến Trúc Sư (Architect),RWH,Nhân viên,Thương lượng (thị trường),"Ứng viên sẽ được đào tạo các bước triển khai bản vẽ theo QCVN và thông lệ quốc tế.
+• Yêu thích, đam mê làm việc trong lĩnh vực kiến trúc
+• Chăm chỉ và vui vẻ;
+• Có khả năng quản lý thời gian và làm việc nhóm hiệu quả;
+• Tốt nghiệp chuyên ngành kiến..."
+JD:vnw_2130522,mkt_vnw_2130522,vlu_7580101,Kiến Trúc Sư (Architect),VietnamWorks,Kiến Trúc Sư (Architect),CÔNG TY TNHH TƯ VẤN ĐẦU TƯ XÂY DỰNG DPC,Nhân viên,Thương lượng (thị trường),"Yêu cầu ứng viên
+- Tốt nghiệp chuyên ngành Kiến trúc công trình.
+- Có từ 01 năm kinh nghiệm thiết kế kiến trúc trở lên.
+- Sử dụng các phần mềm chuyên ngành (AutoCAD, SketchUP, D5, Lumion, Davinci, Revit….)
+- Chủ động, trách nhiệm và có tinh thần làm việc nhóm tốt.
+Quyền lợi & Chế độ
+- Mức lương: 15 – 20 triệu..."
+JD:vnw_2135276,mkt_vnw_2135276,vlu_7580108,Quản Lý Dự Án Thi Công Hoàn Thiện Nội Thất - Project Manager,VietnamWorks,Quản Lý Dự Án Thi Công Hoàn Thiện Nội Thất - Project Manager,Alliance Construction & Fine Furniture Company,Trưởng phòng,Thương lượng (thị trường),"- YÊU CẦU: CẦN CÓ KINH NGHIỆM TRONG LĨNH VỰC THI CÔNG HOÀN THIỆN NỘI THẤT
+- Độ tuổi mong muốn: trên 33 tuổi
+- Tốt nghiệp đại học trở lên chuyên ngành Kiến trúc, Xây dựng, Nội thất, Quản lý dự án, …
+- Ít nhất 3 – 5 năm kinh nghiệm trong NGÀNH XÂY DỰNG..."
+JD:vnw_2133013,mkt_vnw_2133013,vlu_7580108,Thiết Kế Nội Thất – Senior Interior Designer,VietnamWorks,Thiết Kế Nội Thất – Senior Interior Designer,CÔNG TY TNHH MTV THIẾT KẾ THO.A,Nhân viên,Thương lượng (thị trường),"- Giới Tính: Nam/ Nữ
+- Độ Tuổi: Từ 24 – 35 tuổi
+- Học Vấn: Tốt nghiệp Đại học chuyên ngành Thiết kế Nội thất, Kiến trúc hoặc các ngành liên quan.
+- Kinh nghiệm: Có 1 – 2 năm kinh nghiệm trong lĩnh vực Nội thất/Kiến trúc.
+- Kỹ Năng Chuyên Môn:
+- Có khả năng tự chủ triển khai một dự án/hạng..."
+JD:vnw_2132429,mkt_vnw_2132429,vlu_7580108,Giám Sát Thi Công Hoàn Thiện Nội Thất (Interior Finishing Supervisor) Tiếng Trung,VietnamWorks,Giám Sát Thi Công Hoàn Thiện Nội Thất (Interior Finishing Supervisor) Tiếng Trung,CÔNG TY TNHH XÂY DỰNG GOLD MANTIS (VIỆT NAM),Trưởng phòng,Thương lượng (thị trường),"• Tốt nghiệp Cao đẳng/Đại học chuyên ngành Xây dựng, Kiến trúc, Nội thất hoặc các chuyên ngành liên quan.
+• Có tối thiểu 5 năm kinh nghiệm trong lĩnh vực giám sát thi công hoàn thiện nội thất hoặc các vị trí tương đương.
+• Ưu tiên ứng viên có kinh nghiệm triển khai các..."
+JD:vnw_2118387,mkt_vnw_2118387,vlu_7580108,Giám sát Kỹ Thuật - Nội Thất (Làm việc tại Hưng Yên),VietnamWorks,Giám sát Kỹ Thuật - Nội Thất (Làm việc tại Hưng Yên),Công Ty TNHH Kiến Trúc Nội Thất Nam Anh,Trưởng phòng,Thương lượng (thị trường),"• Bằng cấp: Tốt nghiệp Cao đẳng/Đại học chuyên ngành Kỹ thuật, Kiến trúc, Mộc/Nội thất hoặc các ngành liên quan
+• Kinh nghiệm: Có tối thiểu 03 năm kinh nghiệm làm kỹ thuật/bóc tách trong lĩnh vực sản xuất nội thất gỗ và ít nhất 01 năm kinh nghiệm ở vị trí Trưởng nhóm/Trưởng..."
+JD:vnw_2136526,mkt_vnw_2136526,vlu_7580108,Kiến trúc sư Nội thất / Nhà thiết kế Nội thất (Senior),VietnamWorks,Kiến trúc sư Nội thất / Nhà thiết kế Nội thất (Senior),Công ty TNHH Huni Việt Nam,Nhân viên,Thương lượng (thị trường),"- Trình độ học vấn: Tốt nghiệp Đại học trở lên chuyên ngành Kiến trúc, Thiết kế Nội thất hoặc các chuyên ngành liên quan.
+- Kinh nghiệm chuyên môn: tối thiểu 05 năm ở vị trí quản lý, chủ trì thiết kế hoặc điều phối đội ngũ.
+- Kinh nghiệm dự án: Có kinh nghiệm quản lý, triển..."
+JD:vnw_2143582,mkt_vnw_2143582,tk_nt,Thực Tập Sinh/ Fresher Thiết Kế Đồ Họa (Graphic Design),VietnamWorks,Thực Tập Sinh/ Fresher Thiết Kế Đồ Họa (Graphic Design),Asia Pioneer Travel,Mới Tốt Nghiệp,Thương lượng (thị trường),"• Học vấn: Đang học hoặc mới tốt nghiệp các ngành Đa phương tiện, Thiết kế Đồ họa, Thiết kế web, Mỹ thuật Ứng dụng hoặc ngành liên quan.
+• Nền tảng Thiết kế: Nắm chắc tư duy bố cục (layout), phối màu (color theory), typography và các nguyên lý thiết kế cơ bản.
+• Công..."
+JD:vnw_2137062,mkt_vnw_2137062,tk_nt,Graphic Designer (Social Media & Branding K-Beauty) | Nhân Viên Thiết Kế Đồ Họa,VietnamWorks,Graphic Designer (Social Media & Branding K-Beauty) | Nhân Viên Thiết Kế Đồ Họa,"Công Ty TNHH ActsOne Việt Nam (Bbia, Hince BRAND)",Nhân viên,Thương lượng (thị trường),"Must-have
+- 3+ years of experience as a graphic designer, including proven work on social media posts for cosmetics, beauty or closely related brands (skincare, personal care, fashion, lifestyle)
+- A portfolio of real, published social posts for beauty or similar brands (required)
+- Experience designing within a brand's tone & manner and keeping it consistent across a large volume..."
+JD:vnw_2136736,mkt_vnw_2136736,vlu_7210409,"UI/UX Designer — IT Planning Team, Hanoi Head Office",VietnamWorks,"UI/UX Designer — IT Planning Team, Hanoi Head Office",Công Ty TNHH Chứng Khoán NH Việt Nam,Nhân viên,Thương lượng (thị trường),"Yêu cầu (bắt buộc)
+- Có kinh nghiệm thực tế thiết kế UI/UX cho ứng dụng di động hoặc dịch vụ web
+- Nộp portfolio các sản phẩm thiết kế do chính mình thực hiện (bao gồm thiết kế màn hình, sản phẩm UI và prototype Figma)
+- Sử dụng thành thạo Figma
+- Hiểu hướng dẫn thiết kế của iOS và..."
+JD:vnw_2142276,mkt_vnw_2142276,vlu_7210409,UI/UX Designer,VietnamWorks,UI/UX Designer,Hệ thống Giáo Dục Edufit,Nhân viên,Thương lượng (thị trường),"- Trình độ Cao đẳng/Đại học Thiết kế đồ họa, Thiết kế tương tác/trải nghiệm số, CNTT, Truyền thông đa phương tiện hoặc ngành liên quan.
+Kinh nghiệm - Middle: từ 3 năm thiết kế UI/UX sản phẩm web/mobile đã vận hành thực tế.
+- Senior: từ 5 năm, đã dẫn dắt thiết kế hoặc xây..."
+JD:vnw_2139740,mkt_vnw_2139740,vlu_7210409,Ux-Ui Designer,VietnamWorks,Ux-Ui Designer,RT Holdings,Nhân viên,Thương lượng (thị trường),"- Tối thiểu 3–5 năm làm UX/UI cho sản phẩm số, cả web lẫn mobile.
+- Portfolio cho thấy rõ tư duy UX, giải quyết vấn đề của người dùng, không chỉ dừng ở việc làm đẹp.
+- Thành thạo công cụ thiết kế Figma. Vững nguyên tắc thiết kế, design system và responsive.
+- Biết front-end..."
+JD:vnw_2118498,mkt_vnw_2118498,vlu_7210409,Tuyển Dụng Designer (UI/UX) - Phòng CNTT,VietnamWorks,Tuyển Dụng Designer (UI/UX) - Phòng CNTT,Công Ty Cổ Phần Chứng Khoán Agribank,Nhân viên,Thương lượng (thị trường),"2.1. Trình độ: Tốt nghiệp đại học trở lên chuyên ngành thiết kế đồ họa, thiết kế tương tác, mỹ thuật ứng dụng, Công nghệ thông tin hoặc tương đương.
+2.2. Kinh nghiệm
+- Tối thiểu 03 năm kinh nghiệm thiết kế UI/UX cho ứng dụng mobile và web.
+- Ưu tiên có kinh nghiệm tại công..."
+JD:vnw_2138117,mkt_vnw_2138117,vlu_7210404,Fashion Designer/ Graphic Designer (Fashion),VietnamWorks,Fashion Designer/ Graphic Designer (Fashion),Công Ty TNHH Một Thành Viên Tce Jeans,Nhân viên,Thương lượng (thị trường),"- Proficiency in Adobe Photoshop and Illustrator.
+- Basic proficiency in at least one of the following software types is preferred: embroidery software, laser software, or CLO 3D.
+- Experience using AI to support work is preferred.
+- Ability to work independently and collaborate with teams to coordinate tasks.
+- Proficiency in English.
+- Work at the Hanoi office,..."
+JD:vnw_2134482,mkt_vnw_2134482,vlu_7210402,(VN283) Thiết Kế 3D CREO – Sản Phẩm In 3D,VietnamWorks,(VN283) Thiết Kế 3D CREO – Sản Phẩm In 3D,Công Ty TNHH R Techno Việt Nam,Nhân viên,Thương lượng (thị trường),"Yêu cầu công việc (Leader)(bắt buộc)
+(1) Có kinh nghiệm thiết kế sản phẩm nhựa và khuôn ép nhựa.
+(2) Có kinh nghiệm thiết kế các chi tiết nhựa thuộc lĩnh vực nội thất, ngoại thất ô tô hoặc linh kiện nhựa xe máy.
+(3) Có kinh nghiệm thiết kế cơ khí.
+Yêu cầu chung: Ứng viên phải..."
+JD:vnw_2125728,mkt_vnw_2125728,vlu_7320106,Marketing Content Creator & Social Media Executive,VietnamWorks,Marketing Content Creator & Social Media Executive,Công Ty TNHH Giải Pháp Thanh Toán Tasi (Tasi Payment Solution PTY Limited),Nhân viên,Thương lượng (thị trường),"✨ WHO ARE WE LOOKING FOR?
+We're not just looking for someone who knows how to post on social media.
+We want someone with personality, creativity and the confidence to bring ideas to life.
+You might be the person we're looking for if you are:
+- Creative: You enjoy coming up with fresh ideas and creating engaging content.
+- Confident: You're..."
+JD:vnw_2142413,mkt_vnw_2142413,vlu_7220204,Trợ Lý Tiếng Trung,VietnamWorks,Trợ Lý Tiếng Trung,Công Ty TNHH Một Thành Viên Chuyển Phát Nhanh J&t Express - CN TP.HCM,Nhân viên,Thương lượng (thị trường),"Yêu cầu về học vấn/kinh nghiệm:
+- Tốt nghiệp trình độ Cao đẳng trở lên;
+- Kinh nghiệm: 1–2 năm ở vị trí Trợ lý, Phiên dịch, Admin hoặc Điều phối vận hành.
+- Ngành ưu tiên: Chuyển phát nhanh, Logistics, Kho vận, Vận tải.
+Những kỹ năng, năng lực và ngoại ngữ yêu cầu:
+- Kỹ năng Excel, lập báo cáo, giao..."
+JD:vnw_2140210,mkt_vnw_2140210,vlu_7220204,Nhân viên bán hàng Tiếng Trung,VietnamWorks,Nhân viên bán hàng Tiếng Trung,Công Ty TNHH Sản Xuất Bột Mỳ Vimaflour,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học ngoại ngữ khoa tiếng Trung hoặc đại học kinh tế có bằng Tiếng Trung, giao tiếp tốt bằng tiếng Trung
+- Có kinh nghiệm bán hàng, chăm sóc khách hàng, giao tiếp ứng xử khéo léo
+- Năng động, Nhiệt tình, có khả năng phân tích
+- Định hướng khách hàng tốt...."
+JD:vnw_2140374,mkt_vnw_2140374,vlu_7220204,Giảng Viên Tiếng Trung - Trường Đại Học FPT,VietnamWorks,Giảng Viên Tiếng Trung - Trường Đại Học FPT,Tổ Chức Giáo Dục FPT,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Thạc sĩ trở lên các chuyên ngành Ngôn ngữ Trung, Sư phạm Tiếng Trung, Giáo dục Hán ngữ quốc tế,... hoặc các chuyên ngành khác có liên quan
+- Có kinh nghiệm giảng dạy Tiếng Trung
+- Có khả năng nghiên cứu và làm việc nhóm tốt
+- Nhiệt tình, có tinh thần trách nhiệm với công việc
+- Ưu..."
+JD:vnw_2138138,mkt_vnw_2138138,vlu_7220204,Nhân Viên Chứng Từ Tiếng Trung - Đi Làm Ngay,VietnamWorks,Nhân Viên Chứng Từ Tiếng Trung - Đi Làm Ngay,CÔNG TY TNHH SOONEST EXPRESS (VIETNAM),Nhân viên,Thương lượng (thị trường),"Kỹ năng
+- Có khả năng lập kế hoạch, sắp xếp phân bổ công việc.
+- Đã được đào tạo hoặc có hiểu biết về nghiệp vụ xuất nhập khẩu: xử lý chứng từ, khai báo hải quan, giám sát quá trình vận chuyển và kho bãi…
+- Kỹ năng sử dụng các công cụ văn phòng..."
+JD:vnw_2135048,mkt_vnw_2135048,vlu_7220210,Thư Ký Ban Tổng Giám Đốc (Yêu cầu Tiếng Hàn),VietnamWorks,Thư Ký Ban Tổng Giám Đốc (Yêu cầu Tiếng Hàn),Công Ty TNHH Chứng Khoán NH Việt Nam,Nhân viên,Thương lượng (thị trường),"- Tốt nghiệp Đại học trở lên các chuyên ngành: Ngôn ngữ Hàn Quốc, Hàn Quốc học, Kinh tế, Tài chính hoặc các chuyên ngành liên quan.
+- Sử dụng thành thạo tiếng Hàn (nghe, nói, đọc, viết), có khả năng biên – phiên dịch Hàn – Việt; ưu tiên có chứng chỉ TOPIK cấp 5 trở..."
+JD:vnw_2140214,mkt_vnw_2140214,vlu_7220210,Thông dịch viên tiếng Hàn kiêm hỗ trợ nhân sự,VietnamWorks,Thông dịch viên tiếng Hàn kiêm hỗ trợ nhân sự,CÔNG TY TNHH AK SPECIALTY VINA,Nhân viên,Thương lượng (thị trường),"- Thành thạo tiếng Hàn, có khả năng nghe, nói, đọc, viết tốt.
+- Có khả năng giao tiếp, truyền đạt thông tin rõ ràng và chính xác.
+- Sử dụng được Word, Excel và các công cụ văn phòng cơ bản.
+- Có tinh thần trách nhiệm, chủ động, cẩn thận và có khả năng phối hợp với các bộ..."
+JD:vnw_2139283,mkt_vnw_2139283,vlu_7220210,Phiên Dịch Tiếng Hàn (Nam),VietnamWorks,Phiên Dịch Tiếng Hàn (Nam),Công Ty TNHH Một Thành Viên Booyoung Việt Nam,Nhân viên,Thương lượng (thị trường),"- Trình độ tiếng Hàn từ cấp 5 trở lên
+- Có kinh nghiệm trong ngành xây dựng
+- Có kinh nghiệm làm việc tại các khu chung cư hạng 1
+- Ưu tiên ứng viên tốt nghiệp chuyên ngành liên quan"
+JD:vnw_2136653,mkt_vnw_2136653,vlu_7220210,Nhân Viên Phiên Dịch Tiếng Hàn,VietnamWorks,Nhân Viên Phiên Dịch Tiếng Hàn,"[Samoo Architects & Engineers] - Samoo Vina Co., Ltd.",Nhân viên,Thương lượng (thị trường),"• Kinh nghiệm: Tối thiểu 3 năm kinh nghiệm trong lĩnh vực công việc liên quan.
+• Ưu tiên ứng viên có kinh nghiệm làm việc trong các ngành nghề tương tự như xây dựng, thiết kế.
+• Ưu tiên ứng viên có kinh nghiệm thực hiện các công việc liên quan đến thủ tục cấp..."

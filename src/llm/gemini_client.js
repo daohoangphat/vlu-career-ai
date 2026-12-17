@@ -52,7 +52,7 @@ export function hasLiveAIConfigured(config) {
 
 export function getActiveAIProviderLabel(config) {
   if (!hasLiveAIConfigured(config)) return 'Local RAG Engine (Chưa gắn Gemini API Key)';
-  return `Google Gemini (${String(config.geminiModel || 'gemini-3.8-flash').replace(/^models\//i, '')})`;
+  return 'Google Gemini';
 }
 
 /**

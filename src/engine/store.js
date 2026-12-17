@@ -3,7 +3,7 @@
 import { COURSES, INITIAL_CLO_MAPPINGS } from '../data/curriculum.js';
 import { JOB_ROLES, INITIAL_JD_MAPPINGS } from '../data/jobs.js';
 import { INITIAL_RESOURCES } from '../data/resources.js';
-import { INITIAL_USERS } from '../data/users.js';
+import { INITIAL_USERS, buildMajorLecturers, buildMajorStudents } from '../data/users.js';
 import { SKILLS } from '../data/skills.js';
 import { INITIAL_MAJORS } from '../data/majors.js';
 import {
@@ -17,6 +17,7 @@ import {
 } from '../data/multi_major_seed.js';
 import { DEFAULT_CONFIG } from './scoring.js';
 import { loadDatasetsFromCSV, serializeToCSV } from '../data/csv_loader.js';
+import { normalizeStudentMemory, sanitizeMemoryText, isDuplicateMemoryNote } from './memory.js';
 
 const STORAGE_KEY = 'vlu_career_ai_state_v1';
 const SESSION_USER_KEY = 'vlu_career_ai_session_user_v1';
@@ -73,14 +74,54 @@ function normalizeTextSimple(str) {
     .trim();
 }
 
+const LEGACY_HTTT_CODE_MIGRATION = {
+  '71ITSE30803': { code: '71ISBC30203', name: 'Phân tích và thiết kế hệ thống' },
+  '71ISDT40903': { code: '71ISDT40403', name: 'Hoạch định nguồn lực doanh nghiệp' }
+};
+
 /**
- * Phân loại các học phần bắt buộc chung cho tất cả khối ngành VLU (Giáo dục Thể chất & Anh văn không chuyên).
+ * Phân loại các học phần bắt buộc chung cho tất cả khối ngành VLU (Thể chất, Anh văn không chuyên, Lý luận chính trị, GDQP).
  * Không gắn vào riêng ngành CNTT / Hệ thống Thông tin.
  */
-export function normalizeCourseScope(course) {
+const EXACT_COURSE_MAJOR_MAP = {
+  '71MKTG30103': 'vlu_7340115',
+  '71MKTG40203': 'vlu_7340115',
+  '71MKTG30503': 'vlu_7340115',
+  '71ACCT30103': 'vlu_7340301',
+  '71ACCT40303': 'vlu_7340301',
+  '71HOSP30503': 'vlu_7810201',
+  '71PRCO40103': 'vlu_7320108'
+};
+
+const RESOURCE_MAJOR_DEFAULTS = {
+  RES_MKT01: 'vlu_7340115',
+  RES_ACC01: 'vlu_7340301',
+  RES_FIN01: 'tc_kt',
+  RES_TOUR01: 'vlu_7320108',
+  RES_DES01: 'tk_nt',
+  RES_ENG01: 'ALL'
+};
+
+function normalizeCourseScope(course) {
   if (!course) return course;
-  const code = String(course.code || '').trim().toUpperCase();
-  const normName = normalizeTextSimple(course.name || '');
+  const rawCode = String(course.code || '').trim().toUpperCase();
+  const migrated = LEGACY_HTTT_CODE_MIGRATION[rawCode];
+  const baseCourse = migrated
+    ? {
+        ...course,
+        code: migrated.code,
+        name: migrated.name,
+        clos: (course.clos || []).map(cl => ({
+          ...cl,
+          id: String(cl.id || '').toUpperCase().startsWith(rawCode + '.')
+            ? migrated.code + String(cl.id).slice(rawCode.length)
+            : cl.id
+        }))
+      }
+    : course;
+
+  const code = String(baseCourse.code || '').trim().toUpperCase();
+  const normName = normalizeTextSimple(baseCourse.name || '');
 
   const isPeCourse =
     /^\d{2}PE[A-Z]{0,2}\d+/i.test(code) ||
@@ -88,7 +129,7 @@ export function normalizeCourseScope(course) {
 
   if (isPeCourse) {
     return {
-      ...course,
+      ...baseCourse,
       majorId: 'ALL',
       group: 'Thể chất · Bắt buộc toàn trường (*)'
     };
@@ -100,17 +141,40 @@ export function normalizeCourseScope(course) {
 
   if (isGeneralEnglishCourse) {
     return {
-      ...course,
+      ...baseCourse,
       majorId: 'ALL',
       group: 'Anh văn · Bắt buộc toàn trường'
     };
   }
 
+  const isPoliticalOrDefenseCourse =
+    /^\d{2}(POL[A-Z]?|NAD\d|LAWG|ENVH|SSK\d)\d+/i.test(code) ||
+    /\b(triet hoc mac lenin|kinh te chinh tri mac lenin|chu nghia xa hoi khoa hoc|tu tuong ho chi minh|lich su dang|gdqp|quoc phong)\b/.test(normName);
+
+  if (isPoliticalOrDefenseCourse) {
+    return {
+      ...baseCourse,
+      majorId: 'ALL',
+      group: /^\d{2}NAD/i.test(code) || /\b(gdqp|quoc phong)\b/.test(normName)
+        ? 'Giáo dục QP-AN · Bắt buộc toàn trường (*)'
+        : 'Lý luận chính trị · Bắt buộc toàn trường'
+    };
+  }
+
+  if (EXACT_COURSE_MAJOR_MAP[code]) {
+    return {
+      ...baseCourse,
+      majorId: EXACT_COURSE_MAJOR_MAP[code]
+    };
+  }
+
   return {
-    majorId: course.majorId || 'cntt_httt',
-    ...course
+    majorId: baseCourse.majorId || 'cntt_httt',
+    ...baseCourse
   };
 }
+
+export { normalizeCourseScope };
 
 function ensureMultiMajorState(stateObj) {
   // Đồng bộ toàn bộ 64 ngành chính thức VLU (cập nhật đủ majorCode, block, faculty, url) và bảo toàn ngành tùy biến (maj_*)
@@ -121,9 +185,29 @@ function ensureMultiMajorState(stateObj) {
   });
   stateObj.majors = [...clone(INITIAL_MAJORS), ...existingCustom];
 
-  // Chuẩn hóa phạm vi học phần: tách riêng Thể chất (Bơi lội, ...) & Anh văn sang bắt buộc toàn trường ('ALL'), còn lại giữ theo ngành
-  stateObj.courses = (stateObj.courses || []).map(c => normalizeCourseScope(c));
+  // Chuẩn hóa mã học phần chuẩn HTTT (26 môn), tách môn chung toàn trường ('ALL') và loại trùng sau di chuyển mã cũ
+  const normalizedCourses = [];
+  const seenCourseCodes = new Set();
+  for (const rawC of (stateObj.courses || [])) {
+    const nc = normalizeCourseScope(rawC);
+    const key = String(nc?.code || '').toUpperCase();
+    if (!key || seenCourseCodes.has(key)) continue;
+    seenCourseCodes.add(key);
+    normalizedCourses.push(nc);
+  }
+  stateObj.courses = mergeByKey(normalizedCourses, COURSES, 'code');
   stateObj.courses = mergeByKey(stateObj.courses, EXTRA_MAJOR_COURSES, 'code').map(c => normalizeCourseScope(c));
+
+  // Đồng bộ mã CLO của các ánh xạ cũ (71ITSE30803 -> 71ISBC30203, 71ISDT40903 -> 71ISDT40403)
+  stateObj.cloMappings = (stateObj.cloMappings || []).map(m => {
+    const cid = String(m?.cloId || '');
+    for (const [oldCode, target] of Object.entries(LEGACY_HTTT_CODE_MIGRATION)) {
+      if (cid.toUpperCase().startsWith(oldCode + '.')) {
+        return { ...m, cloId: target.code + cid.slice(oldCode.length) };
+      }
+    }
+    return m;
+  });
 
   const seedSkills = buildDefaultSkills();
   // Nếu CSDL đã chuyển sang khung năng lực thật (có state.skillGroups), KHÔNG gộp 53 kỹ năng mã tự đặt vào skills nữa
@@ -136,19 +220,83 @@ function ensureMultiMajorState(stateObj) {
 
   stateObj.cloMappings = mergeByKey(stateObj.cloMappings || [], EXTRA_CLO_MAPPINGS, 'id');
 
-  stateObj.jobRoles = (stateObj.jobRoles || []).map(r => ({ majorId: r.majorId || 'cntt_httt', ...r }));
+  stateObj.jobRoles = (stateObj.jobRoles || []).map(r => {
+    if (r.id === 'digital_marketing') return { ...r, majorId: 'vlu_7340115' };
+    return { majorId: r.majorId || 'cntt_httt', ...r };
+  });
   stateObj.jobRoles = mergeByKey(stateObj.jobRoles, EXTRA_JOB_ROLES, 'id');
   stateObj.skillEquivalences = Array.isArray(stateObj.skillEquivalences) ? stateObj.skillEquivalences : [];
 
-  stateObj.resources = mergeByKey(stateObj.resources || [], EXTRA_RESOURCES, 'id');
+  stateObj.resources = mergeByKey(stateObj.resources || [], EXTRA_RESOURCES, 'id').map(rs => ({
+    ...rs,
+    majorId: rs.majorId || RESOURCE_MAJOR_DEFAULTS[rs.id] || 'cntt_httt'
+  }));
 
   stateObj.users = (stateObj.users || []).map(u => {
+    if (u.id === 'EXP01') {
+      return {
+        ...u,
+        name: 'ThS. Nguyễn Đắc Quỳnh Mi',
+        majorId: 'cntt_httt',
+        major: 'Hệ thống Thông tin',
+        majorCode: '7480104',
+        block: 'Khối ngành Công nghệ - Kỹ thuật',
+        faculty: 'Khoa Công nghệ - Kỹ thuật',
+        title: 'Giảng viên Chủ nhiệm · Ngành Hệ thống Thông tin'
+      };
+    }
+    if (u.id === 'SV201') {
+      return { ...u, majorId: 'vlu_7340115', major: 'Marketing' };
+    }
     if (u.role === 'student' && !u.majorId) {
       return { ...u, majorId: 'cntt_httt' };
+    }
+    if (u.role === 'expert' && !u.majorId) {
+      return {
+        ...u,
+        majorId: 'cntt_httt',
+        major: u.major || 'Hệ thống Thông tin',
+        majorCode: u.majorCode || '7480104',
+        block: u.block || 'Khối ngành Công nghệ - Kỹ thuật'
+      };
     }
     return u;
   });
   stateObj.users = mergeByKey(stateObj.users, EXTRA_DEMO_USERS, 'id');
+  // Bảo đảm mỗi ngành VLU (64 ngành) đều có 1 Giảng viên Chủ nhiệm riêng phụ trách CLO ngành đó
+  const majorLecturers = buildMajorLecturers(stateObj.majors);
+  const existingExpertMajors = new Set(
+    stateObj.users.filter(u => u.role === 'expert' && u.majorId).map(u => String(u.majorId).toUpperCase())
+  );
+  const existingUserIds = new Set(stateObj.users.map(u => String(u.id).toUpperCase()));
+  for (const lec of majorLecturers) {
+    const mKey = String(lec.majorId).toUpperCase();
+    const idKey = String(lec.id).toUpperCase();
+    if (!existingExpertMajors.has(mKey) && !existingUserIds.has(idKey)) {
+      stateObj.users.push(clone(lec));
+      existingExpertMajors.add(mKey);
+      existingUserIds.add(idKey);
+    }
+  }
+
+  // Bảo đảm mỗi ngành VLU (64 ngành) đều có ít nhất 1 Sinh viên thuộc ngành đó
+  const majorStudents = buildMajorStudents(stateObj.majors);
+  const existingStudentMajors = new Set(
+    stateObj.users.filter(u => u.role === 'student' && u.majorId).map(u => String(u.majorId).toUpperCase())
+  );
+  for (const stu of majorStudents) {
+    const mKey = String(stu.majorId).toUpperCase();
+    const idKey = String(stu.id).toUpperCase();
+    if (!existingStudentMajors.has(mKey) && !existingUserIds.has(idKey)) {
+      stateObj.users.push(clone(stu));
+      existingStudentMajors.add(mKey);
+      existingUserIds.add(idKey);
+    }
+  }
+
+  if (!stateObj.studentMemory || typeof stateObj.studentMemory !== 'object') {
+    stateObj.studentMemory = {};
+  }
 
   return stateObj;
 }
@@ -171,6 +319,7 @@ export function createInitialState() {
       'SV101': { 'web_dev:ESCO_git001': 'in_progress' }
     },
     chatHistory: {}, // studentId -> [{ role: 'user'|'ai', text, provider, time }]
+    studentMemory: {}, // studentId -> { preferences, notes, sessionCount, lastInteractionAt }
     feedbacks: clone(INITIAL_FEEDBACKS),
     lastUpdatedAt: new Date().toLocaleString('vi-VN')
   });
@@ -284,11 +433,12 @@ class Store {
     }
   }
 
-  async syncToServer() {
+  async syncToServer(opts = {}) {
     try {
       // Không lưu phiên đăng nhập cá nhân (currentUserId) vào file CSDL chung trên Git
       const serverPayload = { ...this.state, currentUserId: null };
-      const res = await fetch('/api/state', {
+      const url = opts?.skipCsv ? '/api/state?skipCsv=1' : '/api/state';
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(serverPayload, null, 2)
@@ -311,7 +461,7 @@ class Store {
     this.notify();
   }
 
-  save() {
+  save(opts = {}) {
     writeSessionUserId(this.state.currentUserId);
     try {
       this.state._updatedAtTs = Date.now();
@@ -320,7 +470,7 @@ class Store {
     } catch (e) {
       console.warn('Could not persist state:', e);
     }
-    this.syncToServer();
+    this.syncToServer(opts);
     this.notify();
   }
 
@@ -414,7 +564,11 @@ class Store {
       newUser.targetRoleId = null;
       newUser.transcriptHistory = [];
     } else if (role === 'expert') {
-      newUser.title = String(payload.className || '').trim() || `Giảng viên kiểm duyệt · ${facultyName}`;
+      newUser.majorId = selectedMajor?.id || 'cntt_httt';
+      newUser.major = selectedMajor?.name || 'Hệ thống Thông tin';
+      newUser.majorCode = selectedMajor?.majorCode || '';
+      newUser.block = selectedMajor?.block || '';
+      newUser.title = String(payload.className || '').trim() || `Giảng viên Chủ nhiệm · Ngành ${newUser.major}`;
     } else {
       newUser.title = String(payload.className || '').trim() || 'Quản trị viên · Trường Đại học Văn Lang';
     }
@@ -482,24 +636,117 @@ class Store {
   appendChatMessage(userId, msg) {
     if (!this.state.chatHistory[userId]) this.state.chatHistory[userId] = [];
     this.state.chatHistory[userId].push(msg);
-    this.save();
+    if (msg?.role === 'ai') {
+      if (!this.state.studentMemory) this.state.studentMemory = {};
+      const cur = normalizeStudentMemory(this.state.studentMemory[userId]);
+      cur.sessionCount = (cur.sessionCount || 0) + 1;
+      cur.lastInteractionAt = new Date().toLocaleString('vi-VN');
+      this.state.studentMemory[userId] = cur;
+    }
+    this.save({ skipCsv: true });
   }
 
   clearChatHistory(userId) {
     this.state.chatHistory[userId] = [];
-    this.save();
+    this.save({ skipCsv: true });
+  }
+
+  // === STUDENT LONG-TERM MEMORY & COMPANION PREFERENCES ===
+  getStudentMemory(userId) {
+    if (!userId) return normalizeStudentMemory(null);
+    if (!this.state.studentMemory) this.state.studentMemory = {};
+    return normalizeStudentMemory(this.state.studentMemory[userId]);
+  }
+
+  updateStudentPreferences(userId, partialPrefs = {}) {
+    if (!userId) return;
+    if (!this.state.studentMemory) this.state.studentMemory = {};
+    const cur = normalizeStudentMemory(this.state.studentMemory[userId]);
+    const nextPrefs = {
+      ...cur.preferences,
+      ...partialPrefs,
+      careerNote: sanitizeMemoryText(partialPrefs.careerNote !== undefined ? partialPrefs.careerNote : cur.preferences.careerNote)
+    };
+    this.state.studentMemory[userId] = {
+      ...cur,
+      preferences: nextPrefs,
+      updatedAt: new Date().toLocaleString('vi-VN')
+    };
+    this.save({ skipCsv: true });
+  }
+
+  addStudentMemoryNote(userId, notePayload) {
+    if (!userId || !notePayload?.text) return false;
+    if (!this.state.studentMemory) this.state.studentMemory = {};
+    const cur = normalizeStudentMemory(this.state.studentMemory[userId]);
+    const cleanText = sanitizeMemoryText(notePayload.text);
+    if (!cleanText || isDuplicateMemoryNote(cur.notes, cleanText)) return false;
+
+    const newNote = {
+      id: 'MEM_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100),
+      category: String(notePayload.category || 'Định hướng cá nhân').trim().slice(0, 40),
+      text: cleanText,
+      source: notePayload.source === 'manual' ? 'manual' : 'auto',
+      createdAt: new Date().toLocaleString('vi-VN')
+    };
+    cur.notes = [newNote, ...cur.notes].slice(0, 15);
+    cur.lastInteractionAt = newNote.createdAt;
+    cur.updatedAt = newNote.createdAt;
+    this.state.studentMemory[userId] = cur;
+    this.save({ skipCsv: true });
+    return true;
+  }
+
+  removeStudentMemoryNote(userId, noteId) {
+    if (!userId || !noteId || !this.state.studentMemory?.[userId]) return;
+    const cur = normalizeStudentMemory(this.state.studentMemory[userId]);
+    cur.notes = cur.notes.filter(n => n.id !== noteId);
+    cur.updatedAt = new Date().toLocaleString('vi-VN');
+    this.state.studentMemory[userId] = cur;
+    this.save({ skipCsv: true });
+  }
+
+  clearStudentMemoryNotes(userId) {
+    if (!userId || !this.state.studentMemory?.[userId]) return;
+    const cur = normalizeStudentMemory(this.state.studentMemory[userId]);
+    cur.notes = [];
+    cur.updatedAt = new Date().toLocaleString('vi-VN');
+    this.state.studentMemory[userId] = cur;
+    this.save({ skipCsv: true });
+  }
+
+  touchStudentInteraction(userId) {
+    if (!userId) return;
+    if (!this.state.studentMemory) this.state.studentMemory = {};
+    const cur = normalizeStudentMemory(this.state.studentMemory[userId]);
+    cur.sessionCount = (cur.sessionCount || 0) + 1;
+    cur.lastInteractionAt = new Date().toLocaleString('vi-VN');
+    this.state.studentMemory[userId] = cur;
+    this.save({ skipCsv: true });
   }
 
   addFeedback(studentId, target, rating, comment) {
     this.state.feedbacks.unshift({
       id: 'FB' + String(Date.now()).slice(-4),
       studentId,
-      target,
-      rating: Number(rating) || 5,
-      comment,
+      target: String(target || 'Trải nghiệm hệ thống').trim(),
+      rating: Math.max(1, Math.min(5, Number(rating) || 5)),
+      comment: String(comment || '').trim(),
       createdAt: new Date().toLocaleString('vi-VN'),
       status: 'new'
     });
+    this.save();
+  }
+
+  updateFeedbackStatus(fbId, status) {
+    const fb = (this.state.feedbacks || []).find(x => x.id === fbId);
+    if (!fb) return;
+    fb.status = status;
+    this.save();
+  }
+
+  deleteFeedback(fbId) {
+    this.state.feedbacks = (this.state.feedbacks || []).filter(x => x.id !== fbId);
     this.save();
   }
 

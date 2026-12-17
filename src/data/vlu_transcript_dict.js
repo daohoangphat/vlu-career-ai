@@ -2,8 +2,8 @@
 // Tách biệt hoàn toàn dữ liệu tri thức học vụ khỏi mã nguồn thuật toán OCR / NLP.
 
 export const VLU_COURSE_CODE_ALIASES = {
-  '71ISBC30203': '71ITSE30803', // Phân tích và thiết kế hệ thống -> Phân tích và thiết kế hệ thống thông tin
-  '71ISDT40403': '71ISDT40903'  // Hoạch định nguồn lực doanh nghiệp -> Hệ thống thông tin quản lý và ERP
+  '71ITSE30803': '71ISBC30203', // Mã seed cũ -> Mã chuẩn VLU: Phân tích và thiết kế hệ thống
+  '71ISDT40903': '71ISDT40403'  // Mã seed cũ -> Mã chuẩn VLU: Hoạch định nguồn lực doanh nghiệp
 };
 
 export const KNOWN_VLU_COURSE_TITLES = {
@@ -110,7 +110,7 @@ export const SAMPLE_TRANSCRIPT_PROFILES = {
       ['71ITIS30103', 'Co so du lieu', 3, '8.5'],
       ['71ITIS30203', 'He quan tri co so du lieu', 3, '8.2'],
       ['71ISBC30103', 'Nhap mon he thong thong tin', 3, '7.8'],
-      ['71ITSE30803', 'Phan tich va thiet ke he thong thong tin', 3, '8.0'],
+      ['71ISBC30203', 'Phan tich va thiet ke he thong', 3, '8.0'],
       ['71ITSE41103', 'Ky thuat lay yeu cau', 3, '6.5'],
       ['71ISDT40703', 'Phan tich du lieu', 3, '7.2']
     ]

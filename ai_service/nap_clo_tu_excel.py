@@ -160,6 +160,14 @@ def xac_dinh_pham_vi_hoc_phan(code, name, khoi, nhom):
     ):
         return "ALL", "Anh văn · Bắt buộc toàn trường"
 
+    if re.match(r"^\d{2}(POL[A-Z]?|NAD\d|LAWG|ENVH|SSK\d)\d+", c) or re.search(
+        r"\b(triet hoc mac lenin|kinh te chinh tri mac lenin|chu nghia xa hoi khoa hoc|tu tuong ho chi minh|lich su dang|gdqp|quoc phong)\b",
+        norm_name,
+    ):
+        if re.match(r"^\d{2}NAD", c) or re.search(r"\b(gdqp|quoc phong)\b", norm_name):
+            return "ALL", "Giáo dục QP-AN · Bắt buộc toàn trường (*)"
+        return "ALL", "Lý luận chính trị · Bắt buộc toàn trường"
+
     return "cntt_httt", chuan_hoa_nhom_kien_thuc(khoi, nhom)
 
 

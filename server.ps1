@@ -38,6 +38,8 @@ for ($attempt = 0; $attempt -lt $maxAttempts; $attempt++) {
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "  VLU CareerAI - Nang Luc Nghe (Dai hoc Van Lang)" -ForegroundColor Yellow
 Write-Host "  Server running at: $prefix" -ForegroundColor Green
+Write-Host "  E5 Proxy route   : ${prefix}api/e5/* -> http://127.0.0.1:8090/*" -ForegroundColor Green
+Write-Host "  (Dung chung 1 cong $activePort cho Web + E5, tuong thich ngrok/tunnel)" -ForegroundColor Gray
 Write-Host "  Press Ctrl+C to stop." -ForegroundColor Gray
 Write-Host "============================================================" -ForegroundColor Cyan
 
@@ -127,6 +129,109 @@ function Request-E5Reindex {
     $resp.Close()
   } catch {
     # Service e5 chưa bật -> web vẫn chạy bình thường bằng BM25
+  }
+}
+
+# === REVERSE PROXY ĐA LUỒNG CHO SERVICE E5 (/api/e5/* -> http://127.0.0.1:8090/*) ===
+# Chạy trên RunspacePool riêng (tối đa 16 luồng) để mọi lời gọi /api/e5/health, /api/e5/search...
+# KHÔNG BAO GIỜ bị nghẽn chờ khi trình duyệt đồng thời gửi POST /api/state hoặc tải trang,
+# và đảm bảo hoạt động ổn định qua 1 cổng 8080 duy nhất (localhost, LAN, ngrok HTTPS).
+$e5ProxyScriptBlock = {
+  param($ctx, [string]$urlPath)
+  $req = $ctx.Request
+  $res = $ctx.Response
+  $enc = New-Object System.Text.UTF8Encoding($false)
+
+  try {
+    $res.Headers.Add("Cache-Control", "no-store")
+    $res.ContentType = "application/json; charset=utf-8"
+
+    if ($req.HttpMethod -eq "OPTIONS") {
+      $res.StatusCode = 204
+      $res.Close()
+      return
+    }
+
+    $subPath = $urlPath.Substring("/api/e5".Length)
+    if ([string]::IsNullOrEmpty($subPath)) { $subPath = "/" }
+    $query = if ($req.Url.Query) { $req.Url.Query } else { "" }
+    $targetUrl = "http://127.0.0.1:8090$subPath$query"
+
+    # Timeout phù hợp từng endpoint
+    $timeoutMs = 20000
+    if ($subPath -eq "/health") { $timeoutMs = 3000 }
+    elseif ($subPath -like "/suggest_clo_skills_batch*" -or $subPath -like "/reindex*") { $timeoutMs = 190000 }
+    elseif ($subPath -like "/rebuild_equivalences*") { $timeoutMs = 310000 }
+    elseif ($subPath -like "/suggest_*") { $timeoutMs = 50000 }
+
+    $wr = [System.Net.HttpWebRequest]::Create($targetUrl)
+    $wr.Method = $req.HttpMethod
+    $wr.Timeout = $timeoutMs
+    $wr.ReadWriteTimeout = $timeoutMs
+    $wr.Proxy = $null
+    $wr.KeepAlive = $false
+
+    if ($req.HttpMethod -eq "POST" -or $req.HttpMethod -eq "PUT" -or $req.HttpMethod -eq "PATCH") {
+      $ms = New-Object System.IO.MemoryStream
+      $req.InputStream.CopyTo($ms)
+      $reqBytes = $ms.ToArray()
+      $ms.Dispose()
+      $wr.ContentType = if ($req.ContentType) { $req.ContentType } else { "application/json; charset=utf-8" }
+      $wr.ContentLength = $reqBytes.Length
+      if ($reqBytes.Length -gt 0) {
+        $reqStream = $wr.GetRequestStream()
+        $reqStream.Write($reqBytes, 0, $reqBytes.Length)
+        $reqStream.Close()
+      }
+    }
+
+    $statusCode = 200
+    $respBytes = [byte[]]@()
+    $respContentType = "application/json; charset=utf-8"
+
+    try {
+      $upstreamResp = $wr.GetResponse()
+      $statusCode = [int]$upstreamResp.StatusCode
+      if ($upstreamResp.ContentType) { $respContentType = $upstreamResp.ContentType }
+      $outMs = New-Object System.IO.MemoryStream
+      $upstreamResp.GetResponseStream().CopyTo($outMs)
+      $respBytes = $outMs.ToArray()
+      $outMs.Dispose()
+      $upstreamResp.Close()
+    } catch [System.Net.WebException] {
+      $errResp = $_.Exception.Response
+      if ($errResp) {
+        $statusCode = [int]$errResp.StatusCode
+        if ($errResp.ContentType) { $respContentType = $errResp.ContentType }
+        $outMs = New-Object System.IO.MemoryStream
+        $errResp.GetResponseStream().CopyTo($outMs)
+        $respBytes = $outMs.ToArray()
+        $outMs.Dispose()
+        $errResp.Close()
+      } else {
+        $statusCode = 503
+        $respBytes = $enc.GetBytes('{"ok":false,"phase":"offline","chunks":0,"skills":0,"error":"Service e5 chua bat tren cong 8090"}')
+      }
+    }
+
+    $res.StatusCode = $statusCode
+    $res.ContentType = $respContentType
+    $res.ContentLength64 = $respBytes.Length
+    if ($respBytes.Length -gt 0) {
+      $res.OutputStream.Write($respBytes, 0, $respBytes.Length)
+    }
+    $res.Close()
+  } catch {
+    try {
+      $errBytes = $enc.GetBytes('{"ok":false,"phase":"offline","chunks":0,"skills":0,"error":"Loi proxy ket noi service e5"}')
+      $res.StatusCode = 502
+      $res.ContentType = "application/json; charset=utf-8"
+      $res.ContentLength64 = $errBytes.Length
+      $res.OutputStream.Write($errBytes, 0, $errBytes.Length)
+      $res.Close()
+    } catch {
+      try { $res.Abort() } catch {}
+    }
   }
 }
 
@@ -336,8 +441,45 @@ function Sync-CsvDatasetsFromJson([string]$jsonStr) {
   }
 }
 
+# === KHỞI TẠO RUNSPACE POOL NỀN (CHỐNG NGHẼN HTTP) ===
+# 1. $proxyPool (1..16 luồng): xử lý song song mọi request /api/e5/* không chặn luồng web.
+# 2. $csvPool (1 luồng tuần tự): đồng bộ 9 file CSV & báo E5 reindex chạy nền sau POST /api/state
+#    (tránh giữ luồng HTTP 6-10 giây khi lưu JSON 1.2MB khiến /api/e5/health bị timeout).
+$proxyPool = [runspacefactory]::CreateRunspacePool(1, 16)
+$proxyPool.Open()
+
+$csvIss = [System.Management.Automation.Runspaces.InitialSessionState]::CreateDefault()
+foreach ($fnName in @("Format-CsvCell", "Write-CsvDataset", "Sync-CsvDatasetsFromJson", "Request-E5Reindex")) {
+  $fnDef = (Get-Item ("function:\" + $fnName)).Definition
+  $csvIss.Commands.Add((New-Object System.Management.Automation.Runspaces.SessionStateFunctionEntry($fnName, $fnDef)))
+}
+$csvIss.Variables.Add((New-Object System.Management.Automation.Runspaces.SessionStateVariableEntry("csvDir", $csvDir, "")))
+$csvIss.Variables.Add((New-Object System.Management.Automation.Runspaces.SessionStateVariableEntry("utf8Bom", $utf8Bom, "")))
+$csvPool = [runspacefactory]::CreateRunspacePool(1, 1, $csvIss, $Host)
+$csvPool.Open()
+
+$csvWorkerScriptBlock = {
+  param([string]$jsonBody)
+  Sync-CsvDatasetsFromJson $jsonBody
+  Request-E5Reindex
+}
+
+$activeBgJobs = New-Object 'System.Collections.Generic.List[object]'
+
+function Clear-CompletedBgJobs {
+  for ($i = $activeBgJobs.Count - 1; $i -ge 0; $i--) {
+    $job = $activeBgJobs[$i]
+    if ($job.AsyncResult.IsCompleted) {
+      try { $job.PS.EndInvoke($job.AsyncResult) | Out-Null } catch {}
+      try { $job.PS.Dispose() } catch {}
+      $activeBgJobs.RemoveAt($i)
+    }
+  }
+}
+
 try {
   while ($listener -and $listener.IsListening) {
+    Clear-CompletedBgJobs
     try {
       $ctx = $listener.GetContext()
     } catch {
@@ -349,6 +491,16 @@ try {
 
     try {
       $urlPath = $req.Url.AbsolutePath
+
+      # === REVERSE PROXY ĐA LUỒNG CHO SERVICE E5 (/api/e5/* -> http://127.0.0.1:8090/*) ===
+      if ($urlPath -eq "/api/e5" -or $urlPath.StartsWith("/api/e5/")) {
+        $psProxy = [powershell]::Create()
+        $psProxy.RunspacePool = $proxyPool
+        [void]$psProxy.AddScript($e5ProxyScriptBlock).AddArgument($ctx).AddArgument($urlPath)
+        $arProxy = $psProxy.BeginInvoke()
+        $activeBgJobs.Add([pscustomobject]@{ PS = $psProxy; AsyncResult = $arProxy })
+        continue
+      }
 
       # === API LƯU TRỮ CSDL THẬT RA FILE database/vlu_career_db.json ===
       if ($urlPath -eq "/api/state") {
@@ -382,14 +534,21 @@ try {
           $body = Split-GeminiSecret $body
           $body = Strip-SessionUserId $body
           [System.IO.File]::WriteAllText($dbFile, $body, $utf8NoBom)
-          Sync-CsvDatasetsFromJson $body
+          $skipCsv = ($req.Url.Query -match '(?:^|[?&])skipCsv=1(?:&|$)')
           $okBytes = $utf8NoBom.GetBytes('{"ok":true,"file":"database/vlu_career_db.json","csvSynced":true}')
           $res.StatusCode = 200
           $res.ContentLength64 = $okBytes.Length
           $res.OutputStream.Write($okBytes, 0, $okBytes.Length)
           $res.Close()
-          # Sau khi đã trả lời trình duyệt mới báo service e5 index lại (không làm chậm thao tác lưu)
-          Request-E5Reindex
+
+          # Đồng bộ 9 file CSV & báo E5 index lại hoàn toàn CHẠY NỀN (không chặn các request tiếp theo)
+          if (-not $skipCsv) {
+            $psCsv = [powershell]::Create()
+            $psCsv.RunspacePool = $csvPool
+            [void]$psCsv.AddScript($csvWorkerScriptBlock).AddArgument($body)
+            $arCsv = $psCsv.BeginInvoke()
+            $activeBgJobs.Add([pscustomobject]@{ PS = $psCsv; AsyncResult = $arCsv })
+          }
           continue
         }
 
@@ -443,4 +602,6 @@ try {
     } catch {}
     try { $listener.Close() } catch {}
   }
+  if ($proxyPool) { try { $proxyPool.Close(); $proxyPool.Dispose() } catch {} }
+  if ($csvPool) { try { $csvPool.Close(); $csvPool.Dispose() } catch {} }
 }

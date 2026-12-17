@@ -3,6 +3,14 @@ import { escapeHtml, svgIcon, renderMajorOptgroups } from '../components/layout.
 
 export function renderLoginPage(state, uiState = {}) {
   const students = state.users.filter(u => u.role === 'student');
+  const courses = state.courses || [];
+  const experts = (state.users || [])
+    .filter(u => u.role === 'expert')
+    .map(ex => ({
+      ...ex,
+      courseCount: courses.filter(c => c.majorId === ex.majorId).length
+    }))
+    .sort((a, b) => b.courseCount - a.courseCount || (a.id === 'EXP01' ? -1 : b.id === 'EXP01' ? 1 : a.id.localeCompare(b.id)));
   const majors = state.majors || [];
   const blockCount = new Set(majors.map(m => m.block || m.faculty).filter(Boolean)).size;
   const totalJds = (state.jobRoles || []).reduce((s, r) => s + (r.jdCount || 0), 0);
@@ -21,12 +29,7 @@ export function renderLoginPage(state, uiState = {}) {
       <div class="login-grid">
         <!-- Cột trái: Nhận diện học thuật Đại học Văn Lang & Giá trị 3 vai trò -->
         <div class="login-hero">
-          <div class="login-eyebrow">
-            ${svgIcon('graduationCap', 14)}
-            <span>Trường Đại học Văn Lang · Hệ sinh thái Đa ngành</span>
-          </div>
-
-          <h1>Hệ thống <span>Năng Lực Nghề</span> — Định hướng Việc làm Chuẩn dữ liệu</h1>
+          <h1>Hệ thống <span>Năng Lực Nghề</span> — Định hướng Việc làm dựa trên hồ sơ năng lực học tập của sinh viên</h1>
 
           <p class="text-secondary" style="font-size:15px;margin:0;line-height:1.68;max-width:560px;">
             Đối chiếu <strong>Bảng điểm học tập (PDF)</strong> của sinh viên với Chuẩn đầu ra (CLO), khung năng lực quốc tế (ESCO · O*NET · IS2020) và nhu cầu tuyển dụng thực tế — giải thích minh bạch từng căn cứ bằng trí tuệ nhân tạo.
@@ -61,7 +64,7 @@ export function renderLoginPage(state, uiState = {}) {
             <div class="feature-mini">
               <div class="feature-mini-icon">${svgIcon('shield', 16)}</div>
               <strong>Quản trị viên</strong>
-              <span>Quản trị kho dữ liệu đa ngành, thống kê độ phủ CTĐT, cấu hình Google Gemini AI &amp; phân quyền.</span>
+              <span>Quản trị kho dữ liệu đa ngành, thống kê độ phủ CTĐT, cấu hình Hệ thống AI &amp; phân quyền.</span>
             </div>
           </div>
         </div>
@@ -182,17 +185,17 @@ export function renderLoginPage(state, uiState = {}) {
 
           <div class="demo-role-grid">
             <button type="button" class="demo-role-btn" data-quick-login="SV101">
-              <span class="role-pill role-student" style="font-size:10px;padding:1px 7px;">Sinh viên</span>
+              <span class="role-pill role-student" style="padding:2px 8px;">Sinh viên</span>
               <strong>SV101</strong>
               <span>Hồ sơ có sẵn</span>
             </button>
             <button type="button" class="demo-role-btn" data-quick-login="EXP01">
-              <span class="role-pill role-expert" style="font-size:10px;padding:1px 7px;">Giảng viên</span>
+              <span class="role-pill role-expert" style="padding:2px 8px;">Giảng viên</span>
               <strong>EXP01</strong>
-              <span>Thẩm định HITL</span>
+              <span>HTTT · Cô Quỳnh Mi</span>
             </button>
             <button type="button" class="demo-role-btn" data-quick-login="ADM01">
-              <span class="role-pill role-admin" style="font-size:10px;padding:1px 7px;">Quản trị viên</span>
+              <span class="role-pill role-admin" style="padding:2px 8px;">Quản trị viên</span>
               <strong>ADM01</strong>
               <span>Vận hành &amp; AI</span>
             </button>
@@ -200,16 +203,40 @@ export function renderLoginPage(state, uiState = {}) {
 
           <details class="demo-details">
             <summary>
-              <span>Chọn tài khoản sinh viên khác (${students.length} hồ sơ mẫu)</span>
+              <span>Chọn Giảng viên Chủ nhiệm theo ngành (${experts.length} ngành VLU)</span>
               ${svgIcon('chevronDown', 14)}
             </summary>
             <div class="demo-details-list">
-              ${students.map(s => `
-                <button type="button" class="btn btn-xs flex-between" style="width:100%;justify-content:space-between;font-weight:500;" data-quick-login="${s.id}">
-                  <span><strong>${escapeHtml(s.id)}</strong> · ${escapeHtml(s.name)}</span>
-                  <span class="badge badge-slate" style="font-size:10.5px;">${escapeHtml(s.profileTag || s.className)}</span>
+              ${experts.map(ex => `
+                <button type="button" class="btn btn-xs flex-between" style="width:100%;justify-content:space-between;font-weight:500;" data-quick-login="${ex.id}">
+                  <span style="text-align:left;overflow:hidden;text-overflow:ellipsis;"><strong>${escapeHtml(ex.id)}</strong> · ${escapeHtml(ex.major || ex.name)} <span class="text-muted">(${escapeHtml(ex.name)})</span></span>
+                  <span class="badge ${ex.courseCount > 0 ? 'badge-emerald' : 'badge-slate'}">${ex.courseCount} HP</span>
                 </button>
               `).join('')}
+            </div>
+          </details>
+
+          <details class="demo-details">
+            <summary>
+              <span>Chọn tài khoản sinh viên khác (${students.length} hồ sơ · ${majors.length} ngành)</span>
+              ${svgIcon('chevronDown', 14)}
+            </summary>
+            <div class="demo-details-list">
+              ${(() => {
+                const majorById = Object.fromEntries(majors.map(m => [m.id, m]));
+                const hasConfirmedPdf = (s) => Array.isArray(s.transcriptHistory) && s.transcriptHistory.some(t => t && t.confirmed && Array.isArray(t.rows) && t.rows.length > 0);
+                const sortedStudents = [...students].sort((a, b) => Number(hasConfirmedPdf(b)) - Number(hasConfirmedPdf(a)));
+                return sortedStudents.map(s => {
+                  const hasPdf = hasConfirmedPdf(s);
+                  const majorLabel = majorById[s.majorId]?.name || s.major || 'Chưa chọn ngành';
+                  return `
+                    <button type="button" class="btn btn-xs flex-between" style="width:100%;justify-content:space-between;font-weight:500;" data-quick-login="${s.id}">
+                      <span style="text-align:left;overflow:hidden;text-overflow:ellipsis;"><strong>${escapeHtml(s.id)}</strong> · ${escapeHtml(s.name)}${!hasPdf ? ` <span class="text-muted">(${escapeHtml(majorLabel)})</span>` : ''}</span>
+                      <span class="badge ${hasPdf ? 'badge-slate' : 'badge-amber'}">${escapeHtml(hasPdf ? majorLabel : 'Chưa nộp bảng điểm PDF')}</span>
+                    </button>
+                  `;
+                }).join('');
+              })()}
             </div>
           </details>
         </div>
