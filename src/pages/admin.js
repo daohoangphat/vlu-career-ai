@@ -9,6 +9,7 @@ import { escapeHtml, svgIcon, getInitials, renderMajorOptgroups } from '../compo
 import { INITIAL_USERS } from '../data/users.js';
 import { store } from '../engine/store.js';
 import { hasLiveAIConfigured, getActiveAIProviderLabel } from '../engine/rag.js';
+import { buildGroupedCurriculumAnalytics } from '../engine/scoring.js';
 
 // === 1. TỔNG QUAN HỆ THỐNG ===
 export function renderAdminOverview(ctx) {
@@ -30,6 +31,7 @@ export function renderAdminOverview(ctx) {
   const onetCount = allSkills.filter(s => s.framework === 'ONET' || s.framework === 'O*NET').length;
   const skillGroupsCount = (state.skillGroups || []).length;
   const unreadFeedbacks = (state.feedbacks || []).filter(f => f.status !== 'reviewed').length;
+  const { gaps: unifiedGaps } = buildGroupedCurriculumAnalytics(analytics, state.skillGroups);
 
   return `
     <div class="page-header">
@@ -45,7 +47,7 @@ export function renderAdminOverview(ctx) {
         </button>
         <button class="btn btn-crimson btn-sm" data-action="open-add-jd-modal">
           ${svgIcon('plus', 14)}
-          <span>Nạp JD &amp; AI Mapping SV</span>
+          <span>Nạp JD &amp; AI Mapping</span>
         </button>
       </div>
     </div>
@@ -87,7 +89,7 @@ export function renderAdminOverview(ctx) {
           <span class="kpi-icon amber">${svgIcon('barChart', 15)}</span>
         </div>
         <div class="kpi-value">${analytics.coverageScore}%</div>
-        <div class="kpi-meta">${analytics.zeroCourseGaps.length} khoảng trống cần bổ sung học phần</div>
+        <div class="kpi-meta">${unifiedGaps.length} khoảng trống cần bổ sung học phần</div>
         <span class="kpi-link-cue">Mở thống kê CTĐT ${svgIcon('arrowRight', 12)}</span>
       </button>
     </div>
@@ -187,35 +189,8 @@ export function renderAdminAnalytics(ctx) {
   const currentMajor = majors.find(m => m.id === majorFilter);
   const skillGroups = Array.isArray(state.skillGroups) && state.skillGroups.length > 0 ? state.skillGroups : null;
 
-  // Nếu có state.skillGroups -> gom thống kê theo nhóm hiển thị (nhu cầu nhóm = TB top-3 kỹ năng thật trong nhóm)
-  let groupedCoverageRows = null;
-  if (skillGroups) {
-    const groupById = Object.fromEntries(skillGroups.map(g => [g.id, g]));
-    const bucket = new Map();
-    for (const r of analytics.skillCoverageRows) {
-      const gid = r.skill.groupId;
-      if (!gid || !groupById[gid]) continue;
-      if (!bucket.has(gid)) bucket.set(gid, []);
-      bucket.get(gid).push(r);
-    }
-    groupedCoverageRows = Array.from(bucket.entries()).map(([gid, items]) => {
-      const sorted = [...items].sort((a, b) => b.jdPct - a.jdPct || b.courseCount - a.courseCount);
-      const top3 = sorted.slice(0, Math.min(3, sorted.length));
-      const avgJdPct = top3.length ? Math.round(top3.reduce((s, x) => s + x.jdPct, 0) / top3.length) : 0;
-      const allCourseCodes = [...new Set(items.flatMap(x => x.courseCodes || []))];
-      return {
-        group: groupById[gid],
-        jdPct: avgJdPct,
-        courseCount: allCourseCodes.length,
-        courseCodes: allCourseCodes,
-        members: sorted
-      };
-    }).sort((a, b) => b.jdPct - a.jdPct || a.courseCount - b.courseCount);
-  }
-
-  const dynamicGaps = groupedCoverageRows
-    ? groupedCoverageRows.filter(g => g.jdPct >= 25 && g.courseCount <= 1).slice(0, 6)
-    : analytics.lowCoverageGaps.slice(0, 6);
+  const { groupedCoverageRows, gaps: allCurriculumGaps } = buildGroupedCurriculumAnalytics(analytics, skillGroups);
+  const dynamicGaps = allCurriculumGaps.slice(0, 6);
 
   return `
     <div class="page-header">
@@ -261,8 +236,8 @@ export function renderAdminAnalytics(ctx) {
           <span class="kpi-label" style="color:var(--amber);">Khoảng trống cần chú ý</span>
           <span class="kpi-icon amber">${svgIcon('alert', 15)}</span>
         </div>
-        <div class="kpi-value amber">${dynamicGaps.length} <span style="font-size:14px;font-weight:600;">kỹ năng</span></div>
-        <div class="kpi-meta">Nhu cầu ≥ 25% JD nhưng ≤ 1 học phần rèn luyện</div>
+        <div class="kpi-value amber">${allCurriculumGaps.length} <span style="font-size:14px;font-weight:600;">nhóm KN</span></div>
+        <div class="kpi-meta">0 HP (≥ 5% JD) hoặc ≤ 1 HP (≥ 15% JD)</div>
       </div>
     </div>
 
@@ -287,7 +262,7 @@ export function renderAdminAnalytics(ctx) {
                   <span class="badge ${g.courseCount === 0 ? 'badge-crimson' : 'badge-amber'}">${g.courseCount} HP</span>
                 </div>
                 <div class="text-xs font-bold text-secondary mt-1 tabular-nums">${g.jdPct}% tin tuyển dụng trong nhóm ngành đòi hỏi</div>
-                <div class="text-xs text-muted mt-1">Khuyến nghị mở học phần tự chọn hoặc tăng thực hành cho nhóm vị trí: ${escapeHtml(g.demandingRoles.join(', ') || 'Chuyên ngành')}</div>
+                <div class="text-xs text-muted mt-1">Khuyến nghị mở học phần tự chọn hoặc tăng thực hành cho nhóm vị trí: ${escapeHtml((g.demandingRoles || []).join(', ') || 'Chuyên ngành')}</div>
               </div>
             `).join('')}
           </div>
@@ -1043,7 +1018,7 @@ export function renderAdminConfig(ctx) {
             <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-xs font-bold">Lấy khóa miễn phí ↗</a>
           </div>
           <div class="field" style="margin-bottom:10px;">
-            <input class="input input-sm mono" type="password" name="geminiApiKey" aria-label="Gemini API Key" placeholder="Nhập Gemini API Key..." value="${escapeHtml(cfg.geminiApiKey || '')}" />
+            <input id="admin-gemini-api-key" class="input input-sm mono" type="password" name="geminiApiKey" autocomplete="off" aria-label="Gemini API Key" placeholder="Nhập Gemini API Key..." value="${escapeHtml(cfg.geminiApiKey || '')}" />
             ${hasInvalidKeyFormat ? `
               <div class="text-xs mt-1 text-crimson font-bold">
                 Khóa chưa đúng định dạng Google Gemini API Key (<code>AQ....</code> hoặc <code>AIza...</code>).
@@ -1052,12 +1027,12 @@ export function renderAdminConfig(ctx) {
           </div>
           <div class="field" style="margin-bottom:0;">
             <label>Phiên bản Model Gemini</label>
-            <input class="input input-sm mono" name="geminiModel" list="gemini-models-datalist" value="${escapeHtml(cfg.geminiModel || 'gemini-3.8-flash')}" placeholder="gemini-3.8-flash" />
+            <input class="input input-sm mono" name="geminiModel" list="gemini-models-datalist" value="${escapeHtml(cfg.geminiModel || 'gemini-3.5-flash-lite')}" placeholder="gemini-3.5-flash-lite" />
             <datalist id="gemini-models-datalist">
-              <option value="gemini-3.8-flash"></option>
-              <option value="gemini-3.8-flash-lite"></option>
-              <option value="gemini-3.8-pro"></option>
+              <option value="gemini-3.5-flash-lite"></option>
               <option value="gemini-flash-latest"></option>
+              <option value="gemini-3-flash-preview"></option>
+              <option value="gemini-2.5-pro"></option>
             </datalist>
           </div>
         </div>

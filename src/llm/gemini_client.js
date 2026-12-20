@@ -5,6 +5,17 @@
 let cachedWorkingGeminiModel = null;
 let cachedWorkingEndpointIdx = 0;
 let lastGeminiApiKey = '';
+const disabledGeminiEndpoints = new Set(); // Ghi nhớ endpoint trả 403 SERVICE_DISABLED để không gọi lặp gây lỗi Console
+
+// Các phiên bản model đã ngừng hỗ trợ hoặc không phản hồi với API key mới
+const STALE_GEMINI_MODELS = new Set([
+  'gemini-1.5-flash',
+  'gemini-2.0-flash',
+  'gemini-2.0-flash-lite',
+  'gemini-2.5-flash',
+  'gemini-3.8-flash'
+]);
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 // Cấu hình bảo vệ chống treo mạng và hết lượt (429 / RESOURCE_EXHAUSTED)
 const PER_FETCH_TIMEOUT_MS = 20_000;   // Timeout 20 giây cho mỗi lần fetch tới Gemini
@@ -63,7 +74,8 @@ export function getActiveAIProviderLabel(config) {
  */
 export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBody) {
   const cleanKey = String(apiKey || '').trim();
-  const cleanPreferred = String(preferredModel || 'gemini-3.8-flash').replace(/^models\//i, '').trim();
+  const rawPreferred = String(preferredModel || DEFAULT_GEMINI_MODEL).replace(/^models\//i, '').trim();
+  const cleanPreferred = (!rawPreferred || STALE_GEMINI_MODELS.has(rawPreferred)) ? DEFAULT_GEMINI_MODEL : rawPreferred;
 
   const isValidGeminiKeyFormat = (k) => k.startsWith('AIza') || k.startsWith('AQ.') || k.length >= 25;
   if (!isValidGeminiKeyFormat(cleanKey)) {
@@ -73,6 +85,7 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
   // Nếu Admin đổi sang khóa API khác -> xóa bộ nhớ model hết lượt của khóa cũ
   if (cleanKey !== lastGeminiApiKey) {
     exhaustedGeminiModels.clear();
+    disabledGeminiEndpoints.clear();
     cachedWorkingGeminiModel = null;
     cachedWorkingEndpointIdx = 0;
     lastGeminiApiKey = cleanKey;
@@ -95,18 +108,16 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
   const candidates = [];
   const pushUnique = (m) => {
     const c = String(m || '').replace(/^models\//i, '').trim();
-    // Bỏ qua các model đã được ghi nhớ hết lượt (429/RESOURCE_EXHAUSTED) trong phiên
-    if (c && !exhaustedGeminiModels.has(c) && !candidates.includes(c)) candidates.push(c);
+    // Bỏ qua các model đã ngừng hỗ trợ hoặc đã hết lượt (429/RESOURCE_EXHAUSTED) trong phiên
+    if (c && !STALE_GEMINI_MODELS.has(c) && !exhaustedGeminiModels.has(c) && !candidates.includes(c)) candidates.push(c);
   };
 
   if (cachedWorkingGeminiModel) pushUnique(cachedWorkingGeminiModel);
   pushUnique(cleanPreferred);
-  pushUnique('gemini-3.8-flash');
-  pushUnique('gemini-2.5-flash');
-  pushUnique('gemini-3-flash-preview');
-  pushUnique('gemini-2.0-flash');
-  pushUnique('gemini-2.5-pro');
+  pushUnique('gemini-3.5-flash-lite');
   pushUnique('gemini-flash-latest');
+  pushUnique('gemini-3-flash-preview');
+  pushUnique('gemini-2.5-pro');
 
   if (candidates.length === 0) {
     return {
@@ -123,8 +134,10 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
       : [])
   ];
 
-  const endpointOrder = baseEndpoints.map((_, idx) => idx);
-  if (cachedWorkingEndpointIdx > 0 && cachedWorkingEndpointIdx < baseEndpoints.length) {
+  const endpointOrder = baseEndpoints
+    .map((_, idx) => idx)
+    .filter(idx => !disabledGeminiEndpoints.has(idx));
+  if (cachedWorkingEndpointIdx > 0 && endpointOrder.includes(cachedWorkingEndpointIdx)) {
     endpointOrder.sort((a, b) => (a === cachedWorkingEndpointIdx ? -1 : b === cachedWorkingEndpointIdx ? 1 : 0));
   }
 
@@ -141,6 +154,10 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
     let allEndpointsInvalidKey = true;
 
     for (const epIdx of endpointOrder) {
+      if (disabledGeminiEndpoints.has(epIdx)) continue;
+      // Nếu endpoint chính (generativelanguage) đã hoạt động ở lượt trước, không cần thử sang Vertex AI Express (tránh 403)
+      if (epIdx === 1 && cachedWorkingGeminiModel && cachedWorkingEndpointIdx === 0) continue;
+
       const remainingMs = deadline - Date.now();
       if (remainingMs <= 0) {
         timedOut = true;
@@ -149,7 +166,7 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
       }
 
       const buildUrl = baseEndpoints[epIdx];
-      const res = await fetchWithTimeout(
+      let res = await fetchWithTimeout(
         buildUrl(model),
         {
           method: 'POST',
@@ -158,6 +175,24 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
         },
         Math.min(PER_FETCH_TIMEOUT_MS, remainingMs)
       );
+
+      // Thử lại nhanh 1 lần nếu gặp quá tải tạm thời 503 từ Google AI Studio
+      if (res.status === 503 && (deadline - Date.now()) > 4000) {
+        await new Promise(r => setTimeout(r, 1200));
+        const retryRemain = deadline - Date.now();
+        if (retryRemain > 1000) {
+          res = await fetchWithTimeout(
+            buildUrl(model),
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(normalizedBody)
+            },
+            Math.min(PER_FETCH_TIMEOUT_MS, retryRemain)
+          );
+        }
+      }
+
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
@@ -170,6 +205,13 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
       lastStatus = res.status;
       const errStatus = data?.error?.status || '';
       lastErrMsg = data?.error?.message || `HTTP ${res.status}`;
+
+      // Ghi nhớ endpoint bị tắt (vd Vertex AI 403 SERVICE_DISABLED) để không gọi lại gây lỗi Console
+      if (res.status === 403 && /SERVICE_DISABLED|has not been used in project|is disabled/i.test(`${errStatus} ${lastErrMsg}`)) {
+        disabledGeminiEndpoints.add(epIdx);
+        allEndpointsInvalidKey = false;
+        continue;
+      }
 
       // Gặp lỗi 429 / RESOURCE_EXHAUSTED -> ghi nhớ model này hết lượt trong phiên, không thử lại
       if (isQuotaExhaustedError(res.status, errStatus, lastErrMsg)) {
@@ -187,9 +229,14 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
 
       const suggestedMatches = [...lastErrMsg.matchAll(/use\s+models\/([a-zA-Z0-9._-]+)/gi)];
       for (const sm of suggestedMatches) {
-        if (sm[1] && !tried.has(sm[1]) && !exhaustedGeminiModels.has(sm[1]) && !candidates.includes(sm[1])) {
+        if (sm[1] && !STALE_GEMINI_MODELS.has(sm[1]) && !tried.has(sm[1]) && !exhaustedGeminiModels.has(sm[1]) && !candidates.includes(sm[1])) {
           candidates.unshift(sm[1]);
         }
+      }
+
+      // Nếu generativelanguage trả 404 (sai tên model) hoặc 503 (quá tải tạm thời) -> không nhảy sang Vertex AI Express
+      if (epIdx === 0 && (res.status === 404 || res.status === 503)) {
+        break;
       }
     }
 
@@ -303,7 +350,7 @@ export async function callGeminiChat(reqPayload, config) {
 
   const gemRes = await callGeminiWithAutoModel(
     config.geminiApiKey,
-    config.geminiModel || 'gemini-3.8-flash',
+    config.geminiModel || DEFAULT_GEMINI_MODEL,
     {
       ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {}),
       contents: geminiContents,

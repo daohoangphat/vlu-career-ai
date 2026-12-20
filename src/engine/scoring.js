@@ -18,8 +18,31 @@ export const DEFAULT_CONFIG = {
   strictCitations: true,
   aiProvider: 'gemini', // 'gemini' | 'local' (Chỉ sử dụng duy nhất nền tảng Google Gemini AI)
   geminiApiKey: '',
-  geminiModel: 'gemini-3.8-flash'
+  geminiModel: 'gemini-3.5-flash-lite'
 };
+
+/**
+ * Định dạng gọn danh sách nguồn tin tuyển dụng thực tế của vị trí nghề (tránh 'undefined VietJobs')
+ */
+export function formatRoleSourcesSummary(role) {
+  const src = role?.sources || {};
+  const parts = [];
+  if (Number(src.vietnamworks) > 0) parts.push(`${src.vietnamworks} VietnamWorks`);
+  if (Number(src.topdev) > 0) parts.push(`${src.topdev} TopDev`);
+  if (Number(src.vietjobs) > 0) parts.push(`${src.vietjobs} VietJobs`);
+  if (Number(src.custom) > 0) {
+    parts.push(parts.length === 0 && Number(src.custom) === 1 ? 'JD bạn vừa dán' : `${src.custom} JD trực tiếp`);
+  }
+  if (parts.length === 0 && Array.isArray(role?.sampleJDs) && role.sampleJDs.length > 0) {
+    const counts = new Map();
+    for (const jd of role.sampleJDs) {
+      const lbl = String(jd?.source || 'Thực tế').trim();
+      counts.set(lbl, (counts.get(lbl) || 0) + 1);
+    }
+    for (const [lbl, cnt] of counts.entries()) parts.push(`${cnt} ${lbl}`);
+  }
+  return parts.length > 0 ? parts.join(', ') : 'dữ liệu tuyển dụng thực tế';
+}
 
 /**
  * Tính GPA hệ 10, GPA hệ 4 và tổng tín chỉ từ bảng điểm sinh viên
@@ -385,11 +408,20 @@ export function computeJobRecommendations(profileMap, jobRoles = JOB_ROLES, conf
     }
 
     const sampleJd = role.sampleJDs?.[0] || null;
+    const sourcesSummary = formatRoleSourcesSummary(role);
 
     // Xây danh sách LÝ DO PHÙ HỢP (Yếu tố cộng điểm) kèm căn cứ 3 tầng
     const suitabilityReasons = strengths.map(st => {
       const topSrc = st.sources[0] || null;
-      const otherCourses = st.sources.slice(1).map(s => `${s.courseName} (${s.grade}/10)`).join(', ');
+      const seenCourseCodes = new Set(topSrc?.courseCode ? [topSrc.courseCode] : []);
+      const uniqueReinforcing = [];
+      for (const s of st.sources.slice(1)) {
+        const key = s.courseCode || s.courseName;
+        if (!key || seenCourseCodes.has(key)) continue;
+        seenCourseCodes.add(key);
+        uniqueReinforcing.push(`${s.courseName} (${s.grade}/10)`);
+      }
+      const otherCourses = uniqueReinforcing.join(', ');
       return {
         skillId: st.skillId,
         skillName: st.skill.nameVi,
@@ -412,7 +444,7 @@ export function computeJobRecommendations(profileMap, jobRoles = JOB_ROLES, conf
           bloom: topSrc.bloom,
           mappingStatus: topSrc.mappingStatus
         } : null,
-        basisMarket: `${st.prevalence}% trong tổng ${role.jdCount} tin tuyển dụng thực tế (${role.sources.topdev} TopDev, ${role.sources.vietjobs} VietJobs) & chuẩn ${st.skill.framework} yêu cầu kỹ năng này ở mức ${st.requiredLevel}/3.0.`,
+        basisMarket: `${st.prevalence}% trong tổng ${role.jdCount} tin tuyển dụng thực tế (${sourcesSummary}) & chuẩn ${st.skill.framework} yêu cầu kỹ năng này ở mức ${st.requiredLevel}/3.0.`,
         sampleJdId: sampleJd?.id || null
       };
     });
@@ -445,7 +477,7 @@ export function computeJobRecommendations(profileMap, jobRoles = JOB_ROLES, conf
           bloom: topSrc.bloom,
           mappingStatus: topSrc.mappingStatus
         } : null,
-        basisMarket: `Tổng hợp từ ${role.jdCount} tin tuyển dụng thực tế (${role.sources.topdev} TopDev + ${role.sources.vietjobs} VietJobs) & hồ sơ nghề chuẩn ${g.skill.framework}: có ${g.prevalence}% doanh nghiệp đòi hỏi kỹ năng này (nhóm ${g.essential ? `Cốt lõi ×${cfg.essentialWeight}` : `Bổ trợ ×${cfg.optionalWeight}`}).`,
+        basisMarket: `Tổng hợp từ ${role.jdCount} tin tuyển dụng thực tế (${sourcesSummary}) & hồ sơ nghề chuẩn ${g.skill.framework}: có ${g.prevalence}% doanh nghiệp đòi hỏi kỹ năng này (nhóm ${g.essential ? `Cốt lõi ×${cfg.essentialWeight}` : `Bổ trợ ×${cfg.optionalWeight}`}).`,
         sampleJdId: sampleJd?.id || null,
         sampleJdTitle: sampleJd?.title || null,
         sampleJdQuote: sampleJd?.evidence || null
@@ -459,7 +491,7 @@ export function computeJobRecommendations(profileMap, jobRoles = JOB_ROLES, conf
       verdictSummary = `Bạn ĐẠT MỨC PHÙ HỢP CAO (${fitScore}%) vì đáp ứng ${essentialMetCount}/${essentialSkills.length} kỹ năng cốt lõi (${essentialCoveragePct}%), nổi bật nhất là ${topNames || 'nhóm kỹ năng nền tảng'} được chứng minh trực tiếp từ điểm học phần trong bảng điểm PDF và đối chiếu với ${role.jdCount} tin tuyển dụng thực tế.`;
     } else if (verdict.status === 'partial') {
       const topGapNames = nonSuitabilityReasons.slice(0, 2).map(r => r.skillName).join(', ');
-      verdictSummary = `Bạn PHÙ HỢP MỘT PHẦN (${fitScore}%) — đã đạt ${essentialMetCount}/${essentialSkills.length} kỹ năng cốt lõi, nhưng bị kéo giảm -${lostEssentialPct}% điểm từ các kỹ năng cốt lõi còn thiếu/yếu (chính là: ${topGapNames || 'các kỹ năng chuyên sâu'}) theo đối chiếu từ ${role.jdCount} tin tuyển dụng VietJobs & TopDev.`;
+      verdictSummary = `Bạn PHÙ HỢP MỘT PHẦN (${fitScore}%) — đã đạt ${essentialMetCount}/${essentialSkills.length} kỹ năng cốt lõi, nhưng bị kéo giảm -${lostEssentialPct}% điểm từ các kỹ năng cốt lõi còn thiếu/yếu (chính là: ${topGapNames || 'các kỹ năng chuyên sâu'}) theo đối chiếu từ ${role.jdCount} tin tuyển dụng thực tế (${sourcesSummary}).`;
     } else {
       const topGapNames = nonSuitabilityReasons.slice(0, 2).map(r => r.skillName).join(', ');
       verdictSummary = `Bạn CHƯA PHÙ HỢP HIỆN TẠI (${fitScore}%) vì chỉ mới đáp ứng ${essentialMetCount}/${essentialSkills.length} kỹ năng cốt lõi (${essentialCoveragePct}%). Bảng điểm PDF của bạn đang thiếu hoặc chưa đạt ngưỡng ở các kỹ năng bắt buộc hàng đầu (${topGapNames || 'kỹ năng chuyên môn'}) — gây hụt -${lostEssentialPct}% điểm trọng số cốt lõi so với ${role.jdCount} JD thị trường.`;
@@ -505,7 +537,13 @@ export function computeRoadmap(jobRec, resources, progressMap = {}) {
   let totalPotentialGain = 0;
 
   const steps = prioritizedGaps.map((g, index) => {
-    const matchedResources = resources.filter(r => r.skillId === g.skillId);
+    let matchedResources = resources.filter(
+      r => r.skillId === g.skillId || (g.skill?.groupId && r.skillId === g.skill.groupId)
+    );
+    if (matchedResources.length === 0 && g.skill?.domain) {
+      const sameDomain = resources.filter(r => r.domain === g.skill.domain);
+      if (sameDomain.length > 0) matchedResources = [sameDomain[index % sameDomain.length]];
+    }
     const status = progressMap[`${jobRec.role.id}:${g.skillId}`] || 'not_started'; // not_started | in_progress | done
     totalPotentialGain += g.fitGainIfClosed;
     if (status === 'done') completedGain += g.fitGainIfClosed;
@@ -619,7 +657,7 @@ export function computeCurriculumAnalytics(courses, cloMappings, jobRoles = JOB_
 
   const coverageScore = totalDemandWeight > 0 ? Math.round((coveredDemandWeight / totalDemandWeight) * 100) : 0;
   const zeroCourseGaps = skillCoverageRows.filter(r => r.courseCount === 0 && r.jdPct >= 10);
-  const lowCoverageGaps = skillCoverageRows.filter(r => r.courseCount <= 1 && r.jdPct >= 25);
+  const lowCoverageGaps = skillCoverageRows.filter(r => (r.courseCount === 0 && r.jdPct >= 5) || (r.courseCount <= 1 && r.jdPct >= 15));
 
   return {
     totalJDs,
@@ -631,4 +669,44 @@ export function computeCurriculumAnalytics(courses, cloMappings, jobRoles = JOB_
     pendingMappingsCount: cloMappings.filter(m => m.status === 'pending').length,
     rejectedMappingsCount: cloMappings.filter(m => m.status === 'rejected').length
   };
+}
+
+/**
+ * Gom thống kê độ phủ theo nhóm kỹ năng & tính danh sách khoảng trống thống nhất giữa Tổng quan Admin và Thống kê CTĐT
+ */
+export function buildGroupedCurriculumAnalytics(analytics, skillGroups = []) {
+  if (!Array.isArray(skillGroups) || skillGroups.length === 0) {
+    return {
+      groupedCoverageRows: null,
+      gaps: analytics.lowCoverageGaps || []
+    };
+  }
+  const groupById = Object.fromEntries(skillGroups.map(g => [g.id, g]));
+  const bucket = new Map();
+  for (const r of (analytics.skillCoverageRows || [])) {
+    const gid = r.skill.groupId;
+    if (!gid || !groupById[gid]) continue;
+    if (!bucket.has(gid)) bucket.set(gid, []);
+    bucket.get(gid).push(r);
+  }
+  const groupedCoverageRows = Array.from(bucket.entries()).map(([gid, items]) => {
+    const sorted = [...items].sort((a, b) => b.jdPct - a.jdPct || b.courseCount - a.courseCount);
+    const top3 = sorted.slice(0, Math.min(3, sorted.length));
+    const avgJdPct = top3.length ? Math.round(top3.reduce((s, x) => s + x.jdPct, 0) / top3.length) : 0;
+    const allCourseCodes = [...new Set(items.flatMap(x => x.courseCodes || []))];
+    const demandingRoles = [...new Set(items.flatMap(x => x.demandingRoles || []))].slice(0, 5);
+    return {
+      group: groupById[gid],
+      jdPct: avgJdPct,
+      courseCount: allCourseCodes.length,
+      courseCodes: allCourseCodes,
+      demandingRoles,
+      members: sorted
+    };
+  }).sort((a, b) => b.jdPct - a.jdPct || a.courseCount - b.courseCount);
+
+  const gaps = groupedCoverageRows.filter(
+    g => (g.courseCount === 0 && g.jdPct >= 5) || (g.courseCount <= 1 && g.jdPct >= 15)
+  );
+  return { groupedCoverageRows, gaps };
 }

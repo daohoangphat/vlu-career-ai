@@ -425,7 +425,7 @@
       "major": "Hệ thống thông tin (Chuyển đổi số)",
       "cohort": "Khóa 29 (2023 – 2027)",
       "profileTag": "Đã phân tích · Kỹ sư Phần mềm",
-      "targetRoleId": "software_eng",
+      "targetRoleId": "mkt_topdev_2147019",
       "transcriptHistory": [
         {
           "id": "TR_1797499131568",
@@ -30334,7 +30334,7 @@
       "source": "TopDev",
       "jobTitle": "Fresher / Junior IT Business Analyst",
       "sentence": "Strong logical thinking and problem-solving skills when analyzing complex business workflows.",
-      "skillId": "ONET_2B1A",
+      "skillId": "ESCO_b9f16465",
       "level": 3,
       "confidence": 0.91,
       "model": "seed",
@@ -30362,7 +30362,7 @@
       "source": "VietJobs",
       "jobTitle": "Junior Web Backend Developer",
       "sentence": "Ưu tiên ứng viên biết đóng gói ứng dụng Web responsive hoạt động mượt trên trình duyệt di động.",
-      "skillId": "ESCO_mob001",
+      "skillId": "IS2020_MD_5",
       "level": 2,
       "confidence": 0.69,
       "model": "seed",
@@ -30376,7 +30376,7 @@
       "source": "VietJobs",
       "jobTitle": "Fresher Data Analyst (SQL, Python, Power BI)",
       "sentence": "Thiết kế Dashboard báo cáo doanh thu định kỳ trên Power BI và viết truy vấn SQL tối ưu.",
-      "skillId": "ESCO_da303",
+      "skillId": "ESCO_348b74cd",
       "level": 3,
       "confidence": 0.93,
       "model": "seed",
@@ -30390,7 +30390,7 @@
       "source": "TopDev",
       "jobTitle": "Junior Data Engineer",
       "sentence": "Thiết kế luồng thu thập, biến đổi và nạp dữ liệu tự động bằng Apache Airflow và Python.",
-      "skillId": "ESCO_etl505",
+      "skillId": "ESCO_9d0d89be",
       "level": 3,
       "confidence": 0.89,
       "model": "seed",
@@ -30404,7 +30404,7 @@
       "source": "VietJobs",
       "jobTitle": "Fresher Manual & Automation QA Engineer",
       "sentence": "Viết kịch bản kiểm thử API với Postman và xây dựng bộ test tự động bằng Playwright/Selenium.",
-      "skillId": "ESCO_qa001",
+      "skillId": "ESCO_ce354460",
       "level": 3,
       "confidence": 0.95,
       "model": "seed",
@@ -30418,7 +30418,7 @@
       "source": "VietJobs",
       "jobTitle": "Business Analyst – Chuyển đổi số",
       "sentence": "Vẽ sơ đồ quy trình As-Is / To-Be theo chuẩn BPMN 2.0 và viết tài liệu SRS rõ ràng.",
-      "skillId": "ESCO_bpm01",
+      "skillId": "ESCO_98301d4a",
       "level": 3,
       "confidence": 0.92,
       "model": "seed",
@@ -30432,7 +30432,7 @@
       "source": "TopDev",
       "jobTitle": "Junior Software Engineer (.NET / C#)",
       "sentence": "Áp dụng Clean Architecture, SOLID và Design Patterns để xây dựng dịch vụ chịu tải cao.",
-      "skillId": "ESCO_24a9d801",
+      "skillId": "ESCO_2b7a79e5",
       "level": 3,
       "confidence": 0.9,
       "model": "seed",
@@ -30976,7 +30976,8 @@
       "vluElective": "71ITSE41503 · Phát triển ứng dụng di động",
       "url": "https://docs.flutter.dev/get-started/codelab",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "web_dev"
     },
     {
       "id": "RES02",
@@ -30988,7 +30989,8 @@
       "vluElective": "71ITSE41203 · Công nghệ Web nâng cao",
       "url": "https://fullstackopen.com/en/",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "web_dev"
     },
     {
       "id": "RES03",
@@ -31000,7 +31002,8 @@
       "vluElective": "71ITSE40903 · Kiểm thử và đảm bảo chất lượng phần mềm",
       "url": "https://playwright.dev/docs/intro",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "web_dev"
     },
     {
       "id": "RES04",
@@ -31012,7 +31015,8 @@
       "vluElective": "71ISDT41403 · Kho dữ liệu và Khai phá dữ liệu",
       "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "data_db"
     },
     {
       "id": "RES05",
@@ -31024,7 +31028,8 @@
       "vluElective": "71ISDT41603 · Điện toán đám mây ứng dụng",
       "url": "https://explore.skillbuilder.aws/",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "sys_cloud"
     },
     {
       "id": "RES06",
@@ -31036,7 +31041,8 @@
       "vluElective": "71ITSE41103 · Kỹ thuật lấy yêu cầu (Ôn tập nâng cao)",
       "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "ba_process"
     },
     {
       "id": "RES07",
@@ -31048,7 +31054,8 @@
       "vluElective": "71ISDT40203 · Quản lý quy trình nghiệp vụ",
       "url": "https://academy.camunda.com/",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "ba_process"
     },
     {
       "id": "RES08",
@@ -31060,7 +31067,8 @@
       "vluElective": "71ISDT40703 · Phân tích dữ liệu",
       "url": "https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft/",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "data_db"
     },
     {
       "id": "RES09",
@@ -31072,7 +31080,8 @@
       "vluElective": "Đồ án chuyên ngành HTTT (Thực hành nhóm)",
       "url": "https://skills.github.com/",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "web_dev"
     },
     {
       "id": "RES10",
@@ -31084,7 +31093,8 @@
       "vluElective": "71ITSE31203 · Tương tác người - máy (HCI)",
       "url": "https://help.figma.com/hc/en-us/categories/360002051613",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "ba_process"
     },
     {
       "id": "RES11",
@@ -31096,7 +31106,8 @@
       "vluElective": "71ITSE41303 · Kiến trúc hướng dịch vụ & API",
       "url": "https://fastapi.tiangolo.com/tutorial/",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "sys_cloud"
     },
     {
       "id": "RES12",
@@ -31108,7 +31119,8 @@
       "vluElective": "71ISDT41003 · Quản lý dự án CNTT",
       "url": "https://www.atlassian.com/agile/tutorials",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "web_dev"
     },
     {
       "id": "RES13",
@@ -31120,7 +31132,8 @@
       "vluElective": "71ISDT40703 · Phân tích dữ liệu",
       "url": "https://www.kaggle.com/learn/pandas",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "web_dev"
     },
     {
       "id": "RES14",
@@ -31132,7 +31145,8 @@
       "vluElective": "71ITIS30203 · Hệ quản trị cơ sở dữ liệu",
       "url": "https://pgexercises.com/",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "data_db"
     },
     {
       "id": "RES15",
@@ -31144,7 +31158,8 @@
       "vluElective": "71ITDS20203 · Cấu trúc dữ liệu và giải thuật",
       "url": "https://visualgo.net/en",
       "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi",
-      "majorId": "cntt_httt"
+      "majorId": "cntt_httt",
+      "domain": "math_analytics"
     },
     {
       "id": "RES_MKT01",
@@ -31156,7 +31171,8 @@
       "vluElective": "71MKTG40203 · Digital Marketing và Quảng cáo trực tuyến",
       "url": "https://grow.google/certificates/digital-marketing-ecommerce/",
       "approvedBy": "Hội đồng Chuyên môn Khoa QTKD & Marketing VLU",
-      "majorId": "vlu_7340115"
+      "majorId": "vlu_7340115",
+      "domain": "web_dev"
     },
     {
       "id": "RES_ACC01",
@@ -31168,7 +31184,8 @@
       "vluElective": "71ACCT30103 · Kế toán tài chính doanh nghiệp",
       "url": "https://www.accaglobal.com/",
       "approvedBy": "Hội đồng Chuyên môn Khoa Tài chính – Kế toán VLU",
-      "majorId": "vlu_7340301"
+      "majorId": "vlu_7340301",
+      "domain": "web_dev"
     },
     {
       "id": "RES_FIN01",
@@ -31180,7 +31197,8 @@
       "vluElective": "71FINA40103 · Phân tích Tài chính Doanh nghiệp",
       "url": "https://corporatefinanceinstitute.com/",
       "approvedBy": "Hội đồng Chuyên môn Khoa Tài chính – Kế toán VLU",
-      "majorId": "tc_kt"
+      "majorId": "tc_kt",
+      "domain": "data_db"
     },
     {
       "id": "RES_TOUR01",
@@ -31192,7 +31210,8 @@
       "vluElective": "71PRCO40103 · Quan hệ Công chúng và Tổ chức Sự kiện",
       "url": "https://www.cipr.co.uk/",
       "approvedBy": "Hội đồng Chuyên môn Du lịch & Truyền thông VLU",
-      "majorId": "vlu_7320108"
+      "majorId": "vlu_7320108",
+      "domain": "web_dev"
     },
     {
       "id": "RES_DES01",
@@ -31204,7 +31223,8 @@
       "vluElective": "71DESI30103 · Thiết kế Nhận diện Thương hiệu",
       "url": "https://helpx.adobe.com/illustrator/tutorials.html",
       "approvedBy": "Hội đồng Chuyên môn Khoa Thiết kế & Nghệ thuật VLU",
-      "majorId": "tk_nt"
+      "majorId": "tk_nt",
+      "domain": "web_dev"
     },
     {
       "id": "RES_ENG01",
@@ -31216,7 +31236,138 @@
       "vluElective": "Tiếng Anh chuyên ngành nâng cao (Toàn trường)",
       "url": "https://www.cambridgeenglish.org/learning-english/",
       "approvedBy": "Hội đồng Đào tạo Đại học Văn Lang",
-      "majorId": "ALL"
+      "majorId": "ALL",
+      "domain": "soft_skills"
+    },
+    {
+      "id": "RES16",
+      "skillId": "ESCO_24a9d801",
+      "domain": "web_dev",
+      "majorId": "cntt_httt",
+      "title": "Design Patterns, Clean Architecture & Thiết kế Hướng đối tượng (OOP)",
+      "type": "Tài liệu & Ví dụ thực chiến",
+      "provider": "Refactoring.Guru (Miễn phí)",
+      "duration": "4 tuần",
+      "vluElective": "71ITDS30103 · Lập trình hướng đối tượng",
+      "url": "https://refactoring.guru/design-patterns",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES17",
+      "skillId": "ONET_2A1B",
+      "domain": "soft_skills",
+      "majorId": "cntt_httt",
+      "title": "Google Technical Writing — Viết tài liệu kỹ thuật & Trình bày giải pháp",
+      "type": "Khóa học chuẩn công nghiệp",
+      "provider": "Google Developers (Miễn phí)",
+      "duration": "3 tuần",
+      "vluElective": "71ISDT40403 · Đồ án chuyên ngành & Thuyết trình giải pháp",
+      "url": "https://developers.google.com/tech-writing",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES18",
+      "skillId": "IS2020_PM04",
+      "domain": "ba_process",
+      "majorId": "cntt_httt",
+      "title": "Quản lý Sản phẩm số, Discovery & Xác định nhu cầu khách hàng",
+      "type": "Khóa học & Case Study",
+      "provider": "Product School / Atlassian Agile",
+      "duration": "4 tuần",
+      "vluElective": "71ISBC30203 · Phân tích và thiết kế hệ thống",
+      "url": "https://www.atlassian.com/agile/product-management",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES19",
+      "skillId": "ESCO_dm606",
+      "domain": "data_db",
+      "majorId": "cntt_httt",
+      "title": "Intro to Machine Learning & Khai phá dữ liệu thực hành",
+      "type": "Khóa học tương tác",
+      "provider": "Kaggle Learn (Miễn phí)",
+      "duration": "5 tuần",
+      "vluElective": "71ISDT40603 · Khai phá dữ liệu & Học máy",
+      "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES20",
+      "skillId": "IS2020_DM02",
+      "domain": "data_db",
+      "majorId": "cntt_httt",
+      "title": "Quản trị Dữ liệu Doanh nghiệp, Chất lượng Dữ liệu & Tuân thủ (DAMA)",
+      "type": "Lộ trình & Chuẩn thực hành",
+      "provider": "Microsoft Learn · Purview & Data Governance",
+      "duration": "4 tuần",
+      "vluElective": "71ISDT40503 · Lý thuyết hệ thống thông tin và thực tiễn",
+      "url": "https://learn.microsoft.com/en-us/training/browse/?terms=data%20governance",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES21",
+      "skillId": "IS2020_FND01",
+      "domain": "sys_cloud",
+      "majorId": "cntt_httt",
+      "title": "System Design Primer — Kiến trúc Hệ thống Thông tin quy mô lớn",
+      "type": "Cẩm nang & Sơ đồ kiến trúc",
+      "provider": "GitHub Open Source / AWS Architecture Center",
+      "duration": "5 tuần",
+      "vluElective": "71ITNW30103 · Mạng máy tính & Hệ thống thông tin",
+      "url": "https://github.com/donnemartin/system-design-primer",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES22",
+      "skillId": "ESCO_66d2e119",
+      "domain": "web_dev",
+      "majorId": "cntt_httt",
+      "title": "Lập trình C# / .NET Core & Java Backend thực chiến doanh nghiệp",
+      "type": "Khóa học & Lab chính hãng",
+      "provider": "Microsoft Learn (.NET) / Dev.java",
+      "duration": "6 tuần",
+      "vluElective": "71ITSE30203 · Công nghệ phần mềm",
+      "url": "https://learn.microsoft.com/en-us/training/dotnet/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES23",
+      "skillId": "ESCO_db101",
+      "domain": "data_db",
+      "majorId": "cntt_httt",
+      "title": "Thiết kế Cơ sở dữ liệu Quan hệ, Chuẩn hóa 3NF & Sơ đồ ERD",
+      "type": "Khóa học nền tảng",
+      "provider": "Stanford Online / Vertabelo Academy",
+      "duration": "4 tuần",
+      "vluElective": "71ITIS30203 · Cơ sở dữ liệu & Hệ quản trị CSDL",
+      "url": "https://www.edx.org/learn/relational-databases",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES24",
+      "skillId": "ESCO_71c8b210",
+      "domain": "web_dev",
+      "majorId": "cntt_httt",
+      "title": "Front-end Web Development chuẩn hiện đại (HTML5, CSS3, ES6+, Accessibility)",
+      "type": "Lộ trình tương tác",
+      "provider": "MDN Curriculum (Mozilla · Miễn phí)",
+      "duration": "5 tuần",
+      "vluElective": "71ITSE30503 · Lập trình ứng dụng Web",
+      "url": "https://developer.mozilla.org/en-US/curriculum/",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
+    },
+    {
+      "id": "RES25",
+      "skillId": "IS2020_SEC01",
+      "domain": "sys_cloud",
+      "majorId": "cntt_httt",
+      "title": "OWASP Top 10 & Bảo mật Ứng dụng / Hệ thống Thông tin thực hành",
+      "type": "Lab bảo mật ứng dụng",
+      "provider": "PortSwigger Web Security Academy (Miễn phí)",
+      "duration": "4 tuần",
+      "vluElective": "71ISDT40803 · An toàn và Bảo mật Hệ thống thông tin",
+      "url": "https://portswigger.net/web-security",
+      "approvedBy": "ThS. Nguyễn Đắc Quỳnh Mi"
     }
   ],
   "config": {
@@ -31229,7 +31380,7 @@
     "strictCitations": true,
     "aiProvider": "gemini",
     "geminiApiKey": "",
-    "geminiModel": "gemini-3.8-flash"
+    "geminiModel": "gemini-3.5-flash-lite"
   },
   "roadmapProgress": {
     "SV101": {
@@ -31238,7 +31389,8 @@
     },
     "SV106": {
       "it_ba:ESCO_f14ff4b7": "not_started",
-      "it_ba:IS2020_BPM_7": "done"
+      "it_ba:IS2020_BPM_7": "done",
+      "software_eng:ESCO_04dfd9fb": "not_started"
     }
   },
   "chatHistory": {
@@ -31361,6 +31513,58 @@
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
         "time": "17:07"
+      },
+      {
+        "role": "user",
+        "text": "Với bảng điểm hiện tại, tôi nên cải thiện kỹ năng gì nhất để làm Business Analyst?",
+        "time": "17:28"
+      },
+      {
+        "role": "ai",
+        "text": "**Phân tích khoảng trống & Lộ trình đề xuất cho nghề Business Analyst (MES/Chinese speaking):**\nHiện tại bạn đạt **77.5%** phù hợp (dựa trên 1 JD). Nếu bù đắp **3 kỹ năng ưu tiên** dưới đây, độ phù hợp dự kiến sẽ tăng lên khoảng **98%**:\n\n**Bước 1. Phân tích quy trình nghiệp vụ hiện trạng (AS-IS) bằng kỹ thuật phù hợp** (Hiện tại 0/3.0 → Cần 2.3/3.0 · Tác động **+10%**) [KSA:IS2020_BPM_5] [JD:vnw_2134352]\n• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên 2.3/3.0.\n\n**Bước 2. Đánh giá công nghệ dựa trên các yêu cầu kinh doanh** (Hiện tại 0/3.0 → Cần 2.3/3.0 · Tác động **+9.9%**) [KSA:IS2020_ET_2] [JD:vnw_2134352]\n• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên 2.3/3.0.\n\n**Bước 3. Đánh giá công cụ hỗ trợ lập kế hoạch, thiết kế, phân tích, vận hành và giám sát quy trình** (Hiện tại 1.86/3.0 → Cần 2.3/3.0 · Tác động **+1.9%**) [KSA:IS2020_BPM_7] [JD:vnw_2134352]\n• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên 2.3/3.0.\n\n**Bằng chứng RAG truy xuất trực tiếp (Hybrid BM25 + e5):**\n• **Business Analyst** [JD:topdev_2142428] · cosine e5: 0.882: Tốt nghiệp Đại học chuyên ngành CNTT, Hệ thống thông tin hoặc các ngành liên quan. Có từ 2+ năm kinh nghiệm ở vị trí Business Analyst hoặc c…\n• **Fresher / Junior IT Business Analyst** [JD:TOPDEV_031] · cosine e5: 0.8637: Strong logical thinking and problem-solving skills when analyzing complex business workflows.",
+        "provider": "Local RAG + Hybrid e5 (Gemini tạm gián đoạn)",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "17:29"
+      },
+      {
+        "role": "user",
+        "text": "Gợi ý 2 kỹ năng quan trọng nhất để tôi làm BA?",
+        "time": "18:26"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Chuyển hướng sang làm **Business Analyst (BA)** là một bước đi rất thông minh và thực tế với nền tảng Hệ thống Thông tin của bạn đấy. Nhìn vào bảng điểm, bạn đã có sẵn bệ phóng rất tốt với môn *Phân tích và thiết kế hệ thống* (7.9/10) [CLO:71ISBC30203.CLO4] hay *Lý thuyết hệ thống thông tin và thực tiễn* (9.2/10) [CLO:71ISDT40503.CLO5]. \n\nDựa trên các vị trí BA thực tế trên thị trường (như vị trí *Business Analyst (MES/Chinese speaking)* tại CyberLogitec với độ phù hợp hiện tại là **77.5%**) [JD:vnw_2134352], có **2 kỹ năng quan trọng nhất** mà bạn cần tập trung cải thiện ngay để lấp đầy khoảng trống và tự tin ứng tuyển:\n\n### 1. Phân tích quy trình nghiệp vụ hiện trạng (AS-IS) bằng kỹ thuật phù hợp\n* **Vì sao quan trọng:** Đây là kỹ năng nền tảng của mọi BA. Trước khi muốn cải tiến hay làm phần mềm cho doanh nghiệp, bạn phải biết cách vẽ ra và phân tích xem hiện tại họ đang làm các bước ra sao (sơ đồ AS-IS), đâu là điểm nghẽn (bottleneck). \n* **Khoảng trống hiện tại:** Trong bảng điểm PDF của bạn, kỹ năng này chưa được ghi nhận học phần rèn luyện cụ thể (`KSA:IS2020_BPM_5`, mức năng lực 0.0/3.0), khiến bạn bị trừ khoảng **10%** độ phù hợp với các vị trí BA [Basis: KSA:IS2020_BPM_5].\n* **Cách cải thiện ngay trong tuần này:** \n  * Hãy tận dụng quỹ thời gian tự học (6–10 giờ/tuần) của bạn để học cách mô hình hóa quy trình với chuẩn **BPMN 2.0** (có thể tham khảo tài nguyên gợi ý từ trường: `KSA:ESCO_bpm01` - *Mô hình hóa quy trình nghiệp vụ chuyên sâu với BPMN 2.0 & Camunda*).\n  * Lấy một quy trình thực tế quen thuộc (như quy trình mua hàng online hoặc mượn sách thư viện) và tự tay vẽ sơ đồ quy trình AS-IS bằng công cụ miễn phí như Camunda Modeler hoặc Draw.io.\n\n### 2. Các kỹ thuật xác định yêu cầu kinh doanh & Lấy yêu cầu (Requirements Elicitation)\n* **Vì sao quan trọng:** Một BA giỏi là người biết cách \"gặng hỏi\" đúng trọng tâm để biến những ý tưởng mông lung của khách hàng/sếp thành tài liệu yêu cầu phần mềm (SRS) rõ ràng. \n* **Điểm mạnh sẵn có của bạn:** Bạn đã có nền tảng từ môn *Phân tích và thiết kế hệ thống* đạt **7.9/10** [CLO:71ISBC30203.CLO4] và môn *Kỹ thuật lấy yêu cầu* (5.7/10), giúp bạn đóng góp điểm số rất tốt ở các kỹ năng xác định yêu cầu (`KSA:ESCO_0ee94c0a`) [Basis: KSA:ESCO_0ee94c0a]. Tuy nhiên, bạn cần nâng cấp nó lên mức chuyên nghiệp bằng cách thực chiến qua tài liệu.\n* **Cách cải thiện ngay trong tuần này:**\n  * Tập viết một bản **User Story** và **Backlog** hoàn chỉnh cho một tính năng nhỏ (ví dụ: tính năng giỏ hàng của một trang web bán hàng) theo chuẩn BABOK v3 (tham khảo tài nguyên `KSA:IS2020_BA01` - *Thực hành viết SRS, User Story & Backlog*) [RecommendedResources].\n\nVới phong cách học thích làm **mini-project thực chiến** để bỏ CV, bạn thấy việc chọn làm một bài tập nhỏ mô phỏng quy trình AS-IS và viết tài liệu yêu cầu cho một hệ thống giả lập vào cuối tuần này có khả thi không?",
+        "provider": "Google Gemini (gemini-3.5-flash-lite)",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "18:26"
+      },
+      {
+        "role": "user",
+        "text": "So sánh nhanh giữa làm BA và Kỹ sư Phần mềm với bảng điểm của tôi?",
+        "time": "10:31"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Chuyển hướng hoặc phân vân giữa **Business Analyst (BA)** và **Kỹ sư Phần mềm (Software Engineer)** là một trăn trở rất chính đáng, đặc biệt khi bạn đang đứng ở giai đoạn chuẩn bị thực tập trong 3–6 tháng tới. \n\nMình cùng đặt bảng điểm hiện tại của bạn lên \"bàn cân\" để xem xét một cách khách quan và gần gũi nhất nhé:\n\n### 1. Kỹ sư Phần mềm (Software Engineer)\n* **Độ phù hợp hiện tại:** **68.4%** (với vị trí tại RemotePeople) [FitScorePct: 68.4].\n* **Điểm tựa từ bảng điểm:** Bạn có nền tảng lập trình khá tốt với các môn như *Cơ sở lập trình* đạt **8.1/10** [CLO:71ITBS10203.CLO4], *Lập trình ứng dụng Web* đạt **8.2/10**, cùng với điểm số xuất sắc ở *Đồ án thực tập* đạt **9.5/10** `71ISIN40104`.\n* **Điểm cần bù đắp:** Bạn còn thiếu một số kỹ năng chuyên sâu về lập trình nâng cao, quản lý cấu hình mã nguồn và tài liệu kỹ thuật (`KSA:ESCO_04dfd9fb`) [Basis: KSA:ESCO_04dfd9fb].\n* **Cảm nhận phong cách:** Phù hợp nếu bạn thích ngồi code, giải quyết các thuật toán, hiện thực hóa các tính năng thành sản phẩm chạy được trên màn hình.\n\n### 2. Chuyên viên Phân tích nghiệp vụ (Business Analyst - BA)\n* **Độ phù hợp hiện tại:** Rất cao, lên tới **80.5%** với vị trí *Senior IT BA* [FitScorePct: 80.5] và **84.5%** với vị trí *BA tại Vietnam Post Digital* [FitScorePct: 84.5].\n* **Điểm tựa từ bảng điểm:** Đây chính là \"sân nhà\" của chuyên ngành Hệ thống Thông tin mà bạn đang theo học! Bạn có điểm số rất tốt ở các môn cốt lõi như *Lý thuyết hệ thống thông tin và thực tiễn* đạt **9.2/10** [CLO:71ISDT40503.CLO5], *Phân tích và thiết kế hệ thống* đạt **7.9/10** [CLO:71ISBC30203.CLO4], và *Quản lý quy trình nghiệp vụ* đạt **7.9/10** `71ISDT40203`.\n* **Điểm cần bù đắp:** Cần bổ sung thêm một chút kỹ năng phân tích quy trình hiện trạng (AS-IS) bằng các kỹ thuật chuyên sâu hơn (`KSA:IS2020_BPM_5`) [Basis: KSA:IS2020_BPM_5].\n* **Cảm nhận phong cách:** Phù hợp nếu bạn thích giao tiếp, đứng giữa cầu nối giữa khách hàng/doanh nghiệp và đội ngũ lập trình, thích quy hoạch hệ thống và làm rõ yêu cầu bài toán.\n\n### ⚖️ Tóm lại:\nNhìn vào bức tranh tổng thể, **hồ sơ và bảng điểm của bạn hiện đang có lợi thế tự nhiên nghiêng về hướng BA hơn** (độ phù hợp dao động từ 77% đến 84%, vượt trội hơn hẳn mức 68.4% bên Kỹ sư phần mềm). \n\nTuy nhiên, với phong cách học thích làm **mini-project thực chiến** và quỹ thời gian tự học ổn định (6–10 giờ/tuần), bạn hoàn toàn có thể chọn làm một IT BA hiểu biết về kỹ thuật (Technical BA) — vừa biết phân tích nghiệp vụ, vừa có nền tảng code Web/Database tốt để trao đổi với lập trình viên.\n\nTheo góc nhìn của bạn lúc này, bạn thấy bản thân có hứng thú với việc \"gặp gỡ, trò chuyện với khách hàng để gỡ rối bài toán\" (hướng BA) hơn hay \"tập trung vào logic code và xây dựng hệ thống\" (hướng Software Engineer) hơn?",
+        "provider": "Google Gemini (gemini-3.5-flash-lite)",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "10:31"
+      },
+      {
+        "role": "user",
+        "text": "Tóm tắt nhanh 2 điểm mạnh nhất của tôi cho nghề BA?",
+        "time": "10:46"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Nhìn vào bảng điểm toàn khóa của bạn, 2 điểm mạnh lớn nhất làm bệ phóng cực kỳ vững chắc cho bạn khi theo đuổi nghề **Business Analyst (BA)** chính là:\n\n1. **Nền tảng phân tích và thiết kế hệ thống xuất sắc:** Bạn ghi dấu ấn rất đậm nét với các môn cốt lõi như *Lý thuyết hệ thống thông tin và thực tiễn* đạt **9.2/10** [CLO:71ISDT40503.CLO5] và *Phân tích và thiết kế hệ thống* đạt **7.9/10** [CLO:71ISBC30203.CLO4]. Đây là cơ sở điểm số giúp bạn đáp ứng rất tốt các yêu cầu về giải quyết bài toán và đánh giá giải pháp hệ thống cho doanh nghiệp [Basis: KSA:IS2020_FIS_5].\n2. **Tư duy quản lý quy trình và vận hành doanh nghiệp:** Các môn như *Quản lý quy trình nghiệp vụ* (7.9/10) [CLO:71ISDT40203.CLO2] hay *Hoạch định nguồn lực doanh nghiệp - ERP* (6.8/10) `71ISDT40403` cho thấy bạn có sẵn tư duy bao quát về luồng hoạt động trong tổ chức — một kỹ năng cực kỳ quan trọng để một IT BA hiểu được bài toán thực tế của khách hàng.\n\nVới hai \"vũ khí\" sẵn có này, kết hợp cùng mức độ phù hợp khá cao với các vị trí BA trên thị trường (như 80.5% tại VIB hay 84.5% tại Vietnam Post Digital) [FitScorePct: 80.5], bạn đã đi được hơn nửa chặng đường rồi đấy! \n\nTừ hai điểm mạnh này, bạn có muốn mình cùng phác thảo ngay một mini-project nhỏ để đưa vào CV chuẩn bị cho đợt thực tập sắp tới không?",
+        "provider": "Google Gemini (gemini-3.5-flash-lite)",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "10:46"
       }
     ],
     "SV301": [
@@ -31478,8 +31682,8 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "17:41:32 17/12/2026",
-  "_updatedAtTs": 1797504092661,
+  "lastUpdatedAt": "10:54:09 20/12/2026",
+  "_updatedAtTs": 1797738849826,
   "majors": [
     {
       "id": "vlu_7210205",
@@ -36443,8 +36647,8 @@
       "nameVi": "PostgreSQL",
       "nameViSource": "gemini_dich",
       "majorId": "cntt_httt",
-      "groupId": "ESCO_58e0c442",
-      "domain": "web_dev",
+      "groupId": "ESCO_sql202",
+      "domain": "data_db",
       "descriptionEn": "The computer program PostgreSQL is a free and open-source software tool for creating, updating and managing databases, developed by the PostgreSQL Global Development Group."
     },
     {
@@ -47051,8 +47255,8 @@
       "type": "S",
       "uri": "",
       "nameEn": "Formalize and communicate requirements in a manner that is comprehensible for all stakeholders that will determine the success of the software system",
-      "description": "Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan. Kiến thức: Làm việc trong một mô hình thiết kế quen thuộc để diễn đạt yêu cầu (Phân tích); Duy trì đặc tả lặp đi lặp lại (Đánh giá); Phát triển mục tiêu gia tăng cho việc phát triển và kiểm chứng (Tạo)",
-      "nameVi": "Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
+      "description": "Chuẩn hóa và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan. Kiến thức: Làm việc trong một mô hình thiết kế quen thuộc để diễn đạt yêu cầu (Phân tích); Duy trì đặc tả lặp đi lặp lại (Đánh giá); Phát triển mục tiêu gia tăng cho việc phát triển và kiểm chứng (Tạo)",
+      "nameVi": "Chuẩn hóa và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
       "nameViSource": "gemini_dich",
       "majorId": "cntt_httt",
       "groupId": "IS2020_BA01",
@@ -47374,7 +47578,7 @@
       "uri": "",
       "nameEn": "Create a functioning web application suitable for portfolio presentation including but not limited to skills shown using front-end, back-end, SQL, and current web development tools",
       "description": "Kiến thức: Phát triển full-stack (Hiểu); Phát triển Mean stack (Hiểu); Các kỹ năng để tạo ứng dụng web sử dụng phát triển front-end và back-end kết hợp tính năng cơ sở dữ liệu (CRUD) (Tạo ra); Ký hiệu đối tượng JavaScript (JSON) (Hiểu); Trang web sử dụng JSON hoặc cơ sở dữ liệu làm cả đầu vào và đầu ra (Tạo ra); View engine và cách sử dụng (Hiểu); Các view engine web khác nhau (Hiểu); Sử dụng view engine trong phát triển web (Tạo ra); RESTful API là gì và khi nào nên sử dụng (Hiểu); RESTful API (Tạo ra)",
-      "nameVi": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio",
+      "nameVi": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danh mục dự án (portfolio)",
       "nameViSource": "gemini_dich",
       "majorId": "cntt_httt",
       "groupId": "ESCO_92f1a104",
@@ -47542,7 +47746,7 @@
       "uri": "",
       "nameEn": "Create a functioning mobile application suitable for portfolio presentation including but not limited to skills shown using database management, hardware interaction, APIs, cross platform development and current mobile development tools",
       "description": "Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danh mục portfolio bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động. Kiến thức: JSON và/hoặc cơ sở dữ liệu được sử dụng làm đầu vào và đầu ra (Tạo); Ứng dụng di động đa nền tảng (Tạo); Ứng dụng di động hướng dữ liệu trên nền tảng đám mây (Tạo); Lợi ích của API phát triển di động (ví dụ: Google Maps, YouTube, v.v.) (Hiểu); API được sử dụng trong ứng dụng di động (Áp dụng); Các công cụ phát triển di động khác nhau (Áp dụng); Các vấn đề về phần cứng (ví dụ: độ phân giải, các thiết bị khác nhau, v.v.) (Hiểu)",
-      "nameVi": "Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danhportfolio bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",
+      "nameVi": "Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danh mục dự án (portfolio) bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",
       "nameViSource": "gemini_dich",
       "majorId": "cntt_httt",
       "groupId": "ESCO_mob001",
@@ -49840,7 +50044,7 @@
       "targetId": "ESCO_21fecc8a",
       "targetName": "Xây dựng đặc tả dự án",
       "sourceId": "IS2020_ADP_9",
-      "sourceName": "Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
+      "sourceName": "Chuẩn hóa và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
       "cos": 0.8794,
       "factor": 0.7969,
       "nguon_kiem_tra": "e5+gemini",
@@ -50786,7 +50990,7 @@
       "targetId": "ESCO_797a4416",
       "targetName": "Phát triển bản mẫu phần mềm",
       "sourceId": "IS2020_MD_6",
-      "sourceName": "Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danhportfolio bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",
+      "sourceName": "Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danh mục dự án (portfolio) bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",
       "cos": 0.8793,
       "factor": 0.7967,
       "nguon_kiem_tra": "e5+gemini",
@@ -51072,7 +51276,7 @@
       "targetId": "ESCO_8696aff0",
       "targetName": "Các tiêu chuẩn của Hiệp hội World Wide Web (W3C)",
       "sourceId": "IS2020_WD_7",
-      "sourceName": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio",
+      "sourceName": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danh mục dự án (portfolio)",
       "cos": 0.871,
       "factor": 0.7551,
       "nguon_kiem_tra": "e5+gemini",
@@ -51402,7 +51606,7 @@
       "targetId": "ESCO_976455eb",
       "targetName": "hệ điều hành di động",
       "sourceId": "IS2020_MD_6",
-      "sourceName": "Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danhportfolio bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",
+      "sourceName": "Tạo ứng dụng di động hoàn chỉnh phù hợp để trình bày danh mục dự án (portfolio) bao gồm quản lý cơ sở dữ liệu, tương tác phần cứng, API và công cụ di động",
       "cos": 0.8781,
       "factor": 0.7907,
       "nguon_kiem_tra": "e5+gemini",
@@ -51732,7 +51936,7 @@
       "targetId": "ESCO_a8797f21",
       "targetName": "Tương tác với người dùng để thu thập yêu cầu",
       "sourceId": "IS2020_ADP_9",
-      "sourceName": "Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
+      "sourceName": "Chuẩn hóa và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
       "cos": 0.8904,
       "factor": 0.8522,
       "nguon_kiem_tra": "e5+gemini",
@@ -52117,7 +52321,7 @@
       "targetId": "ESCO_c4b1f326",
       "targetName": "Triển khai thiết kế giao diện web (front-end)",
       "sourceId": "IS2020_WD_7",
-      "sourceName": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio",
+      "sourceName": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danh mục dự án (portfolio)",
       "cos": 0.9053,
       "factor": 0.9263,
       "nguon_kiem_tra": "e5+gemini",
@@ -52491,7 +52695,7 @@
       "targetId": "ESCO_f28617ad",
       "targetName": "Phân tích đặc tả phần mềm",
       "sourceId": "IS2020_ADP_9",
-      "sourceName": "Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
+      "sourceName": "Chuẩn hóa và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
       "cos": 0.8854,
       "factor": 0.8269,
       "nguon_kiem_tra": "e5+gemini",
@@ -52744,7 +52948,7 @@
       "targetId": "IS2020_WD_6",
       "targetName": "Thể hiện kỹ năng phát triển Back-end sử dụng ngôn ngữ lập trình phía máy chủ",
       "sourceId": "IS2020_WD_7",
-      "sourceName": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio",
+      "sourceName": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danh mục dự án (portfolio)",
       "cos": 0.8981,
       "factor": 0.8905,
       "nguon_kiem_tra": "e5+gemini",
@@ -52753,7 +52957,7 @@
     },
     {
       "targetId": "IS2020_WD_7",
-      "targetName": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danhportfolio",
+      "targetName": "Tạo ứng dụng web hoàn chỉnh phù hợp để trình bày danh mục dự án (portfolio)",
       "sourceId": "ESCO_c4b1f326",
       "sourceName": "Triển khai thiết kế giao diện web (front-end)",
       "cos": 0.8761,
@@ -52788,7 +52992,7 @@
       "targetId": "ONET_1.A.1.a.4",
       "targetName": "Khả năng diễn đạt bằng văn bản",
       "sourceId": "IS2020_ADP_9",
-      "sourceName": "Hóa hình và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
+      "sourceName": "Chuẩn hóa và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan",
       "cos": 0.8603,
       "factor": 0.7015,
       "nguon_kiem_tra": "e5+gemini",
@@ -53072,6 +53276,13 @@
       },
       "notes": [
         {
+          "id": "MEM_1797676166665_570",
+          "category": "Sở thích nghề nghiệp",
+          "text": "Đổi hướng tìm hiểu nghề Business Analyst, cần tư vấn kỹ năng cải thiện dựa trên bảng điểm.",
+          "source": "auto",
+          "createdAt": "17:29:26 19/12/2026"
+        },
+        {
           "id": "MEM_1797502080762_398",
           "category": "Mục tiêu & kế hoạch",
           "text": "Định hướng làm Kỹ sư Phần mềm, muốn biết cách cải thiện kỹ năng Cung cấp tài liệu kỹ thuật.",
@@ -53079,9 +53290,9 @@
           "createdAt": "17:08:00 17/12/2026"
         }
       ],
-      "sessionCount": 1,
-      "lastInteractionAt": "17:08:00 17/12/2026",
-      "updatedAt": "17:08:00 17/12/2026"
+      "sessionCount": 5,
+      "lastInteractionAt": "10:46:32 20/12/2026",
+      "updatedAt": "17:29:26 19/12/2026"
     }
   }
 }

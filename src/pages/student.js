@@ -170,11 +170,11 @@ export function renderStudentOverview(ctx) {
         </div>
         <div class="list-divided">
           ${top5.map((rec, idx) => `
-            <div class="list-row list-row-interactive flex-between" data-open-job="${rec.role.id}" style="padding:10px 4px;">
-              <div style="min-width:0;">
-                <div class="flex-center flex-wrap" style="gap:6px;">
-                  <span class="badge badge-slate tabular-nums">#${idx + 1}</span>
-                  <strong style="font-size:13.5px;color:var(--heading);">${escapeHtml(rec.role.title)}</strong>
+            <div class="list-row list-row-interactive flex-between" data-open-job="${rec.role.id}" style="padding:10px 4px;gap:12px;">
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:flex-start;gap:7px;">
+                  <span class="badge badge-slate tabular-nums" style="flex-shrink:0;margin-top:1px;">#${idx + 1}</span>
+                  <strong style="font-size:13.5px;color:var(--heading);line-height:1.35;">${escapeHtml(rec.role.title)}</strong>
                 </div>
                 <div class="text-xs text-muted mt-1">
                   Đạt <strong>${rec.essentialMetCount}/${rec.essentialTotal}</strong> kỹ năng cốt lõi · ${rec.role.jdCount} JD
@@ -262,9 +262,9 @@ export function renderStudentOverview(ctx) {
       <div class="grid-2" style="gap:14px;">
         ${competency.acquiredSkills.slice(0, 6).map(p => `
           <div>
-            <div class="flex-between text-sm mb-1">
-              <span><strong>${escapeHtml(p.skill.nameVi)}</strong> <span class="badge badge-slate" style="margin-left:4px;">${p.skill.framework}</span></span>
-              <span class="mono font-bold text-blue">${p.score.toFixed(2)} / 3.0</span>
+            <div class="flex-between text-sm mb-1" style="gap:10px;align-items:flex-start;">
+              <span style="min-width:0;line-height:1.35;"><strong>${escapeHtml(p.skill.nameVi)}</strong> <span class="badge badge-slate" style="margin-left:4px;">${p.skill.framework}</span></span>
+              <span class="mono font-bold text-blue" style="white-space:nowrap;flex-shrink:0;">${p.score.toFixed(2)} / 3.0</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${(p.score / 3) * 100}%;"></div></div>
           </div>
@@ -429,12 +429,12 @@ export function renderStudentTranscript(ctx) {
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="width:136px;">Mã HP</th>
-                  <th>Tên học phần</th>
-                  <th style="width:72px;">TC</th>
-                  <th style="width:108px;">Điểm (10)</th>
+                  <th style="width:158px;">Mã HP</th>
+                  <th style="min-width:270px;">Tên học phần</th>
+                  <th style="width:70px;">TC</th>
+                  <th style="width:106px;">Điểm (10)</th>
                   <th style="width:132px;">Trạng thái / CLO</th>
-                  <th style="width:46px;"></th>
+                  <th style="width:44px;"></th>
                 </tr>
               </thead>
               <tbody>
@@ -451,10 +451,10 @@ export function renderStudentTranscript(ctx) {
         return `
                     <tr class="${row.needsReview ? 'row-warning' : ''}">
                       <td>
-                        <input class="input input-sm mono" data-tr-field="code" data-tr-idx="${idx}" value="${escapeHtml(row.code)}" list="vlu-courses-datalist" />
+                        <input class="input input-sm mono" style="min-width:138px;padding-left:8px;padding-right:8px;" data-tr-field="code" data-tr-idx="${idx}" value="${escapeHtml(row.code)}" list="vlu-courses-datalist" />
                       </td>
                       <td>
-                        <input class="input input-sm" data-tr-field="name" data-tr-idx="${idx}" value="${escapeHtml(row.name)}" />
+                        <input class="input input-sm" style="min-width:255px;" data-tr-field="name" data-tr-idx="${idx}" value="${escapeHtml(row.name)}" />
                         ${row.needsReview ? `<div class="text-xs text-amber mt-1">Cần kiểm tra lại mã HP hoặc tên môn</div>` : ''}
                       </td>
                       <td>
@@ -914,24 +914,24 @@ export function renderStudentJobs(ctx) {
 
     ${customMatch ? `
       <div class="verdict-banner ${customMatch.evalItem.verdict.status} mb-3">
-        <div class="flex-between flex-wrap mb-2">
-          <div>
+        <div class="flex-between mb-2" style="gap:16px;align-items:flex-start;">
+          <div style="flex:1;min-width:0;">
             <div class="flex-center flex-wrap mb-1" style="gap:6px;">
               <span class="badge badge-crimson">Kết quả đối chiếu JD vừa dán</span>
               <span class="badge ${customMatch.evalItem.verdict.cls}">${customMatch.evalItem.verdict.label}</span>
               <span class="text-xs text-muted">Bộ máy: <strong>${escapeHtml(customMatch.method)}</strong></span>
             </div>
             <h2 style="margin:4px 0 0;font-size:18px;font-weight:800;color:var(--heading);">${escapeHtml(customMatch.jobTitle)}</h2>
-            <p class="text-xs text-secondary" style="margin:4px 0 0;">${escapeHtml(customMatch.evalItem.verdictSummary)}</p>
+            <p class="text-xs text-secondary" style="margin:4px 0 0;line-height:1.55;">${escapeHtml(customMatch.evalItem.verdictSummary)}</p>
           </div>
-          <div style="text-align:right;">
-            <div class="tabular-nums" style="font-size:38px;font-weight:800;line-height:1;color:${customMatch.evalItem.verdict.accent};">${customMatch.evalItem.fitScore}%</div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div class="tabular-nums" style="font-size:36px;font-weight:800;line-height:1;color:${customMatch.evalItem.verdict.accent};">${customMatch.evalItem.fitScore}%</div>
             <button class="btn btn-xs mt-1" data-action="close-student-jd-match">Đóng ${svgIcon('x', 12)}</button>
           </div>
         </div>
         <div class="grid-2 mt-2" style="gap:12px;">
           <div class="inset-panel">
-            <div class="text-xs font-bold text-emerald mb-1">KỸ NĂNG TRONG JD ĐÃ ĐÁP ỨNG</div>
+            <div class="text-xs font-bold text-emerald mb-1">KỸ NĂNG TRONG JD ĐÃ ĐÁP ỨNG (ĐẠT / TIỆM CẬN)</div>
             ${customMatch.evalItem.suitabilityReasons.length === 0
         ? `<div class="text-xs text-muted">Chưa có kỹ năng nào trong bảng điểm đạt ngưỡng cao với JD này.</div>`
         : customMatch.evalItem.suitabilityReasons.map(s => `
@@ -941,7 +941,7 @@ export function renderStudentJobs(ctx) {
                 `).join('')}
           </div>
           <div class="inset-panel">
-            <div class="text-xs font-bold text-crimson mb-1">KỸ NĂNG TRONG JD CÒN THIẾU</div>
+            <div class="text-xs font-bold text-crimson mb-1">KỸ NĂNG TRONG JD CÒN THIẾU / CHƯA ĐẠT NGƯỠNG</div>
             ${customMatch.evalItem.nonSuitabilityReasons.length === 0
         ? `<div class="text-xs text-emerald font-bold">Bạn đáp ứng hầu hết yêu cầu trong JD này.</div>`
         : customMatch.evalItem.nonSuitabilityReasons.map(g => `
@@ -1530,8 +1530,8 @@ export function renderStudentChatbot(ctx) {
       </div>
 
       ${messages.length > 0 ? `
-        <div style="padding:8px 18px;border-top:1px solid var(--border);background:var(--surface-alt);display:flex;gap:6px;overflow-x:auto;">
-          ${suggestedPrompts.slice(0, 4).map(q => `<button class="prompt-chip" style="white-space:nowrap;padding:5px 11px;" data-ask-prompt="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
+        <div style="padding:10px 18px;border-top:1px solid var(--border);background:var(--surface-alt);display:flex;flex-wrap:wrap;gap:6px;">
+          ${suggestedPrompts.slice(0, 4).map(q => `<button class="prompt-chip" style="padding:5px 11px;text-align:left;" data-ask-prompt="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
         </div>
       ` : ''}
 
@@ -1614,16 +1614,20 @@ export function renderStudentAccount(ctx) {
             <div class="stack-sm text-sm">
               ${(() => {
       const mObj = majors.find(m => m.id === user.majorId);
-      return mObj ? `
-                  <div class="flex-between"><span>Khối ngành</span><strong>${escapeHtml(mObj.block || '')}</strong></div>
-                  <div class="flex-between"><span>Mã ngành · Tên ngành</span><strong><span class="mono">${escapeHtml(mObj.majorCode || '')}</span> · ${escapeHtml(mObj.name)}</strong></div>
-                ` : '';
+      const sameMajorJobs = (jobRecs || []).filter(r => r.isSameMajor);
+      const top1 = sameMajorJobs[0] || jobRecs[0] || null;
+      return `
+                ${mObj ? `
+                  <div class="flex-between" style="gap:12px;align-items:flex-start;"><span style="flex-shrink:0;">Khối ngành</span><strong style="text-align:right;">${escapeHtml(mObj.block || '')}</strong></div>
+                  <div class="flex-between" style="gap:12px;align-items:flex-start;"><span style="flex-shrink:0;">Mã ngành · Tên ngành</span><strong style="text-align:right;"><span class="mono">${escapeHtml(mObj.majorCode || '')}</span> · ${escapeHtml(mObj.name)}</strong></div>
+                ` : ''}
+                <div class="flex-between" style="gap:12px;align-items:flex-start;"><span style="flex-shrink:0;">Khoa đào tạo</span><strong style="text-align:right;">${escapeHtml(user.faculty)}</strong></div>
+                <div class="flex-between" style="gap:12px;align-items:flex-start;"><span style="flex-shrink:0;">GPA tích lũy</span><strong class="tabular-nums" style="text-align:right;">${transcriptSummary.gpa10}/10 (Hệ 4: ${transcriptSummary.gpa4})</strong></div>
+                <div class="flex-between" style="gap:12px;align-items:flex-start;"><span style="flex-shrink:0;">Kỹ năng chuẩn đạt được</span><strong class="tabular-nums" style="text-align:right;">${competency.acquiredSkills.length} kỹ năng</strong></div>
+                <div class="flex-between" style="gap:12px;align-items:flex-start;"><span style="flex-shrink:0;">Nghề phù hợp #1</span><strong class="text-emerald" style="text-align:right;">${escapeHtml(top1?.role.title || '')} (${top1?.fitRounded || 0}%)</strong></div>
+                <div class="flex-between" style="gap:12px;align-items:flex-start;"><span style="flex-shrink:0;">Khung tham chiếu</span><strong style="text-align:right;">${(state.skills || []).length} kỹ năng quốc tế</strong></div>
+              `;
     })()}
-              <div class="flex-between"><span>Khoa đào tạo</span><strong>${escapeHtml(user.faculty)}</strong></div>
-              <div class="flex-between"><span>GPA tích lũy</span><strong class="tabular-nums">${transcriptSummary.gpa10}/10 (Hệ 4: ${transcriptSummary.gpa4})</strong></div>
-              <div class="flex-between"><span>Kỹ năng chuẩn đạt được</span><strong class="tabular-nums">${competency.acquiredSkills.length} kỹ năng</strong></div>
-              <div class="flex-between"><span>Nghề phù hợp #1</span><strong class="text-emerald">${escapeHtml(jobRecs[0]?.role.title || '')} (${jobRecs[0]?.fitRounded || 0}%)</strong></div>
-              <div class="flex-between"><span>Khung tham chiếu</span><strong>${(state.skills || []).length} kỹ năng quốc tế</strong></div>
             </div>
           `}
         </div>

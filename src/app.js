@@ -486,18 +486,20 @@ function bindPageListeners(ctx) {
       }
 
       const autoLogin = !!registerForm.querySelector('[name="autoLogin"]')?.checked;
-      const chosenMajorObj = (state.majors || []).find(m => m.id === fd.get('majorId'));
+      const roleVal = String(fd.get('role') || 'student');
+      const rawMajorId = roleVal === 'admin' ? 'ALL' : (fd.get('majorId') || 'cntt_httt');
+      const chosenMajorObj = (state.majors || []).find(m => m.id === rawMajorId);
 
       const res = store.registerUser({
         name: fd.get('name'),
-        role: fd.get('role'),
+        role: roleVal,
         email: fd.get('email'),
         password,
-        majorId: fd.get('majorId'),
-        faculty: chosenMajorObj?.faculty,
+        majorId: rawMajorId,
+        faculty: roleVal === 'admin' ? 'Trường Đại học Văn Lang' : chosenMajorObj?.faculty,
         mssv: fd.get('mssv'),
         className: fd.get('className'),
-        major: fd.get('major')
+        major: roleVal === 'admin' ? 'Quản trị toàn hệ thống' : fd.get('major')
       });
 
       if (!res.ok) {
@@ -2029,7 +2031,7 @@ function openStudentJdMatcherModal(ctx) {
       title: jobTitle,
       shortTitle: jobTitle,
       jdCount: 1,
-      sources: { escoOnet: 1, topdev: 0, vietjobs: 1 },
+      sources: { custom: 1 },
       levelTags: ['Fresher'],
       salaryRange: 'Theo JD ứng tuyển',
       description: jdText,
@@ -2039,7 +2041,7 @@ function openStudentJdMatcherModal(ctx) {
         prevalence: r.prevalence,
         essential: r.essential
       })),
-      sampleJDs: [{ id: 'JD:CUSTOM', source: 'JD Thực tế', title: jobTitle, company: 'Nhà tuyển dụng', level: 'Fresher', salary: 'Thỏa thuận', evidence: jdText }]
+      sampleJDs: [{ id: 'JD:CUSTOM', source: 'JD bạn vừa dán', title: jobTitle, company: 'Nhà tuyển dụng', level: 'Fresher', salary: 'Thỏa thuận', evidence: jdText }]
     };
 
     const tempState = { ...state, skills: combinedSkills };
@@ -2198,6 +2200,20 @@ function openDeleteUserModal(userId, state) {
     showToast(`Đã xóa vĩnh viễn tài khoản ${targetUser.id} (${targetUser.name}) khỏi CSDL!`, 'warning');
   });
 }
+
+// Đóng Modal / Evidence Drawer bằng phím Escape để tối ưu trải nghiệm bàn phím
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const modalRoot = document.getElementById('modal-root');
+  if (modalRoot && modalRoot.innerHTML.trim()) {
+    modalRoot.innerHTML = '';
+    return;
+  }
+  const drawerRoot = document.getElementById('drawer-root');
+  if (drawerRoot && drawerRoot.innerHTML.trim()) {
+    drawerRoot.innerHTML = '';
+  }
+});
 
 // Khởi chạy ứng dụng & đăng ký lắng nghe store + đồng bộ file CSDL database/vlu_career_db.json + kiểm tra service E5
 store.subscribe(() => render());

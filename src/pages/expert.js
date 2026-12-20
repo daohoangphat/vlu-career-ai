@@ -34,17 +34,23 @@ export function getExpertScope(user, state) {
     jm => jm.majorId === majorId || (!jm.majorId && roleIdSet.has(jm.jobRoleId))
   );
 
+  const skillsById = Object.fromEntries((state.skills || []).map(s => [s.id, s]));
   const scopedSkillIds = new Set([
     ...jobRoles.flatMap(r => (r.requiredSkills || []).map(rq => rq.skillId)),
     ...cloMappings.filter(m => m.status !== 'deprecated').map(m => m.skillId)
   ]);
+  const scopedGroupIds = new Set();
+  for (const sid of scopedSkillIds) {
+    const gid = skillsById[sid]?.groupId;
+    if (gid) scopedGroupIds.add(gid);
+  }
 
   const equivalences = (state.skillEquivalences || []).filter(
     eq => scopedSkillIds.has(eq.targetId) || scopedSkillIds.has(eq.sourceId)
   );
 
   const resources = (state.resources || []).filter(
-    rs => rs.majorId === majorId || (!rs.majorId && scopedSkillIds.has(rs.skillId))
+    rs => rs.majorId === majorId || (!rs.majorId && (scopedSkillIds.has(rs.skillId) || scopedGroupIds.has(rs.skillId)))
   );
 
   const userById = Object.fromEntries((state.users || []).map(u => [u.id, u]));
@@ -77,7 +83,7 @@ export function renderExpertOverview(ctx) {
   const cloPending = activeClosMap.filter(m => m.status === 'pending').length;
   const cloRejected = activeClosMap.filter(m => m.status === 'rejected').length;
   const totalReviewed = cloApproved + cloRejected;
-  const precisionPct = totalReviewed > 0 ? Math.round((cloApproved / totalReviewed) * 100) : 100;
+  const precisionPct = totalReviewed > 0 ? Math.round((cloApproved / totalReviewed) * 100) : null;
   const jdPending = scope.jdMappings.filter(m => m.status === 'pending').length;
   const avgRating = scope.feedbacks.length
     ? (scope.feedbacks.reduce((s, f) => s + Number(f.rating || 0), 0) / scope.feedbacks.length).toFixed(1)
@@ -134,8 +140,8 @@ export function renderExpertOverview(ctx) {
           <span class="kpi-label">Độ chính xác AI (Precision)</span>
           <span class="kpi-icon blue">${svgIcon('award', 15)}</span>
         </div>
-        <div class="kpi-value blue">${precisionPct}%</div>
-        <div class="kpi-meta">${cloRejected} đề xuất sai ngữ cảnh đã loại bỏ</div>
+        <div class="kpi-value blue">${precisionPct !== null ? `${precisionPct}%` : '—'}</div>
+        <div class="kpi-meta">${totalReviewed > 0 ? `${cloRejected} đề xuất sai ngữ cảnh đã loại bỏ` : 'Chưa có mục nào được thẩm định'}</div>
         <span class="kpi-link-cue">Xem mục đã từ chối ${svgIcon('arrowRight', 12)}</span>
       </button>
 
@@ -398,6 +404,7 @@ export function renderExpertJdReview(ctx) {
   const skillsById = Object.fromEntries((state.skills || []).map(s => [s.id, s]));
   const pendingCount = scope.jdMappings.filter(m => m.status === 'pending').length;
 
+  const groupsById = Object.fromEntries((state.skillGroups || []).map(g => [g.id, g]));
   return `
     <div class="page-header">
       <div>
@@ -417,6 +424,9 @@ export function renderExpertJdReview(ctx) {
     <div class="stack-md">
       ${scope.jdMappings.map(m => {
     const skill = skillsById[m.skillId];
+    const group = groupsById[m.skillId];
+    const fwLabel = skill?.framework === 'ONET' ? 'O*NET' : (skill?.framework || (group ? 'Nhóm kỹ năng' : 'Chuẩn'));
+    const displayName = skill?.nameVi || group?.nameVi || m.skillId;
     const statusBadge = m.status === 'approved'
       ? `<span class="badge badge-emerald">Đã duyệt</span>`
       : m.status === 'rejected'
@@ -443,8 +453,8 @@ export function renderExpertJdReview(ctx) {
                 <p class="text-sm" style="margin:0;font-style:italic;">"${escapeHtml(m.sentence)}"</p>
               </div>
               <div class="inset-panel">
-                <div class="text-xs font-bold text-muted mb-1">KỸ NĂNG ĐỀ XUẤT (${escapeHtml(skill?.framework || '')})</div>
-                <div class="font-bold text-blue">${escapeHtml(skill?.nameVi || m.skillId)} · Mức yêu cầu ${m.level}/3</div>
+                <div class="text-xs font-bold text-muted mb-1">KỸ NĂNG ĐỀ XUẤT (${escapeHtml(fwLabel)})</div>
+                <div class="font-bold text-blue">${escapeHtml(displayName)} · Mức yêu cầu ${m.level}/3</div>
                 <div class="text-xs text-secondary mt-1">${escapeHtml(m.reason)}</div>
               </div>
             </div>
@@ -605,6 +615,7 @@ export function renderExpertResources(ctx) {
   const { user, state } = ctx;
   const scope = getExpertScope(user, state);
   const skillsById = Object.fromEntries((state.skills || []).map(s => [s.id, s]));
+  const groupsById = Object.fromEntries((state.skillGroups || []).map(g => [g.id, g]));
   return `
     <div class="page-header">
       <div>
@@ -640,11 +651,19 @@ export function renderExpertResources(ctx) {
           <tbody>
             ${scope.resources.map(res => {
     const skill = skillsById[res.skillId];
+    const group = groupsById[res.skillId];
+    const displayName = skill?.nameVi || group?.nameVi || res.skillId;
+    const badgeLabel = skill?.framework
+      ? (skill.framework === 'ONET' ? 'O*NET' : skill.framework)
+      : (group ? 'Nhóm kỹ năng' : 'Kỹ năng chuẩn');
     return `
                 <tr>
                   <td>
-                    <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(skill?.nameVi || res.skillId)}</div>
-                    <span class="badge badge-slate" style="margin-top:3px;">${escapeHtml(skill?.framework || '')}</span>
+                    <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(displayName)}</div>
+                    <div class="flex-center" style="gap:6px;margin-top:4px;">
+                      <span class="badge ${skill ? 'badge-slate' : 'badge-blue'}">${escapeHtml(badgeLabel)}</span>
+                      <span class="mono text-xs text-muted">${escapeHtml(res.skillId)}</span>
+                    </div>
                   </td>
                   <td>
                     <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="font-bold">${escapeHtml(res.title)} ↗</a>

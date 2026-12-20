@@ -41,7 +41,7 @@ export function renderLoginPage(state, uiState = {}) {
               <div class="login-stat-lbl">${blockCount} khối ngành đào tạo VLU</div>
             </div>
             <div class="login-stat-box">
-              <div class="login-stat-val">${state.courses.length} HP · ${totalClos}</div>
+              <div class="login-stat-val">${state.courses.length} HP · ${totalClos} CLO</div>
               <div class="login-stat-lbl">Học phần &amp; Chuẩn CLO</div>
             </div>
             <div class="login-stat-box">
@@ -83,11 +83,11 @@ export function renderLoginPage(state, uiState = {}) {
             <form id="login-form" class="stack-sm">
               <div class="field" style="margin-bottom:8px;">
                 <label for="login-email">Email đăng nhập</label>
-                <input id="login-email" class="input" type="email" placeholder="sv101@vanlanguni.vn" value="${escapeHtml(loginEmail)}" required />
+                <input id="login-email" name="email" class="input" type="email" autocomplete="username" placeholder="sv101@vanlanguni.vn" value="${escapeHtml(loginEmail)}" required />
               </div>
               <div class="field" style="margin-bottom:10px;">
                 <label for="login-password">Mật khẩu</label>
-                <input id="login-password" class="input" type="password" placeholder="Nhập mật khẩu..." value="${escapeHtml(defaultPw)}" required />
+                <input id="login-password" name="password" class="input" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." value="${escapeHtml(defaultPw)}" required />
               </div>
               <div class="flex-between" style="flex-wrap:wrap;gap:8px;">
                 <span class="text-xs text-muted">Mật khẩu demo mặc định: <code class="mono">123</code></span>
@@ -125,20 +125,26 @@ export function renderLoginPage(state, uiState = {}) {
               <div class="grid-2" style="gap:10px;">
                 <div class="field" style="margin-bottom:4px;">
                   <label for="reg-password">Mật khẩu *</label>
-                  <input id="reg-password" class="input input-sm" type="password" name="password" minlength="3" placeholder="Tối thiểu 3 ký tự" required />
+                  <input id="reg-password" class="input input-sm" type="password" name="password" autocomplete="new-password" minlength="3" placeholder="Tối thiểu 3 ký tự" required />
                 </div>
                 <div class="field" style="margin-bottom:4px;">
                   <label for="reg-confirm">Xác nhận mật khẩu *</label>
-                  <input id="reg-confirm" class="input input-sm" type="password" name="confirmPassword" minlength="3" placeholder="Nhập lại mật khẩu" required />
+                  <input id="reg-confirm" class="input input-sm" type="password" name="confirmPassword" autocomplete="new-password" minlength="3" placeholder="Nhập lại mật khẩu" required />
                 </div>
               </div>
 
-              <div class="field" style="margin-bottom:4px;">
-                <label for="reg-major-id">Khối ngành &amp; Ngành đào tạo VLU (${majors.length} ngành) *</label>
-                <select id="reg-major-id" class="select select-sm" name="majorId">
-                  ${renderMajorOptgroups(majors, regMajorId)}
-                </select>
-              </div>
+              ${regRole !== 'admin' ? `
+                <div class="field" style="margin-bottom:4px;">
+                  <label for="reg-major-id">Khối ngành &amp; Ngành đào tạo VLU (${majors.length} ngành) *</label>
+                  <select id="reg-major-id" class="select select-sm" name="majorId">
+                    ${renderMajorOptgroups(majors, regMajorId)}
+                  </select>
+                </div>
+              ` : `
+                <div class="privacy-callout" style="padding:8px 12px;font-size:12px;margin-bottom:4px;">
+                  <strong>Phạm vi Quản trị viên:</strong> Quản trị toàn bộ ${majors.length} ngành đào tạo, kho dữ liệu JD/CLO và cấu hình Hệ thống AI.
+                </div>
+              `}
 
               ${regRole === 'student' ? `
                 <div class="grid-2" style="gap:10px;">
@@ -165,8 +171,8 @@ export function renderLoginPage(state, uiState = {}) {
                 </div>
               `}
 
-              <label class="flex-center text-xs text-secondary" style="cursor:pointer;margin-top:2px;">
-                <input type="checkbox" name="autoLogin" checked />
+              <label for="reg-auto-login" class="flex-center text-xs text-secondary" style="cursor:pointer;margin-top:2px;">
+                <input id="reg-auto-login" type="checkbox" name="autoLogin" checked />
                 Tự động đăng nhập sau khi tạo tài khoản
               </label>
 

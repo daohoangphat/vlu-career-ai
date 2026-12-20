@@ -92,7 +92,10 @@ export function vluLogoSvg(size = 34) {
 }
 
 export function getInitials(name = '') {
-  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  const cleaned = String(name)
+    .replace(/^(?:(?:GS|PGS|TS|ThS|KS|CN|BS|DS|BSCK[12]|Thầy|Cô)\.?\s*)+/i, '')
+    .trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'VL';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
@@ -391,14 +394,40 @@ export function renderFooter() {
  */
 export function formatGroundedMarkdown(text) {
   let html = escapeHtml(text || '');
-  html = html.replace(/^#{1,6}\s+(.+)$/gm, '<strong style="display:inline-block;margin-top:4px;color:var(--heading);">$1</strong>');
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  // 0. Làm sạch các nhãn metadata nội bộ nếu LLM vô tình lặp lại từ JSON prompt
+  html = html.replace(/\[(?:Basis|Nguồn|Source)\s*:\s*((?:CLO|KSA|JD):[^\]]+)\]/gi, '[$1]');
+  html = html.replace(/\[FitScorePct\s*:\s*([0-9.,]+)%?\]/gi, '($1%)');
+  html = html.replace(/\[(?:RecommendedResources|studentCompanionProfile|focusedJobEvaluations|retrievedEvidence|transcriptOverview)\]/gi, '');
+  // 1. Bảo vệ inline code `...` trước khi xử lý in nghiêng/đậm (nhưng vẫn giữ nút trích dẫn nếu trong backtick là mã CLO/KSA/JD)
+  const codeTokens = [];
+  html = html.replace(/`([^`\n]+)`/g, (_, inner) => {
+    const trimmed = inner.trim();
+    const citeOnly = trimmed.match(/^\[?(CLO:[^\]]+|KSA:[^\]]+|JD:[^\]]+)\]?$/);
+    if (citeOnly) return `[${citeOnly[1]}]`;
+    const idx = codeTokens.length;
+    codeTokens.push(
+      `<code class="mono" style="font-size:0.88em;padding:1px 5px;border-radius:4px;background:var(--surface-alt);border:1px solid var(--border);">${inner}</code>`
+    );
+    return `\uE001CODE${idx}\uE002`;
+  });
+  // 2. Đường kẻ ngang --- hoặc *** trên dòng riêng
+  html = html.replace(/^\s*(?:---+|___+|\*\*\*+)\s*$/gm, '<hr style="border:none;border-top:1px solid var(--border);margin:10px 0;"/>');
+  // 3. Tiêu đề Markdown (# .. ######)
+  html = html.replace(/^#{1,6}\s+(.+)$/gm, '<strong style="display:inline-block;margin-top:6px;color:var(--heading);">$1</strong>');
+  // 4. Danh sách gạch đầu dòng (* hoặc - ở đầu dòng) -> chuyển sang • trước khi xử lý *in nghiêng*
+  html = html.replace(/^(\s*)[-*]\s+/gm, '$1• ');
+  // 5. Đậm **...** và nghiêng *...* (không bắt nhầm O*NET hay * đơn lẻ)
+  html = html.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/(^|[\s(>])\*([^*\n]+?)\*(?=[\s.,;:!?)]|$)/gm, '$1<em>$2</em>');
+  // 6. Thẻ trích dẫn bằng chứng bấm được [CLO:...], [KSA:...], [JD:...]
   html = html.replace(/\[(CLO:[^\]]+|KSA:[^\]]+|JD:[^\]]+)\]/g, (_, code) => {
     const cls = code.startsWith('CLO:') ? 'cite-clo' : code.startsWith('KSA:') ? 'cite-ksa' : 'cite-jd';
     return `<button type="button" class="cite-chip ${cls}" data-cite="${escapeHtml(code)}" title="Bấm để xem bằng chứng gốc">[${escapeHtml(code)}]</button>`;
   });
+  // 7. Khôi phục inline code đã bảo vệ và xuống dòng
+  html = html.replace(/\uE001CODE(\d+)\uE002/g, (_, idx) => codeTokens[Number(idx)] || '');
   html = html.replace(/\n/g, '<br/>');
+  html = html.replace(/<br\/>\s*(<hr[^>]*\/>)\s*<br\/>/g, '$1');
   return html;
 }
 

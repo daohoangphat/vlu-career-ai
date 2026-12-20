@@ -1834,10 +1834,34 @@ html[data-theme="dark"] .chat-bubble.user {
 }
 
 @media (max-width: 680px) {
+  .topbar-minimal-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .topbar-minimal .brand {
+    min-width: 0;
+  }
+  .topbar-minimal .brand-title,
+  .topbar-minimal .brand-sub {
+    white-space: nowrap;
+  }
+  .topbar-minimal .utility-right .badge {
+    display: none;
+  }
+  .login-page {
+    padding: 20px 14px 40px;
+  }
+  .login-grid {
+    gap: 24px;
+  }
+  .auth-card {
+    order: -1;
+    padding: 20px 16px;
+  }
   .grid-2, .grid-3, .grid-4, .step-grid-3, .login-stats-strip, .demo-role-grid {
     grid-template-columns: 1fr;
   }
-  .login-hero h1 { font-size: 28px; }
+  .login-hero h1 { font-size: 25px; }
   .page-title { font-size: 21px; }
   .chat-bubble { max-width: 94%; }
 }

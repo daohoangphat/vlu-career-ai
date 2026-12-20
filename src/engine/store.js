@@ -298,6 +298,42 @@ function ensureMultiMajorState(stateObj) {
     stateObj.studentMemory = {};
   }
 
+  // Tự động chuẩn hóa các mã kỹ năng cũ trong jdMappings & sửa chính tả/nhóm kỹ năng nếu còn lưu cache cũ
+  const LEGACY_JDM_SKILL_MIGRATION = {
+    ONET_2B1A: 'ESCO_b9f16465',
+    ESCO_mob001: 'IS2020_MD_5',
+    ESCO_da303: 'ESCO_348b74cd',
+    ESCO_etl505: 'ESCO_9d0d89be',
+    ESCO_qa001: 'ESCO_ce354460',
+    ESCO_bpm01: 'ESCO_98301d4a',
+    ESCO_24a9d801: 'ESCO_2b7a79e5'
+  };
+  if (Array.isArray(stateObj.jdMappings)) {
+    stateObj.jdMappings = stateObj.jdMappings.map(m => (
+      m && LEGACY_JDM_SKILL_MIGRATION[m.skillId]
+        ? { ...m, skillId: LEGACY_JDM_SKILL_MIGRATION[m.skillId] }
+        : m
+    ));
+  }
+  if (Array.isArray(stateObj.skills)) {
+    stateObj.skills = stateObj.skills.map(s => {
+      if (!s) return s;
+      const fixText = (t) => typeof t === 'string'
+        ? t.replace(/danhportfolio/g, 'danh mục dự án (portfolio)').replace(/Hóa hình và truyền đạt yêu cầu/g, 'Chuẩn hóa và truyền đạt yêu cầu')
+        : t;
+      const next = {
+        ...s,
+        nameVi: fixText(s.nameVi),
+        description: fixText(s.description)
+      };
+      if (next.id === 'ESCO_a8d07b5a' && next.groupId === 'ESCO_58e0c442') {
+        next.groupId = 'ESCO_sql202';
+        next.domain = 'data_db';
+      }
+      return next;
+    });
+  }
+
   return stateObj;
 }
 
@@ -330,7 +366,8 @@ const RETIRED_GEMINI_MODELS = new Set([
   'gemini-2.0-flash',
   'gemini-2.0-flash-lite',
   'gemini-2.5-flash',
-  'gemini-2.5-flash-lite'
+  'gemini-2.5-flash-lite',
+  'gemini-3.8-flash'
 ]);
 
 function normalizeConfig(cfg) {
