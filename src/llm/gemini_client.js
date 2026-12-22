@@ -199,7 +199,7 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
         if (text.trim()) {
           cachedWorkingGeminiModel = model;
           cachedWorkingEndpointIdx = epIdx;
-          return { ok: true, text: text.trim(), model, provider: `Google Gemini (${model})` };
+          return { ok: true, text: text.trim(), model, provider: 'Google Gemini' };
         }
       }
       lastStatus = res.status;

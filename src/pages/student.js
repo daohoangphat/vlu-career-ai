@@ -1301,7 +1301,7 @@ export function renderStudentJobDetail(ctx, roleId) {
             <div class="inset-panel text-sm" style="line-height:1.68;">
               ${formatGroundedMarkdown(aiExp.text)}
               <div class="text-xs text-muted mt-2" style="padding-top:8px;border-top:1px dashed var(--border);">
-                Nguồn: <strong>${escapeHtml(aiExp.provider)}</strong>
+                Nguồn: <strong>${escapeHtml(String(aiExp.provider || '').replace(/\s*\(gemini-[^)]+\)/gi, ''))}</strong>
                 ${aiExp.retrievalMode ? ` · Truy xuất: <strong>${aiExp.retrievalMode === 'hybrid' ? `Hybrid BM25 + e5 (${aiExp.retrievedCount || 0} mảnh)` : `BM25 (${aiExp.retrievedCount || 0} mảnh)`}</strong>` : ''}
               </div>
             </div>
@@ -1514,7 +1514,7 @@ export function renderStudentChatbot(ctx) {
               ${m.role === 'ai' ? formatGroundedMarkdown(m.text) : escapeHtml(m.text)}
               ${m.role === 'ai' ? `
                 <div class="chat-meta">
-                  <span>Nguồn: <strong>${escapeHtml(m.provider || 'RAG Engine')}</strong> · ${m.retrievedCount || 0} bằng chứng đối chiếu</span>
+                  <span>Nguồn: <strong>${escapeHtml(String(m.provider || 'RAG Engine').replace(/\s*\(gemini-[^)]+\)/gi, ''))}</strong> · ${m.retrievedCount || 0} bằng chứng đối chiếu</span>
                   <span class="tabular-nums">${escapeHtml(m.time || '')}</span>
                 </div>
                 <div class="text-xs text-muted" style="margin-top:3px;opacity:0.85;">

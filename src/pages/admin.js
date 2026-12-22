@@ -168,6 +168,9 @@ export function renderAdminOverview(ctx) {
             <button class="btn btn-sm" style="width:100%;justify-content:flex-start;" data-nav="admin/feedback">
               ${svgIcon('messageSquare', 14)} Xem Phản hồi sinh viên (${unreadFeedbacks > 0 ? `${unreadFeedbacks} chưa ghi nhận` : `${(state.feedbacks || []).length}`})
             </button>
+            <button class="btn btn-sm" style="width:100%;justify-content:flex-start;" data-action="open-import-clo-pdf-modal">
+              ${svgIcon('upload', 14)} Nhập đề cương CLO (PDF / Word)
+            </button>
             <button class="btn btn-sm" style="width:100%;justify-content:flex-start;" data-nav="admin/data">
               ${svgIcon('database', 14)} Quản trị Kho dữ liệu &amp; CSV/JSON
             </button>
@@ -357,7 +360,11 @@ export function renderAdminData(ctx) {
     return Boolean(selectedFilterMajor?.seedGroupId && itemMajorId === selectedFilterMajor.seedGroupId);
   };
 
-  const filteredCourses = state.courses.filter(c => matchMajorItem(c.majorId, true));
+  const filteredCourses = state.courses.filter(c => {
+    if (majorFilter === 'ALL') return true;
+    if (majorFilter === 'COMMON') return c.majorId === 'ALL';
+    return c.majorId === majorFilter || c.majorId === 'ALL';
+  });
   const commonCoursesCount = state.courses.filter(c => c.majorId === 'ALL').length;
   const filteredSkills = state.skills.filter(s => matchMajorItem(s.majorId, true));
   const filteredJobs = state.jobRoles.filter(r => matchMajorItem(r.majorId, true));
@@ -372,8 +379,9 @@ export function renderAdminData(ctx) {
       </div>
       <div class="toolbar">
         <button class="btn btn-sm" data-action="open-add-major-modal">${svgIcon('plus', 14)} Khoa / Ngành</button>
-        <button class="btn btn-sm" data-action="open-add-course-modal">${svgIcon('plus', 14)} Đề cương HP</button>
-        <button class="btn btn-crimson btn-sm" data-action="open-add-jd-modal">${svgIcon('sparkles', 14)} Nạp JD &amp; AI Mapping SV</button>
+        <button class="btn btn-primary btn-sm" data-action="open-import-clo-pdf-modal">${svgIcon('upload', 14)} Nhập CLO (PDF / Word)</button>
+        <button class="btn btn-sm" data-action="open-add-course-modal">${svgIcon('plus', 14)} Nhập tay HP</button>
+        <button class="btn btn-crimson btn-sm" data-action="open-add-jd-modal">${svgIcon('sparkles', 14)} Nạp JD &amp; AI Mapping</button>
       </div>
     </div>
 
@@ -499,47 +507,101 @@ export function renderAdminData(ctx) {
         `}
       `;
     })() : tab === 'courses' ? (() => {
-      const majorSpecificCount = filteredCourses.filter(c => c.majorId !== 'ALL').length;
-      const mandatoryAllCount = filteredCourses.filter(c => c.majorId === 'ALL').length;
+      const courseQ = (uiState.adminCourseSearch || '').trim().toLowerCase();
+      const shownCourses = courseQ
+        ? filteredCourses.filter(c => {
+            const mj = majorById[c.majorId];
+            const baseHay = `${c.code || ''} ${c.name || ''} ${c.group || ''} ${mj?.name || ''} ${mj?.shortName || ''} ${mj?.majorCode || ''} ${mj?.faculty || ''}`.toLowerCase();
+            if (baseHay.includes(courseQ)) return true;
+            return (c.clos || []).some(cl =>
+              `${cl.id || ''} ${cl.bloom || ''} ${cl.text || ''}`.toLowerCase().includes(courseQ)
+            );
+          })
+        : filteredCourses;
+      const majorSpecificCount = shownCourses.filter(c => c.majorId !== 'ALL').length;
+      const mandatoryAllCount = shownCourses.filter(c => c.majorId === 'ALL').length;
+      const totalClosShown = shownCourses.reduce((s, c) => s + (c.clos?.length || 0), 0);
       return `
       <div class="card">
-        <div class="flex-between flex-wrap mb-2" style="gap:8px;">
-          <div class="text-xs text-secondary">
-            Hiển thị <strong>${filteredCourses.length}</strong> học phần (${majorSpecificCount} học phần thuộc Khoa/Ngành · <strong>${mandatoryAllCount}</strong> học phần bắt buộc toàn trường như Thể chất &amp; Anh văn).
+        <div class="flex-between flex-wrap mb-2" style="gap:10px;">
+          <div class="toolbar" style="flex:1;min-width:260px;">
+            <input
+              class="input input-sm"
+              id="admin-course-search"
+              style="width:100%;max-width:420px;"
+              placeholder="Tìm mã HP, tên môn học, mã CLO hoặc nội dung CLO..."
+              value="${escapeHtml(uiState.adminCourseSearch || '')}"
+            />
+            <span class="badge badge-slate tabular-nums">
+              Hiển thị ${shownCourses.length} / ${filteredCourses.length} HP · ${totalClosShown} CLO
+            </span>
           </div>
-          <span class="badge badge-emerald">Thể chất &amp; Anh văn áp dụng cho tất cả ${majors.length} ngành</span>
+          <div class="toolbar">
+            <button type="button" class="btn btn-crimson btn-sm" data-action="open-import-clo-pdf-modal">
+              ${svgIcon('upload', 14)}
+              <span>Nhập CLO (PDF / Word)</span>
+            </button>
+            <button type="button" class="btn btn-sm" data-action="open-add-course-modal">
+              ${svgIcon('plus', 14)}
+              <span>Nhập tay 1 HP</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-xs text-muted mb-2">
+          ${majorSpecificCount} học phần thuộc Khoa/Ngành · <strong>${mandatoryAllCount}</strong> học phần bắt buộc toàn trường · Bấm vào cột <em>CLO &amp; Ánh xạ</em> để xem chi tiết danh sách CLO của từng môn.
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Mã HP</th>
-                <th>Tên học phần</th>
-                <th>Phạm vi / Khoa ngành</th>
-                <th>TC</th>
-                <th>CLO &amp; Ánh xạ</th>
+                <th style="width:128px;">Mã HP</th>
+                <th>Tên học phần &amp; Chi tiết CLO</th>
+                <th style="width:185px;">Phạm vi / Khoa ngành</th>
+                <th style="width:52px;">TC</th>
+                <th style="width:155px;">CLO &amp; Ánh xạ</th>
               </tr>
             </thead>
             <tbody>
-              ${filteredCourses.map(c => {
-                const cloIds = new Set(c.clos.map(x => x.id));
+              ${shownCourses.length === 0 ? `
+                <tr><td colspan="5" class="text-muted text-sm" style="text-align:center;padding:26px;">Không tìm thấy học phần hay CLO nào khớp từ khóa "${escapeHtml(uiState.adminCourseSearch || '')}".</td></tr>
+              ` : shownCourses.map(c => {
+                const cloIds = new Set((c.clos || []).map(x => x.id));
                 const mapCount = state.cloMappings.filter(m => cloIds.has(m.cloId) && m.status !== 'rejected' && m.status !== 'deprecated').length;
                 const isAll = c.majorId === 'ALL';
                 const mj = majorById[c.majorId];
+                const matchedClo = courseQ && (c.clos || []).some(cl =>
+                  `${cl.id || ''} ${cl.bloom || ''} ${cl.text || ''}`.toLowerCase().includes(courseQ)
+                );
                 return `
                   <tr>
                     <td class="mono font-bold">${escapeHtml(c.code)}</td>
                     <td>
-                      <div class="font-bold" style="color:var(--heading);">${escapeHtml(c.name)}</div>
-                      ${c.group ? `<div class="text-xs text-muted mt-1">${escapeHtml(c.group)}</div>` : ''}
+                      <details ${matchedClo ? 'open' : ''}>
+                        <summary style="cursor:pointer;list-style:none;">
+                          <div class="font-bold" style="color:var(--heading);">${escapeHtml(c.name)}</div>
+                          <div class="text-xs text-muted mt-1">${c.group ? `${escapeHtml(c.group)} · ` : ''}<em>Bấm xem ${c.clos.length} CLO</em></div>
+                        </summary>
+                        <div class="stack-sm mt-2" style="gap:6px;padding-top:8px;border-top:1px dashed var(--border);">
+                          ${(c.clos || []).map(cl => {
+                            const isCloHit = courseQ && `${cl.id || ''} ${cl.bloom || ''} ${cl.text || ''}`.toLowerCase().includes(courseQ);
+                            return `
+                              <div class="text-xs" style="line-height:1.5;padding:6px 8px;border-radius:6px;background:${isCloHit ? 'var(--amber-soft)' : 'var(--surface-alt)'};border:1px solid ${isCloHit ? 'var(--amber-border)' : 'var(--border)'};">
+                                <span class="mono font-bold text-crimson">${escapeHtml(cl.id)}</span>
+                                <span class="badge badge-slate" style="margin:0 4px;">${escapeHtml(cl.bloom || 'Vận dụng')}</span>
+                                <span class="text-secondary">${escapeHtml(cl.text)}</span>
+                              </div>
+                            `;
+                          }).join('')}
+                        </div>
+                      </details>
                     </td>
                     <td>
                       ${isAll
                         ? `<span class="badge badge-emerald" title="Học phần bắt buộc chung cho tất cả khối ngành trong trường">Toàn trường (Bắt buộc)</span>`
-                        : `<span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : 'Đa ngành')}</span>`}
+                        : `<span class="badge badge-purple">${escapeHtml(mj ? mj.shortName : c.majorId || 'Đa ngành')}</span>`}
                     </td>
-                    <td>${c.credits}</td>
-                    <td><span class="badge badge-blue">${c.clos.length} CLO → ${mapCount} kỹ năng</span></td>
+                    <td class="tabular-nums">${c.credits}</td>
+                    <td><span class="badge badge-blue tabular-nums">${c.clos.length} CLO → ${mapCount} kỹ năng</span></td>
                   </tr>
                 `;
               }).join('')}

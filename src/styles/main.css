@@ -1705,6 +1705,17 @@ html[data-theme="dark"] .chat-bubble.user {
   animation: modalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.modal.modal-lg {
+  width: 900px;
+}
+
+.clo-pdf-course-grid {
+  display: grid;
+  grid-template-columns: 145px 1fr 78px 150px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 .modal-footer {
   padding: 14px 22px;
   border-top: 1px solid var(--border);
@@ -1860,6 +1871,9 @@ html[data-theme="dark"] .chat-bubble.user {
   }
   .grid-2, .grid-3, .grid-4, .step-grid-3, .login-stats-strip, .demo-role-grid {
     grid-template-columns: 1fr;
+  }
+  .clo-pdf-course-grid {
+    grid-template-columns: 1fr 1fr;
   }
   .login-hero h1 { font-size: 25px; }
   .page-title { font-size: 21px; }

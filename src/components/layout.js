@@ -395,9 +395,18 @@ export function renderFooter() {
 export function formatGroundedMarkdown(text) {
   let html = escapeHtml(text || '');
   // 0. Làm sạch các nhãn metadata nội bộ nếu LLM vô tình lặp lại từ JSON prompt
-  html = html.replace(/\[(?:Basis|Nguồn|Source)\s*:\s*((?:CLO|KSA|JD):[^\]]+)\]/gi, '[$1]');
+  html = html.replace(/\[(?:Basis|Nguồn|Source)\s*:\s*((?:CLO|KSA|JD)\s*:[^\]]+)\]/gi, '[$1]');
   html = html.replace(/\[FitScorePct\s*:\s*([0-9.,]+)%?\]/gi, '($1%)');
-  html = html.replace(/\[(?:RecommendedResources|studentCompanionProfile|focusedJobEvaluations|retrievedEvidence|transcriptOverview)\]/gi, '');
+  html = html.replace(/\[(?:SnapshotCount|SessionCount|TotalCredits|Gpa10|Gpa4)\s*:\s*[^\]]+\]/gi, '');
+  html = html.replace(/\[(?:RecommendedResources|studentCompanionProfile|focusedJobEvaluations|retrievedEvidence|transcriptOverview|transcriptEvolution|roadmapProgress)\]/gi, '');
+  // Tách các chuỗi trích dẫn gộp nhiều mã trong 1 ngoặc như [CLO: A, CLO: B] và chuẩn hóa bỏ khoảng trắng sau dấu hai chấm
+  html = html.replace(/\[((?:CLO|KSA|JD)\s*:[^\]]+)\]/gi, (_, inner) => {
+    const parts = inner.split(/\s*[,;]\s*(?=(?:CLO|KSA|JD)\s*:)/i);
+    return parts.map(p => {
+      const m = p.trim().match(/^(CLO|KSA|JD)\s*:\s*(.+)$/i);
+      return m ? `[${m[1].toUpperCase()}:${m[2].trim()}]` : `[${p.trim()}]`;
+    }).join(' ');
+  });
   // 1. Bảo vệ inline code `...` trước khi xử lý in nghiêng/đậm (nhưng vẫn giữ nút trích dẫn nếu trong backtick là mã CLO/KSA/JD)
   const codeTokens = [];
   html = html.replace(/`([^`\n]+)`/g, (_, inner) => {
@@ -448,11 +457,19 @@ export function showToast(message, type = 'info') {
 export function openEvidenceDrawer(citeKey, registry) {
   const root = document.getElementById('drawer-root');
   if (!root) return;
-  const doc = registry[citeKey];
+  const rawKey = String(citeKey || '').trim();
+  const normalizedKey = rawKey.replace(/^(CLO|KSA|JD)\s*:\s*(?:(?:CLO|KSA|JD)\s*:\s*)?/i, (_, p) => `${p.toUpperCase()}:`);
+  let doc = registry?.[normalizedKey] || registry?.[rawKey];
+  if (!doc && registry) {
+    const lowerTarget = normalizedKey.toLowerCase();
+    const matchedKey = Object.keys(registry).find(k => k.toLowerCase() === lowerTarget);
+    if (matchedKey) doc = registry[matchedKey];
+  }
+  const displayKey = doc?.tag || normalizedKey || rawKey;
 
-  const typeLabel = citeKey.startsWith('CLO:')
+  const typeLabel = displayKey.startsWith('CLO:')
     ? { text: 'Chuẩn đầu ra Học phần (CLO)', cls: 'badge-crimson' }
-    : citeKey.startsWith('KSA:')
+    : displayKey.startsWith('KSA:')
       ? { text: 'Kỹ năng chuẩn (ESCO / IS2020 / O*NET)', cls: 'badge-blue' }
       : { text: 'Bằng chứng Tin tuyển dụng (JD)', cls: 'badge-emerald' };
 
@@ -469,7 +486,7 @@ export function openEvidenceDrawer(citeKey, registry) {
         <div class="drawer-body stack-md">
           <div class="inset-panel">
             <div class="text-xs text-muted font-bold">MÃ TRÍCH DẪN NGUỒN</div>
-            <div class="mono font-bold mt-1" style="font-size:14px;color:var(--vlu-red);">${escapeHtml(citeKey)}</div>
+            <div class="mono font-bold mt-1" style="font-size:14px;color:var(--vlu-red);">${escapeHtml(displayKey)}</div>
           </div>
           ${doc ? `
             <div>
@@ -493,7 +510,7 @@ export function openEvidenceDrawer(citeKey, registry) {
               <strong style="color:var(--blue);">Cơ chế RAG chống ảo giác:</strong> Bằng chứng này được truy xuất trực tiếp từ cơ sở dữ liệu chuẩn hóa của hệ thống, giúp sinh viên và giảng viên kiểm chứng 100% nhận định.
             </div>
           ` : `
-            <div class="inset-panel">Không tìm thấy hồ sơ chi tiết cho mã <strong>${escapeHtml(citeKey)}</strong>.</div>
+            <div class="inset-panel">Không tìm thấy hồ sơ chi tiết cho mã <strong>${escapeHtml(displayKey)}</strong>.</div>
           `}
         </div>
       </aside>
@@ -507,12 +524,13 @@ export function openEvidenceDrawer(citeKey, registry) {
   });
 }
 
-export function openModal(title, bodyHtml, footerHtml = '') {
+export function openModal(title, bodyHtml, footerHtml = '', modalClass = '') {
   const root = document.getElementById('modal-root');
   if (!root) return;
+  const cls = modalClass ? `modal ${modalClass}` : 'modal';
   root.innerHTML = `
     <div class="overlay center" data-close-modal>
-      <div class="modal" role="dialog" aria-modal="true">
+      <div class="${cls}" role="dialog" aria-modal="true">
         <div class="modal-header">
           <h2 style="margin:0;font-size:16.5px;font-weight:800;color:var(--heading);">${title}</h2>
           <button class="btn btn-sm btn-ghost" data-close-modal aria-label="Đóng">${svgIcon('x', 16)}</button>

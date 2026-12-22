@@ -410,3 +410,11 @@ ME5_261449_107,71ISIN40104.CLO4,IS2020_DI_7,2,0.8716,e5,pending,"Đề xuất t�
 ME5_261449_108,71ISIN40104.CLO4,ESCO_ea412de3,2,0.8675,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Thực hiện kiểm thử tích hợp"" (cosine = 0.868 ≥ ngưỡng 0.72)."
 ME5_261449_109,71ISIN40104.CLO5,IS2020_DI_7,2,0.8688,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Thực hành nghiên cứu và ứng dụng một sáng kiến đổi mới mới"" (cosine = 0.869 ≥ ngưỡng 0.72)."
 ME5_261449_110,71ISIN40104.CLO5,ONET_2.A.1.d,2,0.8605,e5,pending,"Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần ""Đồ án thực tập"" sang kỹ năng ""Kỹ năng nói"" (cosine = 0.861 ≥ ngưỡng 0.72)."
+ME5_732406_1,71ITSE41403.CLO1,ESCO_c4b1f326,2,0.8906,e5+gemini,pending,Phát triển kỹ năng triển khai và thiết kế giao diện web.
+ME5_732406_2,71ITSE41403.CLO1,IS2020_UID_3,2,0.8858,e5+gemini,pending,Thiết kế tương tác người dùng thân thiện trên ứng dụng web.
+ME5_732406_3,71ITSE41403.CLO2,ESCO_69bbd53f,2,0.8915,e5+gemini,pending,Sử dụng ngôn ngữ và công cụ lập trình web.
+ME5_732406_4,71ITSE41403.CLO2,ONET_2.B.3.e,2,0.8837,e5+gemini,pending,Vận dụng kỹ năng lập trình vào phát triển phần mềm.
+ME5_732406_5,71ITSE41403.CLO3,IS2020_WD_7,2,0.8948,e5+gemini,pending,Trình bày danh mục dự án và ứng dụng web hoàn chỉnh.
+ME5_732406_6,71ITSE41403.CLO4,IS2020_WD_4,2,0.8876,e5+gemini,pending,Thực hiện kỹ năng làm việc nhóm và phát triển phần mềm theo nhóm.
+ME5_732406_7,71ITSE41403.CLO4,ONET_2.B.1.b,2,0.876,e5+gemini,pending,Phối hợp hiệu quả với các thành viên trong đồ án nhóm.
+ME5_732406_8,71ITSE41403.CLO5,ONET_2.A.2.b,1,0.8613,e5+gemini,pending,Thể hiện tinh thần học tập chủ động và tự rèn luyện.

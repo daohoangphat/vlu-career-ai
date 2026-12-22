@@ -76,8 +76,19 @@ export function getExpertScope(user, state) {
 
 // === 1. BẢNG ĐIỀU KHIỂN GIẢNG VIÊN ===
 export function renderExpertOverview(ctx) {
-  const { user, state } = ctx;
+  const { user, state, uiState = {} } = ctx;
   const scope = getExpertScope(user, state);
+  const courseQ = (uiState.expCourseSearch || '').trim().toLowerCase();
+  const shownCourses = courseQ
+    ? scope.courses.filter(c => {
+        const baseHay = `${c.code || ''} ${c.name || ''} ${c.group || ''}`.toLowerCase();
+        if (baseHay.includes(courseQ)) return true;
+        return (c.clos || []).some(cl =>
+          `${cl.id || ''} ${cl.bloom || ''} ${cl.text || ''}`.toLowerCase().includes(courseQ)
+        );
+      })
+    : scope.courses;
+  const totalClosShown = shownCourses.reduce((s, c) => s + (c.clos?.length || 0), 0);
   const activeClosMap = scope.cloMappings.filter(m => m.status !== 'deprecated');
   const cloApproved = activeClosMap.filter(m => m.status === 'approved').length;
   const cloPending = activeClosMap.filter(m => m.status === 'pending').length;
@@ -160,7 +171,7 @@ export function renderExpertOverview(ctx) {
       <div class="section-header">
         <div>
           <h2 class="section-title" style="margin:0;">Tiến độ thẩm định theo ${scope.courses.length} học phần — Ngành ${escapeHtml(scope.majorName)}</h2>
-          <div class="text-xs text-muted mt-1">Chỉ hiển thị học phần thuộc ngành ${escapeHtml(scope.majorName)} · Chọn học phần để mở trực tiếp bàn duyệt CLO</div>
+          <div class="text-xs text-muted mt-1">Chỉ hiển thị học phần thuộc ngành ${escapeHtml(scope.majorName)} · Bấm vào tên môn để xem chi tiết CLO hoặc bấm <em>Duyệt HP</em> để mở bàn thẩm định</div>
         </div>
         <button class="btn btn-xs" data-nav="expert/resources">Quản lý tài nguyên lộ trình</button>
       </div>
@@ -169,36 +180,70 @@ export function renderExpertOverview(ctx) {
           Ngành <strong>${escapeHtml(scope.majorName)}</strong> hiện chưa có đề cương học phần/CLO được nạp vào hệ thống. Quản trị viên có thể nạp thêm đề cương cho ngành này tại mục <em>Kho dữ liệu &amp; Nạp JD</em>.
         </div>
       ` : `
+        <div class="toolbar mb-2" style="gap:10px;">
+          <input
+            class="input input-sm"
+            id="exp-course-search"
+            style="width:100%;max-width:440px;"
+            placeholder="Tìm mã HP, tên môn học, mã CLO hoặc nội dung CLO..."
+            value="${escapeHtml(uiState.expCourseSearch || '')}"
+          />
+          <span class="badge badge-slate tabular-nums">
+            Hiển thị ${shownCourses.length} / ${scope.courses.length} HP · ${totalClosShown} CLO
+          </span>
+        </div>
+
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Mã HP</th>
-                <th>Tên học phần</th>
-                <th>Ngành đào tạo</th>
-                <th style="width:76px;">Số CLO</th>
-                <th style="width:92px;">Đã duyệt</th>
-                <th style="width:105px;">Chờ duyệt</th>
+                <th style="width:128px;">Mã HP</th>
+                <th>Tên học phần &amp; Danh sách CLO</th>
+                <th style="width:155px;">Ngành đào tạo</th>
+                <th style="width:72px;">Số CLO</th>
+                <th style="width:88px;">Đã duyệt</th>
+                <th style="width:100px;">Chờ duyệt</th>
                 <th style="width:116px;">Thao tác</th>
               </tr>
             </thead>
             <tbody>
-              ${scope.courses.map(c => {
+              ${shownCourses.length === 0 ? `
+                <tr><td colspan="7" class="text-muted text-sm" style="text-align:center;padding:24px;">Không tìm thấy môn học hay CLO nào của ngành ${escapeHtml(scope.shortName)} khớp từ khóa "${escapeHtml(uiState.expCourseSearch || '')}".</td></tr>
+              ` : shownCourses.map(c => {
       const ids = new Set(c.clos.map(x => x.id));
       const maps = scope.cloMappings.filter(m => ids.has(m.cloId) && m.status !== 'deprecated');
       const app = maps.filter(m => m.status === 'approved').length;
       const pen = maps.filter(m => m.status === 'pending').length;
+      const matchedClo = courseQ && (c.clos || []).some(cl =>
+        `${cl.id || ''} ${cl.bloom || ''} ${cl.text || ''}`.toLowerCase().includes(courseQ)
+      );
       return `
                   <tr>
                     <td class="mono font-bold">${escapeHtml(c.code)}</td>
                     <td>
-                      <div class="font-bold" style="color:var(--heading);">${escapeHtml(c.name)}</div>
-                      ${c.group ? `<div class="text-xs text-muted mt-1">${escapeHtml(c.group)}</div>` : ''}
+                      <details ${matchedClo ? 'open' : ''}>
+                        <summary style="cursor:pointer;list-style:none;">
+                          <div class="font-bold" style="color:var(--heading);">${escapeHtml(c.name)}</div>
+                          <div class="text-xs text-muted mt-1">${c.group ? `${escapeHtml(c.group)} · ` : ''}<em>Bấm xem ${c.clos.length} CLO</em></div>
+                        </summary>
+                        <div class="stack-sm mt-2" style="gap:6px;padding-top:8px;border-top:1px dashed var(--border);">
+                          ${(c.clos || []).map(cl => {
+                            const isCloHit = courseQ && `${cl.id || ''} ${cl.bloom || ''} ${cl.text || ''}`.toLowerCase().includes(courseQ);
+                            return `
+                              <div class="text-xs" style="line-height:1.5;padding:6px 8px;border-radius:6px;background:${isCloHit ? 'var(--amber-soft)' : 'var(--surface-alt)'};border:1px solid ${isCloHit ? 'var(--amber-border)' : 'var(--border)'};">
+                                <span class="mono font-bold text-crimson">${escapeHtml(cl.id)}</span>
+                                <span class="badge badge-slate" style="margin:0 4px;">${escapeHtml(cl.bloom || 'Vận dụng')}</span>
+                                <span class="text-secondary">${escapeHtml(cl.text)}</span>
+                              </div>
+                            `;
+                          }).join('')}
+                        </div>
+                      </details>
                     </td>
                     <td><span class="badge badge-purple">${escapeHtml(scope.shortName)}</span></td>
-                    <td>${c.clos.length}</td>
-                    <td><span class="badge badge-emerald">${app}</span></td>
-                    <td>${pen > 0 ? `<span class="badge badge-amber">${pen} chờ</span>` : `<span class="text-xs text-muted">Hoàn tất</span>`}</td>
+                    <td class="tabular-nums">${c.clos.length}</td>
+                    <td><span class="badge badge-emerald tabular-nums">${app}</span></td>
+                    <td>${pen > 0 ? `<span class="badge badge-amber tabular-nums">${pen} chờ</span>` : `<span class="text-xs text-muted">Hoàn tất</span>`}</td>
                     <td>
                       <button class="btn btn-xs btn-primary" data-expert-course="${c.code}">Duyệt HP ${svgIcon('arrowRight', 12)}</button>
                     </td>
@@ -222,6 +267,7 @@ export function renderExpertCloReview(ctx) {
   const courseFilter = (uiState.expCourseFilter && validCourseCodes.has(uiState.expCourseFilter)) ? uiState.expCourseFilter : 'ALL';
   const statusFilter = uiState.expStatusFilter || 'pending';
   const lowConfOnly = !!uiState.expLowConfOnly;
+  const cloSearchQ = (uiState.expCloSearch || '').trim().toLowerCase();
 
   const allClos = [];
   let unmappedClosCount = 0;
@@ -232,6 +278,10 @@ export function renderExpertCloReview(ctx) {
       const mappings = statusFilter === 'deprecated' ? allMaps.filter(m => m.status === 'deprecated') : activeMaps;
       if (activeMaps.length === 0) unmappedClosCount++;
       if (courseFilter !== 'ALL' && c.code !== courseFilter) continue;
+      if (cloSearchQ) {
+        const hay = `${c.code || ''} ${c.name || ''} ${clo.id || ''} ${clo.bloom || ''} ${clo.text || ''}`.toLowerCase();
+        if (!hay.includes(cloSearchQ)) continue;
+      }
       const matchesStatus = statusFilter === 'ALL'
         ? activeMaps.length > 0
         : statusFilter === 'unmapped'
@@ -284,6 +334,14 @@ export function renderExpertCloReview(ctx) {
           <option value="rejected" ${statusFilter === 'rejected' ? 'selected' : ''}>Đã từ chối</option>
           <option value="deprecated" ${statusFilter === 'deprecated' ? 'selected' : ''}>Mã cũ (deprecated)</option>
         </select>
+
+        <input
+          class="input input-sm"
+          id="exp-clo-search"
+          style="width:240px;"
+          placeholder="Tìm môn học, mã CLO, nội dung CLO..."
+          value="${escapeHtml(uiState.expCloSearch || '')}"
+        />
 
         <label class="flex-center text-sm text-secondary" style="cursor:pointer;">
           <input type="checkbox" id="exp-lowconf-toggle" ${lowConfOnly ? 'checked' : ''} />

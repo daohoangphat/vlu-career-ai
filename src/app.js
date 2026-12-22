@@ -30,6 +30,11 @@ import {
   generateSampleTranscriptPDF
 } from './engine/parser.js';
 import {
+  extractCoursesAndClosFromPdf,
+  generateSampleCloPdf,
+  VALID_BLOOM_LEVELS
+} from './nlp/clo_pdf_parser.js';
+import {
   computeLongitudinalProgress,
   extractStudentMemoryInsights
 } from './engine/memory.js';
@@ -43,7 +48,8 @@ import {
   openModal,
   closeModal,
   escapeHtml,
-  renderMajorOptgroups
+  renderMajorOptgroups,
+  svgIcon
 } from './components/layout.js';
 
 import { renderLoginPage } from './pages/login.js';
@@ -107,6 +113,8 @@ const uiState = {
   loadingJobExp: null,
   chatLoading: false,
   expCourseFilter: 'ALL',
+  expCourseSearch: '',
+  expCloSearch: '',
   expStatusFilter: 'pending',
   expLowConfOnly: false,
   expCloIndex: 0,
@@ -123,6 +131,7 @@ const uiState = {
   adminDataTab: 'jobs',
   adminJobSourceFilter: 'ALL',
   adminJobSearch: '',
+  adminCourseSearch: '',
   adminSkillFwFilter: 'ALL',
   adminSkillSearch: '',
   adminDbTable: 'users',
@@ -723,6 +732,15 @@ function bindPageListeners(ctx) {
       if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
   }
+  const admCourseSearch = document.getElementById('admin-course-search');
+  if (admCourseSearch) {
+    admCourseSearch.addEventListener('input', (e) => {
+      uiState.adminCourseSearch = e.target.value;
+      render();
+      const inp = document.getElementById('admin-course-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
   const admSkillFw = document.getElementById('admin-skill-fw-filter');
   if (admSkillFw) {
     admSkillFw.addEventListener('change', (e) => { uiState.adminSkillFwFilter = e.target.value; render(); });
@@ -764,6 +782,25 @@ function bindPageListeners(ctx) {
   }
 
   // === EXPERT FILTERS ===
+  const expCourseSearch = document.getElementById('exp-course-search');
+  if (expCourseSearch) {
+    expCourseSearch.addEventListener('input', (e) => {
+      uiState.expCourseSearch = e.target.value;
+      render();
+      const inp = document.getElementById('exp-course-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
+  const expCloSearch = document.getElementById('exp-clo-search');
+  if (expCloSearch) {
+    expCloSearch.addEventListener('input', (e) => {
+      uiState.expCloSearch = e.target.value;
+      uiState.expCloIndex = 0;
+      render();
+      const inp = document.getElementById('exp-clo-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
   const expCourse = document.getElementById('exp-course-filter');
   if (expCourse) expCourse.addEventListener('change', (e) => { uiState.expCourseFilter = e.target.value; uiState.expCloIndex = 0; render(); });
   const expStatus = document.getElementById('exp-status-filter');
@@ -1076,6 +1113,7 @@ document.addEventListener('click', async (e) => {
   }
   if (btn.hasAttribute('data-reset-exp-filter')) {
     uiState.expCourseFilter = 'ALL';
+    uiState.expCloSearch = '';
     uiState.expStatusFilter = 'ALL';
     uiState.expLowConfOnly = false;
     uiState.expCloIndex = 0;
@@ -1447,6 +1485,9 @@ document.addEventListener('click', async (e) => {
   } else if (action === 'open-add-major-modal') {
     if (user?.role !== 'admin') { showToast('Chỉ Quản trị viên mới có quyền thêm Khoa / Ngành.', 'error'); return; }
     openAddMajorModal();
+  } else if (action === 'open-import-clo-pdf-modal') {
+    if (user?.role !== 'admin') { showToast('Chỉ Quản trị viên mới có quyền nhập CLO từ PDF.', 'error'); return; }
+    openImportCloPdfModal(state);
   } else if (action === 'open-feedback-modal') {
     openFeedbackModal(user, btn.dataset.target);
   } else if (action === 'open-add-clo-mapping') {
@@ -1846,6 +1887,491 @@ function openAddCourseModal(state) {
     closeModal();
     showToast(`Đã nạp học phần ${code} và sinh ${proposedMappings.length} ánh xạ kỹ năng (${usedMethod || 'AI'})!`, 'success');
   });
+}
+
+function openImportCloPdfModal(state) {
+  const majors = state.majors || [];
+  const defaultMajor = (uiState.adminDataMajorFilter && uiState.adminDataMajorFilter !== 'ALL' && uiState.adminDataMajorFilter !== 'COMMON')
+    ? uiState.adminDataMajorFilter
+    : 'cntt_httt';
+
+  const draft = {
+    majorId: defaultMajor,
+    userSelectedMajor: Boolean(uiState.adminDataMajorFilter && uiState.adminDataMajorFilter !== 'ALL' && uiState.adminDataMajorFilter !== 'COMMON'),
+    loading: false,
+    progress: '',
+    error: '',
+    methods: [],
+    courses: [], // [{ code, name, credits, group, majorId, isExisting, existingCloCount, sourceFile, clos: [{ id, bloom, text }] }]
+    autoMapAI: true,
+    saving: false
+  };
+
+  const root = openModal(
+    'Nhập Chuẩn đầu ra Học phần (CLO) từ PDF / Word',
+    `<div id="clo-pdf-modal-content"></div>`,
+    '',
+    'modal-lg'
+  );
+  if (!root) return;
+
+  const container = root.querySelector('#clo-pdf-modal-content');
+
+  const getMajorLabel = (mId) => {
+    if (mId === 'ALL') return 'Toàn trường (Môn bắt buộc chung)';
+    const m = majors.find(x => x.id === mId);
+    return m ? `${m.majorCode ? m.majorCode + ' · ' : ''}${m.name}` : mId;
+  };
+
+  const syncDomEditsToDraft = () => {
+    container.querySelectorAll('[data-cp-course-field]').forEach(el => {
+      const ci = Number(el.dataset.cpCidx);
+      const field = el.dataset.cpCourseField;
+      if (!draft.courses[ci]) return;
+      if (field === 'credits') {
+        draft.courses[ci].credits = Math.max(0, Math.min(12, Number(el.value) || 0));
+      } else if (field === 'code') {
+        const oldCode = draft.courses[ci].code;
+        const nextCode = String(el.value || '').trim().toUpperCase();
+        draft.courses[ci].code = nextCode;
+        if (nextCode && oldCode && nextCode !== oldCode) {
+          draft.courses[ci].clos.forEach((cl, idx) => {
+            const suffix = cl.id.includes('.CLO') ? cl.id.slice(cl.id.indexOf('.CLO')) : `.CLO${idx + 1}`;
+            cl.id = `${nextCode}${suffix}`;
+          });
+        }
+        draft.courses[ci].isExisting = state.courses.some(
+          c => String(c.code || '').toUpperCase() === nextCode
+        );
+      } else {
+        draft.courses[ci][field] = el.value;
+      }
+    });
+    container.querySelectorAll('[data-cp-clo-field]').forEach(el => {
+      const ci = Number(el.dataset.cpCidx);
+      const li = Number(el.dataset.cpLidx);
+      const field = el.dataset.cpCloField;
+      if (draft.courses[ci]?.clos?.[li]) {
+        draft.courses[ci].clos[li][field] = el.value;
+      }
+    });
+    const majorSel = container.querySelector('#cp-major-select');
+    if (majorSel) draft.majorId = majorSel.value;
+    const autoMapCb = container.querySelector('#cp-auto-map-ai');
+    if (autoMapCb) draft.autoMapAI = autoMapCb.checked;
+  };
+
+  const handleFiles = async (fileList) => {
+    const files = Array.from(fileList || []).filter(Boolean);
+    if (files.length === 0) return;
+    syncDomEditsToDraft();
+
+    draft.loading = true;
+    draft.error = '';
+    draft.progress = `Đang chuẩn bị đọc ${files.length} tệp đề cương...`;
+    renderModalBody();
+
+    const errors = [];
+    let addedCourseCount = 0;
+    const majorName = getMajorLabel(draft.majorId);
+
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const res = await extractCoursesAndClosFromPdf(f, {
+        defaultMajorId: draft.majorId,
+        majorName,
+        majors,
+        preferDetectedMajor: !draft.userSelectedMajor,
+        existingCourses: state.courses,
+        config: state.config,
+        onProgress: (msg) => {
+          draft.progress = files.length > 1 ? `[Tệp ${i + 1}/${files.length}] ${msg}` : msg;
+          const pEl = container.querySelector('#cp-live-progress');
+          if (pEl) pEl.textContent = draft.progress;
+        }
+      });
+
+      if (!res.ok) {
+        errors.push(res.error);
+        continue;
+      }
+
+      if (res.method && !draft.methods.includes(res.method)) {
+        draft.methods.push(res.method);
+      }
+
+      // Nếu Admin chưa chọn tay ngành cụ thể và hệ thống tự nhận diện được ngành từ nội dung file -> đồng bộ dropdown chung
+      if (!draft.userSelectedMajor && res.detectedMajorId) {
+        draft.majorId = res.detectedMajorId;
+      }
+
+      for (const course of res.courses) {
+        const chosenMajorId = draft.userSelectedMajor ? draft.majorId : (course.majorId || draft.majorId);
+        const existingDraftIdx = draft.courses.findIndex(
+          c => String(c.code || '').toUpperCase() === String(course.code || '').toUpperCase()
+        );
+        if (existingDraftIdx !== -1) {
+          const target = draft.courses[existingDraftIdx];
+          target.majorId = chosenMajorId;
+          for (const cl of course.clos) {
+            if (!target.clos.some(x => x.text.trim().toLowerCase() === cl.text.trim().toLowerCase())) {
+              const nextNum = target.clos.length + 1;
+              target.clos.push({
+                id: `${target.code}.CLO${nextNum}`,
+                bloom: cl.bloom,
+                text: cl.text
+              });
+            }
+          }
+        } else {
+          draft.courses.push({ ...course, majorId: chosenMajorId });
+          addedCourseCount++;
+        }
+      }
+    }
+
+    draft.loading = false;
+    draft.progress = '';
+    if (errors.length > 0) {
+      draft.error = errors.join(' ');
+    }
+    renderModalBody();
+    if (addedCourseCount > 0 || draft.courses.length > 0) {
+      const totalClos = draft.courses.reduce((s, c) => s + c.clos.length, 0);
+      showToast(`Đã trích xuất ${draft.courses.length} học phần (${totalClos} CLO) — hãy kiểm tra rồi bấm Lưu!`, 'success');
+    }
+  };
+
+  const renderModalBody = () => {
+    const totalClos = draft.courses.reduce((s, c) => s + c.clos.length, 0);
+
+    container.innerHTML = `
+      <div class="stack-md">
+        <div class="grid-2" style="gap:12px;align-items:end;">
+          <div class="field" style="margin:0;">
+            <label for="cp-major-select">Phạm vi / Ngành áp dụng cho học phần mới *</label>
+            <select id="cp-major-select" class="select select-sm" ${draft.loading || draft.saving ? 'disabled' : ''}>
+              <option value="ALL" ${draft.majorId === 'ALL' ? 'selected' : ''}>Toàn trường — Môn bắt buộc chung (Thể chất, Anh văn, Đại cương)</option>
+              ${renderMajorOptgroups(majors, draft.majorId)}
+            </select>
+          </div>
+          <div class="flex-between" style="gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm" id="btn-download-sample-clo-pdf" ${draft.loading || draft.saving ? 'disabled' : ''}>
+              ${svgIcon('download', 14)}
+              <span>Tải PDF CLO mẫu</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="cp-dropzone" class="dropzone" style="padding:20px 16px;">
+          <div class="dropzone-icon" style="width:42px;height:42px;margin-bottom:8px;">${svgIcon(draft.loading ? 'refresh' : 'upload', 20)}</div>
+          <div class="font-bold text-sm" style="color:var(--heading);">
+            ${draft.loading ? 'Đang trích xuất Học phần &amp; CLO...' : 'Kéo thả 1 hoặc nhiều file PDF / Word (.docx, .doc) Đề cương CLO vào đây'}
+          </div>
+          ${draft.loading ? `
+            <div id="cp-live-progress" class="text-xs font-bold text-blue mt-1 mb-2">${escapeHtml(draft.progress)}</div>
+          ` : `
+            <div class="text-xs text-muted mt-1 mb-2">Hỗ trợ Word (.docx, .doc), PDF văn bản và PDF scan ảnh · Tự động nhận diện Mã HP, Tên HP, Tín chỉ, tất cả CLO và mức Bloom</div>
+          `}
+          <input id="cp-file-input" type="file" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" multiple style="display:none;" />
+          <button type="button" class="btn btn-crimson btn-sm" id="btn-choose-clo-pdf" ${draft.loading || draft.saving ? 'disabled' : ''}>
+            ${draft.loading ? 'Đang xử lý tệp...' : (draft.courses.length > 0 ? 'Chọn thêm file PDF / Word khác' : 'Chọn file PDF / Word từ máy tính')}
+          </button>
+        </div>
+
+        ${draft.error ? `
+          <div class="inset-panel inset-panel-crimson text-xs text-crimson font-bold">${escapeHtml(draft.error)}</div>
+        ` : ''}
+
+        ${draft.courses.length > 0 ? `
+          <div class="flex-between flex-wrap" style="gap:8px;">
+            <div class="flex-center flex-wrap" style="gap:6px;">
+              <span class="badge badge-emerald tabular-nums">${draft.courses.length} học phần · ${totalClos} CLO</span>
+              ${draft.methods.length ? `<span class="badge badge-blue">${escapeHtml(draft.methods.join(' · '))}</span>` : ''}
+            </div>
+            <button type="button" class="btn btn-xs btn-ghost text-crimson" id="btn-clear-clo-draft" ${draft.saving ? 'disabled' : ''}>
+              ${svgIcon('trash', 12)} Xóa nháp
+            </button>
+          </div>
+
+          <div class="stack-md" style="max-height:380px;overflow-y:auto;padding-right:4px;">
+            ${draft.courses.map((course, ci) => `
+              <div class="inset-panel" style="padding:14px;">
+                <div class="flex-between flex-wrap mb-2" style="gap:8px;">
+                  <div class="flex-center flex-wrap" style="gap:6px;">
+                    <span class="badge ${course.isExisting ? 'badge-blue' : 'badge-emerald'}">
+                      ${course.isExisting ? `Cập nhật HP hiện có (${course.existingCloCount} CLO cũ)` : 'Học phần mới'}
+                    </span>
+                    ${course.sourceFile ? `<span class="text-xs text-muted mono">${escapeHtml(course.sourceFile)}</span>` : ''}
+                  </div>
+                  <button type="button" class="btn btn-xs btn-danger-outline" data-cp-remove-course="${ci}" ${draft.saving ? 'disabled' : ''}>
+                    ${svgIcon('x', 12)} Bỏ HP này
+                  </button>
+                </div>
+
+                <div class="clo-pdf-course-grid">
+                  <div class="field" style="margin:0;">
+                    <label style="font-size:11px;">Mã HP *</label>
+                    <input class="input input-sm mono" data-cp-course-field="code" data-cp-cidx="${ci}" value="${escapeHtml(course.code)}" ${draft.saving ? 'disabled' : ''} />
+                  </div>
+                  <div class="field" style="margin:0;">
+                    <label style="font-size:11px;">Tên học phần *</label>
+                    <input class="input input-sm" data-cp-course-field="name" data-cp-cidx="${ci}" value="${escapeHtml(course.name)}" ${draft.saving ? 'disabled' : ''} />
+                  </div>
+                  <div class="field" style="margin:0;">
+                    <label style="font-size:11px;">Tín chỉ</label>
+                    <input class="input input-sm tabular-nums" type="number" min="0" max="12" data-cp-course-field="credits" data-cp-cidx="${ci}" value="${course.credits}" ${draft.saving ? 'disabled' : ''} />
+                  </div>
+                  <div class="field" style="margin:0;">
+                    <label style="font-size:11px;">Nhóm học phần</label>
+                    <input class="input input-sm" data-cp-course-field="group" data-cp-cidx="${ci}" value="${escapeHtml(course.group || '')}" ${draft.saving ? 'disabled' : ''} />
+                  </div>
+                </div>
+
+                <div class="field" style="margin:0 0 10px;">
+                  <label style="font-size:11px;">Ngành đào tạo của học phần này *</label>
+                  <select class="select select-sm" data-cp-course-field="majorId" data-cp-cidx="${ci}" ${draft.saving ? 'disabled' : ''}>
+                    <option value="ALL" ${course.majorId === 'ALL' ? 'selected' : ''}>Toàn trường — Môn bắt buộc chung (Thể chất, Anh văn, Đại cương)</option>
+                    ${renderMajorOptgroups(majors, course.majorId || draft.majorId)}
+                  </select>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th style="width:142px;">Mã CLO</th>
+                        <th style="width:128px;">Mức Bloom</th>
+                        <th>Nội dung Chuẩn đầu ra (CLO)</th>
+                        <th style="width:40px;"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${course.clos.map((cl, li) => `
+                        <tr>
+                          <td>
+                            <input class="input input-sm mono" data-cp-clo-field="id" data-cp-cidx="${ci}" data-cp-lidx="${li}" value="${escapeHtml(cl.id)}" ${draft.saving ? 'disabled' : ''} />
+                          </td>
+                          <td>
+                            <select class="select select-sm" data-cp-clo-field="bloom" data-cp-cidx="${ci}" data-cp-lidx="${li}" ${draft.saving ? 'disabled' : ''}>
+                              ${VALID_BLOOM_LEVELS.map(lv => `<option value="${lv}" ${cl.bloom === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+                            </select>
+                          </td>
+                          <td>
+                            <textarea class="textarea" rows="2" style="min-height:46px;font-size:12.5px;" data-cp-clo-field="text" data-cp-cidx="${ci}" data-cp-lidx="${li}" ${draft.saving ? 'disabled' : ''}>${escapeHtml(cl.text)}</textarea>
+                          </td>
+                          <td>
+                            <button type="button" class="btn btn-xs btn-ghost" data-cp-remove-clo="${ci}:${li}" title="Xóa CLO" ${draft.saving ? 'disabled' : ''}>${svgIcon('x', 13)}</button>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="mt-2">
+                  <button type="button" class="btn btn-xs" data-cp-add-clo="${ci}" ${draft.saving ? 'disabled' : ''}>
+                    ${svgIcon('plus', 12)} Thêm dòng CLO
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="inset-panel inset-panel-blue" style="padding:12px 14px;">
+            <label for="cp-auto-map-ai" class="flex-center text-xs" style="cursor:pointer;font-weight:600;gap:8px;">
+              <input id="cp-auto-map-ai" type="checkbox" ${draft.autoMapAI ? 'checked' : ''} ${draft.saving ? 'disabled' : ''} />
+              <span>Tự động chạy AI (E5 + Google Gemini) đề xuất ánh xạ CLO → Kỹ năng chuẩn ngay sau khi lưu (đẩy vào hàng chờ Giảng viên duyệt)</span>
+            </label>
+            ${draft.saving && draft.progress ? `
+              <div id="cp-save-progress" class="text-xs font-bold text-blue mt-2">${escapeHtml(draft.progress)}</div>
+            ` : ''}
+          </div>
+
+          <div class="flex-between flex-wrap" style="gap:10px;padding-top:6px;">
+            <span class="text-xs text-muted">Lưu trực tiếp vào CSDL JSON, đồng bộ 9 tệp CSV &amp; cập nhật chỉ mục E5.</span>
+            <div class="toolbar">
+              <button type="button" class="btn btn-sm" id="btn-cancel-clo-pdf" ${draft.saving ? 'disabled' : ''}>Hủy</button>
+              <button type="button" class="btn btn-crimson" id="btn-save-clo-pdf" ${draft.saving ? 'disabled' : ''}>
+                ${svgIcon('check', 15)}
+                <span>${draft.saving ? 'Đang lưu &amp; chạy AI ánh xạ...' : `Lưu ${draft.courses.length} học phần (${totalClos} CLO) vào CSDL`}</span>
+              </button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    // Bind events inside modal
+    const majorSel = container.querySelector('#cp-major-select');
+    if (majorSel) {
+      majorSel.addEventListener('change', () => {
+        syncDomEditsToDraft();
+        draft.majorId = majorSel.value;
+        draft.userSelectedMajor = true;
+        draft.courses.forEach(c => {
+          c.majorId = draft.majorId;
+        });
+        if (draft.courses.length > 0) renderModalBody();
+      });
+    }
+
+    const fileInput = container.querySelector('#cp-file-input');
+    const chooseBtn = container.querySelector('#btn-choose-clo-pdf');
+    const dropzone = container.querySelector('#cp-dropzone');
+    if (chooseBtn && fileInput) {
+      chooseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files?.length) {
+          handleFiles(e.target.files);
+          fileInput.value = '';
+        }
+      });
+    }
+    if (dropzone) {
+      dropzone.style.cursor = 'pointer';
+      dropzone.addEventListener('click', (e) => {
+        if (draft.loading || draft.saving) return;
+        if (e.target.closest('button') || e.target === fileInput) return;
+        fileInput?.click();
+      });
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+      });
+    }
+
+    const sampleBtn = container.querySelector('#btn-download-sample-clo-pdf');
+    if (sampleBtn) {
+      sampleBtn.addEventListener('click', () => {
+        const { blob, fileName } = generateSampleCloPdf();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Đã tải xuống tệp PDF mẫu "${fileName}". Hãy kéo thả tệp này vào khung để thử ngay!`, 'info');
+      });
+    }
+
+    container.querySelector('#btn-clear-clo-draft')?.addEventListener('click', () => {
+      draft.courses = [];
+      draft.methods = [];
+      draft.error = '';
+      renderModalBody();
+    });
+
+    container.querySelector('#btn-cancel-clo-pdf')?.addEventListener('click', () => closeModal());
+
+    container.querySelectorAll('[data-cp-remove-course]').forEach(b => {
+      b.addEventListener('click', () => {
+        syncDomEditsToDraft();
+        draft.courses.splice(Number(b.dataset.cpRemoveCourse), 1);
+        renderModalBody();
+      });
+    });
+
+    container.querySelectorAll('[data-cp-remove-clo]').forEach(b => {
+      b.addEventListener('click', () => {
+        syncDomEditsToDraft();
+        const [ci, li] = b.dataset.cpRemoveClo.split(':').map(Number);
+        if (draft.courses[ci]?.clos) {
+          draft.courses[ci].clos.splice(li, 1);
+          if (draft.courses[ci].clos.length === 0) draft.courses.splice(ci, 1);
+        }
+        renderModalBody();
+      });
+    });
+
+    container.querySelectorAll('[data-cp-add-clo]').forEach(b => {
+      b.addEventListener('click', () => {
+        syncDomEditsToDraft();
+        const ci = Number(b.dataset.cpAddClo);
+        const c = draft.courses[ci];
+        if (c) {
+          c.clos.push({
+            id: `${c.code}.CLO${c.clos.length + 1}`,
+            bloom: 'Vận dụng',
+            text: ''
+          });
+        }
+        renderModalBody();
+      });
+    });
+
+    container.querySelector('#btn-save-clo-pdf')?.addEventListener('click', async () => {
+      syncDomEditsToDraft();
+      const validCourses = draft.courses
+        .map(c => ({
+          ...c,
+          code: String(c.code || '').trim().toUpperCase(),
+          name: String(c.name || '').trim(),
+          majorId: c.majorId || draft.majorId,
+          clos: (c.clos || []).filter(cl => String(cl.text || '').trim().length > 0)
+        }))
+        .filter(c => c.code && c.clos.length > 0);
+
+      if (validCourses.length === 0) {
+        showToast('Vui lòng điền đầy đủ Mã HP và ít nhất 1 nội dung CLO hợp lệ.', 'error');
+        return;
+      }
+
+      draft.saving = true;
+      draft.progress = 'Đang lưu Học phần & CLO vào CSDL...';
+      renderModalBody();
+
+      const saveRes = store.importCoursesAndClos(validCourses);
+      if (!saveRes.ok) {
+        draft.saving = false;
+        draft.progress = '';
+        draft.error = saveRes.error;
+        renderModalBody();
+        return;
+      }
+
+      let mappedAdded = 0;
+      let mappingNote = '';
+      if (draft.autoMapAI && saveRes.courses.length > 0) {
+        draft.progress = 'Đang chạy AI (E5 + Gemini) đề xuất ánh xạ CLO → Kỹ năng chuẩn...';
+        const sp = container.querySelector('#cp-save-progress');
+        if (sp) sp.textContent = draft.progress;
+
+        const mapRes = await suggestMappingsForUnmappedClos({
+          courses: saveRes.courses,
+          cloMappings: store.state.cloMappings,
+          config: store.state.config,
+          onProgress: (msg) => {
+            draft.progress = msg;
+            const el = container.querySelector('#cp-save-progress');
+            if (el) el.textContent = msg;
+          }
+        });
+        if (mapRes.ok && mapRes.mappings?.length > 0) {
+          mappedAdded = store.addCloMappingsBatch(mapRes.mappings);
+          mappingNote = ` Đã tạo ${mappedAdded} đề xuất ánh xạ kỹ năng chờ Giảng viên duyệt.`;
+        } else if (!mapRes.ok) {
+          mappingNote = ' (Chưa tự ánh xạ do Service E5 đang tắt — Giảng viên có thể chạy đề xuất sau.)';
+        }
+      }
+
+      closeModal();
+      uiState.adminDataTab = 'courses';
+      navigate('admin/data');
+      showToast(
+        `Đã nhập thành công ${saveRes.addedCourses} HP mới, cập nhật ${saveRes.updatedCourses} HP (${saveRes.totalClos} CLO).${mappingNote}`,
+        'success'
+      );
+    });
+  };
+
+  renderModalBody();
 }
 
 function openAddJdModal(state) {

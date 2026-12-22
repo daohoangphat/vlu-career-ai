@@ -296,3 +296,49 @@ Trả về DUY NHẤT một JSON array thuần (không thêm văn bản ngoài J
 DANH SÁCH CLO CẦN ÁNH XẠ:
 ${blocks.join('\n\n')}`;
 }
+
+/**
+ * Prompt cho Google Gemini bóc tách toàn bộ Học phần & Chuẩn đầu ra (CLO) từ văn bản đề cương PDF
+ */
+export function buildCloPdfExtractionPrompt(rawText, fileName = '', majorName = '') {
+  return `Bạn là chuyên gia chuẩn hóa Đề cương chi tiết học phần Trường Đại học Văn Lang.
+Hãy đọc toàn bộ nội dung trích từ file Đề cương (PDF / Word) "${fileName}"${majorName ? ` (Ngành: ${majorName})` : ''} và trích xuất ĐẦY ĐỦ 100% các học phần cùng toàn bộ Chuẩn đầu ra học phần (CLO / CĐR / LO) có trong tài liệu.
+
+QUY TẮC BẮT BUỘC:
+1. KHÔNG bỏ sót bất kỳ CLO nào trong tài liệu. Nếu file chứa nhiều học phần thì trả về tất cả các học phần.
+2. Giữ nguyên văn tiếng Việt có dấu, rõ ràng, tự nhiên (nếu văn bản trích từ file bị thiếu dấu tiếng Việt thì hãy khôi phục dấu tiếng Việt chuẩn xác).
+3. Chỉ lấy nội dung mô tả năng lực của CLO, KHÔNG gộp cột mã PLO/PI hay trọng số đánh giá cuối bảng vào cuối câu CLO.
+4. "bloom" PHẢI chọn ĐÚNG 1 trong 6 mức thang Bloom chuẩn tiếng Việt sau (dựa vào cột Bloom trong đề cương hoặc động từ hành động của CLO):
+   "Nhớ" | "Hiểu" | "Vận dụng" | "Phân tích" | "Đánh giá" | "Sáng tạo"
+5. Nếu không thấy số tín chỉ trong tài liệu thì để mặc định 3; nếu không thấy mã học phần thì để chuỗi rỗng "".
+
+Trả về DUY NHẤT một JSON array thuần (không thêm văn bản giải thích ngoài JSON) theo đúng cấu trúc:
+[
+  {
+    "code": "71ISDT41803",
+    "name": "Tên học phần bằng tiếng Việt",
+    "credits": 3,
+    "group": "Cơ sở ngành hoặc Chuyên ngành",
+    "clos": [
+      { "cloNum": 1, "bloom": "Hiểu", "text": "Mô tả đầy đủ Chuẩn đầu ra 1..." },
+      { "cloNum": 2, "bloom": "Vận dụng", "text": "Mô tả đầy đủ Chuẩn đầu ra 2..." }
+    ]
+  }
+]
+
+NỘI DUNG VĂN BẢN ĐỀ CƯƠNG:
+${rawText}`;
+}
+
+/**
+ * Prompt cho Google Gemini Multimodal Vision đọc ảnh trang PDF Đề cương / CLO bị scan
+ */
+export function buildVisionCloPdfPrompt(fileName = '', majorName = '') {
+  return `Hãy đọc trang ảnh Đề cương học phần / Chuẩn đầu ra (CLO) từ file "${fileName}"${majorName ? ` (Ngành: ${majorName})` : ''}.
+YÊU CẦU:
+1. Trích xuất thông tin học phần (Mã học phần, Tên học phần, Số tín chỉ, Nhóm học phần) nếu có trên trang và ĐẦY ĐỦ 100% các dòng Chuẩn đầu ra học phần (CLO / CĐR) hiển thị trên trang này.
+2. Nếu trang ảnh không có bất kỳ CLO nào (ví dụ chỉ là trang bìa hoặc tài liệu tham khảo) thì trả về [].
+3. "bloom" chọn ĐÚNG 1 trong 6 mức: "Nhớ" | "Hiểu" | "Vận dụng" | "Phân tích" | "Đánh giá" | "Sáng tạo".
+4. Trả về DUY NHẤT một JSON array thuần theo mẫu:
+[{"code":"71ITSE40903","name":"Tên học phần","credits":3,"group":"Chuyên ngành","clos":[{"cloNum":1,"bloom":"Vận dụng","text":"Nội dung CLO..."}]}]`;
+}

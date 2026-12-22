@@ -944,6 +944,102 @@ class Store {
   }
 
   /**
+   * Nhập hàng loạt Học phần & Chuẩn đầu ra (CLO) từ file PDF cho Quản trị viên:
+   * - Nếu học phần đã tồn tại theo mã HP -> cập nhật thông tin & gộp/cập nhật danh sách CLO
+   * - Nếu học phần chưa tồn tại -> thêm mới học phần cùng toàn bộ CLO
+   * - Đồng bộ 1 lần ra database/vlu_career_db.json, 9 tệp CSV và tự kích hoạt reindex E5 chạy nền
+   */
+  importCoursesAndClos(importedCourses = []) {
+    if (!Array.isArray(importedCourses) || importedCourses.length === 0) {
+      return { ok: false, error: 'Không có học phần/CLO nào để lưu.' };
+    }
+
+    let addedCourses = 0;
+    let updatedCourses = 0;
+    let addedClos = 0;
+    let updatedClos = 0;
+    const savedCourseObjects = [];
+
+    for (const raw of importedCourses) {
+      const code = String(raw?.code || '').trim().toUpperCase();
+      const rawClos = Array.isArray(raw?.clos) ? raw.clos : [];
+      const cleanClos = rawClos
+        .map((cl, idx) => {
+          const text = String(cl?.text || '').replace(/\s+/g, ' ').trim();
+          if (!text) return null;
+          const rawId = String(cl?.id || '').trim().toUpperCase();
+          const id = rawId.startsWith(`${code}.`) ? rawId : `${code}.CLO${idx + 1}`;
+          return {
+            id,
+            bloom: String(cl?.bloom || 'Vận dụng').trim() || 'Vận dụng',
+            text
+          };
+        })
+        .filter(Boolean);
+
+      if (!code || cleanClos.length === 0) continue;
+
+      const existingIdx = this.state.courses.findIndex(
+        c => String(c.code || '').trim().toUpperCase() === code
+      );
+
+      if (existingIdx !== -1) {
+        const cur = this.state.courses[existingIdx];
+        const nextClos = [...(cur.clos || [])];
+        for (const cl of cleanClos) {
+          const ci = nextClos.findIndex(x => String(x.id || '').toUpperCase() === cl.id.toUpperCase());
+          if (ci !== -1) {
+            nextClos[ci] = cl;
+            updatedClos++;
+          } else {
+            nextClos.push(cl);
+            addedClos++;
+          }
+        }
+        const merged = normalizeCourseScope({
+          ...cur,
+          name: String(raw.name || cur.name || code).trim(),
+          credits: Math.max(0, Math.min(12, Number(raw.credits) || cur.credits || 3)),
+          group: String(raw.group || cur.group || 'Chuyên ngành').trim(),
+          majorId: raw.majorId || cur.majorId || 'cntt_httt',
+          clos: nextClos
+        });
+        this.state.courses[existingIdx] = merged;
+        savedCourseObjects.push(merged);
+        updatedCourses++;
+      } else {
+        const created = normalizeCourseScope({
+          code,
+          majorId: raw.majorId || 'cntt_httt',
+          name: String(raw.name || `Học phần ${code}`).trim(),
+          credits: Math.max(0, Math.min(12, Number(raw.credits) || 3)),
+          group: String(raw.group || (raw.majorId === 'ALL' ? 'Bắt buộc toàn trường' : 'Chuyên ngành')).trim(),
+          clos: cleanClos
+        });
+        this.state.courses.push(created);
+        savedCourseObjects.push(created);
+        addedCourses++;
+        addedClos += cleanClos.length;
+      }
+    }
+
+    if (savedCourseObjects.length === 0) {
+      return { ok: false, error: 'Chưa có học phần nào có đầy đủ Mã HP và nội dung CLO hợp lệ.' };
+    }
+
+    this.save();
+    return {
+      ok: true,
+      addedCourses,
+      updatedCourses,
+      addedClos,
+      updatedClos,
+      totalClos: addedClos + updatedClos,
+      courses: savedCourseObjects
+    };
+  }
+
+  /**
    * Nạp JD mới kèm danh sách kỹ năng do AI trích xuất (hỗ trợ cả tạo nhóm vị trí nghề mới của bất kỳ ngành nào)
    */
   ingestJdWithAIMapping({ roleId, newRoleTitle, majorId, salaryRange, jdObj, extractedReqs = [], newlyCreatedSkills = [], aiMethod = 'AI Mapper' }) {
