@@ -365,6 +365,12 @@ export function renderAdminData(ctx) {
     if (majorFilter === 'COMMON') return c.majorId === 'ALL';
     return c.majorId === majorFilter || c.majorId === 'ALL';
   });
+  const cloImportHistory = Array.isArray(state.cloImportHistory) ? state.cloImportHistory : [];
+  const filteredCloHistory = cloImportHistory.filter(h => {
+    if (majorFilter === 'ALL') return true;
+    if (majorFilter === 'COMMON') return h.majorId === 'ALL';
+    return h.majorId === majorFilter;
+  });
   const commonCoursesCount = state.courses.filter(c => c.majorId === 'ALL').length;
   const filteredSkills = state.skills.filter(s => matchMajorItem(s.majorId, true));
   const filteredJobs = state.jobRoles.filter(r => matchMajorItem(r.majorId, true));
@@ -393,6 +399,7 @@ export function renderAdminData(ctx) {
           <button class="tab-btn ${tab === 'jobs' ? 'active' : ''}" data-admin-datatab="jobs">${svgIcon('briefcase', 13)} Vị trí &amp; JD (${filteredJobs.length})</button>
           <button class="tab-btn ${tab === 'majors' ? 'active' : ''}" data-admin-datatab="majors">${svgIcon('building', 13)} Khoa &amp; Ngành (${majors.length})</button>
           <button class="tab-btn ${tab === 'courses' ? 'active' : ''}" data-admin-datatab="courses">${svgIcon('book', 13)} Học phần &amp; CLO (${filteredCourses.length})</button>
+          <button class="tab-btn ${tab === 'clo_history' ? 'active' : ''}" data-admin-datatab="clo_history">${svgIcon('clock', 13)} Lịch sử nhập CLO (${filteredCloHistory.length})</button>
           <button class="tab-btn ${tab === 'skills' ? 'active' : ''}" data-admin-datatab="skills">${svgIcon('layers', 13)} Khung năng lực (${filteredSkills.length})</button>
           <button class="tab-btn ${tab === 'database' ? 'active' : ''}" data-admin-datatab="database">${svgIcon('database', 13)} CSDL (JSON/CSV)</button>
         </div>
@@ -521,8 +528,23 @@ export function renderAdminData(ctx) {
       const majorSpecificCount = shownCourses.filter(c => c.majorId !== 'ALL').length;
       const mandatoryAllCount = shownCourses.filter(c => c.majorId === 'ALL').length;
       const totalClosShown = shownCourses.reduce((s, c) => s + (c.clos?.length || 0), 0);
+      const latestImport = cloImportHistory[0] || null;
       return `
       <div class="card">
+        ${latestImport ? `
+          <div class="inset-panel inset-panel-blue flex-between flex-wrap mb-3" style="padding:10px 14px;gap:10px;">
+            <div class="flex-center flex-wrap" style="gap:8px;">
+              <span class="badge badge-emerald">Vừa nhập gần nhất</span>
+              <span class="mono font-bold text-xs">${escapeHtml(latestImport.courseCode)}</span>
+              <span class="text-xs font-bold" style="color:var(--heading);">${escapeHtml(latestImport.courseName)}</span>
+              <span class="badge badge-purple">${escapeHtml(latestImport.majorName)}</span>
+              <span class="text-xs text-muted tabular-nums">lúc ${escapeHtml(latestImport.timeStr || '')} ngày ${escapeHtml(latestImport.dateStr || latestImport.importedAt || '')}</span>
+            </div>
+            <button type="button" class="btn btn-xs" data-admin-datatab="clo_history">
+              ${svgIcon('clock', 12)} Xem lịch sử nhập (${cloImportHistory.length}) →
+            </button>
+          </div>
+        ` : ''}
         <div class="flex-between flex-wrap mb-2" style="gap:10px;">
           <div class="toolbar" style="flex:1;min-width:260px;">
             <input
@@ -610,6 +632,152 @@ export function renderAdminData(ctx) {
         </div>
       </div>
     `;
+    })() : tab === 'clo_history' ? (() => {
+      const histQ = (uiState.adminCloHistorySearch || '').trim().toLowerCase();
+      const shownHistory = histQ
+        ? filteredCloHistory.filter(h => {
+            const hay = `${h.courseCode || ''} ${h.courseName || ''} ${h.majorName || ''} ${h.majorCode || ''} ${h.faculty || ''} ${h.sourceFile || ''} ${h.method || ''} ${h.dateStr || ''} ${h.timeStr || ''} ${h.importedBy || ''}`.toLowerCase();
+            return hay.includes(histQ);
+          })
+        : filteredCloHistory;
+
+      return `
+      <div class="card">
+        <div class="flex-between flex-wrap mb-3" style="gap:10px;">
+          <div class="toolbar" style="flex:1;min-width:260px;">
+            <input
+              class="input input-sm"
+              id="admin-clo-history-search"
+              style="width:100%;max-width:420px;"
+              placeholder="Tìm mã HP, tên môn, tên ngành, tên tệp hoặc ngày nhập (22/12/2026)..."
+              value="${escapeHtml(uiState.adminCloHistorySearch || '')}"
+            />
+            <span class="badge badge-slate tabular-nums">
+              ${shownHistory.length} / ${filteredCloHistory.length} lượt nhập
+            </span>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-crimson btn-sm" data-action="open-import-clo-pdf-modal">
+              ${svgIcon('upload', 14)}
+              <span>Nhập CLO (PDF / Word)</span>
+            </button>
+            ${cloImportHistory.length > 0 ? `
+              <button type="button" class="btn btn-sm btn-danger-outline" data-action="clear-clo-history">
+                ${svgIcon('trash', 13)}
+                <span>Xóa nhật ký</span>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        ${shownHistory.length === 0 ? `
+          <div class="inset-panel" style="text-align:center;padding:34px 20px;">
+            <div class="font-bold text-sm mb-1" style="color:var(--heading);">
+              ${cloImportHistory.length === 0 ? 'Chưa có lịch sử nhập CLO nào được ghi nhận' : 'Không tìm thấy lượt nhập CLO khớp bộ lọc'}
+            </div>
+            <div class="text-xs text-muted mb-3">
+              ${cloImportHistory.length === 0
+                ? 'Hãy bấm "Nhập CLO (PDF / Word)" hoặc "Nhập tay HP" — hệ thống sẽ tự động lưu lại thời gian nhập, tên tệp, Khoa & Ngành và số lượng CLO ngay tại đây.'
+                : 'Thử xóa từ khóa tìm kiếm hoặc chọn "Tất cả khối ngành" ở bộ lọc phía trên.'}
+            </div>
+            ${cloImportHistory.length === 0 ? `
+              <button type="button" class="btn btn-crimson btn-sm" data-action="open-import-clo-pdf-modal">
+                ${svgIcon('upload', 14)} Nhập đề cương CLO ngay
+              </button>
+            ` : ''}
+          </div>
+        ` : `
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:136px;">Thời gian nhập</th>
+                  <th>Học phần &amp; Tệp nguồn</th>
+                  <th style="width:215px;">Khoa &amp; Ngành đào tạo</th>
+                  <th style="width:185px;">Kết quả &amp; Phương thức</th>
+                  <th style="width:138px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${shownHistory.map(h => {
+                  const isAll = h.majorId === 'ALL';
+                  const liveMajor = majorById[h.majorId];
+                  const majorDisplay = isAll ? 'Toàn trường (Bắt buộc)' : (liveMajor?.name || h.majorName || h.majorId);
+                  const facultyDisplay = isAll ? 'Môn bắt buộc chung' : (liveMajor?.faculty || h.faculty || '');
+                  const majorCodeDisplay = liveMajor?.majorCode || h.majorCode || '';
+                  const closPreview = Array.isArray(h.closPreview) ? h.closPreview : [];
+                  return `
+                    <tr>
+                      <td class="tabular-nums">
+                        <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(h.timeStr || '')}</div>
+                        <div class="text-xs text-muted">${escapeHtml(h.dateStr || h.importedAt || '')}</div>
+                      </td>
+                      <td>
+                        <div class="flex-center flex-wrap mb-1" style="gap:6px;">
+                          <span class="mono font-bold text-crimson">${escapeHtml(h.courseCode)}</span>
+                          <span class="badge ${h.actionType === 'updated' ? 'badge-blue' : 'badge-emerald'}">
+                            ${h.actionType === 'updated' ? 'Cập nhật' : 'Thêm mới'}
+                          </span>
+                          <span class="text-xs text-muted">${h.credits || 0} TC</span>
+                        </div>
+                        <details>
+                          <summary style="cursor:pointer;list-style:none;">
+                            <div class="font-bold text-sm" style="color:var(--heading);">${escapeHtml(h.courseName)}</div>
+                            <div class="text-xs text-muted mt-1">
+                              Nguồn: <span class="mono">${escapeHtml(h.sourceFile || 'Nhập tay')}</span>
+                              ${closPreview.length > 0 ? ` · <em>Bấm xem ${closPreview.length} CLO vừa nhập</em>` : ''}
+                            </div>
+                          </summary>
+                          ${closPreview.length > 0 ? `
+                            <div class="stack-sm mt-2" style="gap:6px;padding-top:8px;border-top:1px dashed var(--border);">
+                              ${closPreview.map(cl => `
+                                <div class="text-xs" style="line-height:1.5;padding:6px 8px;border-radius:6px;background:var(--surface-alt);border:1px solid var(--border);">
+                                  <span class="mono font-bold text-crimson">${escapeHtml(cl.id)}</span>
+                                  <span class="badge badge-slate" style="margin:0 4px;">${escapeHtml(cl.bloom || 'Vận dụng')}</span>
+                                  <span class="text-secondary">${escapeHtml(cl.text)}</span>
+                                </div>
+                              `).join('')}
+                            </div>
+                          ` : ''}
+                        </details>
+                      </td>
+                      <td>
+                        <div>
+                          <span class="badge ${isAll ? 'badge-emerald' : 'badge-purple'}">${escapeHtml(majorDisplay)}</span>
+                        </div>
+                        ${facultyDisplay || majorCodeDisplay ? `
+                          <div class="text-xs text-muted mt-1">
+                            ${escapeHtml(facultyDisplay)}${majorCodeDisplay ? ` · <span class="mono">${escapeHtml(majorCodeDisplay)}</span>` : ''}
+                          </div>
+                        ` : ''}
+                      </td>
+                      <td>
+                        <div class="flex-center flex-wrap" style="gap:4px;">
+                          <span class="badge badge-blue tabular-nums">${h.cloCount || 0} CLO</span>
+                          ${h.mappedSkillsCount > 0 ? `<span class="badge badge-emerald tabular-nums">+${h.mappedSkillsCount} ánh xạ AI</span>` : ''}
+                        </div>
+                        <div class="text-xs text-muted mt-1">${escapeHtml(h.method || '')}</div>
+                        ${h.importedBy ? `<div class="text-xs text-muted">Bởi: ${escapeHtml(h.importedBy)}</div>` : ''}
+                      </td>
+                      <td>
+                        <div class="flex-center" style="gap:6px;">
+                          <button type="button" class="btn btn-xs" data-view-imported-course="${escapeHtml(h.courseCode)}" title="Mở học phần này trong danh sách Học phần & CLO">
+                            Xem HP →
+                          </button>
+                          <button type="button" class="btn btn-xs btn-ghost" data-delete-clo-history="${escapeHtml(h.id)}" title="Xóa dòng nhật ký này">
+                            ${svgIcon('x', 13)}
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+    `;
     })() : tab === 'skills' ? (() => {
       const fwFilter = uiState.adminSkillFwFilter || 'ALL';
       const skSearch = (uiState.adminSkillSearch || '').trim().toLowerCase();
@@ -627,8 +795,23 @@ export function renderAdminData(ctx) {
         );
       }
       const cap = 200;
+      const latestImport = cloImportHistory[0] || null;
       return `
       <div class="card">
+        ${latestImport ? `
+          <div class="inset-panel inset-panel-blue flex-between flex-wrap mb-3" style="padding:10px 14px;gap:10px;">
+            <div class="flex-center flex-wrap" style="gap:8px;">
+              <span class="badge badge-emerald">Vừa nhập gần nhất</span>
+              <span class="mono font-bold text-xs">${escapeHtml(latestImport.courseCode)}</span>
+              <span class="text-xs font-bold" style="color:var(--heading);">${escapeHtml(latestImport.courseName)}</span>
+              <span class="badge badge-purple">${escapeHtml(latestImport.majorName)}</span>
+              <span class="text-xs text-muted tabular-nums">lúc ${escapeHtml(latestImport.timeStr || '')} ngày ${escapeHtml(latestImport.dateStr || latestImport.importedAt || '')}</span>
+            </div>
+            <button type="button" class="btn btn-xs" data-admin-datatab="clo_history">
+              ${svgIcon('clock', 12)} Xem lịch sử nhập (${cloImportHistory.length}) →
+            </button>
+          </div>
+        ` : ''}
         <div class="flex-between flex-wrap mb-2" style="gap:10px;">
           <div class="toolbar">
             <select class="select select-sm" id="admin-skill-fw-filter" style="min-width:170px;">
@@ -714,8 +897,23 @@ export function renderAdminData(ctx) {
       const vnwCount = filteredJobs.filter(r => getPrimarySource(r) === 'VietnamWorks').length;
       const tdCount = filteredJobs.filter(r => getPrimarySource(r) === 'TopDev' || r.sources?.topdev).length;
       const totalJdInView = shownJobs.reduce((s, r) => s + (Number(r.jdCount) || 0), 0);
+      const latestImport = cloImportHistory[0] || null;
       return `
       <div class="card">
+        ${latestImport ? `
+          <div class="inset-panel inset-panel-blue flex-between flex-wrap mb-3" style="padding:10px 14px;gap:10px;">
+            <div class="flex-center flex-wrap" style="gap:8px;">
+              <span class="badge badge-emerald">Vừa nhập gần nhất</span>
+              <span class="mono font-bold text-xs">${escapeHtml(latestImport.courseCode)}</span>
+              <span class="text-xs font-bold" style="color:var(--heading);">${escapeHtml(latestImport.courseName)}</span>
+              <span class="badge badge-purple">${escapeHtml(latestImport.majorName)}</span>
+              <span class="text-xs text-muted tabular-nums">lúc ${escapeHtml(latestImport.timeStr || '')} ngày ${escapeHtml(latestImport.dateStr || latestImport.importedAt || '')}</span>
+            </div>
+            <button type="button" class="btn btn-xs" data-admin-datatab="clo_history">
+              ${svgIcon('clock', 12)} Xem lịch sử nhập (${cloImportHistory.length}) →
+            </button>
+          </div>
+        ` : ''}
         <div class="flex-between flex-wrap mb-2" style="gap:10px;">
           <div class="toolbar">
             <select class="select select-sm" id="admin-job-source-filter" style="min-width:210px;">

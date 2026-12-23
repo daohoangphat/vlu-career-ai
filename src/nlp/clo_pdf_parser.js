@@ -373,38 +373,688 @@ function sanitizeCourseCode(rawCode, fallbackName = '', index = 1) {
   return `71${stem}${String(100 + index).slice(-3)}`;
 }
 
+function escapeRegexStr(str) {
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function normalizeMajorKey(str) {
+  return normalizeViText(String(str || '').replace(/&/g, ' va '))
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripVaWord(key) {
+  return String(key || '').replace(/\bva\b/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+// Bảng từ viết tắt / tên tiếng Anh phổ biến trong đề cương VLU (chỉ dùng trong mệnh đề Ngành / Chuyên ngành)
+const VLU_MAJOR_ALIAS_MAP = {
+  'cntt': 'vlu_7480201',
+  'information technology': 'vlu_7480201',
+  'ktpm': 'vlu_7480103',
+  'software engineering': 'vlu_7480103',
+  'httt': 'cntt_httt',
+  'htttql': 'cntt_httt',
+  'he thong thong tin quan ly': 'cntt_httt',
+  'information systems': 'cntt_httt',
+  'management information systems': 'cntt_httt',
+  'khdl': 'vlu_7460108',
+  'data science': 'vlu_7460108',
+  'ttnt': 'vlu_7480107',
+  'artificial intelligence': 'vlu_7480107',
+  'mmt': 'vlu_7480102',
+  'mang may tinh': 'vlu_7480102',
+  'computer networks': 'vlu_7480102',
+  'qtkd': 'qtkd_mkt',
+  'business administration': 'qtkd_mkt',
+  'mkt': 'vlu_7340115',
+  'digital marketing': 'vlu_7340115',
+  'tmdt': 'vlu_7340122',
+  'e commerce': 'vlu_7340122',
+  'ecommerce': 'vlu_7340122',
+  'tcnh': 'tc_kt',
+  'finance and banking': 'tc_kt',
+  'fintech': 'vlu_7340205',
+  'financial technology': 'vlu_7340205',
+  'qhcc': 'vlu_7320108',
+  'public relations': 'vlu_7320108',
+  'ttdpt': 'vlu_7320104',
+  'multimedia communications': 'vlu_7320104',
+  'tkdh': 'tk_nt',
+  'graphic design': 'tk_nt',
+  'tknt': 'vlu_7580108',
+  'interior design': 'vlu_7580108',
+  'tktt': 'vlu_7210404',
+  'fashion design': 'vlu_7210404',
+  'nna': 'vlu_7220201',
+  'english language': 'vlu_7220201',
+  'nntq': 'vlu_7220204',
+  'chinese language': 'vlu_7220204',
+  'nnhq': 'vlu_7220210',
+  'korean language': 'vlu_7220210',
+  'logistics': 'vlu_7510605',
+  'rhm': 'vlu_7720501',
+  'rang ham mat': 'vlu_7720501',
+  'cnkt o to': 'vlu_7510205',
+  'ky thuat o to': 'vlu_7510205',
+  'cnsh': 'vlu_7420201',
+  'cntp': 'vlu_7540101',
+  'qtkh': 'vlu_7810201',
+  'qdlh': 'dl_tt',
+  'quan tri lu hanh': 'dl_tt'
+};
+
 /**
- * Tự động nhận diện ngành đào tạo VLU từ văn bản đầu đề cương (theo mã ngành 7 số hoặc tên ngành chính thức)
+ * So khớp danh sách Ngành đào tạo VLU trong 1 mệnh đề văn bản (ưu tiên tên dài nhất, tránh khớp chồng lấn)
  */
-function detectMajorFromSyllabusText(rawText, majors = []) {
-  if (!rawText || !Array.isArray(majors) || majors.length === 0) return null;
-  const head = String(rawText).slice(0, 4000);
-  // 1. Ưu tiên khớp chính xác mã ngành 7 số (vd: 7480103 -> Kỹ thuật Phần mềm)
+export function matchMajorsInClause(clauseText, majors = [], { allowAliases = true } = {}) {
+  const raw = String(clauseText || '').trim();
+  if (!raw || !Array.isArray(majors) || majors.length === 0) {
+    return { isAll: false, matched: [] };
+  }
+
+  const normKey = normalizeMajorKey(raw);
+  if (!normKey) return { isAll: false, matched: [] };
+
+  // 1. Kiểm tra học phần dạy chung toàn trường / tất cả các ngành
+  if (
+    normKey === 'all' ||
+    /\b(tat ca cac nganh|toan truong|moi nganh|chung toan truong|tat ca nganh|cac nganh dao tao|cac nganh bac dai hoc|all majors?)\b/.test(normKey)
+  ) {
+    return { isAll: true, matched: [] };
+  }
+
+  const foundHits = []; // [{ major, pos }]
+  const seenIds = new Set();
+
+  // 2. Khớp mã ngành 7 số (vd: 7480201, 7480103, 7480104)
+  const codeMatches = raw.matchAll(/\b(7\d{6})\b/g);
+  for (const cm of codeMatches) {
+    const m = majors.find(x => String(x.majorCode || '') === cm[1]);
+    if (m && !seenIds.has(m.id)) {
+      seenIds.add(m.id);
+      foundHits.push({ major: m, pos: cm.index ?? 0 });
+    }
+  }
+
+  // 3. Khớp tên ngành chính thức (tên dài trước + đánh dấu vùng đã khớp để "Luật Kinh tế" không khớp nhầm thêm "Luật")
+  const paddedNorm = ` ${normKey} `;
+  const normNoVa = ` ${stripVaWord(normKey)} `;
+  const claimedRanges = [];
+  const isOverlapping = (start, end) => claimedRanges.some(([s, e]) => start < e && end > s);
+
+  const sortedMajors = [...majors].sort((a, b) => normalizeMajorKey(b.name).length - normalizeMajorKey(a.name).length);
+  for (const m of sortedMajors) {
+    if (seenIds.has(m.id)) continue;
+    const mk = normalizeMajorKey(m.name);
+    if (mk.length < 3) continue;
+
+    let hitIdx = paddedNorm.indexOf(` ${mk} `);
+    let hitLen = mk.length;
+    if (hitIdx !== -1 && !isOverlapping(hitIdx, hitIdx + hitLen)) {
+      claimedRanges.push([hitIdx, hitIdx + hitLen]);
+      seenIds.add(m.id);
+      foundHits.push({ major: m, pos: hitIdx });
+      continue;
+    }
+
+    const mkNoVa = stripVaWord(mk);
+    if (mkNoVa && mkNoVa !== mk && mkNoVa.length >= 4) {
+      const idx2 = normNoVa.indexOf(` ${mkNoVa} `);
+      if (idx2 !== -1 && !isOverlapping(idx2, idx2 + mkNoVa.length)) {
+        claimedRanges.push([idx2, idx2 + mkNoVa.length]);
+        seenIds.add(m.id);
+        foundHits.push({ major: m, pos: idx2 });
+      }
+    }
+  }
+
+  // 4. Khớp từ viết tắt / tên tiếng Anh phổ biến trong từng phân đoạn mệnh đề
+  if (allowAliases) {
+    const aliasEntries = Object.entries(VLU_MAJOR_ALIAS_MAP).sort((a, b) => b[0].length - a[0].length);
+    for (const [alias, mId] of aliasEntries) {
+      if (seenIds.has(mId)) continue;
+      const idx = paddedNorm.indexOf(` ${alias} `);
+      if (idx !== -1 && !isOverlapping(idx, idx + alias.length)) {
+        const m = majors.find(x => x.id === mId);
+        if (m) {
+          claimedRanges.push([idx, idx + alias.length]);
+          seenIds.add(m.id);
+          foundHits.push({ major: m, pos: idx });
+        }
+      }
+    }
+  }
+
+  // Giữ đúng thứ tự xuất hiện từ trái sang phải trong đề cương
+  foundHits.sort((a, b) => a.pos - b.pos);
+  return {
+    isAll: false,
+    matched: foundHits.map(h => h.major)
+  };
+}
+
+/**
+ * So khớp tên Khoa chính thức của VLU trong mệnh đề (hỗ trợ có hoặc không có chữ "Khoa" đứng trước)
+ */
+export function matchFacultyInClause(clauseText, majors = []) {
+  const raw = String(clauseText || '').trim();
+  if (!raw || !Array.isArray(majors) || majors.length === 0) return null;
+
+  const normKey = normalizeMajorKey(raw);
+  if (!normKey) return null;
+  const paddedNorm = ` ${normKey} `;
+  const normNoVa = ` ${stripVaWord(normKey)} `;
+
+  // Gom danh sách Khoa duy nhất từ 64 ngành VLU
+  const facultyMap = new Map();
+  for (const m of majors) {
+    const fn = String(m.faculty || '').trim();
+    if (!fn) continue;
+    if (!facultyMap.has(fn)) facultyMap.set(fn, []);
+    facultyMap.get(fn).push(m);
+  }
+
+  const faculties = Array.from(facultyMap.keys()).sort((a, b) => normalizeMajorKey(b).length - normalizeMajorKey(a).length);
+
+  for (const facName of faculties) {
+    const fullKey = normalizeMajorKey(facName);
+    const bareKey = fullKey.replace(/^(?:khoa|vien|truong)\s+/, '').trim();
+    const candidates = [fullKey, stripVaWord(fullKey), bareKey, stripVaWord(bareKey)].filter(k => k.length >= 4);
+
+    for (const key of candidates) {
+      if (paddedNorm.includes(` ${key} `) || normNoVa.includes(` ${key} `)) {
+        return {
+          facultyName: facName,
+          bareKey,
+          majorsInFaculty: facultyMap.get(facName) || []
+        };
+      }
+    }
+  }
+
+  // Trường hợp đặc biệt tên ngắn ("Khoa Y") — chỉ khớp khi có chữ "khoa y" rõ ràng
+  if (/\bkhoa y\b/.test(normKey)) {
+    const facY = faculties.find(f => normalizeMajorKey(f) === 'khoa y');
+    if (facY) {
+      return { facultyName: facY, bareKey: 'y', majorsInFaculty: facultyMap.get(facY) || [] };
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Làm sạch phần Bộ môn còn lại sau khi tách tên Khoa khỏi dòng mục 1.7a
+ * VD: "Công nghệ thông tin, Kỹ thuật Phần mềm" -> Khoa = "Khoa Công nghệ Thông tin", Bộ môn = "Kỹ thuật Phần mềm"
+ */
+function extractDepartmentRemainder(rawText, matchedFaculty) {
+  const raw = String(rawText || '').trim();
+  if (!raw) return '';
+  if (!matchedFaculty) {
+    const parts = raw.split(/\s*[,;/|]\s*/).map(s => s.trim()).filter(Boolean);
+    return parts.length >= 2 ? parts.slice(1).join(', ') : '';
+  }
+
+  // Tách theo dấu phẩy / chấm phẩy / gạch đứng rồi lọc bỏ phân đoạn đã là tên Khoa
+  const parts = raw.split(/\s*[,;/|]\s*/).map(s => s.trim()).filter(Boolean);
+  if (parts.length >= 2) {
+    const facBare = matchedFaculty.bareKey;
+    const facFull = normalizeMajorKey(matchedFaculty.facultyName);
+    const remaining = parts.filter(seg => {
+      const sk = normalizeMajorKey(seg).replace(/^(?:khoa|vien|bo mon)\s+/, '').trim();
+      return sk && sk !== facBare && sk !== facFull && stripVaWord(sk) !== stripVaWord(facBare);
+    });
+    if (remaining.length > 0) {
+      return remaining.join(', ').replace(/^(?:bộ\s*môn|bm)\s*[:\-–]?\s*/i, '').trim();
+    }
+  }
+
+  // Trường hợp viết nối bằng " - " (VD: "Khoa Công nghệ Thông tin - Bộ môn Kỹ thuật Phần mềm")
+  const bmMatch = raw.match(/(?:bộ\s*môn|bm)\s*[:\-–]?\s*([^|\n]+)/i);
+  if (bmMatch && bmMatch[1].trim()) {
+    return bmMatch[1].trim();
+  }
+  return '';
+}
+
+function buildMajorDetectionResult({
+  major = null,
+  isAll = false,
+  faculty = '',
+  department = '',
+  confidence = 'none',
+  source = '',
+  extraMajorIds = [],
+  facultyMajorCandidates = []
+} = {}) {
+  if (isAll) {
+    return {
+      majorId: 'ALL',
+      majorName: 'Toàn trường (Môn bắt buộc chung)',
+      majorCode: '',
+      faculty: faculty || 'Đào tạo Đại cương / Toàn trường',
+      block: 'Bắt buộc toàn trường',
+      department: department || '',
+      confidence: confidence === 'none' ? 'high' : confidence,
+      source,
+      extraMajorIds: [],
+      facultyMajorCandidates: []
+    };
+  }
+  if (major) {
+    return {
+      majorId: major.id,
+      majorName: major.name,
+      majorCode: major.majorCode || '',
+      faculty: faculty || major.faculty || '',
+      block: major.block || '',
+      department: department || '',
+      confidence,
+      source,
+      extraMajorIds: extraMajorIds.filter(id => id && id !== major.id),
+      facultyMajorCandidates: []
+    };
+  }
+  return {
+    majorId: null,
+    majorName: '',
+    majorCode: '',
+    faculty: faculty || '',
+    block: '',
+    department: department || '',
+    confidence,
+    source,
+    extraMajorIds: [],
+    facultyMajorCandidates
+  };
+}
+
+/**
+ * Bỏ dấu tiếng Việt và viết thường nhưng GIỮ NGUYÊN 1-1 vị trí ký tự (index) và dấu câu (: | - ,)
+ * để cắt trích chính xác giá trị tiếng Việt có dấu ngay sau nhãn trong chuỗi gốc.
+ */
+function foldViPreserveLength(str) {
+  return Array.from(String(str || ''), ch => {
+    const base = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+    return (base[0] || ch).toLowerCase();
+  }).join('');
+}
+
+/**
+ * Tự động nhận diện Khoa, Bộ môn và Ngành đào tạo VLU từ văn bản đề cương chi tiết (ưu tiên chuẩn mục 1.7 VLU)
+ * Thứ tự ưu tiên:
+ *  1. Mục 1.7b ("Học phần giảng dạy cho ngành: ...") / "Ngành đào tạo:" / "Chương trình đào tạo:"
+ *  2. Mã ngành 7 chữ số chính thức của VLU (vd: 7480201, 7480103, 7480104)
+ *  3. Mục 1.7a ("Khoa và Bộ môn phụ trách biên soạn: ...") -> khớp Bộ môn với Ngành, hoặc Khoa 1-ngành duy nhất
+ */
+export function detectMajorAndFacultyFromSyllabusText(rawText, majors = []) {
+  if (!rawText || !Array.isArray(majors) || majors.length === 0) {
+    return buildMajorDetectionResult();
+  }
+
+  const head = String(rawText).replace(/\r\n/g, '\n').replace(/\r/g, '\n').slice(0, 12000);
+  const rawLines = head.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+
+  // Tách nhãn & giá trị trên từng dòng (giữ nguyên 1-1 chỉ số để trích đúng tiếng Việt có dấu)
+  const extractClauseAfterLabel = (lineIdx, foldedPattern) => {
+    const orig = rawLines[lineIdx];
+    const folded = foldViPreserveLength(orig);
+    const m = folded.match(foldedPattern);
+    if (!m) return null;
+
+    const endIdx = (m.index ?? 0) + m[0].length;
+    let val = orig.slice(endIdx).replace(/^[\s:|–—\-]+/, '').trim();
+
+    // Nếu giá trị nằm ở dòng ngay bên dưới (trường hợp bảng Word hoặc xuống dòng sau dấu ':')
+    if (!val && lineIdx + 1 < rawLines.length) {
+      const nextLine = rawLines[lineIdx + 1];
+      const nextNorm = normalizeViText(nextLine);
+      if (
+        nextLine.length >= 2 &&
+        nextLine.length <= 140 &&
+        !/^(?:\d+\.|[a-d]\s*[.)]|muc\s*tieu|chuan\s*dau\s*ra|don\s*vi|hoc\s*phan|khoa\s*va\s*bo\s*mon)/i.test(nextNorm)
+      ) {
+        val = nextLine.trim();
+      }
+    }
+
+    // Cắt bỏ cột rác phía sau nếu là bảng nhiều cột nhưng giữ dấu phẩy liệt kê nhiều ngành
+    val = val.replace(/\s*\|\s*(?:mã\s*ngành|trình\s*độ|hệ\s*đào\s*tạo|số\s*tín\s*chỉ).*$/i, '').trim();
+    return val || null;
+  };
+
+  let targetMajorRaw = '';
+  let targetMajorTag = '';
+  let facultyDeptRaw = '';
+  let facultyOnlyRaw = '';
+  let departmentOnlyRaw = '';
+  let headerFacultyRaw = '';
+
+  const re17b = /(?:^|\b)(?:[a-d]\s*[.)]\s*)?(?:hoc\s*phan\s*)?(?:duoc\s*)?(?:giang\s*day|day|dao\s*tao|ap\s*dung)\s*cho\s*(?:cac\s*)?(?:nganh|chuyen\s*nganh)(?:\s*dao\s*tao)?\s*[:\-–|]/;
+  const reMajorLabel = /(?:^|\b)(?:[a-d]\s*[.)]\s*)?(?:ten\s*nganh|nganh\s*dao\s*tao|nganh\s*hoc|thuoc\s*nganh|chuyen\s*nganh(?:\s*dao\s*tao)?|chuong\s*trinh\s*dao\s*tao(?:\s*nganh)?)\s*[:\-–|]/;
+  const re17a = /(?:^|\b)(?:[a-d]\s*[.)]\s*)?khoa\s*(?:va|&|,|\/)\s*bo\s*mon(?:\s*phu\s*trach)?(?:\s*bien\s*soan|\s*quan\s*ly)?\s*[:\-–|]/;
+  const reFacultyLabel = /(?:^|\b)(?:[a-d]\s*[.)]\s*)?(?:don\s*vi\s*(?:phu\s*trach|quan\s*ly|bien\s*soan)|khoa\s*(?:phu\s*trach|quan\s*ly|chuyen\s*mon|dao\s*tao|bien\s*soan)?)\s*[:\-–|]/;
+  const reDeptLabel = /(?:^|\b)(?:[a-d]\s*[.)]\s*)?bo\s*mon(?:\s*phu\s*trach|\s*bien\s*soan|\s*quan\s*ly)?\s*[:\-–|]/;
+
+  for (let i = 0; i < rawLines.length; i++) {
+    const orig = rawLines[i];
+    const folded = foldViPreserveLength(orig);
+
+    if (!targetMajorRaw && re17b.test(folded)) {
+      const val = extractClauseAfterLabel(i, re17b);
+      if (val) {
+        targetMajorRaw = val;
+        targetMajorTag = 'Mục 1.7b — Học phần giảng dạy cho ngành';
+      }
+      continue;
+    }
+
+    if (!facultyDeptRaw && re17a.test(folded)) {
+      const val = extractClauseAfterLabel(i, re17a);
+      if (val) facultyDeptRaw = val;
+      continue;
+    }
+
+    if (!targetMajorRaw && reMajorLabel.test(folded)) {
+      const val = extractClauseAfterLabel(i, reMajorLabel);
+      if (val) {
+        targetMajorRaw = val;
+        targetMajorTag = 'Ngành đào tạo trong đề cương';
+      }
+      continue;
+    }
+
+    if (!departmentOnlyRaw && reDeptLabel.test(folded)) {
+      const val = extractClauseAfterLabel(i, reDeptLabel);
+      if (val) departmentOnlyRaw = val;
+      continue;
+    }
+
+    if (!facultyOnlyRaw && reFacultyLabel.test(folded)) {
+      const val = extractClauseAfterLabel(i, reFacultyLabel);
+      // Bỏ qua dòng tiêu đề rỗng "1.7. Đơn vị phụ trách:" nếu ngay sau nó là a) Khoa và Bộ môn...
+      if (val && !/^(?:[a-c]\s*[.)]|khoa\s*va\s*bo\s*mon)/i.test(foldViPreserveLength(val))) {
+        facultyOnlyRaw = val;
+      }
+      continue;
+    }
+
+    // Dòng đầu trang bìa: "KHOA CÔNG NGHỆ THÔNG TIN"
+    if (!headerFacultyRaw && i < 20 && /^khoa\s+[a-z0-9]/.test(folded) && orig.length <= 75) {
+      headerFacultyRaw = orig;
+    }
+  }
+
+  // Phân tích Khoa & Bộ môn từ mục 1.7a / dòng Khoa / trang bìa
+  const facCandidateText = facultyDeptRaw || facultyOnlyRaw || headerFacultyRaw;
+  const matchedFaculty = matchFacultyInClause(facCandidateText, majors);
+  const detectedFaculty = matchedFaculty
+    ? matchedFaculty.facultyName
+    : (facultyOnlyRaw || (facultyDeptRaw ? facultyDeptRaw.split(/\s*[,;/|]\s*/)[0].trim() : ''));
+  const detectedDepartment = departmentOnlyRaw || (facultyDeptRaw ? extractDepartmentRemainder(facultyDeptRaw, matchedFaculty) : '');
+
+  // ƯU TIÊN 1: Khớp chính xác từ mục 1.7b ("Học phần giảng dạy cho ngành") hoặc "Ngành đào tạo"
+  if (targetMajorRaw) {
+    const mRes = matchMajorsInClause(targetMajorRaw, majors, { allowAliases: true });
+    if (mRes.isAll) {
+      return buildMajorDetectionResult({
+        isAll: true,
+        faculty: detectedFaculty,
+        department: detectedDepartment,
+        confidence: 'high',
+        source: `${targetMajorTag}: "${targetMajorRaw}"`
+      });
+    }
+    if (mRes.matched.length > 0) {
+      return buildMajorDetectionResult({
+        major: mRes.matched[0],
+        faculty: detectedFaculty || mRes.matched[0].faculty,
+        department: detectedDepartment,
+        confidence: 'high',
+        source: `${targetMajorTag}: "${targetMajorRaw}"`,
+        extraMajorIds: mRes.matched.slice(1).map(m => m.id)
+      });
+    }
+  }
+
+  // ƯU TIÊN 2: Khớp mã ngành 7 chữ số chính thức trong phần đầu đề cương (vd: 7480201)
   for (const m of majors) {
     if (m.majorCode && new RegExp(`\\b${m.majorCode}\\b`).test(head)) {
-      return m.id;
+      return buildMajorDetectionResult({
+        major: m,
+        faculty: detectedFaculty || m.faculty,
+        department: detectedDepartment,
+        confidence: 'high',
+        source: `Mã ngành ${m.majorCode} trong đề cương`
+      });
     }
   }
-  // 2. Khớp tên ngành sau từ khóa "Ngành" / "Chuyên ngành" (ưu tiên tên dài trước để tránh khớp nhầm)
-  const normHead = normalizeViText(head);
-  const sortedMajors = [...majors].sort((a, b) => (b.name || '').length - (a.name || '').length);
-  for (const m of sortedMajors) {
-    const nm = normalizeViText(m.name || '');
-    if (nm.length < 5) continue;
-    if (new RegExp(`(?:nganh|chuyen nganh|chuong trinh)\\s*[:\\-|]?\\s*${nm}`).test(normHead)) {
-      return m.id;
+
+  // ƯU TIÊN 3: Nếu không có mục 1.7b, dùng Bộ môn (mục 1.7a) hoặc Khoa 1-ngành duy nhất
+  if (detectedDepartment) {
+    const deptMatch = matchMajorsInClause(detectedDepartment, majors, { allowAliases: true });
+    if (deptMatch.matched.length > 0) {
+      return buildMajorDetectionResult({
+        major: deptMatch.matched[0],
+        faculty: detectedFaculty || deptMatch.matched[0].faculty,
+        department: detectedDepartment,
+        confidence: 'medium',
+        source: `Bộ môn phụ trách (mục 1.7a): "${detectedDepartment}"`,
+        extraMajorIds: deptMatch.matched.slice(1).map(m => m.id)
+      });
     }
   }
-  return null;
+
+  if (matchedFaculty) {
+    if (matchedFaculty.majorsInFaculty.length === 1) {
+      const onlyMajor = matchedFaculty.majorsInFaculty[0];
+      return buildMajorDetectionResult({
+        major: onlyMajor,
+        faculty: matchedFaculty.facultyName,
+        department: detectedDepartment,
+        confidence: 'medium',
+        source: `Khoa phụ trách (${matchedFaculty.facultyName} — 1 ngành đào tạo)`
+      });
+    }
+    // Khoa có nhiều ngành (vd Khoa CNTT có 6 ngành) nhưng file không ghi rõ ngành -> báo Khoa + gợi ý chọn nhanh ngành thuộc Khoa đó
+    return buildMajorDetectionResult({
+      major: null,
+      faculty: matchedFaculty.facultyName,
+      department: detectedDepartment,
+      confidence: 'faculty_only',
+      source: `Đã nhận diện ${matchedFaculty.facultyName} (có ${matchedFaculty.majorsInFaculty.length} ngành) — chưa thấy dòng ghi rõ tên ngành`,
+      facultyMajorCandidates: matchedFaculty.majorsInFaculty.map(m => m.id)
+    });
+  }
+
+  return buildMajorDetectionResult({
+    faculty: detectedFaculty,
+    department: detectedDepartment,
+    confidence: 'none',
+    source: ''
+  });
+}
+
+/**
+ * Hợp nhất kết quả nhận diện Khoa & Ngành cho từng học phần từ:
+ *  - Bộ đọc xác định văn bản (mục 1.7a/1.7b)
+ *  - Thông tin Khoa/Bộ môn/Ngành do Google Gemini trích xuất (hỗ trợ cả PDF ảnh scan Vision & file nhiều môn)
+ *  - Học phần sẵn có trong CSDL & tiền tố mã học phần đặc trưng
+ */
+function resolveCourseMajorDetection(item, fileDetection, { majors = [], existing = null, code = '', isMultiCourseFile = false } = {}) {
+  const aiTarget = String(item?.targetMajor || item?.majorName || '').trim();
+  const aiTargetCode = String(item?.targetMajorCode || item?.majorCode || '').trim();
+  const aiFacultyRaw = String(item?.faculty || '').trim();
+  const aiDeptRaw = String(item?.department || '').trim();
+
+  // Phân tích metadata Khoa / Ngành do Gemini trích xuất cho riêng học phần này
+  const aiFacMatched = matchFacultyInClause(aiFacultyRaw, majors);
+  const resolvedFaculty = fileDetection?.faculty || aiFacMatched?.facultyName || aiFacultyRaw || '';
+  const resolvedDept = fileDetection?.department || aiDeptRaw || '';
+
+  let aiDetection = null;
+  if (aiTargetCode) {
+    const byCode = majors.find(m => String(m.majorCode || '') === aiTargetCode.replace(/\D/g, ''));
+    if (byCode) {
+      aiDetection = buildMajorDetectionResult({
+        major: byCode,
+        faculty: resolvedFaculty || byCode.faculty,
+        department: resolvedDept,
+        confidence: 'high',
+        source: `AI nhận diện mã ngành ${byCode.majorCode} từ đề cương`
+      });
+    }
+  }
+  if (!aiDetection && aiTarget) {
+    const mRes = matchMajorsInClause(aiTarget, majors, { allowAliases: true });
+    if (mRes.isAll) {
+      aiDetection = buildMajorDetectionResult({
+        isAll: true,
+        faculty: resolvedFaculty,
+        department: resolvedDept,
+        confidence: 'high',
+        source: `AI nhận diện mục Ngành giảng dạy: "${aiTarget}"`
+      });
+    } else if (mRes.matched.length > 0) {
+      aiDetection = buildMajorDetectionResult({
+        major: mRes.matched[0],
+        faculty: resolvedFaculty || mRes.matched[0].faculty,
+        department: resolvedDept,
+        confidence: 'high',
+        source: `AI nhận diện mục Ngành giảng dạy: "${aiTarget}"`,
+        extraMajorIds: mRes.matched.slice(1).map(m => m.id)
+      });
+    }
+  }
+  if (!aiDetection && aiDeptRaw) {
+    const dRes = matchMajorsInClause(aiDeptRaw, majors, { allowAliases: true });
+    if (dRes.matched.length > 0) {
+      aiDetection = buildMajorDetectionResult({
+        major: dRes.matched[0],
+        faculty: resolvedFaculty || dRes.matched[0].faculty,
+        department: aiDeptRaw,
+        confidence: 'medium',
+        source: `AI nhận diện Bộ môn phụ trách: "${aiDeptRaw}"`,
+        extraMajorIds: dRes.matched.slice(1).map(m => m.id)
+      });
+    }
+  }
+  if (!aiDetection && aiFacMatched) {
+    if (aiFacMatched.majorsInFaculty.length === 1) {
+      aiDetection = buildMajorDetectionResult({
+        major: aiFacMatched.majorsInFaculty[0],
+        faculty: aiFacMatched.facultyName,
+        department: resolvedDept,
+        confidence: 'medium',
+        source: `AI nhận diện Khoa phụ trách: ${aiFacMatched.facultyName}`
+      });
+    } else {
+      aiDetection = buildMajorDetectionResult({
+        major: null,
+        faculty: aiFacMatched.facultyName,
+        department: resolvedDept,
+        confidence: 'faculty_only',
+        source: `AI nhận diện ${aiFacMatched.facultyName} (có ${aiFacMatched.majorsInFaculty.length} ngành) — chưa thấy dòng ghi rõ tên ngành`,
+        facultyMajorCandidates: aiFacMatched.majorsInFaculty.map(m => m.id)
+      });
+    }
+  }
+
+  // Hợp nhất ưu tiên:
+  // 1. Trong file nhiều học phần: ưu tiên kết quả theo từng môn của AI nếu đạt độ tin cậy cao
+  if (isMultiCourseFile && aiDetection?.confidence === 'high') {
+    return aiDetection;
+  }
+  // 2. Kết quả xác định độ tin cậy cao trực tiếp từ văn bản mục 1.7b / Mã ngành 7 số
+  if (fileDetection?.confidence === 'high') {
+    return {
+      ...fileDetection,
+      faculty: fileDetection.faculty || resolvedFaculty,
+      department: fileDetection.department || resolvedDept
+    };
+  }
+  // 3. Kết quả độ tin cậy cao từ Google Gemini (đặc biệt hữu ích cho PDF ảnh scan Vision hoặc bảng phức tạp)
+  if (aiDetection?.confidence === 'high') {
+    return aiDetection;
+  }
+  // 4. Kết quả độ tin cậy trung bình từ mục 1.7a (Bộ môn / Khoa 1 ngành)
+  if (fileDetection?.confidence === 'medium') {
+    return { ...fileDetection, faculty: fileDetection.faculty || resolvedFaculty, department: fileDetection.department || resolvedDept };
+  }
+  if (aiDetection?.confidence === 'medium') {
+    return aiDetection;
+  }
+  // 5. Khớp mã học phần đã tồn tại trong CSDL
+  if (existing?.majorId) {
+    if (existing.majorId === 'ALL') {
+      return buildMajorDetectionResult({
+        isAll: true,
+        faculty: resolvedFaculty,
+        department: resolvedDept,
+        confidence: 'medium',
+        source: `Khớp mã học phần ${code} đã có trong CSDL (Toàn trường)`
+      });
+    }
+    const exMajor = majors.find(m => m.id === existing.majorId);
+    if (exMajor) {
+      return buildMajorDetectionResult({
+        major: exMajor,
+        faculty: resolvedFaculty || exMajor.faculty,
+        department: resolvedDept,
+        confidence: 'medium',
+        source: `Khớp mã học phần ${code} đã có trong CSDL (${exMajor.name})`
+      });
+    }
+  }
+  // 6. Khớp tiền tố mã học phần bắt buộc toàn trường (Anh văn, Chính trị, Thể chất, GDQP)
+  if (/^71(?:ENG|POL|PES|DEF|GEN)/i.test(code)) {
+    return buildMajorDetectionResult({
+      isAll: true,
+      faculty: resolvedFaculty,
+      department: resolvedDept,
+      confidence: 'medium',
+      source: `Tiền tố mã học phần ${code.slice(0, 5)} thuộc nhóm bắt buộc toàn trường`
+    });
+  }
+  // 7. Khớp tiền tố 4 ký tự duy nhất chỉ thuộc đúng 1 ngành VLU (không đoán bừa các tiền tố chung như 71IT/71DE/71TR)
+  const prefix4 = String(code || '').slice(0, 4).toUpperCase();
+  if (prefix4.length === 4 && /^71[A-Z]{2}$/.test(prefix4)) {
+    const owners = majors.filter(m => String(m.codePrefix || '').toUpperCase() === prefix4);
+    if (owners.length === 1) {
+      return buildMajorDetectionResult({
+        major: owners[0],
+        faculty: resolvedFaculty || owners[0].faculty,
+        department: resolvedDept,
+        confidence: 'low',
+        source: `Gợi ý theo tiền tố mã HP ${prefix4} (chỉ thuộc ngành ${owners[0].name})`
+      });
+    }
+  }
+  // 8. Giữ thông tin Khoa (nếu chỉ nhận diện được Khoa có nhiều ngành) để giao diện hiện nút chọn nhanh ngành thuộc Khoa đó
+  if (fileDetection?.confidence === 'faculty_only') return fileDetection;
+  if (aiDetection?.confidence === 'faculty_only') return aiDetection;
+
+  return buildMajorDetectionResult({
+    faculty: resolvedFaculty,
+    department: resolvedDept,
+    confidence: 'none',
+    source: ''
+  });
 }
 
 /**
  * Chuẩn hóa danh sách học phần & CLO trích xuất về cấu trúc chuẩn của VLU CareerAI
  */
-export function normalizeExtractedCourses(rawList = [], { defaultMajorId = 'cntt_httt', detectedMajorId = null, preferDetectedMajor = false, fileName = '', existingCourses = [] } = {}) {
+export function normalizeExtractedCourses(
+  rawList = [],
+  { defaultMajorId = 'AUTO', majors = [], fileDetection = null, preferDetectedMajor = true, fileName = '', existingCourses = [] } = {}
+) {
   const existingByCode = Object.fromEntries((existingCourses || []).map(c => [String(c.code || '').toUpperCase(), c]));
   const mergedByCode = new Map();
   const baseFileName = String(fileName || '').replace(/\.(?:pdf|docx|doc)$/i, '').replace(/[_-]+/g, ' ').trim();
+  const isMultiCourseFile = (rawList || []).filter(x => x && Array.isArray(x.clos) && x.clos.length > 0).length > 1;
 
   (rawList || []).forEach((item, idx) => {
     if (!item || typeof item !== 'object') return;
@@ -427,10 +1077,20 @@ export function normalizeExtractedCourses(rawList = [], { defaultMajorId = 'cntt
     const existing = existingByCode[code];
     const name = String(item.name || item.courseName || existing?.name || baseFileName || `Học phần ${code}`).replace(/\s+/g, ' ').trim();
     const credits = Math.max(0, Math.min(12, Number(item.credits) || existing?.credits || 3));
-    const group = String(item.group || existing?.group || (defaultMajorId === 'ALL' ? 'Bắt buộc toàn trường' : 'Chuyên ngành')).trim();
-    const majorId = preferDetectedMajor
-      ? (detectedMajorId || existing?.majorId || defaultMajorId || 'cntt_httt')
-      : (defaultMajorId || existing?.majorId || 'cntt_httt');
+
+    const majorDetection = resolveCourseMajorDetection(item, fileDetection, {
+      majors,
+      existing,
+      code,
+      isMultiCourseFile
+    });
+
+    const isAutoMode = preferDetectedMajor || !defaultMajorId || defaultMajorId === 'AUTO';
+    const majorId = isAutoMode
+      ? (majorDetection.majorId || '')
+      : defaultMajorId;
+
+    const group = String(item.group || existing?.group || (majorId === 'ALL' ? 'Bắt buộc toàn trường' : 'Chuyên ngành')).trim();
 
     if (!mergedByCode.has(code)) {
       mergedByCode.set(code, {
@@ -439,6 +1099,7 @@ export function normalizeExtractedCourses(rawList = [], { defaultMajorId = 'cntt
         credits,
         group,
         majorId,
+        majorDetection,
         isExisting: Boolean(existing),
         existingCloCount: existing?.clos?.length || 0,
         sourceFile: fileName,
@@ -471,7 +1132,10 @@ export function normalizeExtractedCourses(rawList = [], { defaultMajorId = 'cntt
  *  - Đề cương 1 học phần VLU (Mã HP, Tên HP, Tín chỉ, bảng CLO1..CLOn / CĐR1..CĐRn / G1..Gn)
  *  - Tài liệu tổng hợp nhiều học phần (tự tách theo từng mã học phần 71XXXX12345)
  */
-export function parseCloSyllabusTextLocal(rawText, { defaultMajorId = 'cntt_httt', detectedMajorId = null, preferDetectedMajor = false, fileName = '', existingCourses = [] } = {}) {
+export function parseCloSyllabusTextLocal(
+  rawText,
+  { defaultMajorId = 'AUTO', majors = [], fileDetection = null, preferDetectedMajor = true, fileName = '', existingCourses = [] } = {}
+) {
   const cleanText = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   const lines = cleanText.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
@@ -623,28 +1287,31 @@ export function parseCloSyllabusTextLocal(rawText, { defaultMajorId = 'cntt_httt
   flushActiveClo();
   pushCurrentIfValid();
 
-  return normalizeExtractedCourses(detectedCourses, { defaultMajorId, detectedMajorId, preferDetectedMajor, fileName, existingCourses });
+  return normalizeExtractedCourses(detectedCourses, { defaultMajorId, majors, fileDetection, preferDetectedMajor, fileName, existingCourses });
 }
 
 /**
- * Dùng Google Gemini đọc văn bản đề cương PDF và bóc tách JSON cấu trúc Học phần & CLO
+ * Dùng Google Gemini đọc văn bản đề cương PDF / Word và bóc tách JSON cấu trúc Học phần, Khoa/Ngành & CLO
  */
-async function tryGeminiExtractCloFromText(rawText, { fileName, majorName, defaultMajorId, detectedMajorId = null, preferDetectedMajor = false, existingCourses, config, reportProgress, sourceLabel = 'PDF.js' }) {
+async function tryGeminiExtractCloFromText(
+  rawText,
+  { fileName, majorName, defaultMajorId, majors = [], fileDetection = null, preferDetectedMajor = true, existingCourses, config, reportProgress, sourceLabel = 'PDF.js' }
+) {
   if (!hasLiveAIConfigured(config)) return null;
-  reportProgress(`Google Gemini đang phân tích cấu trúc học phần & CLO trong "${fileName}"...`);
+  reportProgress(`Google Gemini đang phân tích Khoa/Ngành, Học phần & CLO trong "${fileName}"...`);
 
-  // Cắt lát thông minh nếu đề cương quá dài (> 24.000 ký tự): giữ 5.500 ký tự đầu (thông tin HP) + 18.500 ký tự quanh mục Chuẩn đầu ra / CLO
+  // Cắt lát thông minh nếu đề cương quá dài (> 24.000 ký tự): giữ 6.500 ký tự đầu (thông tin HP + mục 1.7) + 17.500 ký tự quanh mục Chuẩn đầu ra / CLO
   let workingText = String(rawText || '').trim();
   if (workingText.length > 24000) {
     const cloIdx = workingText.search(/chuẩn\s*đầu\s*ra\s*(?:của\s*)?học\s*phần|course\s*learning\s*outcomes|\bCLO\s*1\b|\bCĐR\s*1\b/i);
-    const head = workingText.slice(0, 5500);
-    const focus = cloIdx > 4500
-      ? workingText.slice(Math.max(5500, cloIdx - 800), cloIdx + 18500)
-      : workingText.slice(5500, 24000);
+    const head = workingText.slice(0, 6500);
+    const focus = cloIdx > 5500
+      ? workingText.slice(Math.max(6500, cloIdx - 800), cloIdx + 17500)
+      : workingText.slice(6500, 24000);
     workingText = `${head}\n\n[...]\n\n${focus}`;
   }
 
-  const prompt = buildCloPdfExtractionPrompt(workingText, fileName, majorName);
+  const prompt = buildCloPdfExtractionPrompt(workingText, fileName, preferDetectedMajor ? '' : majorName);
   const res = await callGeminiWithAutoModel(
     config.geminiApiKey,
     config.geminiModel || 'gemini-3.5-flash-lite',
@@ -658,7 +1325,7 @@ async function tryGeminiExtractCloFromText(rawText, { fileName, majorName, defau
   const parsed = parseJsonCoursesArray(res.text);
   if (!parsed || parsed.length === 0) return null;
 
-  const normalized = normalizeExtractedCourses(parsed, { defaultMajorId, detectedMajorId, preferDetectedMajor, fileName, existingCourses });
+  const normalized = normalizeExtractedCourses(parsed, { defaultMajorId, majors, fileDetection, preferDetectedMajor, fileName, existingCourses });
   if (normalized.length === 0) return null;
 
   return {
@@ -670,9 +1337,9 @@ async function tryGeminiExtractCloFromText(rawText, { fileName, majorName, defau
 /**
  * Dùng Google Gemini Multimodal Vision đọc PDF đề cương dạng ảnh/scan song song từng trang
  */
-async function tryGeminiVisionCloPdf(renderedPages, { fileName, majorName, defaultMajorId, existingCourses, config, reportProgress }) {
+async function tryGeminiVisionCloPdf(renderedPages, { fileName, majorName, defaultMajorId, majors = [], preferDetectedMajor = true, existingCourses, config, reportProgress }) {
   if (!hasLiveAIConfigured(config) || !renderedPages.length) return null;
-  const prompt = buildVisionCloPdfPrompt(fileName, majorName);
+  const prompt = buildVisionCloPdfPrompt(fileName, preferDetectedMajor ? '' : majorName);
   const maxVisionPages = Math.min(renderedPages.length, 8);
 
   reportProgress(`Google Gemini Vision đang đọc ${maxVisionPages} trang PDF ảnh của "${fileName}"...`);
@@ -702,7 +1369,26 @@ async function tryGeminiVisionCloPdf(renderedPages, { fileName, majorName, defau
   const combined = [...first, ...rest];
   if (combined.length === 0) return null;
 
-  const normalized = normalizeExtractedCourses(combined, { defaultMajorId, fileName, existingCourses });
+  // Ghép metadata (Mã HP, Tên HP, Khoa, Bộ môn, Ngành từ trang 1 / mục 1.7) sang các trang bảng CLO phía sau
+  const sharedMeta = {};
+  for (const item of combined) {
+    if (!item || typeof item !== 'object') continue;
+    for (const k of ['code', 'name', 'credits', 'group', 'faculty', 'department', 'targetMajor', 'targetMajorCode']) {
+      if (!sharedMeta[k] && item[k]) sharedMeta[k] = item[k];
+    }
+  }
+  const enriched = combined.map(item => ({
+    ...sharedMeta,
+    ...item,
+    code: item?.code || sharedMeta.code || '',
+    name: item?.name || sharedMeta.name || '',
+    faculty: item?.faculty || sharedMeta.faculty || '',
+    department: item?.department || sharedMeta.department || '',
+    targetMajor: item?.targetMajor || sharedMeta.targetMajor || '',
+    targetMajorCode: item?.targetMajorCode || sharedMeta.targetMajorCode || ''
+  }));
+
+  const normalized = normalizeExtractedCourses(enriched, { defaultMajorId, majors, fileDetection: null, preferDetectedMajor, fileName, existingCourses });
   if (normalized.length === 0) return null;
 
   return {
@@ -714,7 +1400,7 @@ async function tryGeminiVisionCloPdf(renderedPages, { fileName, majorName, defau
 /**
  * Dự phòng cuối cùng: OCR cục bộ Tesseract.js WASM (vie+eng) cho PDF scan khi không có Gemini
  */
-async function tryLocalTesseractCloPdf(renderedPages, { defaultMajorId, fileName, existingCourses, reportProgress }) {
+async function tryLocalTesseractCloPdf(renderedPages, { defaultMajorId, majors = [], preferDetectedMajor = true, fileName, existingCourses, reportProgress }) {
   const Tesseract = await ensureTesseract();
   if (!Tesseract || !renderedPages.length) return null;
 
@@ -729,10 +1415,12 @@ async function tryLocalTesseractCloPdf(renderedPages, { defaultMajorId, fileName
       if (data?.text) texts.push(data.text);
     }
     const mergedText = texts.join('\n');
-    const courses = parseCloSyllabusTextLocal(mergedText, { defaultMajorId, fileName, existingCourses });
+    const fileDetection = detectMajorAndFacultyFromSyllabusText(mergedText, majors);
+    const courses = parseCloSyllabusTextLocal(mergedText, { defaultMajorId, majors, fileDetection, preferDetectedMajor, fileName, existingCourses });
     if (courses.length === 0) return null;
     return {
       courses,
+      fileDetection,
       method: `OCR Trình duyệt Tesseract (${maxPages} trang)`
     };
   } finally {
@@ -745,7 +1433,7 @@ async function tryLocalTesseractCloPdf(renderedPages, { defaultMajorId, fileName
  */
 export async function extractCoursesAndClosFromPdf(
   file,
-  { defaultMajorId = 'cntt_httt', majorName = '', majors = [], preferDetectedMajor = false, existingCourses = [], config = {}, onProgress = null } = {}
+  { defaultMajorId = 'AUTO', majorName = '', majors = [], preferDetectedMajor = true, existingCourses = [], config = {}, onProgress = null } = {}
 ) {
   const reportProgress = (msg) => {
     if (typeof onProgress === 'function') {
@@ -797,12 +1485,13 @@ export async function extractCoursesAndClosFromPdf(
       };
     }
 
-    const detectedMajorId = detectMajorFromSyllabusText(wordText, majors);
+    const fileDetection = detectMajorAndFacultyFromSyllabusText(wordText, majors);
     const gemRes = await tryGeminiExtractCloFromText(wordText, {
       fileName,
       majorName,
       defaultMajorId,
-      detectedMajorId,
+      majors,
+      fileDetection,
       preferDetectedMajor,
       existingCourses,
       config,
@@ -815,7 +1504,8 @@ export async function extractCoursesAndClosFromPdf(
         fileName,
         pageCount: 1,
         method: gemRes.method,
-        detectedMajorId,
+        fileDetection,
+        detectedMajorId: gemRes.courses[0]?.majorDetection?.majorId || fileDetection.majorId || null,
         courses: gemRes.courses
       };
     }
@@ -823,7 +1513,8 @@ export async function extractCoursesAndClosFromPdf(
     reportProgress(`Đang phân tích cấu trúc CLO cục bộ cho "${fileName}"...`);
     const localCourses = parseCloSyllabusTextLocal(wordText, {
       defaultMajorId,
-      detectedMajorId,
+      majors,
+      fileDetection,
       preferDetectedMajor,
       fileName,
       existingCourses
@@ -834,7 +1525,8 @@ export async function extractCoursesAndClosFromPdf(
         fileName,
         pageCount: 1,
         method: `Phân tích ${sourceLabel} cục bộ`,
-        detectedMajorId,
+        fileDetection,
+        detectedMajorId: localCourses[0]?.majorDetection?.majorId || fileDetection.majorId || null,
         courses: localCourses
       };
     }
@@ -881,12 +1573,13 @@ export async function extractCoursesAndClosFromPdf(
 
   // Nhánh PDF văn bản: Ưu tiên Google Gemini (đọc chuẩn mọi mẫu đề cương VLU) -> dự phòng Local Parser
   if (extractedText && extractedText.length >= 30) {
-    const detectedMajorId = detectMajorFromSyllabusText(extractedText, majors);
+    const fileDetection = detectMajorAndFacultyFromSyllabusText(extractedText, majors);
     const gemRes = await tryGeminiExtractCloFromText(extractedText, {
       fileName,
       majorName,
       defaultMajorId,
-      detectedMajorId,
+      majors,
+      fileDetection,
       preferDetectedMajor,
       existingCourses,
       config,
@@ -899,7 +1592,8 @@ export async function extractCoursesAndClosFromPdf(
         fileName,
         pageCount: pageCount || 1,
         method: gemRes.method,
-        detectedMajorId,
+        fileDetection,
+        detectedMajorId: gemRes.courses[0]?.majorDetection?.majorId || fileDetection.majorId || null,
         courses: gemRes.courses
       };
     }
@@ -907,7 +1601,8 @@ export async function extractCoursesAndClosFromPdf(
     reportProgress(`Đang phân tích cấu trúc CLO cục bộ cho "${fileName}"...`);
     const localCourses = parseCloSyllabusTextLocal(extractedText, {
       defaultMajorId,
-      detectedMajorId,
+      majors,
+      fileDetection,
       preferDetectedMajor,
       fileName,
       existingCourses
@@ -918,7 +1613,8 @@ export async function extractCoursesAndClosFromPdf(
         fileName,
         pageCount: pageCount || 1,
         method: `Phân tích PDF cục bộ (${pageCount || 1} trang)`,
-        detectedMajorId,
+        fileDetection,
+        detectedMajorId: localCourses[0]?.majorDetection?.majorId || fileDetection.majorId || null,
         courses: localCourses
       };
     }
@@ -939,6 +1635,8 @@ export async function extractCoursesAndClosFromPdf(
         fileName,
         majorName,
         defaultMajorId,
+        majors,
+        preferDetectedMajor,
         existingCourses,
         config,
         reportProgress
@@ -949,12 +1647,15 @@ export async function extractCoursesAndClosFromPdf(
           fileName,
           pageCount: renderedPages.length,
           method: visionRes.method,
+          detectedMajorId: visionRes.courses[0]?.majorDetection?.majorId || null,
           courses: visionRes.courses
         };
       }
 
       const ocrRes = await tryLocalTesseractCloPdf(renderedPages, {
         defaultMajorId,
+        majors,
+        preferDetectedMajor,
         fileName,
         existingCourses,
         reportProgress
@@ -965,6 +1666,8 @@ export async function extractCoursesAndClosFromPdf(
           fileName,
           pageCount: renderedPages.length,
           method: ocrRes.method,
+          fileDetection: ocrRes.fileDetection,
+          detectedMajorId: ocrRes.courses[0]?.majorDetection?.majorId || ocrRes.fileDetection?.majorId || null,
           courses: ocrRes.courses
         };
       }
@@ -993,11 +1696,13 @@ export function generateSampleCloPdf() {
 
   addLine(45, 742, 10, 'Ma hoc phan: 71ISDT41803', true);
   addLine(45, 725, 10, 'Ten hoc phan: Tri tue Kinh doanh va Truc quan hoa Du lieu (BI)', true);
-  addLine(45, 708, 10, 'So tin chi: 3', false);
-  addLine(45, 691, 10, 'Khoi kien thuc: Chuyen nganh He thong Thong tin', false);
+  addLine(45, 708, 10, 'So tin chi: 3 | Khoi kien thuc: Chuyen nganh', false);
+  addLine(45, 691, 10, '1.7. Don vi phu trach:', true);
+  addLine(55, 675, 9.5, 'a) Khoa va Bo mon phu trach bien soan: Cong nghe Thong tin, He thong Thong tin', false);
+  addLine(55, 659, 9.5, 'b) Hoc phan giang day cho nganh: He thong Thong tin', false);
 
-  ops.push('0.6 w 45 676 m 550 676 l S');
-  addLine(45, 658, 11, 'CHUAN DAU RA HOC PHAN (COURSE LEARNING OUTCOMES - CLO)', true);
+  ops.push('0.6 w 45 645 m 550 645 l S');
+  addLine(45, 628, 11, '2. CHUAN DAU RA HOC PHAN (COURSE LEARNING OUTCOMES - CLO)', true);
 
   const sampleClos = [
     ['CLO1', 'Hieu', 'Trinh bay kien truc kho du lieu (Data Warehouse), mo hinh luoc do sao (Star Schema) va vai tro cua BI trong ra quyet dinh doanh nghiep.'],
@@ -1006,7 +1711,7 @@ export function generateSampleCloPdf() {
     ['CLO4', 'Danh gia', 'Danh gia chat luong du lieu, tinh bao mat va de xuat giai phap toi uu hoa he thong bao cao BI cho bai toan thuc te.']
   ];
 
-  let y = 632;
+  let y = 602;
   for (const [id, bloom, desc] of sampleClos) {
     addLine(45, y, 9.5, `${id} [Bloom: ${bloom}]:`, true);
     y -= 16;

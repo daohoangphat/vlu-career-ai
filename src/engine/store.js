@@ -38,6 +38,32 @@ function writeSessionUserId(userId) {
   } catch {}
 }
 
+function dedupeCloImportHistory(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const key = String(item.courseCode || '').trim().toUpperCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out.slice(0, 200);
+}
+
+function formatVnDateTimeParts(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const timeStr = `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+  const dateStr = `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+  return {
+    timeStr,
+    dateStr,
+    importedAt: `${timeStr} · ${dateStr}`,
+    timestamp: date.getTime()
+  };
+}
+
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
@@ -297,6 +323,7 @@ function ensureMultiMajorState(stateObj) {
   if (!stateObj.studentMemory || typeof stateObj.studentMemory !== 'object') {
     stateObj.studentMemory = {};
   }
+  stateObj.cloImportHistory = dedupeCloImportHistory(stateObj.cloImportHistory);
 
   // Tự động chuẩn hóa các mã kỹ năng cũ trong jdMappings & sửa chính tả/nhóm kỹ năng nếu còn lưu cache cũ
   const LEGACY_JDM_SKILL_MIGRATION = {
@@ -356,6 +383,7 @@ export function createInitialState() {
     },
     chatHistory: {}, // studentId -> [{ role: 'user'|'ai', text, provider, time }]
     studentMemory: {}, // studentId -> { preferences, notes, sessionCount, lastInteractionAt }
+    cloImportHistory: [], // Lịch sử nhập Học phần & CLO của Quản trị viên (mới nhất lên đầu)
     feedbacks: clone(INITIAL_FEEDBACKS),
     lastUpdatedAt: new Date().toLocaleString('vi-VN')
   });
@@ -930,37 +958,148 @@ class Store {
     return { ok: true, major: newMajor };
   }
 
-  addCourseWithClos(courseObj, proposedMappings = [], newSkills = []) {
+  _buildCloHistoryEntry(courseObj, {
+    actionType = 'added',
+    addedClos = 0,
+    updatedClos = 0,
+    mappedSkillsCount = 0,
+    sourceFile = '',
+    method = 'Nhập PDF / Word',
+    idx = 0
+  } = {}) {
+    const dt = formatVnDateTimeParts(new Date());
+    const majorObj = courseObj.majorId === 'ALL'
+      ? null
+      : (this.state.majors || []).find(m => m.id === courseObj.majorId);
+    const curUser = this.getCurrentUser();
+    return {
+      id: `CLOH_${dt.timestamp}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+      importedAt: dt.importedAt,
+      timeStr: dt.timeStr,
+      dateStr: dt.dateStr,
+      timestamp: dt.timestamp,
+      courseCode: courseObj.code,
+      courseName: courseObj.name,
+      credits: Number(courseObj.credits) || 0,
+      majorId: courseObj.majorId || 'cntt_httt',
+      majorName: courseObj.majorId === 'ALL' ? 'Toàn trường (Bắt buộc chung)' : (majorObj?.name || courseObj.majorId || 'Chưa rõ'),
+      majorCode: majorObj?.majorCode || '',
+      faculty: courseObj.majorId === 'ALL' ? 'Bắt buộc toàn trường' : (majorObj?.faculty || ''),
+      actionType,
+      cloCount: (courseObj.clos || []).length,
+      addedClos,
+      updatedClos,
+      mappedSkillsCount,
+      sourceFile: String(sourceFile || '').trim() || 'Nhập tay',
+      method: String(method || '').trim() || 'Nhập thủ công',
+      importedBy: curUser?.name || 'Quản trị Hệ thống VLU',
+      closPreview: (courseObj.clos || []).map(cl => ({
+        id: cl.id,
+        bloom: cl.bloom || 'Vận dụng',
+        text: cl.text
+      }))
+    };
+  }
+
+  _prependCloImportHistory(entries = []) {
+    if (!Array.isArray(entries) || entries.length === 0) return;
+    if (!Array.isArray(this.state.cloImportHistory)) this.state.cloImportHistory = [];
+    this.state.cloImportHistory = dedupeCloImportHistory([...entries, ...this.state.cloImportHistory]);
+  }
+
+  updateCloImportHistoryMappings(historyIds = [], newMappings = []) {
+    if (!Array.isArray(historyIds) || historyIds.length === 0 || !Array.isArray(newMappings) || newMappings.length === 0) return;
+    if (!Array.isArray(this.state.cloImportHistory)) return;
+    const countByCourse = {};
+    for (const m of newMappings) {
+      const code = String(m?.cloId || '').split('.')[0].toUpperCase();
+      if (code) countByCourse[code] = (countByCourse[code] || 0) + 1;
+    }
+    const idSet = new Set(historyIds);
+    let changed = false;
+    for (const item of this.state.cloImportHistory) {
+      if (!idSet.has(item.id)) continue;
+      const cnt = countByCourse[String(item.courseCode || '').toUpperCase()] || 0;
+      if (cnt > 0) {
+        item.mappedSkillsCount = (Number(item.mappedSkillsCount) || 0) + cnt;
+        changed = true;
+      }
+    }
+    if (changed) this.save();
+  }
+
+  deleteCloImportHistoryItem(historyId) {
+    if (!Array.isArray(this.state.cloImportHistory)) return;
+    this.state.cloImportHistory = this.state.cloImportHistory.filter(h => h.id !== historyId);
+    this.save();
+  }
+
+  clearCloImportHistory() {
+    this.state.cloImportHistory = [];
+    this.save();
+  }
+
+  addCourseWithClos(courseObj, proposedMappings = [], newSkills = [], meta = {}) {
+    const normalizedCourse = normalizeCourseScope(courseObj);
+    const code = String(normalizedCourse?.code || '').trim().toUpperCase();
+    if (!code) {
+      return { ok: false, error: 'Vui lòng nhập Mã học phần hợp lệ.' };
+    }
+    const existing = this.state.courses.find(
+      c => String(c.code || '').trim().toUpperCase() === code
+    );
+    if (existing) {
+      return {
+        ok: false,
+        duplicateCode: code,
+        error: `Mã học phần ${code} đã tồn tại.`
+      };
+    }
+
     for (const ns of newSkills) {
       if (!this.state.skills.some(s => s.id === ns.id)) {
         this.state.skills.push(ns);
       }
     }
-    this.state.courses.push(normalizeCourseScope(courseObj));
+    this.state.courses.push(normalizedCourse);
     for (const pm of proposedMappings) {
       this.state.cloMappings.push(pm);
     }
+    const histEntry = this._buildCloHistoryEntry(normalizedCourse, {
+      actionType: 'added',
+      addedClos: (normalizedCourse.clos || []).length,
+      updatedClos: 0,
+      mappedSkillsCount: (proposedMappings || []).length,
+      sourceFile: 'Nhập tay',
+      method: meta.method || 'Nhập tay bởi Admin',
+      idx: 0
+    });
+    this._prependCloImportHistory([histEntry]);
     this.save();
+    return { ok: true, course: normalizedCourse, historyIds: [histEntry.id] };
   }
 
   /**
-   * Nhập hàng loạt Học phần & Chuẩn đầu ra (CLO) từ file PDF cho Quản trị viên:
-   * - Nếu học phần đã tồn tại theo mã HP -> cập nhật thông tin & gộp/cập nhật danh sách CLO
-   * - Nếu học phần chưa tồn tại -> thêm mới học phần cùng toàn bộ CLO
+   * Nhập hàng loạt Học phần & Chuẩn đầu ra (CLO) từ file PDF / Word cho Quản trị viên:
+   * - Sàng lọc nghiêm ngặt: CHẶN mọi mã học phần đã tồn tại trong CSDL hoặc trùng lặp ngay trong cùng đợt nhập
+   * - Mỗi mã học phần chỉ được tồn tại duy nhất 1 bản trong CSDL và Lịch sử nhập CLO
    * - Đồng bộ 1 lần ra database/vlu_career_db.json, 9 tệp CSV và tự kích hoạt reindex E5 chạy nền
    */
-  importCoursesAndClos(importedCourses = []) {
+  importCoursesAndClos(importedCourses = [], meta = {}) {
     if (!Array.isArray(importedCourses) || importedCourses.length === 0) {
       return { ok: false, error: 'Không có học phần/CLO nào để lưu.' };
     }
 
-    let addedCourses = 0;
-    let updatedCourses = 0;
-    let addedClos = 0;
-    let updatedClos = 0;
-    const savedCourseObjects = [];
+    const existingByCode = new Map(
+      (this.state.courses || []).map(c => [String(c.code || '').trim().toUpperCase(), c])
+    );
+    const seenBatchCodes = new Set();
+    const duplicateNotices = [];
+    const duplicateCodes = [];
+    const preparedCourses = [];
 
-    for (const raw of importedCourses) {
+    for (let rawIdx = 0; rawIdx < importedCourses.length; rawIdx++) {
+      const raw = importedCourses[rawIdx];
       const code = String(raw?.code || '').trim().toUpperCase();
       const rawClos = Array.isArray(raw?.clos) ? raw.clos : [];
       const cleanClos = rawClos
@@ -979,63 +1118,72 @@ class Store {
 
       if (!code || cleanClos.length === 0) continue;
 
-      const existingIdx = this.state.courses.findIndex(
-        c => String(c.code || '').trim().toUpperCase() === code
-      );
-
-      if (existingIdx !== -1) {
-        const cur = this.state.courses[existingIdx];
-        const nextClos = [...(cur.clos || [])];
-        for (const cl of cleanClos) {
-          const ci = nextClos.findIndex(x => String(x.id || '').toUpperCase() === cl.id.toUpperCase());
-          if (ci !== -1) {
-            nextClos[ci] = cl;
-            updatedClos++;
-          } else {
-            nextClos.push(cl);
-            addedClos++;
-          }
-        }
-        const merged = normalizeCourseScope({
-          ...cur,
-          name: String(raw.name || cur.name || code).trim(),
-          credits: Math.max(0, Math.min(12, Number(raw.credits) || cur.credits || 3)),
-          group: String(raw.group || cur.group || 'Chuyên ngành').trim(),
-          majorId: raw.majorId || cur.majorId || 'cntt_httt',
-          clos: nextClos
-        });
-        this.state.courses[existingIdx] = merged;
-        savedCourseObjects.push(merged);
-        updatedCourses++;
-      } else {
-        const created = normalizeCourseScope({
-          code,
-          majorId: raw.majorId || 'cntt_httt',
-          name: String(raw.name || `Học phần ${code}`).trim(),
-          credits: Math.max(0, Math.min(12, Number(raw.credits) || 3)),
-          group: String(raw.group || (raw.majorId === 'ALL' ? 'Bắt buộc toàn trường' : 'Chuyên ngành')).trim(),
-          clos: cleanClos
-        });
-        this.state.courses.push(created);
-        savedCourseObjects.push(created);
-        addedCourses++;
-        addedClos += cleanClos.length;
+      if (existingByCode.has(code)) {
+        duplicateCodes.push(code);
+        duplicateNotices.push(`Mã học phần ${code} đã tồn tại.`);
+        continue;
       }
+      if (seenBatchCodes.has(code)) {
+        duplicateCodes.push(code);
+        duplicateNotices.push(`Mã học phần ${code} bị trùng.`);
+        continue;
+      }
+      seenBatchCodes.add(code);
+      preparedCourses.push({ raw, rawIdx, code, cleanClos });
     }
 
-    if (savedCourseObjects.length === 0) {
-      return { ok: false, error: 'Chưa có học phần nào có đầy đủ Mã HP và nội dung CLO hợp lệ.' };
+    if (duplicateCodes.length > 0) {
+      return {
+        ok: false,
+        duplicateCodes,
+        error: duplicateNotices.join(' ')
+      };
     }
 
+    if (preparedCourses.length === 0) {
+      return { ok: false, error: 'Chưa có học phần mới nào có đầy đủ Mã HP và nội dung CLO hợp lệ.' };
+    }
+
+    let addedCourses = 0;
+    let addedClos = 0;
+    const savedCourseObjects = [];
+    const historyEntries = [];
+
+    for (const { raw, rawIdx, code, cleanClos } of preparedCourses) {
+      const created = normalizeCourseScope({
+        code,
+        majorId: raw.majorId || 'cntt_httt',
+        name: String(raw.name || `Học phần ${code}`).trim(),
+        credits: Math.max(0, Math.min(12, Number(raw.credits) || 3)),
+        group: String(raw.group || (raw.majorId === 'ALL' ? 'Bắt buộc toàn trường' : 'Chuyên ngành')).trim(),
+        clos: cleanClos
+      });
+      this.state.courses.push(created);
+      savedCourseObjects.push(created);
+      historyEntries.push(this._buildCloHistoryEntry(created, {
+        actionType: 'added',
+        addedClos: cleanClos.length,
+        updatedClos: 0,
+        mappedSkillsCount: 0,
+        sourceFile: raw.sourceFile || meta.sourceFile || 'Tệp PDF / Word',
+        method: meta.method || 'Nhập từ PDF / Word',
+        idx: rawIdx
+      }));
+      addedCourses++;
+      addedClos += cleanClos.length;
+    }
+
+    this._prependCloImportHistory(historyEntries);
     this.save();
     return {
       ok: true,
       addedCourses,
-      updatedCourses,
+      updatedCourses: 0,
       addedClos,
-      updatedClos,
-      totalClos: addedClos + updatedClos,
-      courses: savedCourseObjects
+      updatedClos: 0,
+      totalClos: addedClos,
+      courses: savedCourseObjects,
+      historyIds: historyEntries.map(h => h.id)
     };
   }
 

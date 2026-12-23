@@ -298,11 +298,11 @@ ${blocks.join('\n\n')}`;
 }
 
 /**
- * Prompt cho Google Gemini bóc tách toàn bộ Học phần & Chuẩn đầu ra (CLO) từ văn bản đề cương PDF
+ * Prompt cho Google Gemini bóc tách toàn bộ Học phần, Khoa/Ngành (mục 1.7) & Chuẩn đầu ra (CLO) từ văn bản đề cương PDF / Word
  */
 export function buildCloPdfExtractionPrompt(rawText, fileName = '', majorName = '') {
   return `Bạn là chuyên gia chuẩn hóa Đề cương chi tiết học phần Trường Đại học Văn Lang.
-Hãy đọc toàn bộ nội dung trích từ file Đề cương (PDF / Word) "${fileName}"${majorName ? ` (Ngành: ${majorName})` : ''} và trích xuất ĐẦY ĐỦ 100% các học phần cùng toàn bộ Chuẩn đầu ra học phần (CLO / CĐR / LO) có trong tài liệu.
+Hãy đọc toàn bộ nội dung trích từ file Đề cương (PDF / Word) "${fileName}"${majorName ? ` (Ngành chỉ định: ${majorName})` : ''} và trích xuất ĐẦY ĐỦ 100% các học phần cùng thông tin Khoa/Ngành phụ trách và toàn bộ Chuẩn đầu ra học phần (CLO / CĐR / LO) có trong tài liệu.
 
 QUY TẮC BẮT BUỘC:
 1. KHÔNG bỏ sót bất kỳ CLO nào trong tài liệu. Nếu file chứa nhiều học phần thì trả về tất cả các học phần.
@@ -310,7 +310,12 @@ QUY TẮC BẮT BUỘC:
 3. Chỉ lấy nội dung mô tả năng lực của CLO, KHÔNG gộp cột mã PLO/PI hay trọng số đánh giá cuối bảng vào cuối câu CLO.
 4. "bloom" PHẢI chọn ĐÚNG 1 trong 6 mức thang Bloom chuẩn tiếng Việt sau (dựa vào cột Bloom trong đề cương hoặc động từ hành động của CLO):
    "Nhớ" | "Hiểu" | "Vận dụng" | "Phân tích" | "Đánh giá" | "Sáng tạo"
-5. Nếu không thấy số tín chỉ trong tài liệu thì để mặc định 3; nếu không thấy mã học phần thì để chuỗi rỗng "".
+5. Trích xuất chính xác thông tin Khoa & Ngành (thường nằm ở mục "1.7. Đơn vị phụ trách" hoặc trang bìa/thông tin chung):
+   - "faculty": Tên Khoa phụ trách biên soạn (vd: "Khoa Công nghệ Thông tin"), lấy từ mục 1.7a hoặc đầu đề cương; không có để "".
+   - "department": Tên Bộ môn phụ trách biên soạn (vd: "Kỹ thuật Phần mềm"), lấy từ mục 1.7a nếu có; không có để "".
+   - "targetMajor": Tên Ngành đào tạo mà học phần giảng dạy cho — ƯU TIÊN TUYỆT ĐỐI mục 1.7b ("Học phần giảng dạy cho ngành: ...") hoặc "Ngành đào tạo" / "Chương trình đào tạo". Nếu đề cương ghi "Tất cả các ngành" hoặc "Toàn trường" thì trả "ALL". Nếu có nhiều ngành thì ghi cách nhau bằng dấu phẩy. Không có thì để "".
+   - "targetMajorCode": Mã ngành 7 chữ số nếu có trong đề cương (vd: "7480201"), không có để "".
+6. Nếu không thấy số tín chỉ trong tài liệu thì để mặc định 3; nếu không thấy mã học phần thì để chuỗi rỗng "".
 
 Trả về DUY NHẤT một JSON array thuần (không thêm văn bản giải thích ngoài JSON) theo đúng cấu trúc:
 [
@@ -319,6 +324,10 @@ Trả về DUY NHẤT một JSON array thuần (không thêm văn bản giải t
     "name": "Tên học phần bằng tiếng Việt",
     "credits": 3,
     "group": "Cơ sở ngành hoặc Chuyên ngành",
+    "faculty": "Khoa Công nghệ Thông tin",
+    "department": "Kỹ thuật Phần mềm",
+    "targetMajor": "Công nghệ Thông tin",
+    "targetMajorCode": "",
     "clos": [
       { "cloNum": 1, "bloom": "Hiểu", "text": "Mô tả đầy đủ Chuẩn đầu ra 1..." },
       { "cloNum": 2, "bloom": "Vận dụng", "text": "Mô tả đầy đủ Chuẩn đầu ra 2..." }
@@ -334,11 +343,12 @@ ${rawText}`;
  * Prompt cho Google Gemini Multimodal Vision đọc ảnh trang PDF Đề cương / CLO bị scan
  */
 export function buildVisionCloPdfPrompt(fileName = '', majorName = '') {
-  return `Hãy đọc trang ảnh Đề cương học phần / Chuẩn đầu ra (CLO) từ file "${fileName}"${majorName ? ` (Ngành: ${majorName})` : ''}.
+  return `Hãy đọc trang ảnh Đề cương học phần / Chuẩn đầu ra (CLO) từ file "${fileName}"${majorName ? ` (Ngành chỉ định: ${majorName})` : ''}.
 YÊU CẦU:
-1. Trích xuất thông tin học phần (Mã học phần, Tên học phần, Số tín chỉ, Nhóm học phần) nếu có trên trang và ĐẦY ĐỦ 100% các dòng Chuẩn đầu ra học phần (CLO / CĐR) hiển thị trên trang này.
-2. Nếu trang ảnh không có bất kỳ CLO nào (ví dụ chỉ là trang bìa hoặc tài liệu tham khảo) thì trả về [].
-3. "bloom" chọn ĐÚNG 1 trong 6 mức: "Nhớ" | "Hiểu" | "Vận dụng" | "Phân tích" | "Đánh giá" | "Sáng tạo".
-4. Trả về DUY NHẤT một JSON array thuần theo mẫu:
-[{"code":"71ITSE40903","name":"Tên học phần","credits":3,"group":"Chuyên ngành","clos":[{"cloNum":1,"bloom":"Vận dụng","text":"Nội dung CLO..."}]}]`;
+1. Trích xuất thông tin học phần nếu có trên trang: Mã học phần ("code"), Tên học phần ("name"), Số tín chỉ ("credits"), Nhóm học phần ("group"), Khoa phụ trách biên soạn ("faculty" — mục 1.7a), Bộ môn ("department" — mục 1.7a), Ngành giảng dạy ("targetMajor" — ưu tiên mục 1.7b "Học phần giảng dạy cho ngành", trả "ALL" nếu toàn trường), Mã ngành 7 số ("targetMajorCode").
+2. Trích xuất ĐẦY ĐỦ 100% các dòng Chuẩn đầu ra học phần (CLO / CĐR) hiển thị trên trang này.
+3. Nếu trang ảnh là trang thông tin chung có Mã HP/Tên HP/Mục 1.7 (Khoa, Ngành) nhưng chưa có bảng CLO, vẫn trả về 1 phần tử với "clos": [] để hệ thống ghép metadata với trang CLO kế tiếp. Nếu trang hoàn toàn không có thông tin học phần lẫn CLO thì trả về [].
+4. "bloom" chọn ĐÚNG 1 trong 6 mức: "Nhớ" | "Hiểu" | "Vận dụng" | "Phân tích" | "Đánh giá" | "Sáng tạo".
+5. Trả về DUY NHẤT một JSON array thuần theo mẫu:
+[{"code":"71ITSE40903","name":"Tên học phần","credits":3,"group":"Chuyên ngành","faculty":"Khoa Công nghệ Thông tin","department":"Kỹ thuật Phần mềm","targetMajor":"Công nghệ Thông tin","targetMajorCode":"","clos":[{"cloNum":1,"bloom":"Vận dụng","text":"Nội dung CLO..."}]}]`;
 }

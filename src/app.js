@@ -132,6 +132,7 @@ const uiState = {
   adminJobSourceFilter: 'ALL',
   adminJobSearch: '',
   adminCourseSearch: '',
+  adminCloHistorySearch: '',
   adminSkillFwFilter: 'ALL',
   adminSkillSearch: '',
   adminDbTable: 'users',
@@ -741,6 +742,15 @@ function bindPageListeners(ctx) {
       if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
   }
+  const admCloHistorySearch = document.getElementById('admin-clo-history-search');
+  if (admCloHistorySearch) {
+    admCloHistorySearch.addEventListener('input', (e) => {
+      uiState.adminCloHistorySearch = e.target.value;
+      render();
+      const inp = document.getElementById('admin-clo-history-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
   const admSkillFw = document.getElementById('admin-skill-fw-filter');
   if (admSkillFw) {
     admSkillFw.addEventListener('change', (e) => { uiState.adminSkillFwFilter = e.target.value; render(); });
@@ -1219,6 +1229,18 @@ document.addEventListener('click', async (e) => {
     render();
     return;
   }
+  if (btn.dataset.viewImportedCourse) {
+    uiState.adminDataMajorFilter = 'ALL';
+    uiState.adminCourseSearch = btn.dataset.viewImportedCourse;
+    uiState.adminDataTab = 'courses';
+    render();
+    return;
+  }
+  if (btn.dataset.deleteCloHistory) {
+    store.deleteCloImportHistoryItem(btn.dataset.deleteCloHistory);
+    showToast('Đã xóa dòng nhật ký khỏi lịch sử nhập CLO.', 'info');
+    return;
+  }
   if (btn.dataset.toggleUser) {
     store.toggleUserStatus(btn.dataset.toggleUser);
     showToast('Đã cập nhật trạng thái tài khoản!', 'success');
@@ -1488,6 +1510,10 @@ document.addEventListener('click', async (e) => {
   } else if (action === 'open-import-clo-pdf-modal') {
     if (user?.role !== 'admin') { showToast('Chỉ Quản trị viên mới có quyền nhập CLO từ PDF.', 'error'); return; }
     openImportCloPdfModal(state);
+  } else if (action === 'clear-clo-history') {
+    if (user?.role !== 'admin') { showToast('Chỉ Quản trị viên mới có quyền xóa nhật ký nhập CLO.', 'error'); return; }
+    store.clearCloImportHistory();
+    showToast('Đã xóa toàn bộ nhật ký lịch sử nhập CLO (các học phần & CLO trong CSDL vẫn được giữ nguyên).', 'info');
   } else if (action === 'open-feedback-modal') {
     openFeedbackModal(user, btn.dataset.target);
   } else if (action === 'open-add-clo-mapping') {
@@ -1816,15 +1842,25 @@ function openAddCourseModal(state) {
   );
   root.querySelector('#modal-add-course').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const submitBtn = e.target.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
-    submitBtn.textContent = '⏳ AI đang phân tích CLO & ánh xạ kỹ năng...';
-
     const fd = new FormData(e.target);
     const majorId = fd.get('majorId');
     const code = String(fd.get('code')).trim().toUpperCase();
     const courseName = String(fd.get('name') || '').trim();
     const cloText = String(fd.get('cloText')).trim();
+
+    // Sàng lọc ngay trước khi gọi AI: chặn tuyệt đối trùng mã học phần đã có trong CSDL
+    const duplicateInDb = (store.state.courses || []).find(
+      c => String(c.code || '').trim().toUpperCase() === code
+    );
+    if (duplicateInDb) {
+      showToast(`Mã học phần ${code} đã tồn tại.`, 'error');
+      return;
+    }
+
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ AI đang phân tích CLO & ánh xạ kỹ năng...';
+
     const cloId = `${code}.CLO1`;
 
     let proposedMappings = [];
@@ -1872,7 +1908,7 @@ function openAddCourseModal(state) {
       }));
     }
 
-    store.addCourseWithClos(
+    const addRes = store.addCourseWithClos(
       {
         code,
         majorId,
@@ -1882,27 +1918,35 @@ function openAddCourseModal(state) {
         clos: [{ id: cloId, bloom: fd.get('bloom'), text: cloText }]
       },
       proposedMappings,
-      newlyCreatedSkills
+      newlyCreatedSkills,
+      { method: usedMethod ? `Nhập tay + AI (${usedMethod})` : 'Nhập tay' }
     );
+    if (!addRes?.ok) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Nạp đề cương & Chạy AI ánh xạ kỹ năng';
+      showToast(addRes?.error || `Mã học phần ${code} đã tồn tại.`, 'error');
+      return;
+    }
     closeModal();
+    uiState.adminDataMajorFilter = 'ALL';
+    uiState.adminCloHistorySearch = '';
+    uiState.adminDataTab = 'clo_history';
+    navigate('admin/data');
     showToast(`Đã nạp học phần ${code} và sinh ${proposedMappings.length} ánh xạ kỹ năng (${usedMethod || 'AI'})!`, 'success');
   });
 }
 
 function openImportCloPdfModal(state) {
   const majors = state.majors || [];
-  const defaultMajor = (uiState.adminDataMajorFilter && uiState.adminDataMajorFilter !== 'ALL' && uiState.adminDataMajorFilter !== 'COMMON')
-    ? uiState.adminDataMajorFilter
-    : 'cntt_httt';
 
   const draft = {
-    majorId: defaultMajor,
-    userSelectedMajor: Boolean(uiState.adminDataMajorFilter && uiState.adminDataMajorFilter !== 'ALL' && uiState.adminDataMajorFilter !== 'COMMON'),
+    majorId: 'AUTO',
+    userSelectedMajor: false,
     loading: false,
     progress: '',
     error: '',
     methods: [],
-    courses: [], // [{ code, name, credits, group, majorId, isExisting, existingCloCount, sourceFile, clos: [{ id, bloom, text }] }]
+    courses: [], // [{ code, name, credits, group, majorId, majorDetection, isExisting, existingCloCount, sourceFile, clos: [{ id, bloom, text }] }]
     autoMapAI: true,
     saving: false
   };
@@ -1918,9 +1962,125 @@ function openImportCloPdfModal(state) {
   const container = root.querySelector('#clo-pdf-modal-content');
 
   const getMajorLabel = (mId) => {
+    if (mId === 'AUTO') return '';
     if (mId === 'ALL') return 'Toàn trường (Môn bắt buộc chung)';
     const m = majors.find(x => x.id === mId);
     return m ? `${m.majorCode ? m.majorCode + ' · ' : ''}${m.name}` : mId;
+  };
+
+  const renderMajorDetectionCallout = (course, ci) => {
+    const det = course.majorDetection;
+    const isLockedMode = draft.userSelectedMajor && draft.majorId !== 'AUTO';
+
+    // Trường hợp 1: Tự nhận diện được Ngành (hoặc Toàn trường)
+    if (det && det.majorId) {
+      const overridden = course.majorId && course.majorId !== det.majorId;
+      const facText = det.faculty || '';
+      const deptText = det.department ? ` · Bộ môn: ${det.department}` : '';
+      const majorDisplay = det.majorId === 'ALL'
+        ? 'Toàn trường (Bắt buộc chung)'
+        : `${det.majorCode ? det.majorCode + ' · ' : ''}${det.majorName}`;
+      const quickIds = det.extraMajorIds?.length ? [det.majorId, ...det.extraMajorIds] : [];
+
+      return `
+        <div class="inset-panel ${overridden ? '' : 'inset-panel-blue'}" style="padding:9px 12px;margin-bottom:10px;">
+          <div class="flex-center flex-wrap" style="gap:6px;">
+            <span class="badge ${det.confidence === 'high' ? 'badge-emerald' : 'badge-blue'}">
+              ${det.confidence === 'high' ? 'Tự nhận diện Khoa & Ngành' : 'Gợi ý Khoa & Ngành'}
+            </span>
+            ${facText ? `<span class="text-xs font-bold" style="color:var(--heading);">${escapeHtml(facText)}</span>` : ''}
+            <span class="text-xs font-bold text-blue">→ ${escapeHtml(majorDisplay)}</span>
+            ${deptText ? `<span class="text-xs text-muted">${escapeHtml(deptText)}</span>` : ''}
+          </div>
+          ${det.source ? `
+            <div class="text-xs text-muted mt-1">
+              Căn cứ: ${escapeHtml(det.source)}${overridden ? ` · <strong style="color:var(--heading);">Đang áp dụng: ${escapeHtml(getMajorLabel(course.majorId))}</strong>` : (isLockedMode ? ' (đang ưu tiên ngành cố định phía trên)' : '')}
+            </div>
+          ` : ''}
+          ${quickIds.length > 1 ? `
+            <div class="flex-center flex-wrap mt-2" style="gap:6px;">
+              <span class="text-xs text-muted">Đề cương ghi nhiều ngành, chọn nhanh:</span>
+              ${quickIds.map(mId => {
+                const mObj = majors.find(x => x.id === mId);
+                if (!mObj) return '';
+                const active = course.majorId === mId;
+                return `<button type="button" class="btn btn-xs ${active ? 'btn-crimson' : ''}" data-cp-quick-major="${ci}:${escapeHtml(mId)}" ${draft.saving ? 'disabled' : ''}>${escapeHtml(mObj.name)}</button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // Trường hợp 2: Chỉ nhận diện được Khoa (Khoa có nhiều ngành) nhưng file không ghi tên ngành cụ thể
+    if (det && det.confidence === 'faculty_only' && det.faculty) {
+      const candidates = (det.facultyMajorCandidates || [])
+        .map(id => majors.find(m => m.id === id))
+        .filter(Boolean);
+      return `
+        <div class="inset-panel" style="padding:9px 12px;margin-bottom:10px;background:var(--amber-soft);border-color:var(--amber-border);">
+          <div class="flex-center flex-wrap" style="gap:6px;">
+            <span class="badge badge-amber">Đã nhận diện Khoa</span>
+            <span class="text-xs font-bold" style="color:var(--heading);">${escapeHtml(det.faculty)}</span>
+            ${det.department ? `<span class="text-xs text-muted">· Bộ môn: ${escapeHtml(det.department)}</span>` : ''}
+          </div>
+          <div class="text-xs text-secondary mt-1">
+            Đề cương chưa ghi rõ tên ngành ở mục 1.7b — hãy chọn nhanh 1 ngành thuộc ${escapeHtml(det.faculty)}:
+          </div>
+          ${candidates.length > 0 ? `
+            <div class="flex-center flex-wrap mt-2" style="gap:6px;">
+              ${candidates.map(mObj => {
+                const active = course.majorId === mObj.id;
+                return `<button type="button" class="btn btn-xs ${active ? 'btn-crimson' : ''}" data-cp-quick-major="${ci}:${escapeHtml(mObj.id)}" ${draft.saving ? 'disabled' : ''}>${escapeHtml(mObj.name)}</button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // Trường hợp 3: Không tìm thấy Khoa/Ngành trong tệp và chưa chọn ngành
+    if (!course.majorId) {
+      return `
+        <div class="inset-panel" style="padding:8px 12px;margin-bottom:10px;background:var(--amber-soft);border-color:var(--amber-border);">
+          <div class="text-xs text-amber font-bold">Chưa tìm thấy thông tin Khoa / Ngành trong tệp đề cương — vui lòng chọn Ngành đào tạo bên dưới trước khi lưu.</div>
+        </div>
+      `;
+    }
+    return '';
+  };
+
+  const getExistingCourseByCode = (rawCode) => {
+    const code = String(rawCode || '').trim().toUpperCase();
+    if (!code) return null;
+    return (store.state.courses || []).find(
+      c => String(c.code || '').trim().toUpperCase() === code
+    ) || null;
+  };
+
+  const getCourseCodeConflict = (rawCode, currentIdx = -1) => {
+    const code = String(rawCode || '').trim().toUpperCase();
+    if (!code) return null;
+    const existing = getExistingCourseByCode(code);
+    if (existing) {
+      return {
+        type: 'db',
+        code,
+        existing,
+        message: `Mã học phần ${code} đã tồn tại.`
+      };
+    }
+    const dupIdx = draft.courses.findIndex(
+      (c, idx) => idx !== currentIdx && String(c.code || '').trim().toUpperCase() === code
+    );
+    if (dupIdx !== -1) {
+      return {
+        type: 'draft',
+        code,
+        message: `Mã học phần ${code} bị trùng trong danh sách.`
+      };
+    }
+    return null;
   };
 
   const syncDomEditsToDraft = () => {
@@ -1940,9 +2100,7 @@ function openImportCloPdfModal(state) {
             cl.id = `${nextCode}${suffix}`;
           });
         }
-        draft.courses[ci].isExisting = state.courses.some(
-          c => String(c.code || '').toUpperCase() === nextCode
-        );
+        draft.courses[ci].isExisting = Boolean(getExistingCourseByCode(nextCode));
       } else {
         draft.courses[ci][field] = el.value;
       }
@@ -1972,18 +2130,20 @@ function openImportCloPdfModal(state) {
     renderModalBody();
 
     const errors = [];
+    const blockedDuplicates = [];
     let addedCourseCount = 0;
-    const majorName = getMajorLabel(draft.majorId);
+    const isAutoMode = draft.majorId === 'AUTO' || !draft.userSelectedMajor;
+    const majorName = isAutoMode ? '' : getMajorLabel(draft.majorId);
 
     for (let i = 0; i < files.length; i++) {
       const f = files[i];
       const res = await extractCoursesAndClosFromPdf(f, {
-        defaultMajorId: draft.majorId,
+        defaultMajorId: isAutoMode ? 'AUTO' : draft.majorId,
         majorName,
         majors,
-        preferDetectedMajor: !draft.userSelectedMajor,
-        existingCourses: state.courses,
-        config: state.config,
+        preferDetectedMajor: isAutoMode,
+        existingCourses: store.state.courses,
+        config: store.state.config,
         onProgress: (msg) => {
           draft.progress = files.length > 1 ? `[Tệp ${i + 1}/${files.length}] ${msg}` : msg;
           const pEl = container.querySelector('#cp-live-progress');
@@ -1996,62 +2156,70 @@ function openImportCloPdfModal(state) {
         continue;
       }
 
-      if (res.method && !draft.methods.includes(res.method)) {
-        draft.methods.push(res.method);
-      }
-
-      // Nếu Admin chưa chọn tay ngành cụ thể và hệ thống tự nhận diện được ngành từ nội dung file -> đồng bộ dropdown chung
-      if (!draft.userSelectedMajor && res.detectedMajorId) {
-        draft.majorId = res.detectedMajorId;
-      }
-
+      let fileAcceptedAny = false;
       for (const course of res.courses) {
-        const chosenMajorId = draft.userSelectedMajor ? draft.majorId : (course.majorId || draft.majorId);
-        const existingDraftIdx = draft.courses.findIndex(
-          c => String(c.code || '').toUpperCase() === String(course.code || '').toUpperCase()
-        );
-        if (existingDraftIdx !== -1) {
-          const target = draft.courses[existingDraftIdx];
-          target.majorId = chosenMajorId;
-          for (const cl of course.clos) {
-            if (!target.clos.some(x => x.text.trim().toLowerCase() === cl.text.trim().toLowerCase())) {
-              const nextNum = target.clos.length + 1;
-              target.clos.push({
-                id: `${target.code}.CLO${nextNum}`,
-                bloom: cl.bloom,
-                text: cl.text
-              });
-            }
-          }
-        } else {
-          draft.courses.push({ ...course, majorId: chosenMajorId });
-          addedCourseCount++;
+        const cleanCode = String(course.code || '').trim().toUpperCase();
+        // 1. Sàng lọc trùng mã HP đã có sẵn trong CSDL -> CHẶN NGAY, không cho nạp lặp
+        const existingInDb = getExistingCourseByCode(cleanCode);
+        if (existingInDb) {
+          blockedDuplicates.push(`Mã học phần ${cleanCode} đã tồn tại.`);
+          continue;
         }
+        // 2. Sàng lọc trùng mã HP trong cùng đợt kéo thả -> CHỈ GIỮ 1 BẢN DUY NHẤT
+        const dupInDraft = draft.courses.some(
+          c => String(c.code || '').trim().toUpperCase() === cleanCode
+        );
+        if (dupInDraft) {
+          blockedDuplicates.push(`Mã học phần ${cleanCode} bị trùng.`);
+          continue;
+        }
+
+        const chosenMajorId = isAutoMode
+          ? (course.majorId || '')
+          : draft.majorId;
+        draft.courses.push({ ...course, code: cleanCode, isExisting: false, majorId: chosenMajorId });
+        addedCourseCount++;
+        fileAcceptedAny = true;
+      }
+
+      if (fileAcceptedAny && res.method && !draft.methods.includes(res.method)) {
+        draft.methods.push(res.method);
       }
     }
 
     draft.loading = false;
     draft.progress = '';
-    if (errors.length > 0) {
-      draft.error = errors.join(' ');
+    const allNotices = [...blockedDuplicates, ...errors];
+    if (allNotices.length > 0) {
+      draft.error = allNotices.join(' ');
     }
     renderModalBody();
-    if (addedCourseCount > 0 || draft.courses.length > 0) {
+    if (addedCourseCount > 0) {
       const totalClos = draft.courses.reduce((s, c) => s + c.clos.length, 0);
-      showToast(`Đã trích xuất ${draft.courses.length} học phần (${totalClos} CLO) — hãy kiểm tra rồi bấm Lưu!`, 'success');
+      const detectedCount = draft.courses.filter(c => c.majorDetection?.majorId).length;
+      const detectMsg = detectedCount > 0 ? ` · Tự nhận diện Khoa/Ngành cho ${detectedCount}/${draft.courses.length} HP` : '';
+      const skipMsg = blockedDuplicates.length > 0 ? ` (đã chặn ${blockedDuplicates.length} mã HP trùng)` : '';
+      showToast(`Đã trích xuất ${addedCourseCount} học phần mới (${totalClos} CLO)${detectMsg}${skipMsg}!`, 'success');
+    } else if (blockedDuplicates.length > 0) {
+      showToast(blockedDuplicates[0], 'error');
+    } else if (errors.length > 0) {
+      showToast(errors[0], 'error');
     }
   };
 
   const renderModalBody = () => {
     const totalClos = draft.courses.reduce((s, c) => s + c.clos.length, 0);
+    const conflictMap = draft.courses.map((c, ci) => getCourseCodeConflict(c.code, ci));
+    const hasAnyConflict = conflictMap.some(Boolean);
 
     container.innerHTML = `
       <div class="stack-md">
         <div class="grid-2" style="gap:12px;align-items:end;">
           <div class="field" style="margin:0;">
-            <label for="cp-major-select">Phạm vi / Ngành áp dụng cho học phần mới *</label>
+            <label for="cp-major-select">Chế độ gán Khoa &amp; Ngành đào tạo</label>
             <select id="cp-major-select" class="select select-sm" ${draft.loading || draft.saving ? 'disabled' : ''}>
-              <option value="ALL" ${draft.majorId === 'ALL' ? 'selected' : ''}>Toàn trường — Môn bắt buộc chung (Thể chất, Anh văn, Đại cương)</option>
+              <option value="AUTO" ${draft.majorId === 'AUTO' ? 'selected' : ''}>Tự động nhận diện Khoa &amp; Ngành từ nội dung đề cương (Khuyên dùng)</option>
+              <option value="ALL" ${draft.majorId === 'ALL' ? 'selected' : ''}>Cố định: Toàn trường — Môn bắt buộc chung (Thể chất, Anh văn, Đại cương)</option>
               ${renderMajorOptgroups(majors, draft.majorId)}
             </select>
           </div>
@@ -2066,12 +2234,12 @@ function openImportCloPdfModal(state) {
         <div id="cp-dropzone" class="dropzone" style="padding:20px 16px;">
           <div class="dropzone-icon" style="width:42px;height:42px;margin-bottom:8px;">${svgIcon(draft.loading ? 'refresh' : 'upload', 20)}</div>
           <div class="font-bold text-sm" style="color:var(--heading);">
-            ${draft.loading ? 'Đang trích xuất Học phần &amp; CLO...' : 'Kéo thả 1 hoặc nhiều file PDF / Word (.docx, .doc) Đề cương CLO vào đây'}
+            ${draft.loading ? 'Đang trích xuất Khoa/Ngành, Học phần &amp; CLO...' : 'Kéo thả 1 hoặc nhiều file PDF / Word (.docx, .doc) Đề cương CLO vào đây'}
           </div>
           ${draft.loading ? `
             <div id="cp-live-progress" class="text-xs font-bold text-blue mt-1 mb-2">${escapeHtml(draft.progress)}</div>
           ` : `
-            <div class="text-xs text-muted mt-1 mb-2">Hỗ trợ Word (.docx, .doc), PDF văn bản và PDF scan ảnh · Tự động nhận diện Mã HP, Tên HP, Tín chỉ, tất cả CLO và mức Bloom</div>
+            <div class="text-xs text-muted mt-1 mb-2">Hỗ trợ Word (.docx, .doc), PDF văn bản và PDF scan ảnh · Tự động nhận diện Khoa/Ngành (mục 1.7), Mã HP, Tên HP, Tín chỉ, tất cả CLO và mức Bloom</div>
           `}
           <input id="cp-file-input" type="file" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" multiple style="display:none;" />
           <button type="button" class="btn btn-crimson btn-sm" id="btn-choose-clo-pdf" ${draft.loading || draft.saving ? 'disabled' : ''}>
@@ -2095,12 +2263,14 @@ function openImportCloPdfModal(state) {
           </div>
 
           <div class="stack-md" style="max-height:380px;overflow-y:auto;padding-right:4px;">
-            ${draft.courses.map((course, ci) => `
-              <div class="inset-panel" style="padding:14px;">
+            ${draft.courses.map((course, ci) => {
+              const conflict = conflictMap[ci];
+              return `
+              <div class="inset-panel" style="padding:14px;${conflict ? 'border-color:var(--vlu-red-border);' : ''}">
                 <div class="flex-between flex-wrap mb-2" style="gap:8px;">
                   <div class="flex-center flex-wrap" style="gap:6px;">
-                    <span class="badge ${course.isExisting ? 'badge-blue' : 'badge-emerald'}">
-                      ${course.isExisting ? `Cập nhật HP hiện có (${course.existingCloCount} CLO cũ)` : 'Học phần mới'}
+                    <span class="badge ${conflict ? 'badge-crimson' : 'badge-emerald'}">
+                      ${conflict ? 'Trùng mã HP — Không thể lưu' : 'Học phần mới (Duy nhất)'}
                     </span>
                     ${course.sourceFile ? `<span class="text-xs text-muted mono">${escapeHtml(course.sourceFile)}</span>` : ''}
                   </div>
@@ -2108,6 +2278,14 @@ function openImportCloPdfModal(state) {
                     ${svgIcon('x', 12)} Bỏ HP này
                   </button>
                 </div>
+
+                ${conflict ? `
+                  <div class="inset-panel inset-panel-crimson text-xs text-crimson font-bold mb-2" style="padding:8px 12px;">
+                    ${escapeHtml(conflict.message)}
+                  </div>
+                ` : ''}
+
+                ${renderMajorDetectionCallout(course, ci)}
 
                 <div class="clo-pdf-course-grid">
                   <div class="field" style="margin:0;">
@@ -2131,8 +2309,9 @@ function openImportCloPdfModal(state) {
                 <div class="field" style="margin:0 0 10px;">
                   <label style="font-size:11px;">Ngành đào tạo của học phần này *</label>
                   <select class="select select-sm" data-cp-course-field="majorId" data-cp-cidx="${ci}" ${draft.saving ? 'disabled' : ''}>
+                    ${!course.majorId ? '<option value="" selected disabled>— Chưa tự nhận diện được, vui lòng chọn Ngành đào tạo —</option>' : ''}
                     <option value="ALL" ${course.majorId === 'ALL' ? 'selected' : ''}>Toàn trường — Môn bắt buộc chung (Thể chất, Anh văn, Đại cương)</option>
-                    ${renderMajorOptgroups(majors, course.majorId || draft.majorId)}
+                    ${renderMajorOptgroups(majors, course.majorId || '')}
                   </select>
                 </div>
 
@@ -2175,7 +2354,8 @@ function openImportCloPdfModal(state) {
                   </button>
                 </div>
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
 
           <div class="inset-panel inset-panel-blue" style="padding:12px 14px;">
@@ -2189,10 +2369,14 @@ function openImportCloPdfModal(state) {
           </div>
 
           <div class="flex-between flex-wrap" style="gap:10px;padding-top:6px;">
-            <span class="text-xs text-muted">Lưu trực tiếp vào CSDL JSON, đồng bộ 9 tệp CSV &amp; cập nhật chỉ mục E5.</span>
+            <span class="text-xs ${hasAnyConflict ? 'text-crimson font-bold' : 'text-muted'}">
+              ${hasAnyConflict
+                ? 'Đang có Mã HP trùng với CSDL hoặc trùng trong danh sách — hãy sửa Mã HP hoặc bấm "Bỏ HP này" để lưu.'
+                : 'Lưu trực tiếp vào CSDL JSON, đồng bộ 9 tệp CSV & cập nhật chỉ mục E5.'}
+            </span>
             <div class="toolbar">
               <button type="button" class="btn btn-sm" id="btn-cancel-clo-pdf" ${draft.saving ? 'disabled' : ''}>Hủy</button>
-              <button type="button" class="btn btn-crimson" id="btn-save-clo-pdf" ${draft.saving ? 'disabled' : ''}>
+              <button type="button" class="btn btn-crimson" id="btn-save-clo-pdf" ${draft.saving || hasAnyConflict ? 'disabled' : ''}>
                 ${svgIcon('check', 15)}
                 <span>${draft.saving ? 'Đang lưu &amp; chạy AI ánh xạ...' : `Lưu ${draft.courses.length} học phần (${totalClos} CLO) vào CSDL`}</span>
               </button>
@@ -2208,13 +2392,49 @@ function openImportCloPdfModal(state) {
       majorSel.addEventListener('change', () => {
         syncDomEditsToDraft();
         draft.majorId = majorSel.value;
-        draft.userSelectedMajor = true;
-        draft.courses.forEach(c => {
-          c.majorId = draft.majorId;
-        });
+        draft.userSelectedMajor = draft.majorId !== 'AUTO';
+        if (draft.majorId === 'AUTO') {
+          // Khôi phục lại ngành tự nhận diện của từng học phần nếu chuyển về chế độ AUTO
+          draft.courses.forEach(c => {
+            if (c.majorDetection?.majorId) c.majorId = c.majorDetection.majorId;
+          });
+        } else {
+          draft.courses.forEach(c => {
+            c.majorId = draft.majorId;
+          });
+        }
         if (draft.courses.length > 0) renderModalBody();
       });
     }
+
+    // Nút chọn nhanh ngành (khi đề cương ghi nhiều ngành ở mục 1.7b hoặc chỉ nhận diện được Khoa)
+    container.querySelectorAll('[data-cp-quick-major]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        syncDomEditsToDraft();
+        const [ciStr, mId] = btn.dataset.cpQuickMajor.split(':');
+        const ci = Number(ciStr);
+        if (draft.courses[ci] && mId) {
+          draft.courses[ci].majorId = mId;
+          renderModalBody();
+        }
+      });
+    });
+
+    // Cập nhật callout khi Admin chỉnh tay dropdown ngành riêng của từng học phần
+    container.querySelectorAll('select[data-cp-course-field="majorId"]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        syncDomEditsToDraft();
+        renderModalBody();
+      });
+    });
+
+    // Kiểm tra trùng mã HP ngay khi Admin sửa tay ô Mã HP
+    container.querySelectorAll('input[data-cp-course-field="code"]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        syncDomEditsToDraft();
+        renderModalBody();
+      });
+    });
 
     const fileInput = container.querySelector('#cp-file-input');
     const chooseBtn = container.querySelector('#btn-choose-clo-pdf');
@@ -2313,7 +2533,7 @@ function openImportCloPdfModal(state) {
           ...c,
           code: String(c.code || '').trim().toUpperCase(),
           name: String(c.name || '').trim(),
-          majorId: c.majorId || draft.majorId,
+          majorId: (c.majorId && c.majorId !== 'AUTO') ? c.majorId : (draft.majorId !== 'AUTO' ? draft.majorId : ''),
           clos: (c.clos || []).filter(cl => String(cl.text || '').trim().length > 0)
         }))
         .filter(c => c.code && c.clos.length > 0);
@@ -2323,11 +2543,29 @@ function openImportCloPdfModal(state) {
         return;
       }
 
+      const missingMajorCourse = validCourses.find(c => !c.majorId);
+      if (missingMajorCourse) {
+        showToast(`Vui lòng chọn Ngành đào tạo cho học phần ${missingMajorCourse.code} trước khi lưu.`, 'error');
+        return;
+      }
+
+      const firstConflict = validCourses
+        .map((c, idx) => getCourseCodeConflict(c.code, idx))
+        .find(Boolean);
+      if (firstConflict) {
+        draft.error = firstConflict.message;
+        renderModalBody();
+        showToast(firstConflict.message, 'error');
+        return;
+      }
+
       draft.saving = true;
       draft.progress = 'Đang lưu Học phần & CLO vào CSDL...';
       renderModalBody();
 
-      const saveRes = store.importCoursesAndClos(validCourses);
+      const saveRes = store.importCoursesAndClos(validCourses, {
+        method: draft.methods.join(' · ') || 'Nhập từ PDF / Word'
+      });
       if (!saveRes.ok) {
         draft.saving = false;
         draft.progress = '';
@@ -2355,6 +2593,7 @@ function openImportCloPdfModal(state) {
         });
         if (mapRes.ok && mapRes.mappings?.length > 0) {
           mappedAdded = store.addCloMappingsBatch(mapRes.mappings);
+          store.updateCloImportHistoryMappings(saveRes.historyIds, mapRes.mappings);
           mappingNote = ` Đã tạo ${mappedAdded} đề xuất ánh xạ kỹ năng chờ Giảng viên duyệt.`;
         } else if (!mapRes.ok) {
           mappingNote = ' (Chưa tự ánh xạ do Service E5 đang tắt — Giảng viên có thể chạy đề xuất sau.)';
@@ -2362,10 +2601,12 @@ function openImportCloPdfModal(state) {
       }
 
       closeModal();
-      uiState.adminDataTab = 'courses';
+      uiState.adminDataMajorFilter = 'ALL';
+      uiState.adminCloHistorySearch = '';
+      uiState.adminDataTab = 'clo_history';
       navigate('admin/data');
       showToast(
-        `Đã nhập thành công ${saveRes.addedCourses} HP mới, cập nhật ${saveRes.updatedCourses} HP (${saveRes.totalClos} CLO).${mappingNote}`,
+        `Đã nhập thành công ${saveRes.addedCourses} học phần mới (${saveRes.totalClos} CLO).${mappingNote}`,
         'success'
       );
     });
