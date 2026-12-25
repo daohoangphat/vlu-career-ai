@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "fluid": true,
+  "functions": {
+    "api/e5.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{ai_service/**,database/crawled_market_jds.json,database/secret.local.json,sample_data/**,src/pages/**,src/styles/**,src/ocr/**,src/nlp/**,src/components/**,*.docx,*.pptx,server.ps1,start.bat}"
+    },
+    "api/gemini.js": {
+      "maxDuration": 60,
+      "excludeFiles": "{ai_service/**,api/_e5_cache/**,database/**,src/**,sample_data/**,*.docx,*.pptx}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/e5/:path*", "destination": "/api/e5?__path=:path*" },
+    { "source": "/api/e5", "destination": "/api/e5?__path=health" }
+  ],
+  "headers": [
+    {
+      "source": "/database/vlu_career_db.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}

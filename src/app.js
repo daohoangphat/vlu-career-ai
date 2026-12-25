@@ -19,6 +19,7 @@ import {
   askCareerChatbot,
   testAIConnection,
   hasLiveAIConfigured,
+  probeServerGeminiStatus,
   getE5Health,
   e5Reindex,
   e5RebuildEquivalences,
@@ -2987,3 +2988,4 @@ store.subscribe(() => render());
 render();
 store.syncFromServer();
 refreshE5Status(false);
+probeServerGeminiStatus(false).then((ok) => { if (ok) render(); });

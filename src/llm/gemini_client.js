@@ -53,12 +53,38 @@ function isQuotaExhaustedError(status, errStatus, errMsg) {
   return /RESOURCE_EXHAUSTED|quota\s*exceeded|rate\s*limit|too\s*many\s*requests/i.test(combined);
 }
 
+let _serverGeminiConfigured = false;
+let _serverGeminiChecked = false;
+
 /**
- * Kiểm tra xem Quản trị viên (Admin) đã cấu hình khóa Google Gemini API hay chưa
+ * Kiểm tra xem Vercel Serverless Proxy (/api/gemini) có gắn GEMINI_API_KEY phía máy chủ hay không
+ */
+export async function probeServerGeminiStatus(force = false) {
+  if (_serverGeminiChecked && !force) return _serverGeminiConfigured;
+  _serverGeminiChecked = true;
+  try {
+    const res = await fetchWithTimeout('/api/gemini', { method: 'GET', cache: 'no-store' }, 4_000);
+    const ct = (res.headers?.get('content-type') || '').toLowerCase();
+    if (res.ok && ct.includes('json')) {
+      const data = await res.json();
+      _serverGeminiConfigured = Boolean(data && data.configured === true);
+      return _serverGeminiConfigured;
+    }
+  } catch {}
+  _serverGeminiConfigured = false;
+  return false;
+}
+
+export function isServerGeminiConfigured() {
+  return _serverGeminiConfigured;
+}
+
+/**
+ * Kiểm tra xem Quản trị viên (Admin) đã cấu hình khóa Google Gemini API (trình duyệt hoặc Vercel server) hay chưa
  */
 export function hasLiveAIConfigured(config) {
   if (!config || config.aiProvider === 'local') return false;
-  return !!String(config.geminiApiKey || '').trim();
+  return !!String(config.geminiApiKey || '').trim() || _serverGeminiConfigured;
 }
 
 export function getActiveAIProviderLabel(config) {
@@ -74,21 +100,23 @@ export function getActiveAIProviderLabel(config) {
  */
 export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBody) {
   const cleanKey = String(apiKey || '').trim();
+  const useServerProxy = !cleanKey && _serverGeminiConfigured;
   const rawPreferred = String(preferredModel || DEFAULT_GEMINI_MODEL).replace(/^models\//i, '').trim();
   const cleanPreferred = (!rawPreferred || STALE_GEMINI_MODELS.has(rawPreferred)) ? DEFAULT_GEMINI_MODEL : rawPreferred;
 
   const isValidGeminiKeyFormat = (k) => k.startsWith('AIza') || k.startsWith('AQ.') || k.length >= 25;
-  if (!isValidGeminiKeyFormat(cleanKey)) {
+  if (!useServerProxy && !isValidGeminiKeyFormat(cleanKey)) {
     return { ok: false, error: 'Khóa Google Gemini API không hợp lệ (cần bắt đầu bằng AQ. hoặc AIza...).' };
   }
 
   // Nếu Admin đổi sang khóa API khác -> xóa bộ nhớ model hết lượt của khóa cũ
-  if (cleanKey !== lastGeminiApiKey) {
+  const effectiveKeySig = useServerProxy ? '__VERCEL_SERVER_PROXY__' : cleanKey;
+  if (effectiveKeySig !== lastGeminiApiKey) {
     exhaustedGeminiModels.clear();
     disabledGeminiEndpoints.clear();
     cachedWorkingGeminiModel = null;
     cachedWorkingEndpointIdx = 0;
-    lastGeminiApiKey = cleanKey;
+    lastGeminiApiKey = effectiveKeySig;
   }
 
   const deadline = Date.now() + TOTAL_CALL_TIMEOUT_MS;
@@ -127,12 +155,14 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
     };
   }
 
-  const baseEndpoints = [
-    (m) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(cleanKey)}`,
-    ...(cleanKey.startsWith('AQ.')
-      ? [(m) => `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(cleanKey)}`]
-      : [])
-  ];
+  const baseEndpoints = useServerProxy
+    ? [() => '/api/gemini']
+    : [
+        (m) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(cleanKey)}`,
+        ...(cleanKey.startsWith('AQ.')
+          ? [(m) => `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(cleanKey)}`]
+          : [])
+      ];
 
   const endpointOrder = baseEndpoints
     .map((_, idx) => idx)
@@ -166,12 +196,15 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
       }
 
       const buildUrl = baseEndpoints[epIdx];
+      const fetchPayload = useServerProxy
+        ? JSON.stringify({ model, requestBody: normalizedBody })
+        : JSON.stringify(normalizedBody);
       let res = await fetchWithTimeout(
         buildUrl(model),
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(normalizedBody)
+          body: fetchPayload
         },
         Math.min(PER_FETCH_TIMEOUT_MS, remainingMs)
       );
@@ -186,7 +219,7 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
             {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(normalizedBody)
+              body: fetchPayload
             },
             Math.min(PER_FETCH_TIMEOUT_MS, retryRemain)
           );
@@ -275,8 +308,8 @@ export async function callGeminiWithAutoModel(apiKey, preferredModel, requestBod
     }
   }
 
-  // Bước dự phòng cuối: chỉ tự dò danh sách model khi CHƯA hết lượt, chưa quá 30s và chưa thử đủ 3 model
-  const skipDiscovery = anyQuotaExhausted || exhaustedGeminiModels.size > 0 || timedOut || attempts >= MAX_MODEL_ATTEMPTS || Date.now() >= deadline;
+  // Bước dự phòng cuối: chỉ tự dò danh sách model khi CHƯA hết lượt, chưa quá 30s, chưa thử đủ 3 model và không dùng proxy
+  const skipDiscovery = useServerProxy || anyQuotaExhausted || exhaustedGeminiModels.size > 0 || timedOut || attempts >= MAX_MODEL_ATTEMPTS || Date.now() >= deadline;
   if (!skipDiscovery) {
     try {
       const remainingMs = deadline - Date.now();
@@ -336,7 +369,7 @@ export async function callGeminiChat(reqPayload, config) {
   const { systemInstruction = '', history = [], userMessage = '' } =
     typeof reqPayload === 'string' ? { userMessage: reqPayload } : reqPayload;
 
-  if (!config || config.aiProvider === 'local' || !config.geminiApiKey?.trim()) {
+  if (!config || config.aiProvider === 'local' || (!config.geminiApiKey?.trim() && !_serverGeminiConfigured)) {
     return { ok: false, error: 'Chưa cấu hình Google Gemini API Key.' };
   }
 
@@ -380,13 +413,14 @@ export async function callGeminiChat(reqPayload, config) {
  */
 export async function testAIConnection(config) {
   const key = String(config?.geminiApiKey || '').trim();
-  if (!key || config?.aiProvider === 'local') {
+  const useProxy = !key && _serverGeminiConfigured;
+  if ((!key && !useProxy) || config?.aiProvider === 'local') {
     return {
       ok: false,
       error: 'Chưa có khóa Google Gemini API (hoặc đang chọn chế độ Local). Vui lòng dán mã Gemini API Key (AQ.... hoặc AIza...) rồi thử lại.'
     };
   }
-  if (!(key.startsWith('AQ.') || key.startsWith('AIza') || key.length >= 25)) {
+  if (!useProxy && !(key.startsWith('AQ.') || key.startsWith('AIza') || key.length >= 25)) {
     return {
       ok: false,
       error: 'Định dạng khóa chưa đúng chuẩn Google Gemini API (khóa hợp lệ bắt đầu bằng "AQ." hoặc "AIza"). Vui lòng kiểm tra lại.'

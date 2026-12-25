@@ -1,0 +1,6 @@
+# Dependencies nhẹ cho Vercel Serverless E5 ONNX API (api/e5.py)
+# Không cài PyTorch / sentence-transformers (~2GB) để giữ bundle < 120 MB và chạy mượt trong 2 GB RAM Hobby.
+fastapi>=0.115.0,<1.0.0
+numpy>=1.26.0,<3.0.0
+onnxruntime>=1.19.0,<2.0.0
+tokenizers>=0.20.0,<1.0.0

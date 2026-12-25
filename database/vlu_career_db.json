@@ -31826,6 +31826,19 @@
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
         "time": "10:49"
+      },
+      {
+        "role": "user",
+        "text": "Tôi muốn cải thiện kỹ năng Phân tích quy trình nghiệp vụ hiện trạng (AS-IS) bằng kỹ thuật phù hợp cho nghề Chuyên viên Phân tích nghiệp vụ (BA) thì nên học lộ trình ra sao?",
+        "time": "09:21"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Rất tuyệt vời khi bạn đã chủ động xác định đúng \"nút thắt\" cần gỡ để tiến thẳng đến mục tiêu thực tập BA. Kỹ năng **Phân tích quy trình nghiệp vụ hiện trạng (AS-IS)** là nền móng cốt lõi mà các nhà tuyển dụng luôn tìm kiếm, nhưng hiện tại đây lại là điểm trống trong bảng điểm của bạn [Basis: KSA:IS2020_BPM_5]. \n\nĐừng lo lắng nhé, với quỹ thời gian tự học ổn định từ **6 – 10 giờ / tuần** cùng phong cách học thực chiến qua mini-project [learningStyle], mình đã vạch sẵn cho bạn một lộ trình gọn gàng trong **3 tuần** để chinh phục kỹ năng này:\n\n* **Tuần 1: Nắm vững lý thuyết & Kỹ thuật khám phá (Khoảng 6-7 giờ)**\n  * *Hành động ngay trong tuần này:* Bạn hãy tìm hiểu các kỹ thuật thu thập thông tin cốt lõi như phỏng vấn (Interview), khảo sát hoặc quan sát trực tiếp để vẽ bức tranh AS-IS [Basis: KSA:IS2020_BPM_3]. Hãy thử áp dụng ngay công cụ **BPMN 2.0** (mô hình hóa quy trình) – bạn có thể tham khảo tài nguyên thực hành môn *Quản lý quy trình nghiệp vụ* (`71ISDT40203`) [CLO:71ISDT40203.CLO1] hoặc học qua các khóa học ngắn về BPMN.\n* **Tuần 2: Thực hành phân tích điểm nghẽn & Nguyên nhân gốc rễ (Khoảng 7-8 giờ)**\n  * *Mục tiêu:* Học cách dùng biểu đồ xương cá (Fishbone) hoặc biểu đồ Pareto để tìm ra điểm nghẽn (bottleneck) trong một quy trình giả lập của doanh nghiệp [Basis: KSA:IS2020_BPM_5].\n* **Tuần 3: Làm Mini-project thực chiến đưa vào CV (Khoảng 8 giờ)**\n  * *Điểm nhấn cho CV:* Hãy chọn một quy trình thực tế quen thuộc (ví dụ: quy trình mượn sách thư viện trường, hoặc quy trình đặt hàng online của một cửa hàng nhỏ) và tự tay viết tài liệu mô tả hiện trạng AS-IS hoàn chỉnh, bao gồm sơ đồ luồng (Workflow) và bảng liệt kê điểm bất hợp lý. \n\nHoàn thành xong 3 bước này, độ phù hợp cho vị trí *Chuyên viên Phân tích nghiệp vụ (BA)* của bạn sẽ tăng vọt và sẵn sàng chinh phục mục tiêu thực tập trong 3–6 tháng tới [shortTermGoal]!\n\nTuần này, bạn có muốn mình hướng dẫn chi tiết cách bắt tay vào vẽ sơ đồ AS-IS đầu tiên cho một quy trình quen thuộc nào đó không?",
+        "provider": "Google Gemini",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "09:21"
       }
     ],
     "SV301": [
@@ -31898,6 +31911,15 @@
   },
   "feedbacks": [
     {
+      "id": "FB6503",
+      "studentId": "SV106",
+      "target": "Chatbot RAG tư vấn hướng nghiệp",
+      "rating": 5,
+      "comment": "Em cảm thấy chưa đúng",
+      "createdAt": "09:22:06 25/12/2026",
+      "status": "new"
+    },
+    {
       "id": "FB6546",
       "studentId": "SV107",
       "target": "Chatbot RAG tư vấn hướng nghiệp",
@@ -31943,8 +31965,8 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "11:19:58 23/12/2026",
-  "_updatedAtTs": 1797999598073,
+  "lastUpdatedAt": "09:22:06 25/12/2026",
+  "_updatedAtTs": 1798165326503,
   "majors": [
     {
       "id": "vlu_7210205",
@@ -57354,6 +57376,13 @@
       },
       "notes": [
         {
+          "id": "MEM_1798165300555_881",
+          "category": "Mục tiêu & kế hoạch",
+          "text": "Muốn học lộ trình cải thiện kỹ năng Phân tích quy trình nghiệp vụ hiện trạng (AS-IS) cho nghề BA.",
+          "source": "auto",
+          "createdAt": "09:21:40 25/12/2026"
+        },
+        {
           "id": "MEM_1797676166665_570",
           "category": "Sở thích nghề nghiệp",
           "text": "Đổi hướng tìm hiểu nghề Business Analyst, cần tư vấn kỹ năng cải thiện dựa trên bảng điểm.",
@@ -57368,9 +57397,9 @@
           "createdAt": "17:08:00 17/12/2026"
         }
       ],
-      "sessionCount": 8,
-      "lastInteractionAt": "10:49:35 23/12/2026",
-      "updatedAt": "17:29:26 19/12/2026"
+      "sessionCount": 9,
+      "lastInteractionAt": "09:21:40 25/12/2026",
+      "updatedAt": "09:21:40 25/12/2026"
     },
     "SV101": {
       "preferences": {

@@ -448,10 +448,49 @@ class Store {
     return fresh;
   }
 
+  async hydrateFromStaticDatabase() {
+    try {
+      const res = await fetch('./database/vlu_career_db.json', { cache: 'no-store' });
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.users) || !Array.isArray(data.courses)) return false;
+
+      const existingKey = String(this.state?.config?.geminiApiKey || '').trim();
+      data.config = normalizeConfig(data.config);
+      if (!data.config.geminiApiKey && existingKey) {
+        data.config.geminiApiKey = existingKey;
+      }
+      ensureMultiMajorState(data);
+
+      const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+      const staticTs = Number(data._updatedAtTs || 0);
+      const localTs = Number(this.state._updatedAtTs || 0);
+      const localLooksLikeOldSeed =
+        (this.state.skills?.length || 0) < 200 ||
+        (this.state.jobRoles?.length || 0) < 50;
+
+      if (!hasLocal || localLooksLikeOldSeed || staticTs > localTs) {
+        const activeSessionId = readSessionUserId() || this.state.currentUserId;
+        data.currentUserId = (activeSessionId && data.users.some(u => u.id === activeSessionId))
+          ? activeSessionId
+          : null;
+        this.state = data;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        } catch {}
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async syncFromServer() {
     try {
       const res = await fetch('/api/state', { cache: 'no-store' });
-      if (!res.ok) {
+      const ct = (res.headers?.get('content-type') || '').toLowerCase();
+      if (!res.ok || !ct.includes('json')) {
+        await this.hydrateFromStaticDatabase();
         this.serverSyncStatus = 'local_only';
         this.notify();
         return;
@@ -493,6 +532,7 @@ class Store {
         this.notify();
       }
     } catch {
+      await this.hydrateFromStaticDatabase();
       this.serverSyncStatus = 'local_only';
       this.notify();
     }

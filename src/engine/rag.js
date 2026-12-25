@@ -7,6 +7,8 @@
 
 export {
   hasLiveAIConfigured,
+  probeServerGeminiStatus,
+  isServerGeminiConfigured,
   getActiveAIProviderLabel,
   callGeminiWithAutoModel,
   callGeminiChat,

@@ -1,0 +1,11 @@
+# Loại bỏ dịch vụ cục bộ & tài liệu nặng khỏi gói deploy Vercel
+ai_service/
+database/secret.local.json
+database/vlu_career_db.backup_*.json
+database/crawled_market_jds.json
+server.ps1
+start.bat
+*.docx
+*.pptx
+~$*
+.git/

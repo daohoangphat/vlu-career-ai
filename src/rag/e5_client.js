@@ -10,9 +10,9 @@ let _e5BaseUrl = E5_PROXY_URL;
 
 const HEALTH_CACHE_TTL_MS = 30_000;        // Cache trạng thái /health sẵn sàng 30 giây
 const HEALTH_OFFLINE_CACHE_TTL_MS = 5_000; // Cache trạng thái offline/loading chỉ 5 giây để tự hồi phục nhanh
-const HEALTH_TIMEOUT_MS = 4_000;       // Timeout kiểm tra /health: 4 giây (đủ cho độ trễ ngrok/internet)
-const SEARCH_TIMEOUT_MS = 15_000;      // Timeout tìm kiếm vector (đủ cho CPU encode + độ trễ mạng)
-const SUGGEST_TIMEOUT_MS = 45_000;     // Timeout gợi ý kỹ năng theo lô
+const HEALTH_TIMEOUT_MS = 8_000;       // Timeout kiểm tra /health: 8 giây (đủ cho cold start Vercel / ngrok)
+const SEARCH_TIMEOUT_MS = 35_000;      // Timeout tìm kiếm vector (đủ cho lần tải ONNX đầu tiên trên Vercel)
+const SUGGEST_TIMEOUT_MS = 60_000;     // Timeout gợi ý kỹ năng theo lô
 const REINDEX_TIMEOUT_MS = 180_000;    // Timeout reindex toàn bộ kho RAG
 const REBUILD_EQ_TIMEOUT_MS = 300_000; // Timeout tính lại bảng tương đương (e5 + Gemini cache)
 
