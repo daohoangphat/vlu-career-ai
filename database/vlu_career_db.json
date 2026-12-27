@@ -425,7 +425,7 @@
       "major": "Hệ thống thông tin (Chuyển đổi số)",
       "cohort": "Khóa 29 (2023 – 2027)",
       "profileTag": "Đã phân tích · Kỹ sư Phần mềm",
-      "targetRoleId": "mkt_topdev_2147019",
+      "targetRoleId": "mkt_vnw_2136576",
       "transcriptHistory": [
         {
           "id": "TR_1797499131568",
@@ -1700,9 +1700,75 @@
       "className": "K29VLU01",
       "major": "Hệ thống thông tin & Công nghệ thông tin",
       "cohort": "Khóa 29 (2023 – 2027)",
-      "profileTag": "Chưa nộp bảng điểm PDF",
-      "targetRoleId": null,
-      "transcriptHistory": []
+      "profileTag": "Đã phân tích · Lập trình viên Web",
+      "targetRoleId": "web_dev",
+      "transcriptHistory": [
+        {
+          "id": "TR_1798375441728",
+          "fileName": "VLU_BangDiem_Mau_KhoaCNTT.pdf",
+          "uploadedAt": "19:44:01 27/12/2026",
+          "confirmed": true,
+          "method": "Trích xuất văn bản PDF trực tiếp (PDF.js · 1 trang)",
+          "rows": [
+            {
+              "code": "71ITSE30503",
+              "name": "Lập trình ứng dụng Web",
+              "credits": 3,
+              "grade": 9.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITDS30103",
+              "name": "Các nền tảng phát triển phần mềm",
+              "credits": 3,
+              "grade": 9,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITIS30103",
+              "name": "Cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 8.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITIS30203",
+              "name": "Hệ quản trị cơ sở dữ liệu",
+              "credits": 3,
+              "grade": 8.2,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISBC30103",
+              "name": "Nhập môn Hệ thống thông tin",
+              "credits": 3,
+              "grade": 7.8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISBC30203",
+              "name": "Phân tích và thiết kế hệ thống",
+              "credits": 3,
+              "grade": 8,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ITSE41103",
+              "name": "Kỹ thuật lấy yêu cầu",
+              "credits": 3,
+              "grade": 6.5,
+              "rowStatus": "graded"
+            },
+            {
+              "code": "71ISDT40703",
+              "name": "Phân tích dữ liệu",
+              "credits": 3,
+              "grade": 7.2,
+              "rowStatus": "graded"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "EXP10",
@@ -5666,8 +5732,9 @@
       "level": 1,
       "confidence": 0.839,
       "model": "e5+gemini (datn-ai)",
-      "status": "pending",
-      "reason": "CLO yêu cầu hiểu biết vững vàng về kiến thức toán học cao cấp."
+      "status": "approved",
+      "reason": "CLO yêu cầu hiểu biết vững vàng về kiến thức toán học cao cấp.",
+      "reviewedAt": "19:36:47 27/12/2026"
     },
     {
       "id": "MREAL_DATN_057",
@@ -5676,8 +5743,9 @@
       "level": 2,
       "confidence": 0.817,
       "model": "e5+gemini (datn-ai)",
-      "status": "pending",
-      "reason": "CLO thực hành và vận dụng các phép tính toán học phân tích."
+      "status": "approved",
+      "reason": "CLO thực hành và vận dụng các phép tính toán học phân tích.",
+      "reviewedAt": "19:36:48 27/12/2026"
     },
     {
       "id": "MREAL_DATN_058",
@@ -5686,8 +5754,9 @@
       "level": 3,
       "confidence": 0.815,
       "model": "e5+gemini (datn-ai)",
-      "status": "pending",
-      "reason": "CLO đánh giá và thực hiện mô phỏng tính toán dựa trên tư duy toán học."
+      "status": "approved",
+      "reason": "CLO đánh giá và thực hiện mô phỏng tính toán dựa trên tư duy toán học.",
+      "reviewedAt": "19:36:48 27/12/2026"
     },
     {
       "id": "MREAL_DATN_059",
@@ -5696,8 +5765,9 @@
       "level": 2,
       "confidence": 0.845,
       "model": "e5+gemini (datn-ai)",
-      "status": "pending",
-      "reason": "CLO vận dụng toán học để giải quyết các vấn đề tính toán."
+      "status": "approved",
+      "reason": "CLO vận dụng toán học để giải quyết các vấn đề tính toán.",
+      "reviewedAt": "19:36:56 27/12/2026"
     },
     {
       "id": "MREAL_DATN_060",
@@ -5706,8 +5776,9 @@
       "level": 1,
       "confidence": 0.857,
       "model": "e5+gemini (datn-ai)",
-      "status": "pending",
-      "reason": "CLO thể hiện tinh thần cải tiến sáng tạo trong kỹ năng tính toán."
+      "status": "approved",
+      "reason": "CLO thể hiện tinh thần cải tiến sáng tạo trong kỹ năng tính toán.",
+      "reviewedAt": "19:36:57 27/12/2026"
     },
     {
       "id": "ME5_245499_1",
@@ -8126,8 +8197,9 @@
       "level": 3,
       "confidence": 0.8833,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Máy tính và Điện tử\" (cosine = 0.883 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Máy tính và Điện tử\" (cosine = 0.883 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:28 27/12/2026"
     },
     {
       "id": "ME5_261449_2",
@@ -8136,8 +8208,9 @@
       "level": 2,
       "confidence": 0.8752,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Viễn thông\" (cosine = 0.875 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Viễn thông\" (cosine = 0.875 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:31 27/12/2026"
     },
     {
       "id": "ME5_261449_3",
@@ -8146,8 +8219,9 @@
       "level": 3,
       "confidence": 0.8893,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Máy tính và Điện tử\" (cosine = 0.889 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Máy tính và Điện tử\" (cosine = 0.889 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:50 27/12/2026"
     },
     {
       "id": "ME5_261449_4",
@@ -8156,8 +8230,9 @@
       "level": 3,
       "confidence": 0.8832,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Lập trình\" (cosine = 0.883 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Lập trình\" (cosine = 0.883 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:52 27/12/2026"
     },
     {
       "id": "ME5_261449_5",
@@ -8166,8 +8241,9 @@
       "level": 2,
       "confidence": 0.8596,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp\" (cosine = 0.860 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp\" (cosine = 0.860 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:34 27/12/2026"
     },
     {
       "id": "ME5_261449_6",
@@ -8176,8 +8252,9 @@
       "level": 2,
       "confidence": 0.856,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Áp dụng kỹ năng quản lý chuyên nghiệp để thiết kế và quản lý tổ chức hệ thống thông tin hiệu quả\" (cosine = 0.856 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Áp dụng kỹ năng quản lý chuyên nghiệp để thiết kế và quản lý tổ chức hệ thống thông tin hiệu quả\" (cosine = 0.856 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:35 27/12/2026"
     },
     {
       "id": "ME5_261449_7",
@@ -8186,8 +8263,9 @@
       "level": 3,
       "confidence": 0.8867,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Khai phá dữ liệu\" (cosine = 0.887 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Khai phá dữ liệu\" (cosine = 0.887 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:52 27/12/2026"
     },
     {
       "id": "ME5_261449_8",
@@ -8196,8 +8274,9 @@
       "level": 3,
       "confidence": 0.8835,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Thu thập dữ liệu CNTT\" (cosine = 0.883 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Thu thập dữ liệu CNTT\" (cosine = 0.883 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:53 27/12/2026"
     },
     {
       "id": "ME5_261449_9",
@@ -8206,8 +8285,9 @@
       "level": 3,
       "confidence": 0.8902,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Kỹ năng nói\" (cosine = 0.890 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Kỹ năng nói\" (cosine = 0.890 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:37 27/12/2026"
     },
     {
       "id": "ME5_261449_10",
@@ -8216,8 +8296,9 @@
       "level": 2,
       "confidence": 0.875,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Thể hiện tinh thần đồng đội, kỹ năng giao tiếp và phát triển phần mềm nhóm\" (cosine = 0.875 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn công nghệ thông tin\" sang kỹ năng \"Thể hiện tinh thần đồng đội, kỹ năng giao tiếp và phát triển phần mềm nhóm\" (cosine = 0.875 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:38 27/12/2026"
     },
     {
       "id": "ME5_261449_11",
@@ -8226,8 +8307,9 @@
       "level": 3,
       "confidence": 0.891,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.891 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.891 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:54 27/12/2026"
     },
     {
       "id": "ME5_261449_12",
@@ -8236,8 +8318,9 @@
       "level": 2,
       "confidence": 0.8773,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Ngôn ngữ lập trình R\" (cosine = 0.877 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Ngôn ngữ lập trình R\" (cosine = 0.877 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:55 27/12/2026"
     },
     {
       "id": "ME5_261449_13",
@@ -8246,8 +8329,9 @@
       "level": 3,
       "confidence": 0.9093,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.909 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.909 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:39 27/12/2026"
     },
     {
       "id": "ME5_261449_14",
@@ -8256,8 +8340,9 @@
       "level": 3,
       "confidence": 0.8849,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình máy tính\" (cosine = 0.885 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình máy tính\" (cosine = 0.885 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:40 27/12/2026"
     },
     {
       "id": "ME5_261449_15",
@@ -8266,8 +8351,9 @@
       "level": 3,
       "confidence": 0.8948,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.895 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.895 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:40 27/12/2026"
     },
     {
       "id": "ME5_261449_16",
@@ -8276,8 +8362,9 @@
       "level": 3,
       "confidence": 0.8837,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Toán học\" (cosine = 0.884 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Toán học\" (cosine = 0.884 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:42 27/12/2026"
     },
     {
       "id": "ME5_261449_17",
@@ -8286,8 +8373,9 @@
       "level": 3,
       "confidence": 0.9052,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.905 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.905 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:44 27/12/2026"
     },
     {
       "id": "ME5_261449_18",
@@ -8296,8 +8384,9 @@
       "level": 3,
       "confidence": 0.8966,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Gỡ lỗi phần mềm\" (cosine = 0.897 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Gỡ lỗi phần mềm\" (cosine = 0.897 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:43 27/12/2026"
     },
     {
       "id": "ME5_261449_19",
@@ -8306,8 +8395,9 @@
       "level": 3,
       "confidence": 0.9111,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.911 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.911 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:45 27/12/2026"
     },
     {
       "id": "ME5_261449_20",
@@ -8316,8 +8406,9 @@
       "level": 3,
       "confidence": 0.8893,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình máy tính\" (cosine = 0.889 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Cơ sở lập trình\" sang kỹ năng \"Lập trình máy tính\" (cosine = 0.889 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:46 27/12/2026"
     },
     {
       "id": "ME5_261449_21",
@@ -8326,8 +8417,9 @@
       "level": 3,
       "confidence": 0.8959,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Viễn thông\" (cosine = 0.896 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Viễn thông\" (cosine = 0.896 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:36:58 27/12/2026"
     },
     {
       "id": "ME5_261449_22",
@@ -8336,8 +8428,9 @@
       "level": 2,
       "confidence": 0.8793,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Giải thích các nguyên lý kiến trúc mạng phân lớp\" (cosine = 0.879 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Giải thích các nguyên lý kiến trúc mạng phân lớp\" (cosine = 0.879 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:00 27/12/2026"
     },
     {
       "id": "ME5_261449_23",
@@ -8346,8 +8439,9 @@
       "level": 3,
       "confidence": 0.8807,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Viễn thông\" (cosine = 0.881 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Viễn thông\" (cosine = 0.881 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:00 27/12/2026"
     },
     {
       "id": "ME5_261449_24",
@@ -8356,8 +8450,9 @@
       "level": 2,
       "confidence": 0.8688,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"mô phỏng mạng ICT\" (cosine = 0.869 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"mô phỏng mạng ICT\" (cosine = 0.869 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:01 27/12/2026"
     },
     {
       "id": "ME5_261449_25",
@@ -8366,8 +8461,9 @@
       "level": 3,
       "confidence": 0.892,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Các công nghệ điện toán đám mây\" (cosine = 0.892 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Các công nghệ điện toán đám mây\" (cosine = 0.892 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:02 27/12/2026"
     },
     {
       "id": "ME5_261449_26",
@@ -8376,8 +8472,9 @@
       "level": 2,
       "confidence": 0.8765,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Viễn thông\" (cosine = 0.876 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Viễn thông\" (cosine = 0.876 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:03 27/12/2026"
     },
     {
       "id": "ME5_261449_27",
@@ -8386,8 +8483,9 @@
       "level": 3,
       "confidence": 0.8873,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Các công nghệ điện toán đám mây\" (cosine = 0.887 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Các công nghệ điện toán đám mây\" (cosine = 0.887 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:04 27/12/2026"
     },
     {
       "id": "ME5_261449_28",
@@ -8396,8 +8494,9 @@
       "level": 2,
       "confidence": 0.8664,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Khảo sát và đánh giá kiến trúc server IT vật lý hoặc đám mây\" (cosine = 0.866 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Khảo sát và đánh giá kiến trúc server IT vật lý hoặc đám mây\" (cosine = 0.866 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:05 27/12/2026"
     },
     {
       "id": "ME5_261449_29",
@@ -8406,8 +8505,9 @@
       "level": 3,
       "confidence": 0.8892,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Bảo mật cơ sở dữ liệu\" (cosine = 0.889 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Bảo mật cơ sở dữ liệu\" (cosine = 0.889 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:12 27/12/2026"
     },
     {
       "id": "ME5_261449_30",
@@ -8416,8 +8516,9 @@
       "level": 2,
       "confidence": 0.8779,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Giải thích các nguyên tắc bảo mật liên quan đến mạng\" (cosine = 0.878 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Nhập môn mạng máy tính và điện toán đám mây\" sang kỹ năng \"Giải thích các nguyên tắc bảo mật liên quan đến mạng\" (cosine = 0.878 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:13 27/12/2026"
     },
     {
       "id": "ME5_261449_31",
@@ -8426,8 +8527,9 @@
       "level": 3,
       "confidence": 0.8868,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Kỹ thuật lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.887 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Kỹ thuật lập trình\" sang kỹ năng \"Lập trình\" (cosine = 0.887 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:37:14 27/12/2026"
     },
     {
       "id": "ME5_261449_32",
@@ -8436,8 +8538,9 @@
       "level": 3,
       "confidence": 0.8821,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Kỹ thuật lập trình\" sang kỹ năng \"Lựa chọn và sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính phù hợp\" (cosine = 0.882 ≥ ngưỡng 0.72)."
+      "status": "approved",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Kỹ thuật lập trình\" sang kỹ năng \"Lựa chọn và sử dụng cấu trúc dữ liệu tuyến tính và phi tuyến tính phù hợp\" (cosine = 0.882 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:38:00 27/12/2026"
     },
     {
       "id": "ME5_261449_33",
@@ -8446,8 +8549,9 @@
       "level": 3,
       "confidence": 0.8869,
       "model": "e5",
-      "status": "pending",
-      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Kỹ thuật lập trình\" sang kỹ năng \"Toán học\" (cosine = 0.887 ≥ ngưỡng 0.72)."
+      "status": "rejected",
+      "reason": "Đề xuất tự động bằng vector ngữ nghĩa e5 cho học phần \"Kỹ thuật lập trình\" sang kỹ năng \"Toán học\" (cosine = 0.887 ≥ ngưỡng 0.72).",
+      "reviewedAt": "19:38:16 27/12/2026"
     },
     {
       "id": "ME5_261449_34",
@@ -30600,7 +30704,7 @@
       "level": 3,
       "confidence": 0.94,
       "model": "seed",
-      "status": "rejected",
+      "status": "approved",
       "reason": "Yêu cầu trực tiếp lập trình PHP Backend và kết nối cơ sở dữ liệu MySQL."
     },
     {
@@ -30614,7 +30718,7 @@
       "level": 2,
       "confidence": 0.69,
       "model": "seed",
-      "status": "rejected",
+      "status": "approved",
       "reason": "e5 tự động ghép do có từ khóa \"di động\" — CẦN CHUYÊN GIA KIỂM TRA (dễ gây nhiễu sang kỹ năng Mobile App)."
     },
     {
@@ -30642,7 +30746,7 @@
       "level": 3,
       "confidence": 0.89,
       "model": "seed",
-      "status": "pending",
+      "status": "approved",
       "reason": "Apache Airflow kết hợp Python tương ứng trực tiếp xây dựng đường ống ETL."
     },
     {
@@ -30656,7 +30760,7 @@
       "level": 3,
       "confidence": 0.95,
       "model": "seed",
-      "status": "pending",
+      "status": "approved",
       "reason": "Yêu cầu cốt lõi về kiểm thử phần mềm và tự động hóa QA."
     },
     {
@@ -30670,7 +30774,7 @@
       "level": 3,
       "confidence": 0.92,
       "model": "seed",
-      "status": "pending",
+      "status": "approved",
       "reason": "Khớp trực tiếp chuẩn mô hình hóa quy trình nghiệp vụ BPMN 2.0."
     },
     {
@@ -31622,7 +31726,7 @@
     "essentialWeight": 1.5,
     "optionalWeight": 0.75,
     "reinforcementFactor": 0.25,
-    "onlyApprovedMappings": false,
+    "onlyApprovedMappings": true,
     "e5Threshold": 0.72,
     "anonymizeBeforeLLM": true,
     "strictCitations": true,
@@ -31645,16 +31749,29 @@
     "SV101": [
       {
         "role": "user",
-        "text": "t phù hợp với ngành gì",
-        "time": "15:56"
+        "text": "Mình phù hợp nhất với vị trí nào hiện tại và vì sao?",
+        "time": "19:17"
       },
       {
         "role": "ai",
-        "text": "Chào bạn! Nhìn vào bảng điểm hiện tại của bạn với GPA tích lũy đạt 3.01/4 (tương đương 7.53/10) qua 31 tín chỉ, mình rất ấn tượng với sự nỗ lực của bạn — đặc biệt là các học phần chuyên ngành làm nền tảng rất tốt như *Lập trình ứng dụng Web* (9.5/10) [CLO:71ITSE30503.CLO3], *Các nền tảng phát triển phần mềm* (9/10) [CLO:71ITDS30103.CLO3], và *Hệ quản trị cơ sở dữ liệu* (8/10) [CLO:71ITIS30203.CLO2]. \n\nDựa trên năng lực hiện tại và mục tiêu ngắn hạn muốn tìm nơi thực tập trong 3–6 tháng tới, định hướng phù hợp và sát với thực tế thị trường nhất cho bạn hiện nay chính là nhóm vị trí **Kỹ sư Phần mềm (Software Engineer)** — mục tiêu mà bạn đang nhắm tới [roadmapProgress]. \n\nCụ thể, hiện tại độ phù hợp của bạn với vai trò này đang ở mức **33.1%**, và chúng ta hoàn toàn có thể nâng lên đến **86.4%** nếu đi đúng lộ trình [roadmapProgress]. Điểm sáng giúp bạn tự tin bước vào ngành này chính là khả năng phân tích đặc tả phần mềm [KSA:ESCO_f28617ad] và giải thích các yêu cầu kỹ thuật [KSA:ESCO_be48353d] rất tốt — minh chứng qua điểm số xuất sắc ở học phần *Các nền tảng phát triển phần mềm* (9/10) [CLO:71ITDS30103.CLO3]. \n\nTuy nhiên, để sẵn sàng bước chân vào môi trường thực tập doanh nghiệp đúng với phong cách học làm đồ án/mini-project thực chiến của bạn, chúng ta cần bù đắp thêm một số kỹ năng còn thiếu. Ưu tiên số một trong tuần này là kỹ năng **Gỡ lỗi phần mềm** [roadmapProgress], vì hiện tại trong bảng điểm chưa ghi nhận học phần chuyên sâu cho mảng này (đạt 0.0/3.0) [Basis]. Với quỹ thời gian tự học ổn định từ 6–10 giờ/tuần, bạn hoàn toàn có thể phân bổ thời gian hợp lý để vừa ôn tập vừa thực hành.\n\nTuần này, bạn có muốn mình cùng bạn phác thảo một mini-project nhỏ để luyện tập ngay kỹ năng gỡ lỗi phần mềm dựa trên nền tảng lập trình web sẵn có không?",
-        "provider": "Google Gemini",
+        "text": "**Kết quả định hướng nghề nghiệp dựa trên bảng điểm đã xác nhận của bạn:**\n\n**Top 3 vị trí phù hợp nhất:**\n1. **Kỹ sư công nghệ thông tin - Quản trị viên phần mềm và dữ liệu (03)** — Độ phù hợp **39%** (dựa trên 1 tin tuyển dụng) [JD:topdev_2147516]\n2. **Trưởng Nhóm Chuyển Đổi Số/ Phát Triển Phần Mềm - Nhà máy Đông Anh (có xe đưa đón)** — Độ phù hợp **37.7%** (1 tin tuyển dụng)\n3. **Java Developer (Junior)** — Độ phù hợp **34.4%** (1 tin tuyển dụng)\n\n**Vì sao Kỹ sư công nghệ thông tin - Quản trị viên... xếp hạng #1?**\n• Học phần **Hệ quản trị cơ sở dữ liệu** đạt **8/10 điểm**, hình thành năng lực **Bảo mật cơ sở dữ liệu** ở mức **2.64/3.0** (P = 0.88) [CLO:71ITIS30203.CLO2] [KSA:IS2020_DIM_4].\n• Học phần **Hệ quản trị cơ sở dữ liệu** đạt **8/10 điểm**, hình thành năng lực **Hệ quản trị cơ sở dữ liệu** ở mức **2.25/3.0** (P = 0.75) [CLO:71ITIS30203.CLO2] [KSA:ESCO_ab1e97ed].\n• Học phần **Các nền tảng phát triển phần mềm** đạt **9/10 điểm**, hình thành năng lực **Lập trình** ở mức **1.62/3.0** (P = 0.54) [CLO:71ITDS30103.CLO4] [KSA:ONET_2.B.3.e].\n\n**Điểm cần bổ sung sớm nhất:** Kỹ năng **Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp** (bạn đang ở mức 0/3.0, thị trường cần 2.3/3.0 — xuất hiện ở 87% JD) [KSA:IS2020_FIS_8].\n\n**Bằng chứng RAG truy xuất trực tiếp (Hybrid BM25 + e5):**\n• **Nhân viên sơ đồ rập (CAD Grading & Pattern Marker)** [JD:topdev_2150361] · cosine e5: 0.8654: Kinh nghiệm yêu cầu: 3 trở lên. Trình độ / Chuyên ngành: Cao đẳng/ Đại học. Yêu cầu ngôn ngữ: Tiếng Anh. Kỹ năng bắt buộc. Proficient in usi…\n• **Phối hợp (O*NET)** [KSA:ONET_2.B.1.b]: Điều chỉnh hành động cá nhân sao cho phù hợp với hành động của người khác.\n• **Xây dựng kế hoạch phát triển nhân lực, đào tạo, thu hút nhân tài và giữ chân nhân viên (IS2020)** [KSA:IS2020_IMS_9] · cosine e5: 0.8643: Xây dựng kế hoạch phát triển nhân lực, đào tạo, thu hút nhân tài và giữ chân nhân viên. Kiến thức: Thu hút nhân tài: xác định, nhận diện và …\n\n\n**Đồng hành theo mục tiêu Kỹ sư Phần mềm** (0/8 bước xong · quỹ tự học 6 – 10 giờ / tuần): Bạn muốn mình chia nhỏ bước **Phân tích đặc tả phần mềm** thành kế hoạch từng ngày trong tuần này không?",
+        "provider": "Local RAG + Hybrid e5 (Gemini tạm gián đoạn)",
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
-        "time": "15:56"
+        "time": "19:17"
+      },
+      {
+        "role": "user",
+        "text": "Nên bắt đầu cải thiện \"Phân tích đặc tả phần mềm\" cho mục tiêu Kỹ sư Phần mềm từ đâu để hiệu quả nhất?",
+        "time": "19:20"
+      },
+      {
+        "role": "ai",
+        "text": "**Phân tích khoảng trống & Lộ trình đề xuất cho nghề Kỹ sư Phần mềm (Software Engineer):**\nHiện tại bạn đạt **25.2%** phù hợp (dựa trên 27 JD). Nếu bù đắp **4 kỹ năng ưu tiên** dưới đây, độ phù hợp dự kiến sẽ tăng lên khoảng **64%**:\n\n**Bước 1. Phân tích đặc tả phần mềm** (Hiện tại 0/3.0 → Cần 2/3.0 · Tác động **+10.1%**) [KSA:ESCO_f28617ad] [JD:topdev_2138248]\n• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên 2/3.0.\n\n**Bước 2. Gỡ lỗi phần mềm** (Hiện tại 0/3.0 → Cần 2.2/3.0 · Tác động **+10.1%**) [KSA:ESCO_2522a6ce] [JD:topdev_2138248]\n• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên 2.2/3.0.\n\n**Bước 3. Cung cấp tài liệu kỹ thuật** (Hiện tại 0/3.0 → Cần 2/3.0 · Tác động **+9.3%**) [KSA:ESCO_04dfd9fb] [JD:topdev_2138248]\n• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên 2/3.0.\n\n**Bước 4. Phát triển mã nguồn hiện thực hóa kiến trúc và thiết kế hệ thống** (Hiện tại 0/3.0 → Cần 2.3/3.0 · Tác động **+9.3%**) [KSA:IS2020_ADP_12] [JD:topdev_2138248]\n• Thực hành đồ án cá nhân tích hợp kỹ năng này để nâng mức thực chiến lên 2.3/3.0.\n\n**Bằng chứng RAG truy xuất trực tiếp (Hybrid BM25 + e5):**\n• **Chuẩn hóa và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan (IS2020)** [KSA:IS2020_ADP_9] · cosine e5: 0.8788: Chuẩn hóa và truyền đạt yêu cầu một cách dễ hiểu cho tất cả các bên liên quan. Kiến thức: Làm việc trong một mô hình thiết kế quen thuộc để …\n• **Phân tích đặc tả phần mềm (ESCO)** [KSA:ESCO_f28617ad] · cosine e5: 0.8743: Đánh giá các đặc tả kỹ thuật của sản phẩm phần mềm hoặc hệ thống chuẩn bị phát triển bằng cách xác định các yêu cầu chức năng và phi chức nă…",
+        "provider": "Local RAG + Hybrid e5 (Gemini tạm gián đoạn)",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "19:20"
       }
     ],
     "SV201": [
@@ -31839,6 +31956,45 @@
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
         "time": "09:21"
+      },
+      {
+        "role": "user",
+        "text": "Mình phù hợp nhất với vị trí nào hiện tại và vì sao?",
+        "time": "19:08"
+      },
+      {
+        "role": "ai",
+        "text": "**Kết quả định hướng nghề nghiệp dựa trên bảng điểm đã xác nhận của bạn:**\n\n**Top 3 vị trí phù hợp nhất:**\n1. **Senior IT BA (Bank - Fintech)** — Độ phù hợp **90.4%** (dựa trên 1 tin tuyển dụng) [JD:vnw_2136576]\n2. **Business Analyst (MES/Chinese speaking)** — Độ phù hợp **87.6%** (1 tin tuyển dụng)\n3. **Kỹ Sư Dữ Liệu Cao Cấp / Kiến Trúc Sư Dữ Liệu (Senior Data Engineer / Data Architect)** — Độ phù hợp **86.3%** (1 tin tuyển dụng)\n\n**Vì sao Senior IT BA (Bank - Fintech) xếp hạng #1?**\n• Học phần **Lý thuyết hệ thống thông tin và thực tiễn** đạt **9.2/10 điểm**, hình thành năng lực **Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp** ở mức **3/3.0** (P = 1.00) [CLO:71ISDT40503.CLO5] [KSA:IS2020_FIS_8].\n• Học phần **Lý thuyết hệ thống thông tin và thực tiễn** đạt **9.2/10 điểm**, hình thành năng lực **Phân tích trường hợp kinh doanh và đánh giá giải pháp hệ thống thông tin phù hợp cho các vấn đề doanh nghiệp** ở mức **3/3.0** (P = 1.00) [CLO:71ISDT40503.CLO5] [KSA:IS2020_FIS_5].\n• Học phần **Nhập môn mạng máy tính và điện toán đám mây** đạt **6.3/10 điểm**, hình thành năng lực **Bảo mật cơ sở dữ liệu** ở mức **2.67/3.0** (P = 0.89) [CLO:71ITNW30103.CLO5] [KSA:IS2020_DIM_4].\n\n**Điểm cần bổ sung sớm nhất:** Kỹ năng **Giải thích vai trò, trách nhiệm và đặc điểm của chuyên gia hệ thống thông tin** (bạn đang ở mức 0.52/3.0, thị trường cần 2.3/3.0 — xuất hiện ở 86% JD) [KSA:IS2020_FIS_3].\n\n**Bằng chứng RAG truy xuất trực tiếp (Hybrid BM25 + e5):**\n• **Nhân viên sơ đồ rập (CAD Grading & Pattern Marker)** [JD:topdev_2150361] · cosine e5: 0.8654: Kinh nghiệm yêu cầu: 3 trở lên. Trình độ / Chuyên ngành: Cao đẳng/ Đại học. Yêu cầu ngôn ngữ: Tiếng Anh. Kỹ năng bắt buộc. Proficient in usi…\n• **Phối hợp (O*NET)** [KSA:ONET_2.B.1.b]: Điều chỉnh hành động cá nhân sao cho phù hợp với hành động của người khác.\n• **Xây dựng kế hoạch phát triển nhân lực, đào tạo, thu hút nhân tài và giữ chân nhân viên (IS2020)** [KSA:IS2020_IMS_9] · cosine e5: 0.8643: Xây dựng kế hoạch phát triển nhân lực, đào tạo, thu hút nhân tài và giữ chân nhân viên. Kiến thức: Thu hút nhân tài: xác định, nhận diện và …\n\n\n**Đồng hành theo mục tiêu Senior IT BA (Bank - Fintech)** (0/2 bước xong · quỹ tự học 6 – 10 giờ / tuần): Bạn muốn mình chia nhỏ bước **Giải thích vai trò, trách nhiệm và đặc điểm của chuyên gia hệ thống thông tin** thành kế hoạch từng ngày trong tuần này không?",
+        "provider": "Local RAG + Hybrid e5 (Gemini tạm gián đoạn)",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "19:08"
+      },
+      {
+        "role": "user",
+        "text": "Mình phù hợp nhất với vị trí nào hiện tại và vì sao?",
+        "time": "19:09"
+      },
+      {
+        "role": "ai",
+        "text": "**Kết quả định hướng nghề nghiệp dựa trên bảng điểm đã xác nhận của bạn:**\n\n**Top 3 vị trí phù hợp nhất:**\n1. **Senior IT BA (Bank - Fintech)** — Độ phù hợp **90.4%** (dựa trên 1 tin tuyển dụng) [JD:vnw_2136576]\n2. **Business Analyst (MES/Chinese speaking)** — Độ phù hợp **87.6%** (1 tin tuyển dụng)\n3. **Kỹ Sư Dữ Liệu Cao Cấp / Kiến Trúc Sư Dữ Liệu (Senior Data Engineer / Data Architect)** — Độ phù hợp **86.3%** (1 tin tuyển dụng)\n\n**Vì sao Senior IT BA (Bank - Fintech) xếp hạng #1?**\n• Học phần **Lý thuyết hệ thống thông tin và thực tiễn** đạt **9.2/10 điểm**, hình thành năng lực **Giải quyết các bài toán tính toán và thiết kế cơ bản bằng phát triển hệ thống thông tin với phương pháp phù hợp** ở mức **3/3.0** (P = 1.00) [CLO:71ISDT40503.CLO5] [KSA:IS2020_FIS_8].\n• Học phần **Lý thuyết hệ thống thông tin và thực tiễn** đạt **9.2/10 điểm**, hình thành năng lực **Phân tích trường hợp kinh doanh và đánh giá giải pháp hệ thống thông tin phù hợp cho các vấn đề doanh nghiệp** ở mức **3/3.0** (P = 1.00) [CLO:71ISDT40503.CLO5] [KSA:IS2020_FIS_5].\n• Học phần **Nhập môn mạng máy tính và điện toán đám mây** đạt **6.3/10 điểm**, hình thành năng lực **Bảo mật cơ sở dữ liệu** ở mức **2.67/3.0** (P = 0.89) [CLO:71ITNW30103.CLO5] [KSA:IS2020_DIM_4].\n\n**Điểm cần bổ sung sớm nhất:** Kỹ năng **Giải thích vai trò, trách nhiệm và đặc điểm của chuyên gia hệ thống thông tin** (bạn đang ở mức 0.52/3.0, thị trường cần 2.3/3.0 — xuất hiện ở 86% JD) [KSA:IS2020_FIS_3].\n\n**Bằng chứng RAG truy xuất trực tiếp (Hybrid BM25 + e5):**\n• **Nhân viên sơ đồ rập (CAD Grading & Pattern Marker)** [JD:topdev_2150361] · cosine e5: 0.8654: Kinh nghiệm yêu cầu: 3 trở lên. Trình độ / Chuyên ngành: Cao đẳng/ Đại học. Yêu cầu ngôn ngữ: Tiếng Anh. Kỹ năng bắt buộc. Proficient in usi…\n• **Phối hợp (O*NET)** [KSA:ONET_2.B.1.b]: Điều chỉnh hành động cá nhân sao cho phù hợp với hành động của người khác.\n• **Xây dựng kế hoạch phát triển nhân lực, đào tạo, thu hút nhân tài và giữ chân nhân viên (IS2020)** [KSA:IS2020_IMS_9] · cosine e5: 0.8643: Xây dựng kế hoạch phát triển nhân lực, đào tạo, thu hút nhân tài và giữ chân nhân viên. Kiến thức: Thu hút nhân tài: xác định, nhận diện và …\n\n\n**Đồng hành theo mục tiêu Senior IT BA (Bank - Fintech)** (0/2 bước xong · quỹ tự học 6 – 10 giờ / tuần): Bạn muốn mình chia nhỏ bước **Giải thích vai trò, trách nhiệm và đặc điểm của chuyên gia hệ thống thông tin** thành kế hoạch từng ngày trong tuần này không?",
+        "provider": "Local RAG + Hybrid e5 (Gemini tạm gián đoạn)",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "19:09"
+      },
+      {
+        "role": "user",
+        "text": "So sánh giữa Senior IT BA (Bank - Fintech) và Business Analyst (MES/Chinese speaking) — hướng nào hợp với mục tiêu của mình hơn?",
+        "time": "19:26"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Nhìn vào hai lựa chọn mà bạn đang cân nhắc, mình thấy cả **Senior IT BA (Bank - Fintech)** (độ phù hợp **90.4%**) [JD:vnw_2136576] và **Business Analyst (MES/Chinese speaking)** (độ phù hợp **87.6%**) [JD:vnw_2134352] đều là những hướng đi rất tiềm năng. \n\nĐể xem hướng nào sát với mục tiêu tìm nơi thực tập trong 3–6 tháng tới của bạn hơn, chúng ta cùng phân tích nhanh một chút nhé:\n\n1. **Về độ tương thích nền tảng hiện tại:**\n   Cả hai vị trí này đều chia sẻ chung những điểm mạnh rất xuất sắc từ bảng điểm của bạn, đặc biệt là năng lực [KSA:IS2020_FIS_8] và [KSA:IS2020_FIS_5] được minh chứng cực tốt qua học phần *Lý thuyết hệ thống thông tin và thực tiễn* đạt **9.2/10** [CLO:71ISDT40503.CLO5], cùng với kỹ năng xác định yêu cầu kinh doanh [KSA:ESCO_0ee94c0a] từ môn *Phân tích và thiết kế hệ thống* (**7.9/10**) [CLO:71ISBC30203.CLO4]. Bạn hoàn toàn có đủ \"vốn liếng\" kỹ thuật cốt lõi cho cả hai.\n\n2. **Về đặc thù công việc và yêu cầu rào cản:**\n   * **Senior IT BA (Bank - Fintech):** Gắn liền với hệ thống tài chính - ngân hàng, đòi hỏi tư duy phân tích dữ liệu và bảo mật [KSA:IS2020_DIM_4]. Điểm cần bù đắp lớn nhất ở vị trí này là kỹ năng [KSA:IS2020_FIS_3]. Tuy nhiên, môi trường ngân hàng/fintech tại Việt Nam rất rộng mở cho sinh viên thực tập công nghệ.\n   * **Business Analyst (MES/Chinese speaking):** Gắn liền với hệ thống sản xuất (Manufacturing Execution System) và điểm đặc thù là yêu cầu giao tiếp bằng tiếng Trung [JD:vnw_2134352]. Nếu bạn không có thế mạnh về tiếng Trung, đây sẽ là một rào cản khá lớn bên cạnh việc cần bổ sung kỹ năng phân tích quy trình hiện trạng AS-IS [KSA:IS2020_BPM_5].\n\nVới mục tiêu ngắn hạn là tìm thực tập BA trong 3–6 tháng tới và quỹ thời gian tự học ổn định **6 – 10 giờ / tuần**, hướng đi **Senior IT BA (Bank - Fintech)** sẽ là lựa chọn thực tế và ít rào cản ngoại ngữ hơn để bạn tập trung bứt phá các kỹ năng công nghệ còn thiếu. \n\nBạn có muốn mình vạch ra kế hoạch hành động cụ thể trong tuần này để xử lý khoảng trống kỹ năng cho hướng đi Senior IT BA không?",
+        "provider": "Google Gemini",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "19:26"
       }
     ],
     "SV301": [
@@ -31870,42 +32026,31 @@
     "SV107": [
       {
         "role": "user",
-        "text": "Mình phù hợp nhất với vị trí nào hiện tại và vì sao?",
-        "time": "15:57"
+        "text": "Giúp mình phác thảo CV và 5 câu hỏi phỏng vấn sát bảng điểm cho vị trí Kỹ sư Dữ liệu (DE)",
+        "time": "19:20"
       },
       {
         "role": "ai",
-        "text": "Chào bạn! Nhìn lại chặng đường vừa qua, mình rất ấn tượng với sự nỗ lực của bạn tại Đại học Văn Lang. Điểm số của bạn có sự bứt phá rất tuyệt vời ở nhiều học phần thực chiến, ví dụ như *Đồ án thực tập* đạt 9.4/10 hay *Lập trình ứng dụng Web* đạt 9.3/10 [snapshotCount: 2]. Với quỹ thời gian tự học ổn định từ 6 – 10 giờ mỗi tuần cùng thế mạnh đọc tài liệu kỹ thuật bằng tiếng Anh ở mức Trung bình – Khá, đây là nền tảng rất vững chắc để bạn bước vào thị trường lao động.\n\nNếu xét theo tình hình hiện tại với mục tiêu tìm nơi thực tập trong 3–6 tháng tới, vị trí đang có độ phù hợp cao nhất và sáng giá nhất cho bạn chính là **Kỹ sư Nền tảng Dữ liệu (Senior Data Platform Engineer)** tại *Công Ty Cổ Phần Tập Đoàn Hòa Phát* với mức độ phù hợp đạt **86.5%** [roleId: mkt_vnw_2143398]. \n\nDưới đây là những điểm tựa giúp bạn ghi điểm mạnh mẽ tại vị trí này:\n- **Giải pháp hệ thống thông tin:** Bạn đã thể hiện rất xuất sắc tư duy giải quyết bài toán và thiết kế hệ thống qua học phần *71ISDT40503 — Lý thuyết hệ thống thông tin và thực tiễn* với điểm số 9.2/10 [CLO: 71ISDT40503.CLO5], đóng góp trực tiếp vào kỹ năng giải quyết bài toán và thiết kế cơ bản [KSA: IS2020_FIS_8].\n- **Quản trị và thiết kế tổ chức:** Cũng từ học phần *Lý thuyết hệ thống thông tin và thực tiễn* (9.2/10) [CLO: 71ISDT40503.CLO2], bạn đã nắm vững cách áp dụng kỹ năng quản lý chuyên nghiệp để thiết kế hệ thống hiệu quả [KSA: IS2020_IMS_1].\n- **Tuân thủ quy định dữ liệu:** Khả năng đảm bảo hệ thống thông tin tuân thủ chính sách và quy định [KSA: IS2020_IMS_6] của bạn được củng cố vững chắc thông qua chuẩn đầu ra [CLO: 71ISDT40503.CLO4] trong cùng học phần này.\n\nBên cạnh đó, vị trí **Chuyên viên Phân tích nghiệp vụ (BA)** tại *Công ty Dịch vụ Số Bưu điện (Vietnam Post Digital)* cũng là một lựa chọn tuyệt vời không kém với độ phù hợp lên đến **85.2%** [roleId: mkt_topdev_2147019], nhờ vào thế mạnh phân tích và thiết kế hệ thống rất nổi trội của bạn.\n\nTuy nhiên, để tiến gần hơn đến các yêu cầu khắt khe của nhóm ngành Dữ liệu, bạn sẽ cần bù đắp thêm một vài điểm nhỏ như kỹ năng áp dụng chuyển đổi dữ liệu [KSA: IS2020_ADP_2] hay phát triển Back-end [KSA: IS2020_WD_6] ở các học phần nền tảng [CLO: 71ITSE30303.CLO3, CLO: 71ITSE30103.CLO5]. \n\nTuần này, với quỹ thời gian tự học của mình, bạn có muốn thử dành ra 2 giờ để ôn tập lại phần truy vấn SQL nâng cao hoặc khám phá trước các nguyên lý về Data Pipeline để chuẩn bị cho kỳ thực tập sắp tới không?",
-        "provider": "Google Gemini",
+        "text": "**Truy vết đóng góp học phần vào Hồ sơ năng lực** (GPA hiện tại: **7.23/10** · 30/49 học phần đã đối chiếu CLO):\n\n• **71NAD210022 — GDQP2: Công tác quốc phòng và an ninh** (Điểm: **7/10**):\n  Môn đại cương / điều kiện (không ánh xạ trực tiếp sang kỹ năng chuyên môn).\n\n• **71ITIS30103 — Cơ sở dữ liệu** (Điểm: **5.1/10**):\n  – Đóng góp vào **Quản trị cơ sở dữ liệu** đạt mức **2.29/3.0** (P = 0.76) thông qua [CLO:71ITIS30103.CLO1] [KSA:ESCO_29fb0fb5].\n  – Đóng góp vào **SQL Server** đạt mức **1.38/3.0** (P = 0.46) thông qua [CLO:71ITIS30103.CLO4] [KSA:ESCO_c062bab3].\n  – Đóng góp vào **Thiết kế cơ sở dữ liệu quan hệ** đạt mức **1.84/3.0** (P = 0.61) thông qua [CLO:71ITIS30103.CLO2] [KSA:IS2020_DIM_2].\n\n• **71ITSE30303 — Cấu trúc dữ liệu và giải thuật** (Điểm: **6.2/10**):\n  – Đóng góp vào **Xây dựng mô hình dữ liệu** đạt mức **1.64/3.0** (P = 0.55) thông qua [CLO:71ITSE30303.CLO5] [KSA:ESCO_fbafa41f].\n  – Đóng góp vào **Mô hình dữ liệu** đạt mức **1.93/3.0** (P = 0.64) thông qua [CLO:71ITSE30303.CLO5] [KSA:ESCO_fecf8a0d].\n  – Đóng góp vào **Toán học** đạt mức **3/3.0** (P = 1) thông qua [CLO:71ITSE30303.CLO1] [KSA:ONET_2.A.1.e].\n\n**Bằng chứng RAG truy xuất trực tiếp (Hybrid BM25 + e5):**\n• **Data Engineer** [JD:vietjobs_17577] · cosine e5: 0.9116: Thành thạo Oracle PL/SQL và có hiểu biết sâu về tối ưu hóa truy vấn, thiết kế logic xử lý dữ liệu. Có kinh nghiệm thực tế với ODI và/hoặc Ap…\n• **Thiết kế lược đồ cơ sở dữ liệu (ESCO)** [KSA:ESCO_6c08403c]: Phác thảo lược đồ cơ sở dữ liệu bằng cách tuân theo các quy tắc của Hệ quản trị cơ sở dữ liệu quan hệ (RDBMS) để tạo ra một nhóm đối tượng đ…",
+        "provider": "Local RAG + Hybrid e5 (Gemini tạm gián đoạn)",
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
-        "time": "15:57"
-      },
+        "time": "19:20"
+      }
+    ],
+    "SV104": [
       {
         "role": "user",
-        "text": "https://www.topcv.vn/tim-viec-lam-cong-nghe-thong-tin-cr257 . việc làm này tôi phù hợp không",
-        "time": "15:58"
+        "text": "Nên bắt đầu cải thiện \"Gỡ lỗi phần mềm\" cho mục tiêu Kỹ sư Phần mềm từ đâu để hiệu quả nhất?",
+        "time": "15:06"
       },
       {
         "role": "ai",
-        "text": "Chào bạn! Link bạn vừa gửi dẫn đến trang tổng hợp việc làm ngành Công nghệ thông tin chung trên TopCV. Do đây là một trang danh mục (category page) chứa hàng trăm, thậm chí hàng ngàn vị trí khác nhau từ nhiều công ty và lĩnh vực đa dạng (như Lập trình viên, Kiểm thử phần mềm, Kỹ sư hệ thống cho đến Quản trị dự án), hệ thống chưa thể chấm điểm chính xác cho một tin tuyển dụng cụ thể được.\n\nTuy nhiên, khi chiếu theo bức tranh năng lực hiện tại của bạn – đặc biệt là thế mạnh rất nổi bật về phân tích hệ thống, tư duy thiết kế giải pháp qua học phần *Lý thuyết hệ thống thông tin và thực tiễn* (9.2/10) [CLO: 71ISDT40503.CLO5] cùng các đồ án thực chiến xuất sắc như *Đồ án thực tập* (9.4/10) [snapshotCount: 2] – thì các nhóm việc làm sau đây trên trang đó sẽ là \"bến đỗ\" cực kỳ phù hợp và có tỉ lệ trúng tuyển cao dành cho bạn:\n\n1. **Nhóm Chuyên viên Phân tích Nghiệp vụ (IT Business Analyst / System Analyst):** Đây là nhóm vị trí bạn có độ phù hợp rất cao (dao động từ **77.7%** đến **85.2%**) nhờ các nền tảng vững chắc từ môn *Phân tích và thiết kế hệ thống* (8.2/10) [CLO: 71ISBC30203.CLO4] và kỹ năng xác định yêu cầu kinh doanh [KSA: ESCO_0ee94c0a].\n2. **Nhóm Kỹ sư Nền tảng Dữ liệu / Quản trị Dữ liệu (Data Platform / Data Engineering):** Với định hướng dài hạn là Kỹ sư Dữ liệu [roadmapProgress], các vị trí liên quan đến xử lý dữ liệu và nền tảng dữ liệu (với mức độ phù hợp lên tới **86.5%**) [roleId: mkt_vnw_2143398] cũng đang vẫy gọi bạn.\n\nĐể không bị \"ngợp\" trước hàng ngàn kết quả trên trang danh mục đó, bạn có thể gõ ngay các từ khóa như *\"Business Analyst\"*, *\"System Analyst\"*, hoặc *\"Data Engineer\"* vào thanh tìm kiếm của trang web để lọc ra những tin tuyển dụng sát sườn nhất với mục tiêu thực tập 3–6 tháng tới của mình nhé.\n\nTuần này, bạn có muốn thử chọn ra một vị trí BA hoặc Data cụ thể từ trang đó, rồi cùng mình săm soi xem bản mô tả công việc (JD) đó yêu cầu những kỹ năng gì để mình phụ bạn chuẩn bị CV nhắm trúng đích luôn không?",
+        "text": "Chào bạn! Nhìn vào bảng điểm của bạn, mình thực sự rất ấn tượng với kết quả học tập vừa qua. Bạn đã đạt GPA hệ 10 rất đáng nể là 8.62 (tương đương 3.45 hệ 4) qua 25 tín chỉ. Đặc biệt, các môn cốt lõi như *Các nền tảng phát triển phần mềm* đạt tới 9.5/10 [CLO:71ITDS30103.CLO4] và *Phân tích và thiết kế hệ thống* đạt 8.9/10 [CLO:71ISBC30203.CLO4]. Nền tảng học thuật này cho thấy bạn có tư duy logic và khả năng nắm bắt kiến thức kỹ thuật rất tốt!\n\nVới mục tiêu ngắn hạn là tìm nơi thực tập trong 3–6 tháng tới và hướng tới vai trò **Kỹ sư Phần mềm (Software Engineer)** [roadmapProgress], việc chúng ta tập trung cải thiện kỹ năng **Gỡ lỗi phần mềm** là một bước đi cực kỳ chiến lược. Hiện tại, kỹ năng này đang là điểm nghẽn khiến độ phù hợp (fitScorePct) với vị trí này ở mức 35.7%, do trong bảng điểm hiện tại chưa ghi nhận học phần chuyên sâu đánh giá kỹ năng này [KSA:ESCO_2522a6ce].\n\nTuy nhiên, bạn hoàn toàn yên tâm vì quỹ thời gian tự học ổn định từ **6 – 10 giờ / tuần** của bạn là con số rất lý tưởng để bứt phá. Theo định hướng làm đồ án và mini-project thực chiến để bỏ CV mà bạn yêu thích, mình gợi ý bạn bắt đầu ngay trong tuần này với 2 bước gọn gàng, sát sườn sau:\n\n1. **Ôn tập lại kỹ thuật gỡ lỗi nền tảng:** Nhắc lại quy trình biên dịch, gỡ lỗi (debugging) và kiểm thử chương trình với các bộ dữ liệu đầu vào [CLO:71ITBS10203.CLO4], kết hợp tìm hiểu thêm về quy trình phân tích kết quả kiểm thử và xử lý lỗi logic [KSA:ESCO_2522a6ce]. Bạn có thể dành khoảng 3-4 giờ đầu tuần để xem lại cách đặt breakpoint, đọc stack trace và sử dụng công cụ debug trong môi trường IDE quen thuộc.\n2. **Thực hành áp dụng vào mini-project:** Dùng 3-4 giờ còn lại trong quỹ thời gian tuần này để lấy một bài tập lớn hoặc đồ án cũ (ví dụ từ môn phát triển phần mềm), chủ động viết thêm các test case nhỏ và cố tình tạo/sửa lỗi logic để rèn phản xạ xử lý vấn đề thực tế.\n\nTuần này, bạn muốn bắt đầu thử nghiệm việc đọc lại các lỗi phát sinh (stack trace) trong một dự án cũ trước, hay chúng ta sẽ cùng thiết kế một mini-project nhỏ để thực hành ngay?",
         "provider": "Google Gemini",
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
-        "time": "15:58"
-      },
-      {
-        "role": "user",
-        "text": "https://www.topcv.vn/viec-lam/senior-it-sales-representative/2382081.html?ta_source=JobSearchList_LinkDetail&u_sr_id=hZBx8kL0FsV9MUIQMy26PbldkSBO9Siiaekwha7u_1797843585",
-        "time": "16:00"
-      },
-      {
-        "role": "ai",
-        "text": "Chào bạn! Mình đã xem kỹ đường dẫn tin tuyển dụng vị trí **Senior IT Sales Representative** mà bạn vừa gửi rồi. \n\nNếu đánh giá dựa trên bức tranh năng lực toàn diện của bạn — với thế mạnh rất sáng ngời về khối ngành Công nghệ thông tin, đặc biệt là tư duy phân tích hệ thống sắc bén qua học phần *Lý thuyết hệ thống thông tin và thực tiễn* (9.2/10) [CLO: 71ISDT40503.CLO5], điểm số ấn tượng ở *Đồ án thực tập* (9.4/10) [snapshotCount: 2], cùng mục tiêu ngắn hạn là tìm kiếm cơ hội thực tập kỹ thuật trong 3–6 tháng tới — thì vị trí **Senior IT Sales Representative (Nhân viên Kinh doanh IT cấp cao)** này **chưa phải là lựa chọn tối ưu nhất** và có độ phù hợp khá thấp đối với hướng đi chuyên môn của bạn.\n\nLý do là vì:\n- **Tính chất công việc:** Vị trí Sales IT thiênêng nhiều về thương mại, đàm phán hợp đồng, tìm kiếm khách hàng và phát triển thị trường các giải pháp công nghệ. Trong khi đó, thế mạnh cốt lõi của bạn được mài giũa qua các học phần kỹ thuật và phân tích hệ thống (như *Phân tích và thiết kế hệ thống* đạt 8.2/10 [CLO: 71ISBC30203.CLO4] hay *Lập trình ứng dụng Web* đạt 9.3/10 [snapshotCount: 2]).\n- **Định hướng phát triển:** Hồ sơ và lộ trình mà bạn đang theo đuổi hướng đến các vai trò chuyên sâu về công nghệ và dữ liệu như Kỹ sư Dữ liệu hay Phân tích nghiệp vụ (BA), nơi bạn có thể trực tiếp áp dụng các kỹ năng chuyên môn kỹ thuật để giải quyết bài toán hệ thống [KSA: IS2020_FIS_8]. Việc rẽ hướng sang Sales IT ngay lúc này có thể khiến bạn bỏ phí những nền tảng chuyên ngành Công nghệ thông tin rất giá trị mà bạn đã dày công tích lũy.\n\nDẫu vậy, nếu bạn muốn thử sức ở các vị trí giao thoa giữa công nghệ và kinh doanh, các công việc như **IT Business Analyst (BA)** hoặc **System Analyst** sẽ là \"cầu nối\" tuyệt vời hơn hẳn. Chúng vừa tận dụng được khả năng giao tiếp, am hiểu hệ thống, vừa giúp bạn giữ vững chuyên môn CNTT đã chọn.\n\nTuần này, với quỹ thời gian tự học từ 6 – 10 giờ, bạn có muốn mình hỗ trợ lọc ra vài tin tuyển dụng đúng chuẩn vị trí **IT Business Analyst** hoặc **Data Engineer** trên TopCV để chúng ta bắt tay vào chuẩn bị một chiếc CV thật chiến cho đợt thực tập sắp tới không?",
-        "provider": "Google Gemini",
-        "retrievedCount": 8,
-        "retrievalMode": "hybrid",
-        "time": "16:00"
+        "time": "15:06"
       }
     ]
   },
@@ -31965,8 +32110,8 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "09:22:06 25/12/2026",
-  "_updatedAtTs": 1798165326503,
+  "lastUpdatedAt": "19:44:01 27/12/2026",
+  "_updatedAtTs": 1798375441827,
   "majors": [
     {
       "id": "vlu_7210205",
@@ -57397,8 +57542,8 @@
           "createdAt": "17:08:00 17/12/2026"
         }
       ],
-      "sessionCount": 9,
-      "lastInteractionAt": "09:21:40 25/12/2026",
+      "sessionCount": 12,
+      "lastInteractionAt": "19:26:07 27/12/2026",
       "updatedAt": "09:21:40 25/12/2026"
     },
     "SV101": {
@@ -57411,8 +57556,8 @@
         "careerNote": ""
       },
       "notes": [],
-      "sessionCount": 1,
-      "lastInteractionAt": "15:56:47 21/12/2026",
+      "sessionCount": 3,
+      "lastInteractionAt": "19:20:21 27/12/2026",
       "updatedAt": null
     },
     "SV107": {
@@ -57433,9 +57578,31 @@
           "createdAt": "15:59:05 21/12/2026"
         }
       ],
-      "sessionCount": 3,
-      "lastInteractionAt": "16:00:10 21/12/2026",
+      "sessionCount": 4,
+      "lastInteractionAt": "19:20:35 27/12/2026",
       "updatedAt": "15:59:05 21/12/2026"
+    },
+    "SV104": {
+      "preferences": {
+        "shortTermGoal": "intern_3m",
+        "learningStyle": "project_based",
+        "mentorTone": "friendly",
+        "weeklyHours": "6_10h",
+        "englishLevel": "intermediate",
+        "careerNote": ""
+      },
+      "notes": [
+        {
+          "id": "MEM_1798272367501_503",
+          "category": "Khó khăn & nỗi lo",
+          "text": "Cần cải thiện kỹ năng gỡ lỗi phần mềm để đạt mục tiêu làm Kỹ sư Phần mềm.",
+          "source": "auto",
+          "createdAt": "15:06:07 26/12/2026"
+        }
+      ],
+      "sessionCount": 1,
+      "lastInteractionAt": "15:06:07 26/12/2026",
+      "updatedAt": "15:06:07 26/12/2026"
     }
   },
   "cloImportHistory": [

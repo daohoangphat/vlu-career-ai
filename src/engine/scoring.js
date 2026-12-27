@@ -124,7 +124,7 @@ export function computeCompetencyProfile(transcriptRows, courses, cloMappings, c
 
   // Lọc ánh xạ hợp lệ theo cấu hình HITL
   const activeMappings = cloMappings.filter(m => {
-    if (m.status === 'rejected') return false;
+    if (m.status === 'rejected' || m.status === 'deprecated') return false;
     if (cfg.onlyApprovedMappings && m.status !== 'approved') return false;
     return true;
   });
@@ -187,34 +187,37 @@ export function computeCompetencyProfile(transcriptRows, courses, cloMappings, c
   }
 
   // Hỗ trợ Đa ngành mở rộng: Với học phần đạt >= 4.0 chưa có đề cương CLO chi tiết, tự động suy luận ngữ nghĩa theo tên môn!
-  for (const row of (transcriptRows || [])) {
-    const st = row.rowStatus || 'graded';
-    if (st === 'in_progress' || st === 'exempt' || st === 'absent' || row.grade === null || row.grade === undefined || row.grade === '' || Number(row.credits) === 0) {
-      continue;
-    }
-    const code = String(row.code || '').trim().toUpperCase();
-    const grade = Math.max(0, Math.min(10, Number(row.grade) || 0));
-    if (!code || grade < 4.0 || coursesCoveredByOfficialClo.has(code)) continue;
+  // Khi bật chế độ Strict HITL (onlyApprovedMappings === true), tắt nhánh suy luận tên môn để bảo đảm 100% kết quả xuất phát từ ánh xạ CLO đã duyệt.
+  if (!cfg.onlyApprovedMappings) {
+    for (const row of (transcriptRows || [])) {
+      const st = row.rowStatus || 'graded';
+      if (st === 'in_progress' || st === 'exempt' || st === 'absent' || row.grade === null || row.grade === undefined || row.grade === '' || Number(row.credits) === 0) {
+        continue;
+      }
+      const code = String(row.code || '').trim().toUpperCase();
+      const grade = Math.max(0, Math.min(10, Number(row.grade) || 0));
+      if (!code || grade < 4.0 || coursesCoveredByOfficialClo.has(code)) continue;
 
-    const inferredList = inferContributionsFromCourseName(row, allSkills, studentMajorId);
-    for (const inf of inferredList) {
-      const rawContribution = (grade / 10.0) * inf.level * inf.bloomWeight;
-      if (!skillBuckets[inf.skillId]) skillBuckets[inf.skillId] = [];
-      skillBuckets[inf.skillId].push({
-        mappingId: `AUTO_${code}_${inf.skillId}`,
-        courseCode: code,
-        courseName: row.name,
-        grade,
-        cloId: inf.cloId,
-        cloText: inf.cloText,
-        bloom: inf.bloom,
-        bloomWeight: inf.bloomWeight,
-        mappingLevel: inf.level,
-        mappingStatus: 'approved',
-        confidence: inf.confidence,
-        reason: inf.cloText,
-        contribution: +rawContribution.toFixed(3)
-      });
+      const inferredList = inferContributionsFromCourseName(row, allSkills, studentMajorId);
+      for (const inf of inferredList) {
+        const rawContribution = (grade / 10.0) * inf.level * inf.bloomWeight;
+        if (!skillBuckets[inf.skillId]) skillBuckets[inf.skillId] = [];
+        skillBuckets[inf.skillId].push({
+          mappingId: `AUTO_${code}_${inf.skillId}`,
+          courseCode: code,
+          courseName: row.name,
+          grade,
+          cloId: inf.cloId,
+          cloText: inf.cloText,
+          bloom: inf.bloom,
+          bloomWeight: inf.bloomWeight,
+          mappingLevel: inf.level,
+          mappingStatus: 'approved',
+          confidence: inf.confidence,
+          reason: inf.cloText,
+          contribution: +rawContribution.toFixed(3)
+        });
+      }
     }
   }
 
