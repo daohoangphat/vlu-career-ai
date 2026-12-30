@@ -3,20 +3,11 @@ import { escapeHtml, svgIcon, renderMajorOptgroups } from '../components/layout.
 
 export function renderLoginPage(state, uiState = {}) {
   const students = state.users.filter(u => u.role === 'student');
-  const courses = state.courses || [];
-  const experts = (state.users || [])
-    .filter(u => u.role === 'expert')
-    .map(ex => ({
-      ...ex,
-      courseCount: courses.filter(c => c.majorId === ex.majorId).length
-    }))
-    .sort((a, b) => b.courseCount - a.courseCount || (a.id === 'EXP01' ? -1 : b.id === 'EXP01' ? 1 : a.id.localeCompare(b.id)));
   const majors = state.majors || [];
   const blockCount = new Set(majors.map(m => m.block || m.faculty).filter(Boolean)).size;
   const totalJds = (state.jobRoles || []).reduce((s, r) => s + (r.jdCount || 0), 0);
   const totalClos = (state.courses || []).reduce((s, c) => s + (c.clos?.length || 0), 0);
   const authTab = uiState.authTab === 'register' ? 'register' : 'login';
-  const regRole = uiState.regRole || 'student';
   const regMajorId = uiState.regMajorId || 'cntt_httt';
   const selectedMajorObj = majors.find(m => m.id === regMajorId) || majors[0];
   const loginEmail = uiState.authEmailDraft !== undefined && uiState.authEmailDraft !== ''
@@ -82,15 +73,14 @@ export function renderLoginPage(state, uiState = {}) {
 
             <form id="login-form" class="stack-sm">
               <div class="field" style="margin-bottom:8px;">
-                <label for="login-email">Email đăng nhập</label>
-                <input id="login-email" name="email" class="input" type="email" autocomplete="username" placeholder="sv101@vanlanguni.vn" value="${escapeHtml(loginEmail)}" required />
+                <label for="login-email">Email / Tên đăng nhập</label>
+                <input id="login-email" name="email" class="input" type="text" autocomplete="username" placeholder="sv101@vanlanguni.vn" value="${escapeHtml(loginEmail)}" required />
               </div>
               <div class="field" style="margin-bottom:10px;">
                 <label for="login-password">Mật khẩu</label>
                 <input id="login-password" name="password" class="input" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." value="${escapeHtml(defaultPw)}" required />
               </div>
-              <div class="flex-between" style="flex-wrap:wrap;gap:8px;">
-                <span class="text-xs text-muted">Mật khẩu demo mặc định: <code class="mono">123</code></span>
+              <div style="display:flex;justify-content:flex-end;">
                 <button type="submit" class="btn btn-crimson">
                   <span>Đăng nhập</span>
                   ${svgIcon('arrowRight', 15)}
@@ -98,28 +88,20 @@ export function renderLoginPage(state, uiState = {}) {
               </div>
             </form>
           ` : `
-            <h2 style="margin:10px 0 4px;font-size:20px;font-weight:800;color:var(--heading);">Tạo tài khoản mới</h2>
-            <p class="text-xs text-muted" style="margin:0 0 14px;">Chọn đúng vai trò và Khoa/Ngành đào tạo để mở không gian làm việc phù hợp.</p>
+            <h2 style="margin:10px 0 4px;font-size:20px;font-weight:800;color:var(--heading);">Tạo tài khoản sinh viên</h2>
+            <p class="text-xs text-muted" style="margin:0 0 14px;">Đăng ký tài khoản Sinh viên và chọn đúng Khoa/Ngành đào tạo tại Đại học Văn Lang.</p>
 
             <form id="register-form" class="stack-sm">
+              <input type="hidden" name="role" value="student" />
               <div class="grid-2" style="gap:10px;">
                 <div class="field" style="margin-bottom:4px;">
                   <label for="reg-name">Họ và tên *</label>
                   <input id="reg-name" class="input input-sm" name="name" placeholder="Nguyễn Văn A" required />
                 </div>
                 <div class="field" style="margin-bottom:4px;">
-                  <label for="reg-role">Vai trò *</label>
-                  <select id="reg-role" class="select select-sm" name="role">
-                    <option value="student" ${regRole === 'student' ? 'selected' : ''}>Sinh viên</option>
-                    <option value="expert" ${regRole === 'expert' ? 'selected' : ''}>Giảng viên (Chuyên gia)</option>
-                    <option value="admin" ${regRole === 'admin' ? 'selected' : ''}>Quản trị viên (Admin)</option>
-                  </select>
+                  <label for="reg-email">Email đăng nhập *</label>
+                  <input id="reg-email" class="input input-sm" type="email" name="email" placeholder="ten.ban@vanlanguni.vn" required />
                 </div>
-              </div>
-
-              <div class="field" style="margin-bottom:4px;">
-                <label for="reg-email">Email đăng nhập *</label>
-                <input id="reg-email" class="input input-sm" type="email" name="email" placeholder="ten.ban@vanlanguni.vn" required />
               </div>
 
               <div class="grid-2" style="gap:10px;">
@@ -133,43 +115,30 @@ export function renderLoginPage(state, uiState = {}) {
                 </div>
               </div>
 
-              ${regRole !== 'admin' ? `
-                <div class="field" style="margin-bottom:4px;">
-                  <label for="reg-major-id">Khối ngành &amp; Ngành đào tạo VLU (${majors.length} ngành) *</label>
-                  <select id="reg-major-id" class="select select-sm" name="majorId">
-                    ${renderMajorOptgroups(majors, regMajorId)}
-                  </select>
-                </div>
-              ` : `
-                <div class="privacy-callout" style="padding:8px 12px;font-size:12px;margin-bottom:4px;">
-                  <strong>Phạm vi Quản trị viên:</strong> Quản trị toàn bộ ${majors.length} ngành đào tạo, kho dữ liệu JD/CLO và cấu hình Hệ thống AI.
-                </div>
-              `}
+              <div class="field" style="margin-bottom:4px;">
+                <label for="reg-major-id">Khối ngành &amp; Ngành đào tạo VLU (${majors.length} ngành) *</label>
+                <select id="reg-major-id" class="select select-sm" name="majorId">
+                  ${renderMajorOptgroups(majors, regMajorId)}
+                </select>
+              </div>
 
-              ${regRole === 'student' ? `
-                <div class="grid-2" style="gap:10px;">
-                  <div class="field" style="margin-bottom:4px;">
-                    <label for="reg-mssv">MSSV (tùy chọn)</label>
-                    <input id="reg-mssv" class="input input-sm mono" name="mssv" placeholder="237..." />
-                  </div>
-                  <div class="field" style="margin-bottom:4px;">
-                    <label for="reg-class">Lớp hành chính</label>
-                    <input id="reg-class" class="input input-sm" name="className" placeholder="K29..." value="K29VLU01" />
-                  </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="field" style="margin-bottom:4px;">
+                  <label for="reg-mssv">MSSV (tùy chọn)</label>
+                  <input id="reg-mssv" class="input input-sm mono" name="mssv" placeholder="237..." />
                 </div>
                 <div class="field" style="margin-bottom:4px;">
-                  <label for="reg-major">Tên chuyên ngành cụ thể</label>
-                  <input id="reg-major" class="input input-sm" name="major" value="${escapeHtml(selectedMajorObj?.name || '')}" placeholder="Nhập tên ngành đào tạo..." />
+                  <label for="reg-class">Lớp hành chính</label>
+                  <input id="reg-class" class="input input-sm" name="className" placeholder="K29..." value="K29VLU01" />
                 </div>
-                <div class="privacy-callout" style="padding:9px 12px;font-size:12px;">
-                  <strong>Quy trình sinh viên:</strong> Tài khoản mới hoàn toàn trống dữ liệu điểm. Sau khi đăng nhập, bạn tải lên <strong>Bảng điểm PDF (.pdf)</strong> để hệ thống phân tích năng lực.
-                </div>
-              ` : `
-                <div class="field" style="margin-bottom:4px;">
-                  <label for="reg-title">Chức danh / Đơn vị công tác</label>
-                  <input id="reg-title" class="input input-sm" name="className" value="${regRole === 'expert' ? `Giảng viên · ${escapeHtml(selectedMajorObj?.faculty || 'Đại học Văn Lang')}` : 'Quản trị viên · Trường Đại học Văn Lang'}" />
-                </div>
-              `}
+              </div>
+              <div class="field" style="margin-bottom:4px;">
+                <label for="reg-major">Tên chuyên ngành cụ thể</label>
+                <input id="reg-major" class="input input-sm" name="major" value="${escapeHtml(selectedMajorObj?.name || '')}" placeholder="Nhập tên ngành đào tạo..." />
+              </div>
+              <div class="privacy-callout" style="padding:9px 12px;font-size:12px;">
+                <strong>Quy trình sinh viên:</strong> Tài khoản mới hoàn toàn trống dữ liệu điểm. Sau khi đăng nhập, bạn tải lên <strong>Bảng điểm PDF (.pdf)</strong> để hệ thống phân tích năng lực.
+              </div>
 
               <label for="reg-auto-login" class="flex-center text-xs text-secondary" style="cursor:pointer;margin-top:2px;">
                 <input id="reg-auto-login" type="checkbox" name="autoLogin" checked />
@@ -186,45 +155,25 @@ export function renderLoginPage(state, uiState = {}) {
           <div class="divider"></div>
 
           <div class="text-xs font-bold text-muted" style="letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">
-            Trải nghiệm nhanh theo 3 vai trò
+            Trải nghiệm nhanh tài khoản mẫu
           </div>
 
-          <div class="demo-role-grid">
-            <button type="button" class="demo-role-btn" data-quick-login="SV101">
-              <span class="role-pill role-student" style="padding:2px 8px;">Sinh viên</span>
-              <strong>SV101</strong>
-              <span>Hồ sơ có sẵn</span>
-            </button>
-            <button type="button" class="demo-role-btn" data-quick-login="EXP01">
-              <span class="role-pill role-expert" style="padding:2px 8px;">Giảng viên</span>
-              <strong>EXP01</strong>
-              <span>HTTT · Cô Quỳnh Mi</span>
-            </button>
-            <button type="button" class="demo-role-btn" data-quick-login="ADM01">
-              <span class="role-pill role-admin" style="padding:2px 8px;">Quản trị viên</span>
-              <strong>ADM01</strong>
-              <span>Vận hành &amp; AI</span>
+          <div style="display:grid;grid-template-columns:1fr;gap:8px;">
+            <button type="button" class="demo-role-btn" style="flex-direction:row;align-items:center;justify-content:space-between;width:100%;padding:11px 14px;" data-quick-login="SV101">
+              <div class="flex-center" style="gap:10px;">
+                <span class="role-pill role-student" style="padding:3px 9px;">Sinh viên</span>
+                <div style="display:flex;flex-direction:column;gap:1px;">
+                  <strong>SV101 · Nguyễn Minh Anh</strong>
+                  <span style="font-size:12px;color:var(--text-muted);">Hồ sơ mẫu có sẵn · Ngành Hệ thống Thông tin</span>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-crimson" style="display:inline-flex;align-items:center;gap:4px;">Vào ngay ${svgIcon('arrowRight', 13)}</span>
             </button>
           </div>
 
           <details class="demo-details">
             <summary>
-              <span>Chọn Giảng viên Chủ nhiệm theo ngành (${experts.length} ngành VLU)</span>
-              ${svgIcon('chevronDown', 14)}
-            </summary>
-            <div class="demo-details-list">
-              ${experts.map(ex => `
-                <button type="button" class="btn btn-xs flex-between" style="width:100%;justify-content:space-between;font-weight:500;" data-quick-login="${ex.id}">
-                  <span style="text-align:left;overflow:hidden;text-overflow:ellipsis;"><strong>${escapeHtml(ex.id)}</strong> · ${escapeHtml(ex.major || ex.name)} <span class="text-muted">(${escapeHtml(ex.name)})</span></span>
-                  <span class="badge ${ex.courseCount > 0 ? 'badge-emerald' : 'badge-slate'}">${ex.courseCount} HP</span>
-                </button>
-              `).join('')}
-            </div>
-          </details>
-
-          <details class="demo-details">
-            <summary>
-              <span>Chọn tài khoản sinh viên khác (${students.length} hồ sơ · ${majors.length} ngành)</span>
+              <span>Chọn tài khoản sinh viên mẫu khác (${students.length} hồ sơ · ${majors.length} ngành)</span>
               ${svgIcon('chevronDown', 14)}
             </summary>
             <div class="demo-details-list">

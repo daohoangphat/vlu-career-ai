@@ -190,7 +190,7 @@ export const INITIAL_USERS = [
   },
   {
     id: 'ADM01',
-    email: 'admin.cntt@vlu.edu.vn',
+    email: 'admin',
     password: '123',
     role: 'admin',
     name: 'Quản trị Hệ thống VLU',

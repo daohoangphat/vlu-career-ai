@@ -259,9 +259,18 @@ function ensureMultiMajorState(stateObj) {
   }));
 
   stateObj.users = (stateObj.users || []).map(u => {
+    if (u.id === 'ADM01') {
+      return {
+        ...u,
+        email: 'admin',
+        password: '123'
+      };
+    }
     if (u.id === 'EXP01') {
       return {
         ...u,
+        email: 'mi.ndq@vlu.edu.vn',
+        password: '123',
         name: 'ThS. Nguyễn Đắc Quỳnh Mi',
         majorId: 'cntt_httt',
         major: 'Hệ thống Thông tin',

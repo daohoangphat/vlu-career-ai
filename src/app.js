@@ -446,6 +446,13 @@ function bindPageListeners(ctx) {
       }
       uiState.authEmailDraft = '';
       if (res.user.role === 'student') resetStudentDraft(res.user);
+      if (res.user.role === 'expert') {
+        uiState.expCourseFilter = 'ALL';
+        uiState.expStatusFilter = 'pending';
+        uiState.expCloIndex = 0;
+        uiState.expEqRoleFilter = 'ALL';
+        uiState.expFbTab = 'pending';
+      }
       showToast(`Chào mừng ${res.user.name}!`, 'success');
       navigate(defaultRouteForRole(res.user.role, res.user));
     });
@@ -497,8 +504,9 @@ function bindPageListeners(ctx) {
       }
 
       const autoLogin = !!registerForm.querySelector('[name="autoLogin"]')?.checked;
-      const roleVal = String(fd.get('role') || 'student');
-      const rawMajorId = roleVal === 'admin' ? 'ALL' : (fd.get('majorId') || 'cntt_httt');
+      // Đăng ký công khai ngoài trang đăng nhập chỉ cho phép tạo tài khoản Sinh viên
+      const roleVal = 'student';
+      const rawMajorId = fd.get('majorId') || 'cntt_httt';
       const chosenMajorObj = (state.majors || []).find(m => m.id === rawMajorId);
 
       const res = store.registerUser({
@@ -507,10 +515,10 @@ function bindPageListeners(ctx) {
         email: fd.get('email'),
         password,
         majorId: rawMajorId,
-        faculty: roleVal === 'admin' ? 'Trường Đại học Văn Lang' : chosenMajorObj?.faculty,
+        faculty: chosenMajorObj?.faculty,
         mssv: fd.get('mssv'),
         className: fd.get('className'),
-        major: roleVal === 'admin' ? 'Quản trị toàn hệ thống' : fd.get('major')
+        major: fd.get('major')
       });
 
       if (!res.ok) {
@@ -996,18 +1004,16 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
-  // Quick Demo Login
+  // Quick Demo Login (chỉ mở cho tài khoản mẫu Sinh viên; Giảng viên và Quản trị viên bắt buộc đăng nhập bằng tài khoản/mật khẩu)
   if (btn.dataset.quickLogin) {
+    const targetUser = (state.users || []).find(u => u.id === btn.dataset.quickLogin);
+    if (!targetUser || targetUser.role !== 'student') {
+      showToast('Tài khoản Giảng viên và Quản trị viên yêu cầu đăng nhập bằng Email và Mật khẩu.', 'warning');
+      return;
+    }
     const res = store.loginById(btn.dataset.quickLogin);
     if (res.ok) {
-      if (res.user.role === 'student') resetStudentDraft(res.user);
-      if (res.user.role === 'expert') {
-        uiState.expCourseFilter = 'ALL';
-        uiState.expStatusFilter = 'pending';
-        uiState.expCloIndex = 0;
-        uiState.expEqRoleFilter = 'ALL';
-        uiState.expFbTab = 'pending';
-      }
+      resetStudentDraft(res.user);
       showToast(`Đã vào nhanh tài khoản ${res.user.name} (${res.user.id}${res.user.major ? ` · ${res.user.major}` : ''})`, 'success');
       navigate(defaultRouteForRole(res.user.role, res.user));
     }

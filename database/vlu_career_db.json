@@ -404,7 +404,7 @@
     },
     {
       "id": "ADM01",
-      "email": "admin.cntt@vlu.edu.vn",
+      "email": "admin",
       "password": "123",
       "role": "admin",
       "name": "Quản trị Hệ thống VLU",
@@ -31772,6 +31772,19 @@
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
         "time": "19:20"
+      },
+      {
+        "role": "user",
+        "text": "Nên bắt đầu cải thiện \"Lập trình\" cho mục tiêu Kỹ sư Phần mềm từ đâu để hiệu quả nhất?",
+        "time": "14:54"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn, nhìn lại bảng điểm Văn Lang của bạn, mình thấy nền tảng Hệ thống Thông tin của bạn thực ra khá vững chắc đấy chứ! Đặc biệt phải kể đến học phần **Lập trình ứng dụng Web** mà bạn đạt tới **9.5/10 điểm** và học phần **Các nền tảng phát triển phần mềm** với **9/10 điểm** [CLO:71ITSE30503.CLO1, CLO:71ITDS30103.CLO4]. Những con số này chứng minh bạn hoàn toàn có khả năng tư duy logic và nắm bắt kỹ thuật rất tốt, chứ không phải con số không tròn trĩnh đâu nhé. \n\nTuy nhiên, khi đối chiếu với yêu cầu thực tế của vị trí **Kỹ sư Phần mềm (Software Engineer)** từ thị trường [JD:topdev_2138248], kỹ năng **Lập trình** đòi hỏi mức độ thực chiến và bao quát rộng hơn [KSA:ONET_2.B.3.e], khiến điểm khớp hiện tại của bạn ở kỹ năng này chưa được ghi nhận đầy đủ từ các môn cơ sở. \n\nVới quỹ thời gian tự học ổn định khoảng **6 – 10 giờ / tuần** và phong cách yêu thích **làm đồ án / mini-project thực chiến để bỏ CV**, mình gợi ý bạn kế hoạch hành động cụ thể ngay trong tuần này như sau:\n\n**1. Bước hành động ngay trong tuần này (Dành ra 2 tiếng):**\n• Hãy chọn ngay một mini-project backend hoặc full-stack nhỏ (ví dụ: Xây dựng một RESTful API quản lý kho hàng đơn giản bằng Node.js hoặc Java Spring Boot, kết hợp cơ sở dữ liệu mà bạn từng học rất tốt ở môn **Hệ quản trị cơ sở dữ liệu** – đạt 8/10 điểm) [CLO:71ITIS30203.CLO2]. \n• Đưa toàn bộ mã nguồn này lên GitHub và thiết lập quy trình Git cơ bản [KSA:ESCO_git001] để làm quen với cách làm việc của lập trình viên chuyên nghiệp.\n\n**2. Tài nguyên gợi ý phù hợp với bạn:**\n• Bạn có thể tham khảo tài nguyên **Full Stack Open — React, Node.js, REST API & PostgreSQL** tương đương với học phần nâng cao **71ITSE41203 · Công nghệ Web nâng cao** (thời lượng khoảng 8 tuần, rất sát với nhịp tự học 6–10 giờ/tuần của bạn) [KSA:ESCO_92f1a104].\n\nBạn thấy hướng tiếp cận bằng cách tự tay dựng một mini-project nhỏ để lấp đầy khoảng trống kỹ năng Lập trình này có vừa sức với lịch trình hiện tại của bạn không?",
+        "provider": "Google Gemini",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "14:54"
       }
     ],
     "SV201": [
@@ -31995,6 +32008,32 @@
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
         "time": "19:26"
+      },
+      {
+        "role": "user",
+        "text": "So sánh giữa Kỹ sư công nghệ thông tin - Quản trị viên... và Trưởng Nhóm Chuyển Đổi Số/ Phát Triển Phầ... — hướng nào hợp với mục tiêu của mình hơn?",
+        "time": "14:13"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Khi đặt hai vị trí **Kỹ sư công nghệ thông tin - Quản trị viên phần mềm và dữ liệu (03)** (tại Dabaco, độ phù hợp **45.5%**) [JD:topdev_2147516] và **Trưởng Nhóm Chuyển Đổi Số/ Phát Triển Phần Mềm** (tại TOTO Vietnam, độ phù hợp **40.2%**) [JD:vnw_2142183] lên bàn cân, chúng ta đang xét đến hai hướng đi gắn liền với mảng hạ tầng phần mềm, quản trị dữ liệu và chuyển đổi số trong doanh nghiệp sản xuất.\n\nĐể xem hướng nào sát với mục tiêu tìm nơi thực tập trong 3–6 tháng tới [shortTermGoal] cùng quỹ thời gian tự học **6 – 10 giờ / tuần** của bạn, chúng ta cùng phân tích nhé:\n\n1. **Về mức độ phù hợp hiện tại dựa trên bảng điểm:**\n   * Cả hai vị trí đều tận dụng rất tốt nền tảng lập trình vững chắc từ học phần *Cơ sở lập trình* đạt **8.1/10** [CLO:71ITBS10203.CLO4] (cùng sự hỗ trợ từ *Nhập môn công nghệ thông tin* **6.7/10** [CLO:71ITBS10103.CLO4] và *Kỹ thuật lập trình* **5.6/10** [CLO:71ITSE30103.CLO4]) giúp bạn đáp ứng tốt kỹ năng lập trình [KSA:ONET_2.B.3.e]. \n   * Bên cạnh đó, học phần *Nhập môn mạng máy tính và điện toán đám mây* đạt **6.3/10** [CLO:71ITNW30103.CLO5] cũng giúp bạn ghi điểm ở phần bảo mật cơ sở dữ liệu [KSA:IS2020_DIM_4].\n\n2. **So sánh sự khác biệt cốt lõi cho mục tiêu thực tập:**\n   * **Kỹ sư công nghệ thông tin - Quản trị viên phần mềm và dữ liệu (Dabaco):** Vị trí này tập trung nhiều hơn vào việc quản trị hệ thống, hỗ trợ phát triển phần mềm doanh nghiệp, xử lý dữ liệu và SQL [JD:topdev_2147516]. Với nền tảng từ các môn cơ sở dữ liệu và lập trình ứng dụng Web (**8.2/10**) [CLO:71ITSE30503.CLO1], bạn có thể tiếp cận công việc quản trị và đọc hiểu mã nguồn thực tế dễ dàng hơn.\n   * **Trưởng Nhóm Chuyển Đổi Số/ Phát Triển Phần Mềm (TOTO Vietnam):** Đúng như tên gọi, đây là vị trí *Trưởng nhóm* đòi hỏi tối thiểu 3 năm kinh nghiệm quản lý và chuyên môn sâu về lập trình hệ thống [JD:vnw_2142183]. Do đó, vị trí này hiện tại quá tầm với một sinh viên đang chuẩn bị bước vào kỳ thực tập ngắn hạn.\n\nVì vậy, hướng đi **Kỹ sư công nghệ thông tin - Quản trị viên phần mềm và dữ liệu** sẽ là lựa chọn thực tế và phù hợp hơn rất nhiều để bạn định hướng thực tập và tích lũy kinh nghiệm thực chiến.\n\nVới quỹ thời gian **6 – 10 giờ / tuần**, bạn có muốn mình hướng dẫn cách ôn tập lại kỹ năng truy vấn SQL và quản trị CSDL để chuẩn bị sẵn sàng cho vị trí này ngay trong tuần này không?",
+        "provider": "Google Gemini",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "14:14"
+      },
+      {
+        "role": "user",
+        "text": "Mình phù hợp nhất với vị trí nào hiện tại và vì sao?",
+        "time": "14:35"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn! Dựa trên bảng điểm cực kỳ xứng đáng với nỗ lực học tập của bạn, vị trí mà bạn đang có độ tương thích cao nhất lúc này chính là **Senior IT BA (Bank - Fintech)** (tại VIB) với mức độ phù hợp là **18.7%** [JD:vnw_2136576]. \n\nMình giải thích vì sao vị trí này lại \"gọi tên\" bạn nhé:\n* Nền tảng vững chắc nhất giúp bạn ghi điểm ở vị trí này đến từ học phần *Lý thuyết hệ thống thông tin và thực tiễn* (bạn đạt điểm số xuất sắc **9.2/10**), giúp hình thành năng lực **Phân tích trường hợp kinh doanh và đánh giá giải pháp hệ thống thông tin phù hợp cho các vấn đề doanh nghiệp** ở mức tối đa **3/3.0** [CLO:71ISDT40503.CLO5] [KSA:IS2020_FIS_5].\n* Bên cạnh đó, học phần *Nhập môn mạng máy tính và điện toán đám mây* đạt **6.3/10** cũng hỗ trợ rất tốt cho kỹ năng **Bảo mật cơ sở dữ liệu** [CLO:71ITNW30103.CLO5] [KSA:IS2020_DIM_4]. \n\nĐúng như ghi nhớ dài hạn mà chúng ta từng trao đổi về việc bạn đang muốn định hướng phát triển kỹ năng Phân tích quy trình nghiệp vụ hiện trạng (AS-IS) để theo đuổi nghề BA, hướng đi này hoàn toàn bám sát mục tiêu tìm nơi thực tập trong 3–6 tháng tới của bạn. Dù hiện tại thị trường yêu cầu khá cao và chúng ta còn vài khoảng trống cần lấp đầy (chẳng hạn như kỹ năng xác định yêu cầu kinh doanh [KSA:ESCO_0ee94c0a]), với quỹ thời gian tự học ổn định **6 – 10 giờ / tuần**, mình hoàn toàn tin bạn có thể bứt phá được.\n\nTuần này, bạn có muốn mình hướng dẫn bước đầu tiên để ôn lại kỹ thuật phân tích quy trình nghiệp vụ phù hợp với phong cách làm đồ án thực chiến của bạn không?",
+        "provider": "Google Gemini",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "14:35"
       }
     ],
     "SV301": [
@@ -32036,6 +32075,19 @@
         "retrievedCount": 8,
         "retrievalMode": "hybrid",
         "time": "19:20"
+      },
+      {
+        "role": "user",
+        "text": "Mình phù hợp nhất với vị trí nào hiện tại và vì sao?",
+        "time": "14:36"
+      },
+      {
+        "role": "ai",
+        "text": "Chào bạn, người đồng hành Văn Lang thân mến! \n\nNhìn lại chặng đường học tập vừa qua của bạn, mình thực sự ấn tượng với sự tiến bộ rõ rệt trong bảng điểm của bạn. Điểm GPA hiện tại ở mức **7.23/10 (tương đương 2.89/4)** với tổng số **117 tín chỉ** tích lũy là một nỗ lực rất đáng ghi nhận. Đặc biệt, những học phần thực chiến gần đây như *Đồ án thực tập* đạt **9.4**, *Lập trình ứng dụng Web* đạt **9.3** [71ITSE30503] hay *Lý thuyết hệ thống thông tin và thực tiễn* đạt **9.2** [71ISDT40503] cho thấy bạn đang bứt phá rất mạnh mẽ ở giai đoạn cuối năm đại học. \n\nKhi đối chiếu toàn bộ hồ sơ năng lực của bạn với 224 vị trí việc làm trên thị trường, vị trí hiện tại đang có độ phù hợp cao nhất (fit score) là **Kỹ sư công nghệ thông tin - Quản trị viên phần mềm và dữ liệu (03)** tại Công ty Cổ phần Tập đoàn Dabaco Việt Nam [mkt_topdev_2147516] với mức độ phù hợp là **45.5%**. \n\n**Vì sao bạn lại phù hợp nhất với vị trí này?**\n* **Nền tảng lập trình và mạng nền tảng:** Bạn đã thể hiện khá tốt năng lực qua các học phần cốt lõi như *Cơ sở lập trình* (5.9/10) với chuẩn đầu ra [CLO:71ITBS10203.CLO4] đóng góp trực tiếp vào kỹ năng **Lập trình** [KSA:ONET_2.B.3.e], hay *Nhập môn mạng máy tính và điện toán đám mây* (6.4/10) đóng góp vào kỹ năng **Bảo mật cơ sở dữ liệu** [CLO:71ITNW30103.CLO5] [KSA:IS2020_DIM_4] và **Viễn thông** [CLO:71ITNW30103.CLO2] [KSA:ONET_2.C.9.a]. \n* **Tư duy hệ thống:** Những điểm số cao ở nhóm ngành Hệ thống Thông tin giúp bạn có khả năng tiếp cận nhanh với việc quản trị phần mềm và dữ liệu doanh nghiệp mà nhà tuyển dụng này đang tìm kiếm.\n\nTuy nhiên, như bạn thấy, mức độ phù hợp hiện tại ở con số 45.5% có nghĩa là chúng ta vẫn còn một khoảng cách (khoảng 54.5% kỹ năng chưa được phủ kín trong bảng điểm, chẳng hạn như *Phát triển mã nguồn hiện thực hóa kiến trúc hệ thống* [KSA:IS2020_ADP_12] hay *Quản trị cơ sở dữ liệu* chuyên sâu [KSA:ESCO_29fb0fb5]) [mkt_topdev_2147516]. Điều này hoàn toàn bình thường đối với một bạn sinh viên chuẩn bị bước ra thị trường lao động.\n\nVới quỹ thời gian tự học ổn định từ **6 – 10 giờ/tuần** cùng năng lực đọc tài liệu tiếng Anh tốt (Trung bình – Khá), mình tin rằng nếu bạn chọn làm các mini-project thực chiến để bỏ vào CV đúng với phong cách học tập yêu thích của mình, các con số này sẽ nhanh chóng cải thiện. \n\nTuần này, bạn có muốn chúng ta bắt đầu bằng một bước nhỏ là phác thảo nhanh cấu trúc 1 dự án web hoặc cơ sở dữ liệu từ những môn bạn đã đạt điểm cao (như Web 9.3) để đưa vào CV không?",
+        "provider": "Google Gemini",
+        "retrievedCount": 8,
+        "retrievalMode": "hybrid",
+        "time": "14:36"
       }
     ],
     "SV104": [
@@ -32110,8 +32162,8 @@
       "status": "new"
     }
   ],
-  "lastUpdatedAt": "19:44:01 27/12/2026",
-  "_updatedAtTs": 1798375441827,
+  "lastUpdatedAt": "14:54:28 28/12/2026",
+  "_updatedAtTs": 1798444468843,
   "majors": [
     {
       "id": "vlu_7210205",
@@ -57542,8 +57594,8 @@
           "createdAt": "17:08:00 17/12/2026"
         }
       ],
-      "sessionCount": 12,
-      "lastInteractionAt": "19:26:07 27/12/2026",
+      "sessionCount": 14,
+      "lastInteractionAt": "14:35:46 28/12/2026",
       "updatedAt": "09:21:40 25/12/2026"
     },
     "SV101": {
@@ -57555,10 +57607,18 @@
         "englishLevel": "intermediate",
         "careerNote": ""
       },
-      "notes": [],
-      "sessionCount": 3,
-      "lastInteractionAt": "19:20:21 27/12/2026",
-      "updatedAt": null
+      "notes": [
+        {
+          "id": "MEM_1798444468842_908",
+          "category": "Mục tiêu & kế hoạch",
+          "text": "Đặt mục tiêu trở thành Kỹ sư Phần mềm và muốn biết cách cải thiện kỹ năng lập trình hiệu quả.",
+          "source": "auto",
+          "createdAt": "14:54:28 28/12/2026"
+        }
+      ],
+      "sessionCount": 4,
+      "lastInteractionAt": "14:54:28 28/12/2026",
+      "updatedAt": "14:54:28 28/12/2026"
     },
     "SV107": {
       "preferences": {
@@ -57578,8 +57638,8 @@
           "createdAt": "15:59:05 21/12/2026"
         }
       ],
-      "sessionCount": 4,
-      "lastInteractionAt": "19:20:35 27/12/2026",
+      "sessionCount": 5,
+      "lastInteractionAt": "14:36:52 28/12/2026",
       "updatedAt": "15:59:05 21/12/2026"
     },
     "SV104": {
