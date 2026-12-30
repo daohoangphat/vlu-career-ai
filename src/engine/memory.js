@@ -227,44 +227,41 @@ export function buildProactiveCompanionBrief(user, memory, progress, jobRecs = [
     message = `Mình đã nắm hồ sơ năng lực ngành ${user?.major || user?.faculty || 'VLU'} của bạn${top1 ? ` (nổi bật nhất hiện tại là ${top1.role.shortTitle} – ${top1.fitRounded}%)` : ''}. Cứ trò chuyện thoải mái như với anh/chị cố vấn — mình sẽ ghi nhớ sở thích để đồng hành sát hơn qua từng học kỳ.`;
   }
 
-  // Tạo 5 câu hỏi gợi ý động dựa đúng ngữ cảnh sinh viên lúc này
-  const prompts = [];
-  if (rm?.inProgressSkills?.[0]) {
-    prompts.push(`Mình đang học "${rm.inProgressSkills[0]}" cho nghề ${rm.targetRoleShort}, gợi ý bài tập thực hành cụ thể trong ${getPrefLabel('weeklyHours', mem.preferences.weeklyHours).split('(')[0].trim()} nhé?`);
-  } else if (rm?.nextPrioritySkill) {
-    prompts.push(`Nên bắt đầu cải thiện "${rm.nextPrioritySkill}" cho mục tiêu ${rm.targetRoleShort} từ đâu để hiệu quả nhất?`);
+  // Tạo tối đa 4 câu hỏi gợi ý ngắn gọn, hiển thị gọn gàng trên giao diện chat
+  const prompts = [
+    'Tôi phù hợp với công việc gì?',
+    'Tôi đang thiếu kỹ năng nào?'
+  ];
+
+  if (top1 && top2 && top1.role.id !== top2.role.id) {
+    prompts.push('So sánh 2 nghề phù hợp nhất?');
   }
 
   if (delta && delta.newCourseCount > 0) {
-    prompts.push('Các môn mới cập nhật trong bảng điểm giúp độ phù hợp nghề của mình thay đổi ra sao?');
-  }
-
-  prompts.push('Mình phù hợp nhất với vị trí nào hiện tại và vì sao?');
-
-  if (top1 && top2 && top1.role.id !== top2.role.id) {
-    prompts.push(`So sánh giữa ${top1.role.shortTitle} và ${top2.role.shortTitle} — hướng nào hợp với mục tiêu của mình hơn?`);
-  }
-
-  if (mem.preferences.shortTermGoal === 'intern_3m' || mem.preferences.shortTermGoal === 'graduate_ready') {
-    prompts.push(`Giúp mình phác thảo CV và 5 câu hỏi phỏng vấn sát bảng điểm cho vị trí ${rm?.targetRoleShort || top1?.role.shortTitle || 'mục tiêu'}`);
+    prompts.push('Bảng điểm mới ảnh hưởng sao?');
   } else {
-    prompts.push('Những nghề nào mình chưa phù hợp và cần bổ sung kỹ năng nào trước?');
+    prompts.push('Nghề nào tôi chưa phù hợp?');
   }
 
   return {
     headline,
     message,
-    prompts: Array.from(new Set(prompts)).slice(0, 5)
+    prompts: Array.from(new Set(prompts)).slice(0, 4)
   };
 }
 
 const GENERIC_CHIP_PREFIXES = [
+  'toi phu hop voi cong viec gi',
   'toi phu hop voi nghe gi nhat',
   'minh phu hop nhat voi vi tri nao',
+  'toi dang thieu ky nang nao',
+  'nghe nao toi chua phu hop',
   'nhung nghe nao toi chua phu hop',
   'nhung nghe nao minh chua phu hop',
+  'so sanh 2 nghe phu hop nhat',
   'so sanh muc do phu hop',
   'so sanh giua',
+  'bang diem moi anh huong sao',
   'cac mon trong bang diem pdf'
 ];
 

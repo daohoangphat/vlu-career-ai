@@ -1473,11 +1473,11 @@ export function renderStudentChatbot(ctx) {
   const suggestedPrompts = brief.prompts;
 
   return `
-    <div class="page-header" style="margin-bottom:14px;padding-bottom:14px;">
+    <div class="page-header" style="margin-bottom:12px;padding-bottom:12px;gap:12px;align-items:center;">
       <div>
         <div class="page-eyebrow">${svgIcon('sparkles', 14)}<span>Cố vấn Đồng hành cá nhân hóa · Bằng chứng RAG</span></div>
-        <h1 class="page-title">Cố vấn AI Hướng nghiệp</h1>
-        <p class="page-subtitle">Ghi nhớ mục tiêu, bám sát tiến độ lộ trình &amp; bảng điểm qua từng học kỳ. Bấm vào thẻ <code class="mono">[CLO]</code> <code class="mono">[KSA]</code> <code class="mono">[JD]</code> để kiểm chứng nguồn gốc.</p>
+        <h1 class="page-title" style="font-size:22px;">Cố vấn AI Hướng nghiệp</h1>
+        <p class="page-subtitle" style="margin-top:3px;">Bấm vào thẻ <code class="mono">[CLO]</code> <code class="mono">[KSA]</code> <code class="mono">[JD]</code> để kiểm chứng nguồn gốc câu trả lời.</p>
       </div>
       <div class="toolbar">
         ${uiState.e5Health?.ok ? `
@@ -1530,7 +1530,7 @@ export function renderStudentChatbot(ctx) {
       </div>
 
       ${messages.length > 0 ? `
-        <div style="padding:10px 18px;border-top:1px solid var(--border);background:var(--surface-alt);display:flex;flex-wrap:wrap;gap:6px;">
+        <div style="padding:8px 16px;border-top:1px solid var(--border);background:var(--surface-alt);display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0;">
           ${suggestedPrompts.slice(0, 4).map(q => `<button class="prompt-chip" style="padding:5px 11px;text-align:left;" data-ask-prompt="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
         </div>
       ` : ''}
