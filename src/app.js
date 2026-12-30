@@ -985,8 +985,23 @@ async function sendChatQuestion(question, ctx) {
 
 // === GLOBAL EVENT DELEGATION ===
 document.addEventListener('click', async (e) => {
-  const btn = e.target.closest('button, [data-action], [data-nav], [data-open-job], [data-select-skill], [data-select-history], [data-cite], [data-quick-login]');
+  const btn = e.target.closest('button, [data-action], [data-nav], [data-open-job], [data-select-skill], [data-select-history], [data-cite], [data-quick-login], [data-toggle-password]');
   if (!btn) return;
+
+  // Toggle Hiện / Ẩn mật khẩu (icon con mắt) — không re-render toàn trang để giữ nguyên nội dung đang gõ
+  if (btn.dataset.togglePassword) {
+    const input = document.getElementById(btn.dataset.togglePassword);
+    if (input) {
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+      btn.setAttribute('aria-label', reveal ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+      btn.setAttribute('title', reveal ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+      btn.innerHTML = svgIcon(reveal ? 'eyeOff' : 'eye', input.classList.contains('input-sm') ? 16 : 17);
+      input.focus();
+    }
+    return;
+  }
 
   const ctx = buildContext();
   const { user, state } = ctx;

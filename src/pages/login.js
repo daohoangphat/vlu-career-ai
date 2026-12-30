@@ -6,7 +6,6 @@ export function renderLoginPage(state, uiState = {}) {
   const majors = state.majors || [];
   const blockCount = new Set(majors.map(m => m.block || m.faculty).filter(Boolean)).size;
   const totalJds = (state.jobRoles || []).reduce((s, r) => s + (r.jdCount || 0), 0);
-  const totalClos = (state.courses || []).reduce((s, c) => s + (c.clos?.length || 0), 0);
   const authTab = uiState.authTab === 'register' ? 'register' : 'login';
   const regMajorId = uiState.regMajorId || 'cntt_httt';
   const selectedMajorObj = majors.find(m => m.id === regMajorId) || majors[0];
@@ -32,12 +31,12 @@ export function renderLoginPage(state, uiState = {}) {
               <div class="login-stat-lbl">${blockCount} khối ngành đào tạo VLU</div>
             </div>
             <div class="login-stat-box">
-              <div class="login-stat-val">${state.courses.length} HP · ${totalClos} CLO</div>
-              <div class="login-stat-lbl">Học phần &amp; Chuẩn CLO</div>
+              <div class="login-stat-val">Chuẩn CLO</div>
+              <div class="login-stat-lbl">ESCO · O*NET · IS2020</div>
             </div>
             <div class="login-stat-box">
               <div class="login-stat-val">${totalJds}+ JD</div>
-              <div class="login-stat-lbl">${state.jobRoles.length} nhóm vị trí tuyển dụng</div>
+              <div class="login-stat-lbl">Dữ liệu tuyển dụng thực tế</div>
             </div>
           </div>
 
@@ -78,7 +77,12 @@ export function renderLoginPage(state, uiState = {}) {
               </div>
               <div class="field" style="margin-bottom:10px;">
                 <label for="login-password">Mật khẩu</label>
-                <input id="login-password" name="password" class="input" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." value="${escapeHtml(defaultPw)}" required />
+                <div class="password-input-wrap">
+                  <input id="login-password" name="password" class="input" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." value="${escapeHtml(defaultPw)}" required />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="login-password" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu">
+                    ${svgIcon('eye', 17)}
+                  </button>
+                </div>
               </div>
               <div style="display:flex;justify-content:flex-end;">
                 <button type="submit" class="btn btn-crimson">
@@ -107,11 +111,21 @@ export function renderLoginPage(state, uiState = {}) {
               <div class="grid-2" style="gap:10px;">
                 <div class="field" style="margin-bottom:4px;">
                   <label for="reg-password">Mật khẩu *</label>
-                  <input id="reg-password" class="input input-sm" type="password" name="password" autocomplete="new-password" minlength="3" placeholder="Tối thiểu 3 ký tự" required />
+                  <div class="password-input-wrap">
+                    <input id="reg-password" class="input input-sm" type="password" name="password" autocomplete="new-password" minlength="3" placeholder="Tối thiểu 3 ký tự" required />
+                    <button type="button" class="password-toggle-btn" data-toggle-password="reg-password" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu">
+                      ${svgIcon('eye', 16)}
+                    </button>
+                  </div>
                 </div>
                 <div class="field" style="margin-bottom:4px;">
                   <label for="reg-confirm">Xác nhận mật khẩu *</label>
-                  <input id="reg-confirm" class="input input-sm" type="password" name="confirmPassword" autocomplete="new-password" minlength="3" placeholder="Nhập lại mật khẩu" required />
+                  <div class="password-input-wrap">
+                    <input id="reg-confirm" class="input input-sm" type="password" name="confirmPassword" autocomplete="new-password" minlength="3" placeholder="Nhập lại mật khẩu" required />
+                    <button type="button" class="password-toggle-btn" data-toggle-password="reg-confirm" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu">
+                      ${svgIcon('eye', 16)}
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -159,15 +173,15 @@ export function renderLoginPage(state, uiState = {}) {
           </div>
 
           <div style="display:grid;grid-template-columns:1fr;gap:8px;">
-            <button type="button" class="demo-role-btn" style="flex-direction:row;align-items:center;justify-content:space-between;width:100%;padding:11px 14px;" data-quick-login="SV101">
-              <div class="flex-center" style="gap:10px;">
-                <span class="role-pill role-student" style="padding:3px 9px;">Sinh viên</span>
-                <div style="display:flex;flex-direction:column;gap:1px;">
-                  <strong>SV101 · Nguyễn Minh Anh</strong>
-                  <span style="font-size:12px;color:var(--text-muted);">Hồ sơ mẫu có sẵn · Ngành Hệ thống Thông tin</span>
+            <button type="button" class="demo-role-btn" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;" data-quick-login="SV101">
+              <div class="flex-center" style="gap:10px;min-width:0;">
+                <span class="role-pill role-student" style="padding:3px 9px;white-space:nowrap;flex-shrink:0;">Sinh viên</span>
+                <div style="display:flex;flex-direction:column;gap:1px;min-width:0;">
+                  <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SV101 · Nguyễn Minh Anh</strong>
+                  <span style="font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hồ sơ mẫu có sẵn · Hệ thống Thông tin</span>
                 </div>
               </div>
-              <span class="text-xs font-bold text-crimson" style="display:inline-flex;align-items:center;gap:4px;">Vào ngay ${svgIcon('arrowRight', 13)}</span>
+              <span class="text-xs font-bold text-crimson" style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0;">Vào ngay ${svgIcon('arrowRight', 13)}</span>
             </button>
           </div>
 
