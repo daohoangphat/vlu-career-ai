@@ -262,6 +262,6 @@ Dự án vận dụng các nguyên tắc tối thiểu hóa dữ liệu và bả
 ## Nhóm thực hiện & Thông tin đề tài
 
 - **Đề tài:** Xây dựng hệ thống gợi ý vị trí việc làm ứng dụng trí tuệ nhân tạo dựa trên hồ sơ năng lực học tập của sinh viên
-- **Chuyên ngành:** Hệ thống Thông tin — Khoa Điện-Điện tử và Máy tính, Trường Đại học Văn Lang
+- **Chuyên ngành:** Hệ thống Thông tin — Khoa Điện - Điện tử và Máy tính, Trường Đại học Văn Lang
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Đắc Quỳnh Mi
 - **Nhóm tác giả:** Đào Hoàng Phát · Nguyễn Thanh Phong
